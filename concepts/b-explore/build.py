@@ -254,7 +254,7 @@ def header(current='', subnav_items=None):
     </div>
     <nav class="top-links bar-right" aria-label="Quick links">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-news"{cur('news')}>News and Events {SVG_CHEV}</button>
-      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
+      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="recent.html">Recently Published</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Resources {SVG_CHEV}</button>
       <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Resources <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
       <a class="plus-link" href="information-center.html"{cur('ric')}><span class="live">Live Data</span></a>
@@ -427,9 +427,9 @@ HOME_CSS = r'''
   @media (max-width:700px){.hero h1{text-wrap:balance!important;white-space:normal!important}.hero h1 br.hb{display:none}}
   .hero p{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:38em;color:#E6EEF0;margin:1.25rem 0 1.5rem}
   .hero .cta{display:flex;gap:.75rem;flex-wrap:wrap}
-  .credit{position:absolute;right:clamp(20px,5vw,96px);bottom:.6rem;font-size:.75rem;color:#B9CDD3;z-index:2}
+  .credit{position:absolute;left:clamp(20px,5vw,96px);bottom:.6rem;font-size:.75rem;color:#B9CDD3;z-index:2}
   .featured{background:var(--night);color:#fff;padding:0 0 3.5rem}
-  .featured .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .featured{padding-top:2.5rem}
   .card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--night-2);display:flex;flex-direction:column}
   .card img{aspect-ratio:16/9;object-fit:cover;width:100%}
   .card .body{padding:1.1rem 1.2rem 1.3rem}
@@ -438,7 +438,7 @@ HOME_CSS = r'''
   .card h3 a::after{content:"";position:absolute;inset:0}
   .card:hover{background:#1C4150}
   .card:has(a:focus-visible){box-shadow:var(--focus)}
-  @media (max-width:860px){.featured .wrap{grid-template-columns:1fr}}
+  @media (max-width:860px){.featured .wrap[style]{grid-template-columns:1fr!important}}
   .topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
   .tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--night);color:#fff;display:flex;align-items:flex-end}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -506,11 +506,14 @@ HOME = f'''
       <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the natural environment.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="events.html">Upcoming Meetings</a></div>
     </div>
-    <span class="credit">Sunshine Skyway Bridge</span>
+    <span class="credit">Photo: Sunshine Skyway Bridge</span>
   </section>
 
-  <section class="featured" aria-label="Featured">
+  <section class="featured" aria-labelledby="feat-h">
     <div class="wrap wide">
+      <div class="sec-head" style="margin-bottom:1.25rem;align-items:baseline"><h2 id="feat-h" style="color:#fff;font-size:1.5rem">Recently Published</h2><a href="recent.html" style="color:#fff;font-weight:600">All Recent Updates</a></div>
+    </div>
+    <div class="wrap wide" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem">
       <article class="card"><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><div class="body"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3></div></article>
       <article class="card"><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><div class="body"><span class="kind">Report</span><h3><a href="#">Tampa Bay's Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3></div></article>
       <article class="card"><img src="img/flooding.jpg" alt="A flooded neighborhood street after a storm" width="900" height="594"><div class="body"><span class="kind">Resource</span><h3><a href="#">Hurricane Preparedness and Recovery Resources for Residents and Local Governments</a></h3></div></article>
@@ -1096,7 +1099,7 @@ TOOLS = f"""
 
 NOTE_NEWS = 'Concept B, News and Events page: the nasa.gov/news pattern with a section sub-navigation under the header. Stories are from the live site; filters are illustrative.'
 NOTE_TOOLS = 'Concept B, Resources: a planning-flavored take on nasa.gov/multimedia. Some projects shown are illustrative, not yet published.'
-NEWS_SUB = [('News Releases','news.html',True),('In the News','in-the-news.html',False),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
+NEWS_SUB = [('News Releases','news.html',True),('Recently Published','recent.html',False),('In the News','in-the-news.html',False),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
 TOOLS_SUB = [('Plans, Documents and Reports','documents.html',False),('Maps and Apps','tools.html',True),('3D and Augmented Reality','tools.html#ar-h',False),('StoryMaps and Dashboards','tools.html#story-h',False),('Videos','videos.html',False),('Photo Library','media.html',False),('Newsletters','newsletters.html',False)]
 (OUT/'news.html').write_text(page('News and Events | TBRPC Concept B', NOTE_NEWS, NEWS_CSS, NEWS, 'news', NEWS_SUB))
 (OUT/'tools.html').write_text(page('Resources | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
@@ -3078,7 +3081,7 @@ SITEMAP_DATA = [
  ('About',[('Who We Are','about.html'),('What Guides Us','guides.html'),('Our Members','members.html'),('Membership Benefits','membership.html'),('Leadership','leadership.html'),('Organization','organization.html'),('Staff Directory','staff.html'),('Careers','careers.html'),('Requests for Proposals','rfps.html'),('Brand Center','brand.html'),('Reserve the Council Chambers','meeting-space.html'),('Contact','contact.html')]),
  ('What We Do',[('Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html'),('Request Technical Assistance','request-assistance.html')]),
  ('Council and Committees',[('Tampa Bay Regional Planning Council','committee-council.html'),('Agency on Bay and Coastal Management','committee-abcm.html'),('Regional Resiliency Coalition','committee-coalition.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),('How to Attend a Meeting','attend.html'),('Get Involved','get-involved.html')]),
- ('News and Events',[('News Releases','news.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
+ ('News and Events',[('News Releases','news.html'),('Recently Published','recent.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
  ('Resources',[('Resources','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
  ('Live Data',[('Regional Information Center','information-center.html'),('Regional Indicators','vital-signs.html'),('Live Cameras','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html')]),
  ('Utility',[('Search','search.html'),('Accessibility Statement','accessibility.html'),('Privacy Policy','privacy.html'),('Request a Public Record','public-records.html'),('Example Article','article.html'),('Example Event','event.html'),('Example Project','project.html')]),
@@ -3163,3 +3166,43 @@ VIDEOS = f"""
 (OUT/'videos.html').write_text(page('Videos and Recordings | Resources | TBRPC Concept B','Concept B, Videos and Recordings under Resources: meeting recordings, project films and summit sessions. Durations are placeholders.',VID_CSS,VIDEOS+RIC_SCRIPT,'tools',[(t,h,t=='Videos') for t,h,_ in TOOLS_SUB]))
 print('built videos')
 
+
+# ============================================================ RECENTLY PUBLISHED
+RECENT_ITEMS=[('2026-11-24','Press Coverage','Regional planning council wins national award for data center guidance','Tampa Bay Times','in-the-news.html','img9079.jpg'),('2026-11-23','News Release','TBRPC Honored With 2026 Impact Award From NADO','','article.html','img9079.jpg'),('2026-11-19','Event','Registration Is Open for the 2027 Regional Resiliency Summit','','summit.html','summit.jpg'),('2026-11-19','News Release','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','','article.html','cover-trails.jpg'),('2026-11-18','Recording','Tampa Bay Local Emergency Planning Committee, November 18','1:05:33','recording.html','standing-water.jpg'),('2026-11-18','Recording','Resilient Infrastructure and Stormwater Work Group','58:20','recording.html','river.jpg'),('2026-11-12','Recording','Agency on Bay and Coastal Management, November 12','2:10:45','recording.html','mangrove.jpg'),('2026-11-09','Recording','Council Meeting, November 9','1:42:10','recording.html','council.jpg'),('2026-11-09','Meeting Materials','Council Meeting agenda packet and minutes','PDF','documents.html','council.jpg'),('2026-11-04','Newsletter','Council Newsletter, October 2026','','newsletters.html','council.jpg'),('2026-10-19','Project','Economic Analysis of Multi-Use Trails in Hillsborough County','','project.html','cover-trails.jpg'),('2026-10-12','Report','Tampa Bay Regional Tree Canopy Study','84 pages','resource.html','oaks.jpg'),('2026-10-12','News Release','Debrief on the Dengue Fever Outbreak','','article.html','hurricane-sat.jpg'),('2026-09-29','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','','project.html','clearwater.jpg'),('2026-09-29','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','','project.html','cover-hub.jpg'),('2026-09-14','Map','Resilience Roadmap','Interactive','tools.html','cover-roadmap.jpg'),('2026-09-03','Resource','Hurricane Preparedness and Recovery Resources','','hub-hurricane.html','flooding.jpg'),('2026-08-06','News Release','TBRPC Launches New Data Center Hub to Support Local Governments','','article.html','datacenter.jpg')]
+RECENT_CSS = PAGE_HEAD_CSS + r"""
+  .ifilters{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0}
+  .ifilters button{min-height:40px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
+  .ifilters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+  .feed{list-style:none;margin:0;padding:0;max-width:960px}
+  .feed li{display:grid;grid-template-columns:120px 150px 1fr;gap:1.5rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .feed li[hidden]{display:none}
+  .feed time{font-size:.92rem;color:var(--ink-2)}
+  .feed img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+  .feed .kind{color:var(--teal)}
+  .feed h3{font-size:1.08rem;margin-top:.2rem}
+  .feed h3 a{color:var(--ink);text-decoration:none}
+  .feed h3 a::after{content:"";position:absolute;inset:0}
+  .feed li:hover h3 a{text-decoration:underline}
+  .feed .meta{font-size:.88rem;color:var(--ink-2);margin-top:.25rem;display:block}
+  .day{font-size:1.1rem;font-weight:800;color:var(--night);margin:2rem 0 .25rem;padding-bottom:.4rem;border-bottom:2px solid var(--night);max-width:960px}
+  @media (max-width:640px){.feed li{grid-template-columns:100px 1fr}.feed time{grid-column:2}}
+"""
+import datetime as _dt2
+def _feed():
+    out=''; cur=None
+    for d,k,t,m,h,img in RECENT_ITEMS:
+        dt=_dt2.date.fromisoformat(d)
+        if d!=cur:
+            if cur: out+='</ul>'
+            out+=f'<h2 class="day">{dt.strftime("%A, %B %d, %Y").replace(" 0"," ")}</h2><ul class="feed">'; cur=d
+        out+=f'<li data-kind="{k}"><time datetime="{d}">{dt.strftime("%b %d").replace(" 0"," ")}</time><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div><span class="kind">{k}</span><h3><a href="{h}">{t}</a></h3>{f"<span class=\"meta\">{m}</span>" if m else ""}</div></li>'
+    return out+'</ul>'
+KINDS=sorted(set(k for _,k,*_ in RECENT_ITEMS))
+RECENT = f"""
+  {page_head('Recently Published','Everything the Council has posted, newest first: news, recordings, reports, projects, meeting materials, maps and newsletters. One feed across the whole site.',("News and Events","news.html"),("Recently Published",None))}
+  <div class="wrap"><ul class="ifilters" aria-label="Filter by type"><li><button type="button" aria-pressed="true" data-k="all">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-k="{k}">{k}</button></li>' for k in KINDS)}</ul>{_feed()}
+  <p style="margin:2rem 0 0"><a class="btn btn-outline" href="#">Load Older Updates</a> <a class="btn btn-outline" href="subscribe.html" style="margin-left:.5rem">Get These by Email</a> <a href="#" style="margin-left:1rem">RSS feed</a></p></div>
+  <script>(function(){{const bs=[...document.querySelectorAll('.ifilters button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.k;document.querySelectorAll('.feed li').forEach(li=>li.hidden=!(k==='all'||li.dataset.kind===k));document.querySelectorAll('.day').forEach(h=>{{h.hidden=![...h.nextElementSibling.children].some(li=>!li.hidden);}});}}));}})();</script>
+"""
+(OUT/'recent.html').write_text(page('Recently Published | TBRPC Concept B','Concept B, Recently Published: one chronological feed across all content types, modeled on nasa.gov/news/recently-published. Entries are illustrative.',RECENT_CSS,RECENT,'news',[(t,h,t=='Recently Published') for t,h,_ in NEWS_SUB]+[('Recently Published','recent.html',True)] if not any(t=='Recently Published' for t,_,_ in NEWS_SUB) else NEWS_SUB))
+print('built recent')
