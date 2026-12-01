@@ -665,10 +665,10 @@ def spark(points):
 
 def tile(label, value, unit, delta_dir, delta_text, points, src):
     arrow={'up':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>','down':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>','flat':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'}[delta_dir]
-    return f'<li class="tile-s"><span class="lbl">{label}</span><span class="val">{value}<small>{unit}</small></span><span class="delta">{arrow}{delta_text}</span>{spark(points)}<span class="src">{src}</span></li>'
+    return f'<li class="tile-s vcard" data-type="ind"><span class="lbl">{label}</span><span class="val">{value}<small>{unit}</small></span><span class="delta">{arrow}{delta_text}</span>{spark(points)}<span class="src">{src}</span></li>'
 
 VITALS = f"""
-  <section class="vitals" aria-labelledby="vit-h">
+  <section class="vitals" aria-labelledby="vit-h" data-row>
     <div class="wrap">
       <div class="sec-head"><div><h2 id="vit-h">Regional Indicators</h2><p>Five numbers that describe where the region stands. Illustrative values for this prototype; final indicators and sources to be chosen with staff.</p></div><a href="vital-signs.html">All Indicators</a></div>
       <ul class="tiles">
@@ -688,7 +688,8 @@ RIC = f'''
     <p>Live data about the Tampa Bay region, in one place: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy and disaster recovery.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
-            <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
+            <li><button type="button" aria-pressed="false" data-filter="ind">Regional Indicators</button></li>
+      <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
       <li><button type="button" aria-pressed="false" data-filter="cam">Cameras</button></li>
       <li><button type="button" aria-pressed="false" data-filter="hub">Live Hubs</button></li>
     </ul>
@@ -699,8 +700,7 @@ RIC = f'''
         <h2>Sunshine Skyway Bridge</h2>
         <p>Live from the FDOT camera at the top of the span. In production this tile embeds the operator’s stream and rotates through the region’s landmark cameras: Gulfport, Clearwater Beach, the Riverwalk, Anna Maria.</p>
         <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Cameras</a>
-        <a class="btn btn-ghost" href="vital-signs.html" style="margin-left:.5rem">Regional Indicators</a>
-      </div>
+              </div>
     </article>
   </div>
 
