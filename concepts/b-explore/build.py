@@ -496,7 +496,7 @@ HOME = f'''
 
   <section class="band" id="topics" aria-labelledby="topics-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="topics-h">Explore Our Work</h2><p>Six programs. Each one gathers its projects, reports, meetings and the staff to call.</p></div>
+      <div class="sec-head"><h2 id="topics-h">What We Do</h2><p>The Council's six program areas.</p></div>
       <ul class="topics">
         <li class="tile"><img src="img/resiliency.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="#">Resiliency Planning</a></h3><p>Sea level rise, flooding and heat, planned for region-wide.</p></div></li>
         <li class="tile"><img src="img/hurricane.jpg" alt="" width="900" height="594"><div class="t"><h3><a href="#">Emergency Management</a></h3><p>Hurricane planning, hazardous materials safety and recovery.</p></div></li>
