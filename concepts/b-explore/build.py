@@ -73,7 +73,7 @@ CSS = r'''
   .top-links svg{width:12px;height:12px}
   .drop{position:absolute;right:0;top:calc(100% + 8px);background:var(--night);color:#fff;border-radius:var(--radius);min-width:300px;padding:1.25rem 1.5rem 1.5rem;display:none;box-shadow:0 14px 34px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12)}
   .drop[data-open="true"]{display:block}
-  .drop .drop-title{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:.75rem;text-decoration:none;letter-spacing:-.01em}
+  .drop .drop-title{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:.75rem;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
   .drop .drop-title:hover{color:var(--sun)}
   .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .drop .arrow svg{width:12px;height:12px}
@@ -112,7 +112,7 @@ CSS = r'''
   .back{display:none}
   .label{font-size:.8rem;font-weight:700;color:var(--teal-pale);margin:0 0 1rem;letter-spacing:.04em;text-transform:uppercase}
   .panel-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:5rem;align-items:start}
-  .p-title{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.5rem;color:#fff;text-decoration:none;margin-bottom:1rem;letter-spacing:-.01em}
+  .p-title{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.5rem;line-height:1.15;color:#fff;text-decoration:none;margin-bottom:1rem;letter-spacing:-.01em;white-space:nowrap}
   .p-title:hover{color:var(--sun)}
   .p-title .arrow{width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .p-title .arrow svg{width:13px;height:13px}
@@ -142,6 +142,7 @@ CSS = r'''
   @media (max-width:1300px){.p-feat{grid-template-columns:1fr}.p-feat li{grid-template-columns:150px 1fr;grid-template-rows:none;gap:1rem}.p-feat img{aspect-ratio:16/10}}
   @media (max-width:1100px){.panel-grid{grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem}}
   @media (max-width:900px){
+    .p-title{white-space:normal}
     .mega .wrap{display:block;padding-top:.5rem;padding-bottom:1.5rem}
     .sections{border-right:0}
     .sections li{border-top:1px solid rgba(255,255,255,.12)}
