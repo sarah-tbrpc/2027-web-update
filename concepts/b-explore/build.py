@@ -492,7 +492,7 @@ HOME_CSS = r'''
   @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
 '''
 
-HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online'),('Dec','15','Tuesday, December 15 at 10:00 a.m.','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
+HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online (Zoom)'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online (Zoom)'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online'),('Dec','15','Tuesday, December 15 at 10:00 a.m.','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
 def mcard(mon,day,when,title,where):
     bg,fg,img=ev_style(title)
     return f'<li class="mcard"><div class="mimg"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="mdate" style="background:{bg};color:{fg}"><small>{mon}</small><b>{day}</b></span></div><div class="mbody"><div class="when" style="color:{bg}">{when}</div><h3><a href="event.html">{title}</a></h3><div class="where">{where}</div></div></li>'
@@ -500,7 +500,7 @@ HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
     <div class="wrap wide">
-      <h1 id="hero-h" style="max-width:12.5em;font-size:clamp(2.6rem,6.2vw,5.4rem)">Convening the Tampa&nbsp;Bay Region Since 1962</h1>
+      <h1 id="hero-h" style="max-width:13em;font-size:clamp(2.5rem,4.6vw,4.4rem)">Convening the Tampa&nbsp;Bay Region Since 1962</h1>
       <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the natural environment.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="events.html">Upcoming Meetings</a></div>
     </div>
@@ -973,7 +973,7 @@ NEWS = f"""
     <div class="wrap">
       <div class="sec-head"><div><h2 id="ev-h">Upcoming Events and Meetings</h2><p>Public meetings, workshops and the region's annual gatherings.</p></div><a href="#">Full Calendar</a></div>
       <ul class="evlist">
-        {ev('Dec','3','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online')}
+        {ev('Dec','3','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)')}
         {ev('Dec','10','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online')}
         {ev('Dec','14','Council Meeting','Monday, January 11, 10:00 a.m. · Council Chambers and Online')}
         {ev('Dec','15','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday · Virtual Workshop')}
@@ -1266,9 +1266,9 @@ EVENTS = f"""
     <div class="evsec" id="sec-upcoming">
       <h2 class="month">December 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, December 3, 1:00 to 3:00 p.m. · Online',[('Join Online','#'),('Agenda','#')])}
+        {evrow('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, December 3, 1:00 to 3:00 p.m. · Online (Zoom)',[('Join Online','#'),('Agenda','#')])}
         {evrow('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, December 10, 9:00 a.m. to noon · Council Chambers and Online',[('Agenda and Materials','#'),('Join Online','#')])}
-        {evrow('Dec','10','Committee','Nominating Committee','Thursday, December 10, 3:00 to 3:30 p.m. · Online',[('Agenda','#')])}
+        {evrow('Dec','10','Committee','Nominating Committee','Thursday, December 10, 3:00 to 3:30 p.m. · Online (Zoom)',[('Agenda','#')])}
         {evrow('Dec','14','Committee','Executive Budget Committee','Monday, December 14, 9:00 a.m. · Council Chambers and Online',[('Agenda','#')])}
         {evrow('Dec','14','Council Meeting','Council Meeting','Monday, December 14, 10:00 a.m. · Council Chambers and Online · Public comment at the start',[('Agenda and Materials','#'),('Join Online','#')])}
         {evrow('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday, December 15, 10:00 a.m. to noon · Virtual Workshop for Facilities',[('Register','#')])}
@@ -1288,13 +1288,13 @@ EVENTS = f"""
       <h2 class="month">November 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
         {evrow('Nov','18','Committee','Tampa Bay Local Emergency Planning Committee','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
-        {evrow('Nov','18','Work Group','Resilient Infrastructure and Stormwater Work Group','Wednesday · Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','18','Work Group','Resilient Infrastructure and Stormwater Work Group','Wednesday · Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
         {evrow('Nov','12','Committee','Agency on Bay and Coastal Management','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
         {evrow('Nov','9','Council Meeting','Council Meeting','Monday · Council Chambers and Online',[('Recording','recording.html'),('Minutes','#'),('Materials','#')],True)}
       </ul>
       <h2 class="month">October 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Oct','27','Committee','Stormwater Education and Training Committee','Tuesday · Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Oct','27','Committee','Stormwater Education and Training Committee','Tuesday · Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
         {evrow('Oct','15','Committee','Regional Resiliency Coalition Quarterly Meeting','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
       </ul>
       <h2 class="month">Earlier in 2026</h2>
@@ -2541,7 +2541,7 @@ PROGRAMS = {
    subs=[('summit.jpg','Tampa Bay Regional Resiliency Coalition','7 counties, 26 municipalities and 100+ private partners.','committee-coalition.html'),('cover-ready.jpg','Regional Resiliency Action Plan','Shared goals and local actions, second edition.','#'),('seagrass.jpg','Tampa Bay Coastal Master Plan','A unified strategy for reducing flood risk.','#'),('safety-harbor.jpg','Vulnerability Assessments','County assessments to the Resilient Florida standard.','#'),('skyline.jpg','Military Installation Resilience Review','MacDill Air Force Base and its neighbors.','#'),('summit-collage.jpg','Regional Resiliency Leadership Summit','Every spring. Registration open for 2027.','summit.html')],
    projects=[('cover-roadmap.jpg','Map','Resilience Roadmap','Every adaptation project in the region, mapped and tracked.','2026'),('safety-harbor.jpg','Assessment','2025 Hernando County Vulnerability Assessment','Flood exposure of critical assets under current and future conditions.','2025'),('cover-reach.jpg','Resource Hub','REACH: Resilient Shorelines Resource Hub','Living shoreline guidance for property owners and governments.','2025')],
    news=[('2026-11-19','Registration Is Open for the 2027 Regional Resiliency Summit'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-09-14','Resilience Roadmap Launches With 140 Mapped Projects'),('2025-12-11','Hernando County Vulnerability Assessment Complete')],
-   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online'),('Jan','22','Coalition','Regional Resiliency Coalition Quarterly Meeting','Thursday, January 21, 10:00 a.m. · Council Chambers and Online'),('Mar','18','Summit','2027 Regional Resiliency Leadership Summit','Two Days · Tampa')]),
+   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Jan','22','Coalition','Regional Resiliency Coalition Quarterly Meeting','Thursday, January 21, 10:00 a.m. · Council Chambers and Online'),('Mar','18','Summit','2027 Regional Resiliency Leadership Summit','Two Days · Tampa')]),
  'emergency': dict(title='Emergency Management', hero='hurricane.jpg', lead='A whole-community, all-hazards partner to county emergency managers since 1978.',
    body=["The Council has coordinated regional emergency planning for almost fifty years. It is home to the Tampa Bay Local Emergency Planning Committee, which plans for hazardous materials incidents and helps facilities comply with federal right-to-know law, and it administers the federal Hazardous Materials Emergency Preparedness grant for the region.","After a disaster, the program shifts to recovery: debriefs with local emergency managers, coordination of recovery grants, and the Disaster Recovery Hub that keeps guidance and contacts in one place."],
    contact=('Amy Bidwell','Manager of Resiliency and Emergency Management','727-570-5151 ext. 34'),
@@ -2555,7 +2555,7 @@ PROGRAMS = {
    subs=[('tarpon.jpg','Agency on Bay and Coastal Management','The bay’s forum since 1985.','committee-abcm.html'),('river.jpg','Stormwater Outreach and Education Funding','Annual grants in Pinellas, Hillsborough and Pasco.','#'),('standing-water.jpg','Stormwater Education and Training Committee','Quarterly, FDOT-funded.','committee-stormwater.html'),('cover-baysoundings.jpg','Bay Soundings','News from the Tampa Bay estuary.','#'),('heron.jpg','Clean Air Tampa Bay','Climate action planning and pollution reduction.','#'),('seagrass.jpg','Tampa Bay Coastal Master Plan','With the joint workgroup.','#')],
    projects=[('oaks.jpg','Report','Tampa Bay Regional Tree Canopy Study','Current management practices and opportunities for growth.','2026'),('heron.jpg','Plan','Clean Air Tampa Bay Climate Action Plan','Regional greenhouse gas inventory and action planning.','2025'),('seagrass.jpg','Plan','Tampa Bay Coastal Master Plan','A shared plan for the bay’s shoreline.','In progress')],
    news=[('2026-10-12','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth'),('2026-06-20','Stormwater Education Grants Awarded to Nine Projects'),('2026-03-02','Bay Soundings Spring Issue: Seagrass Recovery'),('2025-09-15','Clean Air Tampa Bay Climate Action Plan Adopted')],
-   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online'),('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online'),('Jan','27','Committee','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online')]),
+   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online'),('Jan','27','Committee','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online (Zoom)')]),
  'economy': dict(title='Economic Development', hero='skyline.jpg', lead="The region's Economic Development District, and the numbers behind its decisions.",
    body=["The Council is the federally designated Economic Development District for the Tampa Bay region. It writes and updates the Comprehensive Economic Development Strategy, which unlocks U.S. Economic Development Administration funding for member projects, and it is establishing an Economic Prosperity Advisory Committee to guide implementation.","The program's analysts produce economic and fiscal impact studies for projects, trails, events and policies, using regional economic models that stand up in a grant application or a council chamber."],
    contact=('Name to be confirmed','Economic Development Manager','727-570-5151'),
@@ -2569,14 +2569,14 @@ PROGRAMS = {
    subs=[('clearwater.jpg','Planning and Design Visualization','3D flythroughs, renderings and on-site AR.','tools.html'),('phoenix.jpg','Project Phoenix','Hurricane simulation for emergency managers.','project.html'),('cover-hub.jpg','StoryMaps and Resource Hubs','Narrative reports built from maps and media.','tools.html'),('pier.jpg','Drone Program','Launching under the Initiatives Plan.','#'),('map.jpg','Regional Geospatial Technologies Work Group','Cross-jurisdiction collaboration on GIS and 3D.','#'),('cover-initiatives.jpg','Quarterly Technology Newsletter','GIS data, planning tools and workflows.','newsletters.html')],
    projects=[('clearwater.jpg','3D · AR','Visualizing Downtown Clearwater','Flythrough and on-site augmented reality for the downtown redevelopment plan.','2026'),('pier.jpg','3D','Port Richey Waterfront Parks','Workshop findings and conceptual planning, modeled in three dimensions.','2026'),('cover-hub.jpg','StoryMap','Southwest Florida Resiliency Hub','Resilient futures told through maps, photos and data.','2026')],
    news=[('2026-09-29','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-04-09','Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning')],
-   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online')]),
+   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)')]),
  'maps': dict(title='Maps and Data', hero='map.jpg', lead='Authoritative regional data, and the maps that make it useful.',
    body=["Every member government works from the same picture of the region because the Council maintains it: the GeoHub of authoritative GIS layers for all six counties, the open data portal, and the Regional Information Center with its Vital Signs indicators.","The GIS team also does custom analysis for members, from canopy studies to flood exposure to site selection, and builds the web maps and dashboards that put the results in front of the public."],
    contact=('Name to be confirmed','GIS Manager','727-570-5151'),
    subs=[('map.jpg','Regional GeoHub','GIS layers and downloads for six counties.','#'),('clearwater.jpg','Open Data Portal','Datasets, APIs and dashboards.','#'),('vital-signs.html','Regional Vital Signs','Indicators pulled from source APIs.','vital-signs.html'),('cover-ready.jpg','Resilient Ready Tampa Bay','Flood and heat exposure by neighborhood.','#'),('cover-roadmap.jpg','Resilience Roadmap','Adaptation projects, mapped.','#'),('dri.html','DRI Boundaries','Developments of Regional Impact in the GeoHub.','dri.html')],
    projects=[('map.jpg','Tool','Regional GeoHub Refresh','Updated authoritative layers for all six counties.','2026'),('cover-ready.jpg','Map','Resilient Ready Tampa Bay','Flood and heat exposure by neighborhood with the actions that reduce it.','2025'),('oaks.jpg','Analysis','Tree Canopy Change Detection','Satellite analysis behind the regional canopy study.','2026')],
    news=[('2026-10-12','Tree Canopy Study Maps Where the Region Is Losing Shade'),('2026-09-14','Resilience Roadmap Launches'),('2026-05-01','GeoHub Adds 2025 Parcel and Flood Layers')],
-   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online')]),
+   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)')]),
 }
 PROG_SUB_ALL=[('All Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html')]
 def prog_sub(cur): return [(t,h,t==cur) for t,h in PROG_SUB_ALL]
@@ -2621,7 +2621,7 @@ COMMITTEES = {
    purpose="Facilitates regional hazardous materials emergency response and compliance reporting, coordinates multi-jurisdictional full-scale hazmat exercises, and assists facilities to comply with the Florida Accidental Release Prevention and Risk Management Planning Act and the federal Emergency Planning and Community Right-to-Know Act.",
    members="Appointed by the State Emergency Response Commission from emergency management, fire service, law enforcement, health, industry, media, community groups and facilities that store hazardous materials.",
    chair=('Name to be confirmed','Chair'), staff=('Name to be confirmed','Emergency Planner, LEPC')),
- 'stormwater': dict(title='Stormwater Education and Training Committee', short='Stormwater Committee', hero='river.jpg', since='2000', when='Quarterly', where='Online',
+ 'stormwater': dict(title='Stormwater Education and Training Committee', short='Stormwater Committee', hero='river.jpg', since='2000', when='Quarterly', where='Online (Zoom)',
    purpose="An FDOT-funded committee that shares best practices, supports permitting compliance and advances public awareness of stormwater issues. The Council also administers an annual education grant that funds outreach projects in Pinellas, Hillsborough and Pasco counties.",
    members="Stormwater and public education staff from local governments, the water management district, FDOT and nonprofit partners.",
    chair=('Name to be confirmed','Chair'), staff=('Name to be confirmed','Planner, Stormwater Education')),
