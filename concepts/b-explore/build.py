@@ -83,15 +83,15 @@ CSS = r'''
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
   @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
-  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links a,.top-links button{padding:.75rem .45rem;font-size:.92rem}.plus-link{padding:.75rem .4rem!important;font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
+  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links a,.top-links button{padding:.75rem .45rem;font-size:.92rem}.plus-link{font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
   @media (max-width:640px){.top-links{display:none}.bar-left{margin-left:auto}}
   .m-only{display:none}
   @media (max-width:900px){.m-only{display:block}}
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
-  .top-links a.plus-link:hover{background:none}
-  .plus-link[aria-current="page"]{text-decoration:none!important}
+  .top-links a.plus-link,.top-links a.plus-link:hover,.top-links a.plus-link[aria-current="page"]{background:none;padding:.75rem .5rem;text-decoration:none}
+  .plus-link .live{transition:background-color .15s,color .15s}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
