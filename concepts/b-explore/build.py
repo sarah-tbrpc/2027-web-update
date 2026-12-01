@@ -2850,11 +2850,13 @@ CAM_CSS = r"""
   .cam{background:var(--night-2);border-radius:8px;overflow:hidden}
   .cam .frame{position:relative;aspect-ratio:16/9;background:#000}
   .cam .frame img,.cam .frame iframe,.cam .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-  .cam .frame img{opacity:.9}
-  .play-cam{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.6rem;background:rgba(14,34,41,.85);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:.55rem 1.1rem .55rem .6rem;font:700 .95rem var(--sans);cursor:pointer}
-  .play-cam .disc{width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center}
-  .play-cam .disc svg{width:12px;height:12px;margin-left:2px}
-  .play-cam:hover{background:var(--night)}
+  .cam .frame img{opacity:1}
+  .cam .open{position:absolute;inset:0;z-index:3;display:block}
+  .cam .open:focus-visible{box-shadow:inset 0 0 0 4px var(--sun)}
+  .cam .badge{z-index:4}
+  .cam .frame iframe,.cam .frame video{z-index:2;background:#000}
+  .cam .preview-tag{position:absolute;right:.6rem;bottom:.6rem;z-index:4;background:rgba(0,0,0,.65);color:#fff;font-size:.72rem;padding:.15rem .45rem;border-radius:3px}
+  .cam .preview-tag[hidden]{display:none}
   .cam h3 a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
   .cam h3 a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .cam h3 svg{width:14px;height:14px;opacity:.7}
@@ -2899,20 +2901,24 @@ def cam_embed(emb, img, title):
     still=f'<img src="img/{img}" alt="" width="700" height="438" loading="lazy">'
     if not emb: return still
     kind,v=emb
-    src = f'https://www.youtube-nocookie.com/embed/{v}?autoplay=1&mute=1&rel=0' if kind=='yt' else v
-    btn=f'<button type="button" class="play-cam" data-kind="{kind}" data-src="{src}" data-title="{title}" aria-label="Play {title} live camera"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch live</button>'
-    return still+btn
+    src = f'https://www.youtube-nocookie.com/embed/{v}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&loop=1&playlist={v}' if kind=='yt' else v
+    return still+f'<span class="embed" data-kind="{kind}" data-src="{src}" data-title="{title}"></span>'
 WEBCAMS=f"""
   <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">›</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers, and the bay, from cameras run by cities, counties, state agencies, and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches and Piers</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay and Wildlife</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Port</button></li></ul></div>
-  <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame">{cam_embed(emb,img,t)}<span class="badge">LIVE</span></div><div class="body"><h3><a href="{u}" rel="noopener">{t} {EXT}</a></h3><span class="src">{d} · Source: <a href="{u}" rel="noopener">{src}</a></span></div></li>' for i,(img,t,d,f,src,u,emb) in enumerate(CAMS))}</ul>
-  <div class="note"><b style="color:#fff">About these feeds.</b> These are the operators\u2019 own public streams, embedded and credited; press Watch live to start one, and click any title to open the source site. Four cameras (FDOT bridges, USGS, Port Tampa Bay, Fort De Soto) show a still because the operator does not publish an embeddable stream. Note for reviewers: the Claude preview blocks third-party video, so streams play on the real site, not in this preview. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
+  <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame">{cam_embed(emb,img,t)}<a class="open" href="{u}" target="_blank" rel="noopener" aria-label="Open {t} at {src}"></a><span class="badge">LIVE</span><span class="preview-tag" hidden>Preview still · stream plays on the live site</span></div><div class="body"><h3><a href="{u}" target="_blank" rel="noopener">{t} {EXT}</a></h3><span class="src">{d} · Source: <a href="{u}" target="_blank" rel="noopener">{src}</a></span></div></li>' for i,(img,t,d,f,src,u,emb) in enumerate(CAMS))}</ul>
+  <div class="note"><b style="color:#fff">About these feeds.</b> These are the operators\u2019 own public streams, playing muted in each tile and credited; click a tile or its title to open the source site in a new tab. Four cameras (FDOT bridges, USGS, Port Tampa Bay, Fort De Soto) show a still because the operator does not publish an embeddable stream. Note for reviewers: the Claude preview blocks third-party video, so streams play on the real site, not in this preview. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
   <script>(function(){{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.cam').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));}}));
-  document.querySelectorAll('.play-cam').forEach(b=>b.addEventListener('click',()=>{{const f=b.closest('.frame');const k=b.dataset.kind,src=b.dataset.src,t=b.dataset.title;let el;
-    if(k==='hls'){{el=document.createElement('video');el.muted=true;el.playsInline=true;el.controls=true;el.setAttribute('aria-label',t+' live camera');if(el.canPlayType('application/vnd.apple.mpegurl')){{el.src=src;}}else if(window.Hls&&Hls.isSupported()){{const h=new Hls();h.loadSource(src);h.attachMedia(el);}}el.play().catch(()=>{{}});}}
-    else{{el=document.createElement('iframe');el.src=src;el.title=t+' live camera';el.allow='autoplay; encrypted-media; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';}}
-    f.querySelector('img')?.remove();b.replaceWith(el);}}));}})();</script>
+  const PREVIEW=/claude|anthropic|usercontent/i.test(location.hostname);
+  if(PREVIEW){{document.querySelectorAll('.preview-tag').forEach(t=>t.hidden=false);}}
+  else{{const mount=ph=>{{if(ph.dataset.done)return;ph.dataset.done='1';const k=ph.dataset.kind,src=ph.dataset.src,t=ph.dataset.title;let el;
+    if(k==='hls'){{el=document.createElement('video');el.muted=true;el.playsInline=true;el.autoplay=true;el.loop=true;el.setAttribute('aria-label',t+' live camera');el.setAttribute('tabindex','-1');if(el.canPlayType('application/vnd.apple.mpegurl')){{el.src=src;}}else if(window.Hls&&Hls.isSupported()){{const h=new Hls({{maxBufferLength:10}});h.loadSource(src);h.attachMedia(el);}}el.play().catch(()=>{{}});}}
+    else{{el=document.createElement('iframe');el.src=src;el.title=t+' live camera';el.allow='autoplay; encrypted-media';el.setAttribute('tabindex','-1');el.referrerPolicy='strict-origin-when-cross-origin';el.loading='lazy';}}
+    ph.replaceWith(el);}};
+    const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{mount(e.target);io.unobserve(e.target);}}}}),{{rootMargin:'300px'}});
+    document.querySelectorAll('.cam .embed').forEach(ph=>io.observe(ph));}}
+  }})();</script>
 """
 RIC_SUB=[('Regional Information Center','information-center.html',False),('Indicators','vital-signs.html',False),('Cameras','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
 def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
