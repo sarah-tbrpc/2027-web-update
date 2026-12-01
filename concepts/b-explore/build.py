@@ -2727,7 +2727,7 @@ PROGRAMS = {
 # Tabs per program: (title exactly as in PROGRAMS subs, slug, tab label). Shared sub-programs live under one
 # program only; the other program lists them under Related.
 SUB_TABS = {
- 'resiliency': [('Tampa Bay Regional Resiliency Coalition','coalition','Resiliency Coalition'),('Regional Resiliency Action Plan','action-plan','Action Plan'),('Tampa Bay Coastal Master Plan','coastal-master-plan','Coastal Master Plan'),('Vulnerability Assessments','vulnerability','Vulnerability Assessments'),('Military Installation Resilience Review','military','Military Installation Review'),('Regional Resiliency Leadership Summit','summit','Resiliency Summit')],
+ 'resiliency': [('Tampa Bay Regional Resiliency Coalition','coalition','Coalition'),('Regional Resiliency Action Plan','action-plan','Action Plan'),('Tampa Bay Coastal Master Plan','coastal-master-plan','Coastal Master Plan'),('Vulnerability Assessments','vulnerability','Vulnerability Assessments'),('Military Installation Resilience Review','military','Military Review'),('Regional Resiliency Leadership Summit','summit','Summit')],
  'emergency': [('Disaster Preparedness and Recovery','preparedness','Preparedness and Recovery'),('Project Phoenix Hurricane Simulation','phoenix','Project Phoenix'),('Hazard Mitigation and Vulnerability Assessments','mitigation','Hazard Mitigation'),('Local Emergency Planning Committee','lepc','LEPC'),('Hurricane Resource Hub','hurricane-hub','Hurricane Hub'),('Disaster Recovery Hub','recovery-hub','Recovery Hub')],
  'environment': [('Agency on Bay and Coastal Management','abcm','Bay Management'),('Stormwater Outreach and Education Funding','stormwater-grants','Stormwater Grants'),('Stormwater Management Public Education and Training Committee','stormwater-committee','Stormwater Committee'),('Bay Soundings','bay-soundings','Bay Soundings'),('Clean Air Tampa Bay Climate Action Plan','clean-air','Clean Air Tampa Bay')],
  'economy': [('Economic Development District (CEDS and EDA)','edd','Development District'),('Economic and Fiscal Impact Analysis','impact-analysis','Impact Analysis'),('Business Continuity and Disaster Recovery','business-continuity','Business Continuity'),('Data Center Resource Hub','data-centers','Data Center Hub'),('Economic Prosperity Advisory Committee','prosperity-committee','Prosperity Committee')],
@@ -3583,9 +3583,15 @@ CONTENT_SETUP = {
  'hub-reach': dict(hero='cover-reach.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Resilient Shorelines Resource Hub",None)), current='ric', subnav='ric', hub=True),
  'hub-datacenter': dict(hero='datacenter.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Data Center Resource Hub",None)), current='ric', subnav='ric', hub=True),
 }
+_HOLD = {'es':('Español','es','Información sobre el Consejo en español.'),'civil-rights':('Non-Discrimination and Civil Rights','en','The Council’s Title VI and nondiscrimination policy and how to file a complaint.'),
+ 'budget':('Budget and Financial Reports','en','The annual budget, work program, audits, and financial reports.'),'hub-recovery':('Disaster Recovery Hub','en','Grants, guidance, and contacts after a disaster.'),
+ 'hub-redtide':('Red Tide Resource Hub','en','Conditions, science, and what to do.'),'hub-reach':('Resilient Shorelines Resource Hub','en','Living shoreline guidance and the Model Shoreline Ordinance.'),
+ 'hub-datacenter':('Data Center Resource Hub','en','Guidance for local governments weighing data center proposals.')}
 for slug, cfg in CONTENT_SETUP.items():
     d = CONTENT_PAGES.get(slug)
-    if not d: continue
+    if not d:
+        t, lg, lede = _HOLD[slug]
+        d = dict(slug=slug, lang=lg, title=t, lede=lede, sections=[dict(heading='Content in Progress' if lg=='en' else 'Contenido en preparación', paragraphs=['This page is being written from the Council’s current website and official sources.' if lg=='en' else 'Esta página se está preparando a partir del sitio web actual del Consejo.'], bullets=[], links=[])], aside=dict(heading='Contact' if lg=='en' else 'Contacto', text='727-570-5151', links=[]))
     sn = ric_sub('') if cfg['subnav'] == 'ric' else cfg['subnav']
     render_content(d, cfg['hero'], cfg['crumbs'], cfg['current'], sn, hub=cfg['hub'])
 print('built content pages:', ', '.join(k for k in CONTENT_SETUP if k in CONTENT_PAGES) or 'none yet')
