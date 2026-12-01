@@ -88,8 +88,8 @@ CSS = r'''
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
-  .live{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .45rem;border:1.5px solid #fff;border-radius:3px;line-height:1.2}
-  .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+  .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
+  .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .subnav{background:var(--night-2);border-top:1px solid rgba(255,255,255,.1)}
   .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:safe center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
@@ -660,7 +660,7 @@ VITALS = f"""
 RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> › Regional Information Center</p>
-    <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;border-color:var(--sun);color:var(--sun)">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Regional Information Center</span></h1>
+    <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Regional Information Center</span></h1>
     <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
