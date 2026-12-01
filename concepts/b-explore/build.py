@@ -21,7 +21,7 @@ CSS = r'''
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25;text-wrap:pretty}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -491,7 +491,7 @@ HOME_CSS = r'''
   @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
 '''
 
-HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online'),('Dec','15','Tuesday, December 15','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
+HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online'),('Dec','15','Tuesday, December 15 at 10:00 a.m.','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
 def mcard(mon,day,when,title,where):
     bg,fg,img=ev_style(title)
     return f'<li class="mcard"><div class="mimg"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="mdate" style="background:{bg};color:{fg}"><small>{mon}</small><b>{day}</b></span></div><div class="mbody"><div class="when" style="color:{bg}">{when}</div><h3><a href="event.html">{title}</a></h3><div class="where">{where}</div></div></li>'
@@ -1270,7 +1270,7 @@ EVENTS = f"""
         {evrow('Dec','10','Committee','Nominating Committee','Thursday, December 10, 3:00 to 3:30 p.m. · Online',[('Agenda','#')])}
         {evrow('Dec','14','Committee','Executive Budget Committee','Monday, December 14, 9:00 a.m. · Council Chambers and Online',[('Agenda','#')])}
         {evrow('Dec','14','Council Meeting','Council Meeting','Monday, December 14, 10:00 a.m. · Council Chambers and Online · Public comment at the start',[('Agenda and Materials','#'),('Join Online','#')])}
-        {evrow('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday, December 15 · Virtual Workshop for Facilities',[('Register','#')])}
+        {evrow('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday, December 15, 10:00 a.m. to noon · Virtual Workshop for Facilities',[('Register','#')])}
       </ul>
       <h2 class="month">January 2027</h2>
       <ul style="list-style:none;margin:0;padding:0">
