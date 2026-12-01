@@ -8,7 +8,7 @@ CSS = r'''
   :root{
     --night:#0E2229; --night-2:#163440; --teal:#185568; --teal-light:#5C9DA5; --teal-pale:#A9CBD1;
     --sun:#E3A538; --sun-deep:#C98A1E; --ink:#15262C; --ink-2:#4A5C62; --line:#D7E2E5; --paper:#FFFFFF; --mist:#F1F6F7;
-    --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;
+    --sans:"Public Sans","Helvetica Neue",Arial,sans-serif; --serif:"Merriweather",Georgia,serif;
     --max:1280px; --gutter:clamp(20px,4vw,56px); --radius:8px;
     --focus:0 0 0 3px #fff,0 0 0 6px var(--sun);
   }
@@ -19,8 +19,8 @@ CSS = r'''
   a{color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   :focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
-  h1{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:800;color:#fff}
-  h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;color:var(--night)}
+  h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
   h3{font-size:1.2rem;font-weight:700;line-height:1.3}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
@@ -81,13 +81,14 @@ CSS = r'''
   .top-links .drop li a{display:block;color:#fff;font-weight:500;padding:.45rem 0;text-decoration:none;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
   .top-links .drop .drop-title:hover{background:none}
-  @media (max-width:1100px){.search input{width:120px}}
+  @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:130px}.bar{gap:.75rem}}
+  @media (max-width:1120px){.top-links{display:none}}
   @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(200px,46vw)}.top-links{display:none}.search{padding:0;background:transparent;border:0;margin-left:auto}.search input{display:none}.explore{padding:0 .8rem}}
 
   .dd{position:relative}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .subnav{background:var(--night-2);border-top:1px solid rgba(255,255,255,.1)}
-  .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+  .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:safe center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
   .subnav a{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:.9rem .8rem;white-space:nowrap;border-bottom:3px solid transparent}
   .subnav a:hover{color:var(--sun)}
   .subnav a[aria-current="page"]{border-bottom-color:var(--sun)}
@@ -162,7 +163,7 @@ CSS = r'''
   .page-hero p{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40em;color:#E6EEF0;margin:1rem 0 0}
   .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:.75rem}
   .crumbs a{color:#fff}
-  .scroller{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem 0 1rem;scrollbar-width:thin;scrollbar-color:var(--teal-light) transparent}
+  .scroller{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:.25rem;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--teal-light) transparent}
   .scroller>*{scroll-snap-align:start;flex:0 0 min(300px,78vw);min-width:0}
   .scroll-nav{display:flex;gap:.5rem}
   .scroll-nav button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
@@ -294,7 +295,7 @@ FOOTER_CSS = r"""
   @media (max-width:640px){.f-top{grid-template-columns:1fr}.f-tree{grid-template-columns:1fr 1fr}}
 """
 
-def footer(page_editor='Sarah Vitale', official='Executive Director', updated='Dec 01, 2026'):
+def footer(page_editor='Sarah Vitale', official='Wren Krahl, Executive Director', updated='Dec 01, 2026'):
     return f"""<footer>
   <div class="wrap">
     <div class="f-top">
@@ -376,7 +377,7 @@ def page(title, note, body_css, body, current='', subnav_items=None):
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>{CSS}{FOOTER_CSS}{body_css}</style>
 </head>
 <body>
@@ -544,7 +545,7 @@ RIC_CSS = r'''
   body{background:var(--night);color:#fff}
   h2{color:#fff}
   a{color:#fff}
-  .ric-head{padding:3.5rem 0 1.5rem}
+  .ric-head{padding-top:3.5rem;padding-bottom:1.5rem}
   .ric-head h1{font-size:clamp(2.2rem,4.5vw,3.4rem)}
   .ric-head p{color:#C9D9DE;max-width:44em;font-size:1.1rem;margin:.75rem 0 1.5rem}
   .chips{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
@@ -562,7 +563,7 @@ RIC_CSS = r'''
   .play .disc svg{width:12px;height:12px;margin-left:2px}
   .live{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:.15rem .5rem;border-radius:3px;background:#D8402B;color:#fff;vertical-align:middle;margin-left:.5rem}
   .live.soon{background:transparent;border:1.5px solid var(--sun);color:var(--sun)}
-  .row{padding:2.25rem 0 .5rem}
+  .row{padding-top:2.25rem;padding-bottom:.5rem}
   .row .sec-head{margin-bottom:1rem;align-items:center}
   .row .sec-head p{color:#B9CDD3}
   .row h2{font-size:1.5rem}
@@ -589,7 +590,7 @@ RIC_CSS = r'''
   .bodies svg{width:16px;height:16px;flex:none}
   .bodies small{display:block;font-weight:400;color:#B9CDD3;font-size:.85rem}
   @media (max-width:860px){.bodies{grid-template-columns:1fr}.stage .t{padding:1.5rem}}
-  .vitals{padding:2.5rem 0 1rem}
+  .vitals{padding-top:2.5rem;padding-bottom:1rem}
   .vitals .sec-head p{color:#B9CDD3}
   .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
   .tile-s{background:var(--night-2);border-radius:8px;padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.2rem;min-height:170px}
@@ -602,7 +603,7 @@ RIC_CSS = r'''
   .tile-s .src{font-size:.75rem;color:#8EA6AE}
   @media (max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:600px){.tiles{grid-template-columns:1fr 1fr}}
-  .req{border-top:1px solid rgba(255,255,255,.15);margin-top:3rem;padding:2.5rem 0 3.5rem}
+  .req{border-top:1px solid rgba(255,255,255,.15);margin-top:3rem;padding-top:2.5rem;padding-bottom:3.5rem}
   .req .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
   .req p{margin:0;color:#C9D9DE;max-width:46em}
 '''
@@ -653,7 +654,7 @@ RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> › Regional Information Center</p>
     <h1>Regional Information Center</h1>
-    <p>The region's vital signs, meeting recordings, reports, maps and resource hubs from across the Council's work, organized by topic. Everything here is public.</p>
+    <p>The region's vital signs, meeting recordings, reports, maps and resource hubs from across the Council's work, organized by topic. Everything here is public. Established as a centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
       <li><button type="button" aria-pressed="false" data-filter="recording">Meeting Recordings</button></li>
@@ -752,7 +753,7 @@ RIC = f'''
 
 # ============================================================ GET INVOLVED
 GI_CSS = r'''
-  .intro{padding:3rem 0 1rem}
+  .intro{padding-top:3rem;padding-bottom:1rem}
   .intro p{font-size:1.15rem;max-width:44em;color:var(--ink-2)}
   .ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
   .way{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--mist);display:flex;flex-direction:column}
@@ -988,7 +989,7 @@ NEWS = f"""
 
 # ============================================================ PLANNING TOOLS
 TOOLS_CSS = r"""
-  .tools-head{padding:3.5rem 0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .tools-head{padding-top:3.5rem;padding-bottom:2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
   .tools-head h1{font-size:clamp(3rem,7vw,5.5rem);color:var(--night);line-height:1}
   .spot{border-top:1px solid var(--line);padding-top:1rem}
   .spot .kind{color:var(--teal)}
@@ -1103,7 +1104,7 @@ print('built news + tools')
 
 # ============================================================ PROJECTS
 PROJ_CSS = r"""
-  .ph{padding:3.5rem 0 1.5rem}
+  .ph{padding-top:3.5rem;padding-bottom:1.5rem}
   .ph h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .ph p{color:var(--ink-2);max-width:44em;font-size:1.1rem;margin:.75rem 0 1.5rem}
   .toolbar{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
@@ -1203,7 +1204,7 @@ PROJ_SCRIPT = r"""<script>
 
 # ============================================================ EVENTS
 EV_CSS = r"""
-  .eh{padding:3.5rem 0 1rem}
+  .eh{padding-top:3.5rem;padding-bottom:1rem}
   .eh h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .eh p{color:var(--ink-2);max-width:44em;font-size:1.1rem;margin:.75rem 0 1.25rem}
   .ev-tabs{display:flex;gap:0;list-style:none;margin:0 0 1.5rem;padding:0;border-bottom:2px solid var(--line)}
@@ -1321,7 +1322,7 @@ EV_SCRIPT = r"""<script>
 
 # ============================================================ ORGANIZATION
 ORG_CSS = r"""
-  .oh{padding:3.5rem 0 2rem}
+  .oh{padding-top:3.5rem;padding-bottom:2rem}
   .oh h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .oh p{color:var(--ink-2);max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
   .chart{display:grid;gap:1rem}
@@ -1380,7 +1381,7 @@ ORG = f"""
         {node('Executive Budget Committee','Reviews the annual budget and audits before they reach the full Council.',None,('Materials','#'))}
       </div>
       <div class="connector" aria-hidden="true"></div>
-      {node('Executive Director','Appointed by the Council. Leads staff, manages the budget and represents the Council with member governments, the state and federal partners.',('Executive Director','Name to be confirmed'),('Office of the Executive Director','#'))}
+      {node('Executive Director','Appointed by the Council. Leads staff, manages the budget and represents the Council with member governments, the state and federal partners.',('Wren Krahl, CP-PHR','Executive Director'),('Office of the Executive Director','#'))}
       <div class="connector" aria-hidden="true"></div>
       {node('Planning and Deputy Executive Director','Oversees the program areas, technical assistance to member governments, and the agency work program.',('Cara Woods Serra, AICP, CFM','Planning Director and Deputy Executive Director'),None)}
       <div class="connector" aria-hidden="true"></div>
@@ -1433,7 +1434,7 @@ def crumbs(*parts):
     inner=' › '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
     return f'<p class="crumbs" style="color:var(--ink-2)">{inner}</p>'
 PAGE_HEAD_CSS = r"""
-  .ph2{padding:3.5rem 0 1.5rem}
+  .ph2{padding-top:3.5rem;padding-bottom:1.5rem}
   .ph2 h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .ph2 p{color:var(--ink-2);max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
 """
@@ -1442,7 +1443,7 @@ def page_head(title, lede, *crumb):
 
 # ============================================================ OUR MEMBERS
 MEM_CSS = PAGE_HEAD_CSS + r"""
-  .mh{padding:3.5rem 0 1.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+  .mh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
   .mh h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .mh p{color:var(--ink-2);max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
   .mh img{border-radius:8px;width:100%}
@@ -1492,12 +1493,12 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .join-band .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem}
 """
 COUNTIES = [
- ('citrus','Citrus County','Inverness',[('County Commissioner','Citrus County'),('Citizen Member','appointee')],['Crystal River','Inverness']),
+ ('citrus','Citrus County','Inverness',[('County Commissioner','Citrus County')],['Crystal River','Inverness']),
  ('hernando','Hernando County','Brooksville',[('County Commissioner','Hernando County'),('City Council Member','City of Brooksville')],['Brooksville','Weeki Wachee']),
- ('hillsborough','Hillsborough County','Tampa',[('County Commissioner','Hillsborough County'),('County Commissioner','Hillsborough County'),('City Council Member','City of Tampa'),('City Commissioner','City of Plant City'),('City Council Member','City of Temple Terrace'),('Citizen Member','appointee')],['Tampa','Plant City','Temple Terrace']),
- ('manatee','Manatee County','Bradenton',[('County Commissioner','Manatee County'),('City Council Member','City of Bradenton'),('Citizen Member','appointee')],['Anna Maria','Bradenton','Bradenton Beach','Holmes Beach','Longboat Key','Palmetto']),
- ('pasco','Pasco County','Dade City',[('County Commissioner','Pasco County'),('City Council Member','City of New Port Richey'),('Citizen Member','appointee')],['Dade City','New Port Richey','Port Richey','San Antonio','St. Leo','Zephyrhills']),
- ('pinellas','Pinellas County','Clearwater',[('County Commissioner','Pinellas County'),('County Commissioner','Pinellas County'),('City Council Member','City of St. Petersburg'),('City Council Member','City of Clearwater'),('City Commissioner','City of Largo'),('City Council Member','City of Pinellas Park'),('Citizen Member','appointee')],['Belleair','Belleair Beach','Belleair Bluffs','Clearwater','Dunedin','Gulfport','Indian Rocks Beach','Kenneth City','Largo','Madeira Beach','Oldsmar','Pinellas Park','Redington Beach','Safety Harbor','Seminole','South Pasadena','St. Pete Beach','St. Petersburg','Tarpon Springs','Treasure Island']),
+ ('hillsborough','Hillsborough County','Tampa',[('County Commissioner','Hillsborough County'),('County Commissioner','Hillsborough County'),('City Council Member','City of Tampa'),('City Commissioner','City of Plant City'),('City Council Member','City of Temple Terrace')],['Tampa','Plant City','Temple Terrace']),
+ ('manatee','Manatee County','Bradenton',[('County Commissioner','Manatee County'),('City Council Member','City of Bradenton')],['Anna Maria','Bradenton','Bradenton Beach','Holmes Beach','Longboat Key','Palmetto']),
+ ('pasco','Pasco County','Dade City',[('County Commissioner','Pasco County'),('City Council Member','City of New Port Richey')],['Dade City','New Port Richey','Port Richey','San Antonio','St. Leo','Zephyrhills']),
+ ('pinellas','Pinellas County','Clearwater',[('County Commissioner','Pinellas County'),('County Commissioner','Pinellas County'),('City Council Member','City of St. Petersburg'),('City Council Member','City of Clearwater'),('City Commissioner','City of Largo'),('City Council Member','City of Pinellas Park')],['Belleair','Belleair Beach','Belleair Bluffs','Clearwater','Dunedin','Gulfport','Indian Rocks Beach','Kenneth City','Largo','Madeira Beach','Oldsmar','Pinellas Park','Redington Beach','Safety Harbor','Seminole','South Pasadena','St. Pete Beach','St. Petersburg','Tarpon Springs','Treasure Island']),
 ]
 def county_block(key, name, seat, reps, cities):
     ini=''.join(w[0] for w in name.split()[:2])
@@ -1514,14 +1515,14 @@ def county_block(key, name, seat, reps, cities):
             f'<div class="cgrid2"><div><h3 class="sub">Representatives on the Council</h3><ul class="reps">{rl}</ul></div>'
             f'<div><h3 class="sub">Member cities and towns</h3><ul class="cities">{cl}</ul></div></div></div></section>')
 JUMPS=''.join(f'<li><a href="#{k}">{n.replace(" County","")}</a></li>' for k,n,*_ in COUNTIES)
-APPTS=''.join(f'<li><span class="av" aria-hidden="true">GA</span><div><b>Name to be confirmed</b><span>Citizen member, {c} County · Term ends {y}</span></div></li>' for c,y in [('Hillsborough',2027),('Pinellas',2028),('Pasco',2027),('Manatee',2029),('Hernando',2028),('Citrus',2029)])
+APPTS=''.join(f'<li><span class="av" aria-hidden="true">GA</span><div><b>Name to be confirmed</b><span>Gubernatorial appointee · Term ends {y}</span></div></li>' for y in (2027,2028,2029))
 MEMBERS = f"""
   <div class="wrap mh">
     <div>
       {crumbs(("Home","index.html"),("About",None),("Our Members",None))}
       <h1>Our Members</h1>
-      <p>The Council belongs to its member governments. Six counties and the cities within them appoint elected officials to the Council, and the Governor appoints citizen members to represent the public at large.</p>
-      <ul class="facts"><li><b>6</b><span>Member counties</span></li><li><b>39</b><span>Cities and towns in the region (membership roster to be confirmed)</span></li><li><b>3.9M</b><span>Residents represented (sample figure)</span></li></ul>
+      <p>The Council belongs to its member governments: six counties and 23 municipalities, whose elected officials sit on the Council, plus three citizen members appointed by the Governor and three ex officio members from state agencies. City list below is illustrative until the roster is confirmed.</p>
+      <ul class="facts"><li><b>6</b><span>Member counties</span></li><li><b>23</b><span>Member municipalities</span></li><li><b>3 + 3</b><span>Gubernatorial appointees and ex officio members</span></li></ul>
     </div>
     <img src="img/map.jpg" alt="Map of the Tampa Bay region showing Citrus, Hernando, Pasco, Hillsborough, Pinellas and Manatee counties" width="1200" height="453">
   </div>
@@ -1529,7 +1530,7 @@ MEMBERS = f"""
   <div style="margin-top:1.5rem">{''.join(county_block(*c) for c in COUNTIES)}</div>
   <section class="band appointees" aria-labelledby="gov-h">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="gov-h">Gubernatorial Appointees</h2><p>Citizen members appointed by the Governor of Florida to represent the public at large. Terms are three years.</p></div><a href="get-involved.html" style="color:#fff">How to Apply</a></div>
+      <div class="sec-head"><div><h2 id="gov-h">Gubernatorial Appointees</h2><p>Three citizen members appointed by the Governor of Florida to represent the public at large.</p></div><a href="get-involved.html" style="color:#fff">How to Apply</a></div>
       <ul class="reps">{APPTS}</ul>
     </div>
   </section>
@@ -1593,11 +1594,11 @@ GUIDES = f"""
   {page_head('What Guides Us',"The Council's work is shaped by Florida law, by the plans its members adopt, and by a small set of commitments about how it operates. This page collects them in one place.",("About",None),("What Guides Us",None))}
   <section class="band" style="padding-top:0" aria-label="Mission, vision and role"><div class="wrap">
     <ul class="mvv">
-      <li><h2>Our Mission</h2><p>To serve the citizens of the region by providing a forum to foster communication, coordination and collaboration in identifying and addressing issues and needs regionally.</p></li>
-      <li><h2>Our Vision</h2><p>A Tampa Bay region that plans together, so that its communities are safer, its economy stronger and its bay healthier than any one of them could achieve alone.</p></li>
+      <li><h2>Our Mission</h2><p>To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p></li>
+      <li><h2>Our Vision</h2><p>To establish ourselves as the foremost leader in regional collaboration, dedicated to igniting local actions that expand opportunities and enhance quality of life in the Tampa Bay region. We achieve this through creative problem-solving, innovative service delivery, and value-driven support for our local government members.</p></li>
       <li><h2>Our Role</h2><p>One of Florida's ten regional planning councils, created under Chapter 186 of the Florida Statutes and governed by the region's local governments since 1962.</p></li>
     </ul>
-    <p style="margin:1rem 0 0;font-size:.9rem;color:var(--ink-2)">Mission and vision wording to be confirmed against the adopted Initiatives Plan.</p>
+    <p style="margin:1rem 0 0;font-size:.9rem;color:var(--ink-2)">From the 2025–2029 Initiatives Plan, adopted April 14, 2025.</p>
   </div></section>
   <section class="band" style="padding-top:0" aria-labelledby="val-h"><div class="wrap">
     <div class="sec-head"><h2 id="val-h">How We Work</h2></div>
@@ -1659,13 +1660,13 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
 """
 def person(role, name, org, county, kind):
     return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo"><span aria-hidden="true">?</span></div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
-LEADERS = [('Chair','Name to be confirmed','County Commissioner, Hillsborough County','Hillsborough','elected'),('Vice Chair','Name to be confirmed','City Council Member, City of St. Petersburg','Pinellas','elected'),('Secretary / Treasurer','Name to be confirmed','County Commissioner, Pasco County','Pasco','elected'),('Executive Director','Name to be confirmed','Tampa Bay Regional Planning Council','Staff','staff')]
+LEADERS = [('Chair','Name to be confirmed','County Commissioner, Hillsborough County','Hillsborough','elected'),('Vice Chair','Name to be confirmed','City Council Member, City of St. Petersburg','Pinellas','elected'),('Secretary / Treasurer','Name to be confirmed','County Commissioner, Pasco County','Pasco','elected'),('Executive Director','Wren Krahl, CP-PHR','Tampa Bay Regional Planning Council','Staff','staff')]
 MEMBERS_LIST = []
 for key,name,seat,reps,cities in COUNTIES:
     cn=name.replace(' County','')
     for title,org in reps:
         MEMBERS_LIST.append(('Council Member','Name to be confirmed', f'Citizen Member, {name}' if org=='appointee' else f'{title}, {org}', cn, 'appointee' if org=='appointee' else 'elected'))
-MEMBERS_LIST += [('Ex Officio','Name to be confirmed','Southwest Florida Water Management District','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Transportation, District 7','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Environmental Protection','Regional','exofficio')]
+MEMBERS_LIST += [('Council Member','Name to be confirmed','Gubernatorial Appointee','Regional','appointee')]*3 + [('Ex Officio','Name to be confirmed','Southwest Florida Water Management District','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Transportation, District 7','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Environmental Protection','Regional','exofficio')]
 CFILT=''.join(f'<li><button type="button" aria-pressed="false" data-f="county:{c}">{c}</button></li>' for c in ['Citrus','Hernando','Hillsborough','Manatee','Pasco','Pinellas'])
 LEADERSHIP = f"""
   {page_head('Leadership',"The Council's officers, members and executive leadership. Members are elected officials appointed by their county or city, citizen members appointed by the Governor, and ex officio representatives of state agencies.",("About",None),("Leadership",None))}
@@ -1761,7 +1762,7 @@ ATT_CSS = PAGE_HEAD_CSS + r"""
   .onpage{position:sticky;top:100px}
   .onpage h2{font-size:.85rem;font-weight:700;color:var(--ink-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem}
   .onpage ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-  .onpage a{display:block;padding:.45rem 0 .45rem 1rem;color:var(--ink);text-decoration:none;font-weight:500;margin-left:-2px;border-left:2px solid transparent}
+  .onpage a{display:block;padding-top:.45rem;padding-bottom:.45rem 1rem;color:var(--ink);text-decoration:none;font-weight:500;margin-left:-2px;border-left:2px solid transparent}
   .onpage a:hover,.onpage a[aria-current="true"]{border-left-color:var(--sun);color:var(--night);font-weight:700}
   .content h2{font-size:1.6rem;margin:0 0 .75rem;scroll-margin-top:110px}
   .content section{padding:0 0 2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}
@@ -2071,7 +2072,7 @@ VS_CSS = r"""
   body{background:var(--night);color:#fff}
   h2{color:#fff}
   a{color:#fff}
-  .vh{padding:3.5rem 0 1.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+  .vh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
   .vh h1{font-size:clamp(2.4rem,5vw,4rem)}
   .vh p{color:#C9D9DE;max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
   .vh .how{background:var(--night-2);border-radius:8px;padding:1.1rem 1.3rem;font-size:.95rem;color:#D5E4E8}
@@ -2080,7 +2081,7 @@ VS_CSS = r"""
   .areas{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:1.5rem 0 0;padding:0}
   .areas a{display:inline-block;padding:.5rem 1rem;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}
   .areas a:hover{border-color:#fff}
-  .area{padding:2.5rem 0 1rem;border-top:1px solid rgba(255,255,255,.12)}
+  .area{padding-top:2.5rem;padding-bottom:1rem;border-top:1px solid rgba(255,255,255,.12)}
   .area h2{font-size:1.6rem;scroll-margin-top:110px}
   .area .sec-head p{color:#B9CDD3}
   .area .src-note{font-size:.85rem;color:#8EA6AE;margin:.75rem 0 0}
@@ -2197,7 +2198,7 @@ DRI_CSS = PAGE_HEAD_CSS + r"""
   .aside hr{border:0;border-top:1px solid var(--line);margin:1.25rem 0}
   @media (max-width:860px){.dri-grid{grid-template-columns:1fr}.aside{position:static}}
   .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-  .timeline li{padding:.4rem 0 .4rem 1.25rem;position:relative;max-width:62ch}
+  .timeline li{padding-top:.4rem;padding-bottom:.4rem 1.25rem;position:relative;max-width:62ch}
   .timeline li::before{content:"";position:absolute;left:-7px;top:.95rem;width:12px;height:12px;border-radius:50%;background:var(--sun)}
   .timeline b{color:var(--night);margin-right:.4rem}
   .archive{background:var(--mist)}
@@ -2303,7 +2304,7 @@ AB_CSS = PAGE_HEAD_CSS + r"""
   .explore-more span{font-size:.92rem;color:var(--ink-2)}
   @media (max-width:860px){.explore-more{grid-template-columns:1fr 1fr}}
 """
-HIST=[('1962','The counties and cities of Tampa Bay create the Council, one of the first regional planning agencies in Florida.'),('1972','Florida’s Environmental Land and Water Management Act assigns regional planning councils the review of Developments of Regional Impact.'),('1978','The regional emergency management program begins; the Council later becomes home to the Local Emergency Planning Committee.'),('1985','The Agency on Bay Management forms to coordinate protection of Tampa Bay. (Year to be confirmed.)'),('1993','The first Future of the Region Awards recognize projects that make the region better.'),('2018','The Tampa Bay Regional Resiliency Coalition forms; the first Regional Resiliency Leadership Summit follows. (Years to be confirmed.)'),('2024','Hurricanes Debby, Helene and Milton test the region; the Council coordinates recovery debriefs and grant support.'),('2025','The Council adopts its Initiatives Plan 2025–2029.')]
+HIST=[('1962','The counties and cities of Tampa Bay create the Council, one of the first regional planning agencies in Florida.'),('1972','Florida’s Environmental Land and Water Management Act assigns regional planning councils the review of Developments of Regional Impact.'),('1978','The regional emergency management program begins; the Council later becomes home to the Local Emergency Planning Committee.'),('1985','The Agency on Bay Management is instituted as the first management entity for Tampa Bay.'),('1993','The first Future of the Region Awards recognize projects that make the region better.'),('2018','The Tampa Bay Regional Resiliency Coalition forms; the first Regional Resiliency Leadership Summit follows. (Years to be confirmed.)'),('2024','Hurricanes Debby, Helene and Milton test the region; the Council coordinates recovery debriefs and grant support.'),('2025','The Council adopts its Initiatives Plan 2025–2029.')]
 ABOUT = f"""
   {page_head('Who We Are','The Tampa Bay Regional Planning Council is a public agency created by, governed by and working for the counties and cities of the Tampa Bay region. It exists so the region can plan as one.',("About",None),("Who We Are",None))}
   <section class="band" style="padding-top:1rem" aria-label="Introduction"><div class="wrap intro-grid">
@@ -2311,7 +2312,7 @@ ABOUT = f"""
     <img src="img/council.jpg" alt="Council members and staff in the Council chambers" width="900" height="594">
   </div></section>
   <section class="band nums" aria-label="By the numbers"><div class="wrap">
-    <ul><li><b>6</b><span>Member counties</span></li><li><b>1962</b><span>Year founded</span></li><li><b>3.9M</b><span>Residents in the region (sample)</span></li><li><b>17</b><span>Staff</span></li><li><b>257</b><span>Projects, reports and resources published online</span></li></ul>
+    <ul><li><b>6</b><span>Member counties</span></li><li><b>23</b><span>Member municipalities</span></li><li><b>1962</b><span>Year founded</span></li><li><b>3 + 3</b><span>Gubernatorial appointees and ex officio members</span></li><li><b>100+</b><span>Private-sector partners in the Regional Resiliency Coalition</span></li></ul>
   </div></section>
   <section class="band" aria-labelledby="works-h"><div class="wrap">
     <div class="sec-head"><div><h2 id="works-h">How the Council Works</h2><p>Four steps from a member’s vote to a finished project.</p></div></div>

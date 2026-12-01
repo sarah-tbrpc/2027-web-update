@@ -220,3 +220,25 @@ Names of Council members, officers and the Executive Director; city
 membership roster; dues; meeting room capacity and rates; mission and vision
 wording; history dates marked "to be confirmed"; DRI examples; all Vital Signs
 values; news coverage entries; recording durations.
+
+## Initiatives Plan 2025–2029 applied (2026-12-01)
+
+Sarah shared the adopted plan. Content now drawn from it: exact mission and
+vision; six core values (Integrity, Collaboration, Innovation, Sustainability,
+Quality, Resilience); Executive Director Wren Krahl, CP-PHR; membership of
+6 counties, 23 municipalities, 3 ex officio, 3 gubernatorial appointees; the
+three pillars (regional collaboration, technical assistance, intergovernmental
+coordination via the Government Liaison Program); three strategic priorities;
+the Regional Information Center named as a Priority 3 initiative; ABCM founded
+1985; the Coalition's 7 counties, 26 municipalities and 100+ private partners.
+
+Look and feel from the plan: Merriweather headlines in teal or white on
+yellow blocks, Public Sans body, yellow-outlined callouts, full-bleed photo
+bands. Concept B now uses Merriweather 900 for H1 and H2 to match.
+
+Responsive fixes: page-header padding no longer removes side gutters below
+1280px; right-hand menus compact at 1320px and fold into Explore below 1120px;
+sub-navigation uses safe centering so the first item never clips.
+
+Note: the public artifact link cannot be republished without Sarah's approval
+in the app; a fresh private link carries the current version.
