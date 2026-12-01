@@ -472,8 +472,8 @@ HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
     <div class="wrap wide">
-      <h1 id="hero-h">Planning for the Future<br>of Tampa Bay</h1>
-      <p>The Tampa Bay Regional Planning Council brings six counties and their cities together to prepare for storms and sea level rise, grow the economy, protect the bay, and plan the region's future as one.</p>
+      <h1 id="hero-h">Igniting Local Action,<br>Regionally</h1>
+      <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the bay.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="events.html">Upcoming Meetings</a></div>
     </div>
     <span class="credit">Sunshine Skyway Bridge</span>
