@@ -171,8 +171,10 @@ CSS = r'''
   .page-hero .wrap{position:relative;z-index:2;padding-top:5rem;padding-bottom:2.5rem;width:100%}
   .page-hero h1{font-size:clamp(2.2rem,4.5vw,3.6rem)}
   .page-hero p{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40em;color:#E6EEF0;margin:1rem 0 0}
-  .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:.75rem}
+  .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:1.25rem}
+  .crumbs .sep{opacity:.55;margin:0 .15rem}
   .crumbs a{color:#fff}
+  .ph .crumbs,.eh .crumbs,.oh .crumbs,.lh .crumbs,.ih .crumbs,.ah .crumbs,.gh .crumbs,.mh .crumbs,.art-head .crumbs,.ric-head .crumbs,.vh .crumbs,.ch .crumbs,.tools-head .crumbs{margin-bottom:1.25rem}
   .scroller{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:.25rem;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--teal-light) transparent}
   .scroller>*{scroll-snap-align:start;flex:0 0 min(300px,78vw);min-width:0}
   .scroll-nav{display:flex;gap:.5rem}
@@ -220,7 +222,7 @@ def subnav(items):
 def feat_item(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
 
-LINKMAP={'Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'documents.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'committee-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Geographic Information Systems':'program-maps.html','GeoHub: Regional GIS Data':'program-maps.html','Live Webcams':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Request Technical Assistance':'services.html','Regional Vital Signs':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'information-center.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
+LINKMAP={'Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'documents.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'committee-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Geographic Information Systems':'program-maps.html','GeoHub: Regional GIS Data':'program-maps.html','Live Webcams':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Request Technical Assistance':'services.html','Regional Vital Signs':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'videos.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
     fl = ''.join(feat_item(*f) for f in feats)
@@ -242,9 +244,9 @@ def header(current='', subnav_items=None):
     <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img src="logo-horizontal-white.png" alt="" width="720" height="126"></a>
     <nav class="top-links bar-right" aria-label="Quick links">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-news"{cur('news')}>News and Events {SVG_CHEV}</button>
-      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="information-center.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
-      <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Multimedia {SVG_CHEV}</button>
-      <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Multimedia <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="information-center.html#recent-h">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
+      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Resources {SVG_CHEV}</button>
+      <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Resources <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
       <a class="plus-link" href="information-center.html"{cur('ric')}>TBRPC+ <span class="live">Live</span></a>
     </nav>
     <div class="bar-left">
@@ -263,7 +265,7 @@ def header(current='', subnav_items=None):
         <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0">Home</button></li>
         {tabs}
         <li class="m-only"><a href="news.html">News and Events</a></li>
-        <li class="m-only"><a href="tools.html">Multimedia</a></li>
+        <li class="m-only"><a href="tools.html">Resources</a></li>
         <li class="m-only"><a href="information-center.html">TBRPC+ Live</a></li>
         <li class="lang"><a href="#" lang="es">Español</a></li>
       </ul>
@@ -329,7 +331,7 @@ def footer(page_editor='Sarah Vitale', official='Wren Krahl, Executive Director'
         <a class="join" href="get-involved.html">Join Us <span class="arrow">{SVG_ARROW}</span></a>
       </div>
       <nav class="f-tree" aria-label="Site">
-        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Multimedia</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">TBRPC+ Live Data</a></li><li><a href="vital-signs.html">Regional Vital Signs</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">TBRPC+ Live Data</a></li><li><a href="vital-signs.html">Regional Vital Signs</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
         <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps and Data</a></li></ul>
         <ul><li><a href="committee-council.html">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#" lang="es">TBRPC en Español</a></li></ul>
       </nav>
@@ -533,7 +535,7 @@ HOME = f'''
       <ul class="scroller" id="scroller" data-scroller tabindex="0" aria-label="Upcoming meetings, scrollable">
         {''.join(mcard(*m) for m in HOME_MEETINGS)}
       </ul>
-      <p style="margin:0"><a href="events.html">Full Calendar</a> or <a href="information-center.html">Meeting Recordings</a></p>
+      <p style="margin:0"><a href="events.html">Full Calendar</a> or <a href="videos.html">Meeting Recordings</a></p>
     </div>
   </section>
 
@@ -678,12 +680,12 @@ VITALS = f"""
 """
 RIC = f'''
   <div class="wrap ric-head">
-    <p class="crumbs"><a href="index.html">Home</a> › Regional Information Center</p>
+    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
     <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Tampa Bay’s Regional Information Center</span></h1>
-    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
+    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Recordings of past meetings are under <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
-      <li><button type="button" aria-pressed="false" data-filter="recording">Meetings and Video</button></li>
+      <li><button type="button" aria-pressed="false" data-filter="recording">Live Meetings</button></li>
       <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
       <li><button type="button" aria-pressed="false" data-filter="cam">Webcams</button></li>
       <li><button type="button" aria-pressed="false" data-filter="hub">Live Hubs</button></li>
@@ -691,30 +693,22 @@ RIC = f'''
     <article class="stage" aria-label="Featured recording">
       <img src="img/council.jpg" alt="" width="900" height="594">
       <div class="t">
-        <span class="kind">Latest Council Meeting</span>
-        <h2>Council Meeting, November 9, 2026</h2>
-        <p>Regional canopy study findings, the 2027 budget outlook, and a resolution supporting the Tampa Bay Coastal Master Plan. Chaptered, with captions and a transcript.</p>
-        <a class="btn btn-sun play" href="#"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch Recording <span style="font-weight:500">· 1 hr 42 min</span></a>
-        <a class="btn btn-ghost" href="#" style="margin-left:.5rem">Agenda and Materials</a>
+        <span class="kind">Next Live Stream <span class="live" style="font-size:.7rem;background:#E03A2F;border-color:#E03A2F;color:#fff;margin-left:.4rem">Live</span></span>
+        <h2>Council Meeting, December 14, 2026 · 10:00 am</h2>
+        <p>Streams here when the meeting begins. Watch live, submit a comment online, or come to the chambers in Pinellas Park. Past meetings are in <a href="videos.html" style="color:#fff">Videos and Recordings</a>.</p>
+        <a class="btn btn-sun play" href="event.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch Live on Dec 14</a>
+        <a class="btn btn-ghost" href="event.html" style="margin-left:.5rem">Agenda and Materials</a>
       </div>
     </article>
   </div>
 
   {VITALS}
 
-  {row('live','Meetings, Live and Upcoming','Meetings stream live and are posted here within two business days.',[
+  {row('live','Meetings, Live and Upcoming','Watch public meetings as they happen. Recordings move to Resources within two business days.',[
     vcard('Streams Live · Dec 3, 1:00 pm','seagrass.jpg','Tampa Bay Coastal Master Plan Joint Workgroup','Online. Agenda and join link posted.',None,R,False),
     vcard('Streams Live · Dec 10, 9:00 am','mangrove.jpg','Agency on Bay and Coastal Management','Council chambers and online',None,R,False),
     vcard('Streams Live · Dec 14, 10:00 am','council.jpg','Council Meeting','Council chambers and online. Public comment at the start.',None,R,False),
     vcard('Workshop · Dec 15','hurricane-sat.jpg','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual workshop for facilities',None,R,False)])}
-
-  {row('recent','Latest Meeting Recordings','Every public meeting, searchable by body and date.',[
-    vcard('Council','council.jpg','Council Meeting','November 9, 2026','1:42:10'),
-    vcard('LEPC','phoenix.jpg','Tampa Bay Local Emergency Planning Committee','November 18, 2026','1:05:33'),
-    vcard('Work Group','standing-water.jpg','Resilient Infrastructure and Stormwater Work Group','November 18, 2026','58:20'),
-    vcard('ABCM','tarpon.jpg','Agency on Bay and Coastal Management','November 12, 2026','2:10:45'),
-    vcard('Committee','river.jpg','Stormwater Education and Training Committee','October 27, 2026','49:12'),
-    vcard('Coalition','summit.jpg','Regional Resiliency Coalition Quarterly Meeting','October 15, 2026','1:31:04')])}
 
   {row('cams','Live Webcams','Cameras across the bay, refreshed every few minutes from their operators.',[
     vcard('Webcam · Live','hero-skyway.jpg','Sunshine Skyway Bridge','FDOT traffic camera, I-275 southbound',None,'cam',False),
@@ -750,23 +744,9 @@ RIC = f'''
     vcard('Live Hub','palms-wind.jpg','Hurricane Resource Hub','Shelters, evacuation zones, sandbags',None,H,False),
     vcard('Live Hub','pines.jpg','Disaster Recovery Hub','Grants, deadlines, contacts',None,H,False)])}
 
-  <section class="row" aria-labelledby="bodies-h">
-    <div class="wrap">
-      <div class="sec-head"><div><h2 id="bodies-h">Browse Recordings by Body</h2></div></div>
-      <ul class="bodies">
-        <li><a href="#"><span>Tampa Bay Regional Planning Council<small>Monthly, second Monday</small></span>{SVG_ARROW}</a></li>
-        <li><a href="#"><span>Agency on Bay and Coastal Management<small>Monthly, second Thursday</small></span>{SVG_ARROW}</a></li>
-        <li><a href="#"><span>Local Emergency Planning Committee<small>Quarterly</small></span>{SVG_ARROW}</a></li>
-        <li><a href="#"><span>Regional Resiliency Coalition<small>Quarterly, plus work groups</small></span>{SVG_ARROW}</a></li>
-        <li><a href="#"><span>Stormwater Education and Training Committee<small>Quarterly</small></span>{SVG_ARROW}</a></li>
-        <li><a href="#"><span>Executive Budget Committee<small>As scheduled</small></span>{SVG_ARROW}</a></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="req">
     <div class="wrap">
-      <p>Looking for a plan, report or document? Those live in <a href="documents.html">Plans, Documents and Reports</a> under Multimedia. Older recordings are available on request under Florida's public records law.</p>
+      <p>Looking for a plan, report or document? Those live in <a href="documents.html">Plans, Documents and Reports</a> under Resources. Older recordings are available on request under Florida's public records law.</p>
       <a class="btn btn-sun" href="#">Request a Record</a>
     </div>
   </section>
@@ -822,7 +802,7 @@ GI = f'''
   <section class="page-hero" aria-labelledby="gi-h">
     <img src="img/summit.jpg" alt="" width="1000" height="667">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html">Home</a> › About › Get Involved</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> About <span class="sep" aria-hidden="true">/</span> Get Involved</p>
       <h1 id="gi-h">Get Involved</h1>
       <p>The Council is a public body. Its meetings are open, its committees welcome partners, and much of its work depends on residents, local governments and organizations taking part.</p>
     </div>
@@ -1054,7 +1034,7 @@ def tcard(img, badge, title, text):
 
 TOOLS = f"""
   <div class="wrap tools-head">
-    <h1>Multimedia</h1>
+    <h1>Resources</h1>
     <div class="spot">
       <span class="kind">Latest</span>
       <div class="spot-body"><p>In September 2026 the Council published a 3D flythrough and augmented reality model of downtown Clearwater, so residents could stand on the street and see the redevelopment plan at full scale.</p><img src="img/clearwater.jpg" alt="" width="700" height="438"></div>
@@ -1117,11 +1097,11 @@ TOOLS = f"""
 """
 
 NOTE_NEWS = 'Concept B, News and Events page: the nasa.gov/news pattern with a section sub-navigation under the header. Stories are from the live site; filters are illustrative.'
-NOTE_TOOLS = 'Concept B, Planning Tools and Visualizations: a planning-flavored take on nasa.gov/multimedia. Some projects shown are illustrative, not yet published.'
-NEWS_SUB = [('News Releases','news.html',True),('In the News','in-the-news.html',False),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
-TOOLS_SUB = [('Plans, Documents and Reports','documents.html',False),('Maps and Apps','tools.html',True),('3D and Augmented Reality','tools.html#ar-h',False),('StoryMaps and Dashboards','tools.html#story-h',False),('Videos','information-center.html#recent-h',False),('Photo Library','media.html',False),('Newsletters','newsletters.html',False)]
+NOTE_TOOLS = 'Concept B, Resources: a planning-flavored take on nasa.gov/multimedia. Some projects shown are illustrative, not yet published.'
+NEWS_SUB = [('News Releases','news.html',True),('In the News','in-the-news.html',False),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
+TOOLS_SUB = [('Plans, Documents and Reports','documents.html',False),('Maps and Apps','tools.html',True),('3D and Augmented Reality','tools.html#ar-h',False),('StoryMaps and Dashboards','tools.html#story-h',False),('Videos','videos.html',False),('Photo Library','media.html',False),('Newsletters','newsletters.html',False)]
 (OUT/'news.html').write_text(page('News and Events | TBRPC Concept B', NOTE_NEWS, NEWS_CSS, NEWS, 'news', NEWS_SUB))
-(OUT/'tools.html').write_text(page('Multimedia | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
+(OUT/'tools.html').write_text(page('Resources | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
 print('built news + tools')
 
 # ============================================================ PROJECTS
@@ -1186,7 +1166,7 @@ def pcard(img, status, program, county, year, title, blurb):
 
 PROJECTS = f"""
   <div class="wrap ph">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> › Projects</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> Projects</p>
     <h1>Projects</h1>
     <p>Everything the Council has built, studied or planned for its member governments. Search by name, or narrow by status, program and county.</p>
     <ul class="status-tabs" aria-label="Filter by status">
@@ -1278,7 +1258,7 @@ def evrow(mon, day, typ, title, meta, acts, past=False):
 
 EVENTS = f"""
   <div class="wrap eh">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> › <a href="news.html" style="color:var(--teal)">News and Events</a> › Events</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="news.html" style="color:var(--teal)">News and Events</a> <span class="sep" aria-hidden="true">/</span> Events</p>
     <h1>Events and Meetings</h1>
     <p>Public meetings of the Council and its committees, workshops, and the region's annual gatherings. Past events keep their recordings and materials.</p>
     <ul class="ev-tabs" role="tablist" aria-label="Upcoming or past">
@@ -1312,21 +1292,21 @@ EVENTS = f"""
     <div class="evsec" id="sec-past" hidden>
       <h2 class="month">November 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Nov','18','Committee','Tampa Bay Local Emergency Planning Committee','Thursday · Council chambers and online',[('Recording','information-center.html'),('Materials','#')],True)}
-        {evrow('Nov','18','Work Group','Resilient Infrastructure and Stormwater Work Group','Wednesday · Online',[('Recording','information-center.html'),('Materials','#')],True)}
-        {evrow('Nov','12','Committee','Agency on Bay and Coastal Management','Thursday · Council chambers and online',[('Recording','information-center.html'),('Materials','#')],True)}
-        {evrow('Nov','9','Council Meeting','Council Meeting','Monday · Council chambers and online',[('Recording','information-center.html'),('Minutes','#'),('Materials','#')],True)}
+        {evrow('Nov','18','Committee','Tampa Bay Local Emergency Planning Committee','Thursday · Council chambers and online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','18','Work Group','Resilient Infrastructure and Stormwater Work Group','Wednesday · Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','12','Committee','Agency on Bay and Coastal Management','Thursday · Council chambers and online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','9','Council Meeting','Council Meeting','Monday · Council chambers and online',[('Recording','recording.html'),('Minutes','#'),('Materials','#')],True)}
       </ul>
       <h2 class="month">October 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Oct','27','Committee','Stormwater Education and Training Committee','Tuesday · Online',[('Recording','information-center.html'),('Materials','#')],True)}
-        {evrow('Oct','15','Committee','Regional Resiliency Coalition Quarterly Meeting','Thursday · Council chambers and online',[('Recording','information-center.html'),('Materials','#')],True)}
+        {evrow('Oct','27','Committee','Stormwater Education and Training Committee','Tuesday · Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Oct','15','Committee','Regional Resiliency Coalition Quarterly Meeting','Thursday · Council chambers and online',[('Recording','recording.html'),('Materials','#')],True)}
       </ul>
       <h2 class="month">Earlier in 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
         {evrow('Jun','5','Awards','32nd Future of the Region Awards','Luncheon · Tampa',[('Winners','#'),('Photos','#')],True)}
-        {evrow('Apr','8','Workshop','Project Phoenix 2.0 Hurricane Simulation Exercise','Regional exercise for emergency managers',[('Recording','information-center.html'),('Report','#')],True)}
-        {evrow('Mar','19','Summit','2026 Regional Resiliency Leadership Summit','Two days · St. Petersburg',[('Session Recordings','information-center.html'),('Presentations','#'),('Photos','#')],True)}
+        {evrow('Apr','8','Workshop','Project Phoenix 2.0 Hurricane Simulation Exercise','Regional exercise for emergency managers',[('Recording','recording.html'),('Report','#')],True)}
+        {evrow('Mar','19','Summit','2026 Regional Resiliency Leadership Summit','Two days · St. Petersburg',[('Session Recordings','videos.html'),('Presentations','#'),('Photos','#')],True)}
       </ul>
     </div>
   </div>
@@ -1390,7 +1370,7 @@ def node(title, text, who=None, link=None, cls=''):
 
 ORG = f"""
   <div class="wrap oh">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> › About › Organization</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> About <span class="sep" aria-hidden="true">/</span> Organization</p>
     <h1>How the Council Is Organized</h1>
     <p>The Council is a public body governed by its member counties and cities. Elected and appointed members set policy. A professional staff, led by the Executive Director, carries it out through six program areas.</p>
   </div>
@@ -1443,7 +1423,7 @@ NOTE_PROJ = 'Concept B, Projects page: modeled on nasa.gov/missions. Filters and
 NOTE_EV = 'Concept B, Events page: modeled on nasa.gov/events with upcoming and past tabs. Dates are from the live calendar; some past-event details are placeholders.'
 NOTE_ORG = 'Concept B, Organization page: modeled on nasa.gov/organization. Structure and names marked "to be confirmed" need staff review.'
 PROJ_SUB = [('Projects','projects.html',True),('Technical Assistance','request-assistance.html',False),('Reports and Plans','documents.html',False),('Maps and Apps','tools.html',False),('Request Help','request-assistance.html',False)]
-EV_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',False),('Events Calendar','events.html',True),('How to Attend','attend.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
+EV_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',False),('Events Calendar','events.html',True),('How to Attend','attend.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
 ORG_SUB = [('Who We Are','about.html',False),('What Guides Us','guides.html',False),('Our Members','members.html',False),('Leadership','leadership.html',False),('Organization','organization.html',True),('Services','services.html',False),('Get Involved','get-involved.html',False),('Contact','contact.html',False)]
 (OUT/'projects.html').write_text(page('Projects | TBRPC Concept B', NOTE_PROJ, PROJ_CSS, PROJECTS+PROJ_SCRIPT, '', PROJ_SUB))
 (OUT/'events.html').write_text(page('Events and Meetings | TBRPC Concept B', NOTE_EV, EV_CSS, EVENTS+EV_SCRIPT, 'news', EV_SUB))
@@ -1458,10 +1438,11 @@ def about_sub(cur):
     return [(t,h,t==cur) for t,h in ABOUT_SUB]
 EXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def crumbs(*parts):
-    inner=' › '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
+    inner=' <span class="sep" aria-hidden="true">/</span> '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
     return f'<p class="crumbs" style="color:var(--ink-2)">{inner}</p>'
 PAGE_HEAD_CSS = r"""
   .ph2{padding-top:3.5rem;padding-bottom:1.5rem}
+  .ph2 .crumbs{margin-bottom:1.25rem;color:var(--ink-2)}
   .ph2 h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .ph2 p{color:var(--ink-2);max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
 """
@@ -1780,7 +1761,7 @@ ITN_SCRIPT = r"""<script>
   function fi(){ const t=iq.value.trim().toLowerCase(); document.querySelectorAll('.clip').forEach(c=>{ c.hidden=!((!iy.value||c.dataset.year===iy.value)&&(!it.value||c.dataset.tag===it.value)&&(!t||c.textContent.toLowerCase().includes(t))); }); document.querySelectorAll('.year').forEach(h=>{ h.hidden=![...h.nextElementSibling.children].some(c=>!c.hidden); }); }
   [iy,it,iq].forEach(el=>el.addEventListener('input',fi));
 </script>"""
-ITN_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',True),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
+ITN_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',True),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
 (OUT/'in-the-news.html').write_text(page('In the News | TBRPC Concept B', 'Concept B, In the News page: modeled on tbep.org/in-the-news. Headlines, outlets and dates are illustrative placeholders.', ITN_CSS, ITN+ITN_SCRIPT, 'news', ITN_SUB))
 
 # ============================================================ HOW TO ATTEND A MEETING
@@ -1835,7 +1816,7 @@ ATTEND = f"""
         </ol></section>
       <section id="online-s" aria-labelledby="online"><h2 id="online">Attend Online</h2>
         <p>Meetings stream live and the join link is on each event page. You can watch without registering. To speak during public comment online, register through the link on the event page at least one hour before the meeting so the clerk can call on you.</p>
-        <p>If the stream fails, the meeting continues in person. Recordings are posted in the <a href="information-center.html">Regional Information Center</a> within two business days.</p></section>
+        <p>If the stream fails, the meeting continues in person. Recordings are posted under <a href="videos.html">Videos and Recordings</a> within two business days.</p></section>
       <section id="comment-s" aria-labelledby="comment"><h2 id="comment">Public Comment</h2>
         <p>The Council takes public comment near the start of every meeting on any item within its authority, and again before voting on individual agenda items.</p>
         <ul><li>Each speaker has three minutes. The Chair may adjust the time when many people wish to speak.</li><li>State your name and, if you wish, the city or organization you represent.</li><li>Written comments can be emailed to the clerk until noon the day before the meeting and are entered into the record.</li><li>Comments are directed to the Chair, not to individual members or staff.</li></ul></section>
@@ -1848,7 +1829,7 @@ ATTEND = f"""
         <div class="callout"><b>Need an accommodation?</b>Contact the Council at least three business days before the meeting for sign language interpretation, materials in alternative formats or other accommodations under the Americans with Disabilities Act. Call 727-570-5151 or email info@tbrpc.org. Florida Relay: 711.</div>
         <p>Spanish interpretation is available on request with the same notice. Agendas can be translated through the language selector on this site.</p></section>
       <section id="materials-s" aria-labelledby="materials"><h2 id="materials">Agendas, Minutes and Recordings</h2>
-        <ul><li><b>Agendas and packets</b> post at least seven days before each meeting in the <a href="#">Meeting Materials Library</a>.</li><li><b>Minutes</b> are approved at the following meeting and posted the same week.</li><li><b>Recordings</b> post within two business days in the <a href="information-center.html">Regional Information Center</a>, with captions.</li></ul></section>
+        <ul><li><b>Agendas and packets</b> post at least seven days before each meeting in the <a href="#">Meeting Materials Library</a>.</li><li><b>Minutes</b> are approved at the following meeting and posted the same week.</li><li><b>Recordings</b> post within two business days under <a href="videos.html">Videos and Recordings</a>, with captions.</li></ul></section>
       <section id="records-s" aria-labelledby="records"><h2 id="records">Public Records</h2>
         <p>The Council's records are public under Chapter 119, Florida Statutes. Most are online. For anything else, submit a request to the Records Custodian; there is no fee for routine requests, and extensive requests are charged at the statutory rate.</p>
         <p><a class="btn btn-outline" href="#">Request a Public Record</a></p></section>
@@ -1860,7 +1841,7 @@ ATT_SCRIPT = r"""<script>
   const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const i=secs.indexOf(e.target); links.forEach((l,j)=>l.toggleAttribute('aria-current',j===i)); } }); },{rootMargin:'-20% 0px -70% 0px'});
   secs.forEach(s=>s&&io.observe(s));
 </script>"""
-ATT_SUB = [('Council and Committees','committee-council.html',False),('How to Attend','attend.html',True),('Events Calendar','events.html',False),('Agendas and Materials','documents.html',False),('Meeting Recordings','information-center.html',False),('Our Members','members.html',False),('Leadership','leadership.html',False)]
+ATT_SUB = [('Council and Committees','committee-council.html',False),('How to Attend','attend.html',True),('Events Calendar','events.html',False),('Agendas and Materials','documents.html',False),('Meeting Recordings','videos.html',False),('Our Members','members.html',False),('Leadership','leadership.html',False)]
 (OUT/'attend.html').write_text(page('How to Attend a Meeting | TBRPC Concept B', 'Concept B, How to Attend a Meeting: modeled on suncoasttpa.org/how-to-attend-a-meeting. Times, notice periods and rules are drafts to be confirmed against the bylaws.', ATT_CSS, ATTEND+ATT_SCRIPT, '', ATT_SUB))
 print('built members + guides + leadership + in-the-news + attend')
 
@@ -2177,7 +2158,7 @@ def area(key,title,desc,tiles,note):
 VITAL = f"""
   <div class="wrap vh">
     <div>
-      <p class="crumbs"><a href="index.html">Home</a> › <a href="information-center.html">Regional Information Center</a> › Vital Signs</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">Regional Information Center</a> <span class="sep" aria-hidden="true">/</span> Vital Signs</p>
       <h1>Regional Vital Signs</h1>
       <p>One picture of the Tampa Bay region across the economy, people, environment, resilience and transportation. Every number is pulled automatically from its source, and every tile says where it came from.</p>
       <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}</ul>
@@ -2667,7 +2648,7 @@ def committee_page(key,d):
       <h2>Membership</h2><p>{d['members']}</p>
       <h2>Meetings</h2><p>{d['when']}. {d['where']}. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
       <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>
-      <p style="margin-top:1rem"><a href="information-center.html">All {d['short']} recordings</a> · <a href="documents.html">Meeting materials archive</a></p>
+      <p style="margin-top:1rem"><a href="videos.html">All {d['short']} recordings</a> · <a href="documents.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">December 10, 2026 · 9:00 am</b><br>Council chambers and online</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
@@ -2756,7 +2737,7 @@ EVENT = f"""
       <p style="margin-top:1rem"><a class="btn btn-dark" href="#">Full Agenda Packet (PDF, 14 MB)</a></p>
       <h2>Accessibility</h2><p>The chambers are wheelchair accessible. For sign language interpretation or materials in another format, contact the Council three business days ahead at 727-570-5151 or info@tbrpc.org. Florida Relay: 711.</p>
     </div>
-    <aside class="side-box"><h2>Add to Calendar</h2><a class="btn btn-outline" href="#">Google</a><a class="btn btn-outline" href="#">Outlook / iCal</a><hr><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Clerk</dt><dd>Name to be confirmed<br>727-570-5151</dd><dt>Materials</dt><dd>Agenda posted December 7. Minutes and recording within two business days.</dd></dl><hr><p>Missed a meeting?</p><a class="btn btn-dark" href="information-center.html">Watch Past Meetings</a></aside>
+    <aside class="side-box"><h2>Add to Calendar</h2><a class="btn btn-outline" href="#">Google</a><a class="btn btn-outline" href="#">Outlook / iCal</a><hr><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Clerk</dt><dd>Name to be confirmed<br>727-570-5151</dd><dt>Materials</dt><dd>Agenda posted December 7. Minutes and recording within two business days.</dd></dl><hr><p>Missed a meeting?</p><a class="btn btn-dark" href="videos.html">Watch Past Meetings</a></aside>
   </div>
 """
 (OUT/'event.html').write_text(page('Council Meeting, December 14, 2026 | TBRPC Concept B','Concept B, single event template for a public meeting. Agenda items are illustrative.',SINGLE_CSS,EVENT,'news',EV_SUB))
@@ -2779,7 +2760,7 @@ PROJECT = f"""
 (OUT/'project.html').write_text(page('Project Phoenix 2.0 | TBRPC Concept B','Concept B, single project template. Narrative details are illustrative.',SINGLE_CSS,PROJECT,'',PROJ_SUB))
 
 RECORDING = f"""
-  <div class="wrap art-head" style="max-width:none">{crumbs(("Home","index.html"),("Regional Information Center","information-center.html"),("Meeting Recordings",None))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, November 9, 2026</h1><div class="meta"><span>1 hr 42 min</span><span>·</span><span>Captions and transcript available</span><span>·</span><a href="event.html">Agenda and materials</a></div></div>
+  <div class="wrap art-head" style="max-width:none">{crumbs(("Home","index.html"),("Resources","tools.html"),("Videos and Recordings","videos.html"))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, November 9, 2026</h1><div class="meta"><span>1 hr 42 min</span><span>·</span><span>Captions and transcript available</span><span>·</span><a href="event.html">Agenda and materials</a></div></div>
   <div class="wrap two-col">
     <div>
       <div class="player"><img src="img/council.jpg" alt="" width="900" height="594"><button type="button" aria-label="Play recording"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button></div>
@@ -2790,9 +2771,9 @@ RECORDING = f"""
     </div>
     <aside class="side-box"><h2>This Recording</h2><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Date</dt><dd>November 9, 2026</dd><dt>Materials</dt><dd><a href="#">Agenda packet (PDF)</a><br><a href="#">Approved minutes (PDF)</a><br><a href="#">Canopy study presentation</a></dd><dt>Tags</dt><dd>{tagset(['Tree Canopy','Budget','Shorelines'],'Council','Council','Tree Canopy Study')}</dd></dl><hr><a class="btn btn-outline" href="#">Download Audio (MP3)</a><a class="btn btn-outline" href="#">Download Transcript</a><hr><p>Request a copy of an older recording under Florida’s public records law.</p><a class="btn btn-dark" href="public-records.html">Request a Record</a></aside>
   </div>
-  <section class="band" aria-labelledby="more-rec"><div class="wrap"><div class="sec-head"><h2 id="more-rec">More From the Council</h2><a href="information-center.html">All Recordings</a></div><ul class="cards3">{card3('council.jpg','Council','Council Meeting, October 12, 2026','Data center guidance, CEDS progress report.','1:38:10','recording.html')}{card3('council.jpg','Council','Council Meeting, September 14, 2026','Hurricane season briefing, budget adoption.','2:04:22','recording.html')}{card3('summit.jpg','Coalition','Regional Resiliency Coalition Quarterly Meeting','October 15, 2026.','1:31:04','recording.html')}</ul></div></section>
+  <section class="band" aria-labelledby="more-rec"><div class="wrap"><div class="sec-head"><h2 id="more-rec">More From the Council</h2><a href="videos.html">All Recordings</a></div><ul class="cards3">{card3('council.jpg','Council','Council Meeting, October 12, 2026','Data center guidance, CEDS progress report.','1:38:10','recording.html')}{card3('council.jpg','Council','Council Meeting, September 14, 2026','Hurricane season briefing, budget adoption.','2:04:22','recording.html')}{card3('summit.jpg','Coalition','Regional Resiliency Coalition Quarterly Meeting','October 15, 2026.','1:31:04','recording.html')}</ul></div></section>
 """
-(OUT/'recording.html').write_text(page('Council Meeting Recording, November 9, 2026 | TBRPC Concept B','Concept B, single recording template. Chapters and transcript are illustrative.',SINGLE_CSS,RECORDING,'ric',DRI_SUB[:0]+[('Regional Information Center','information-center.html',False),('Vital Signs','vital-signs.html',False),('Meeting Recordings','recording.html',True),('Document Library','documents.html',False),('Meeting Materials','documents.html',False),('DRI Records','dri.html',False)]))
+(OUT/'recording.html').write_text(page('Council Meeting Recording, November 9, 2026 | TBRPC Concept B','Concept B, single recording template. Chapters and transcript are illustrative.',SINGLE_CSS,RECORDING,'tools',DRI_SUB[:0]+[('Regional Information Center','information-center.html',False),('Vital Signs','vital-signs.html',False),('Videos','videos.html',True),('Document Library','documents.html',False),('Meeting Materials','documents.html',False),('DRI Records','dri.html',False)]))
 print('built single templates')
 
 # ============================================================ STAFF, CAREERS, RFPS, CONTACT
@@ -2875,13 +2856,13 @@ CAM_CSS = r"""
 """
 CAMS=[('hero-skyway.jpg','Sunshine Skyway Bridge','FDOT FL511 camera, I-275 southbound approach','bridges','FDOT'),('pier.jpg','Anna Maria City Pier','Looking east over the bay','beaches','City of Anna Maria'),('clearwater.jpg','Clearwater Beach, Pier 60','Sunset celebration camera','beaches','Visit St. Pete Clearwater'),('skyline.jpg','Tampa Riverwalk and Downtown','Curtis Hixon Park','cities','City of Tampa'),('tarpon.jpg','Tampa Bay Watch, Tierra Verde','Marine center dock cam','bay','Tampa Bay Watch'),('mangrove.jpg','Weedon Island Preserve','Mangrove boardwalk','bay','Pinellas County'),('datacenter.jpg','Tampa International Airport','Airfield and terminal','transport','Hillsborough County Aviation Authority'),('safety-harbor.jpg','Safety Harbor Marina','Old Tampa Bay','bay','City of Safety Harbor'),('river.jpg','Hillsborough River at Rowlett Park','USGS gauge camera','rivers','USGS'),('standing-water.jpg','Port Tampa Bay, Berth 200','Cruise terminal','transport','Port Tampa Bay'),('seagrass.jpg','Fort De Soto, Gulf Pier','Beach and pier','beaches','Pinellas County'),('pines.jpg','Weeki Wachee River','Spring head','rivers','Florida State Parks'),('cover-coast.jpg','Courtney Campbell Causeway Trail','Trailhead cam','bridges','TBRPC'),('oaks.jpg','Hernando Beach','Gulf shoreline','beaches','Hernando County'),('heron.jpg','Crystal River, Kings Bay','Manatee viewing','rivers','Crystal River Preserve State Park')]
 WEBCAMS=f"""
-  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> › <a href="information-center.html">TBRPC+ Live</a> › Webcams</p><h1>Live Webcams</h1><p>Live views of the region from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator and refreshes on its own schedule. The Council hosts none of these cameras; it collects them.</p>
+  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">TBRPC+ Live</a> <span class="sep" aria-hidden="true">/</span> Webcams</p><h1>Live Webcams</h1><p>Live views of the region from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator and refreshes on its own schedule. The Council hosts none of these cameras; it collects them.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges and Causeways</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Airport and Port</button></li></ul></div>
   <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="badge">Live</span><span class="stamp">Refreshed 12:4{i%6} pm</span></div><div class="body"><h3>{t}</h3><span class="src">{d} · Source: <a href="#">{src}</a></span></div></li>' for i,(img,t,d,f,src) in enumerate(CAMS))}</ul>
   <div class="note"><b style="color:#fff">About these feeds.</b> Still images here stand in for the live streams. In production each tile embeds the operator’s own player or snapshot URL, with the operator credited and linked. Cameras that go offline show their last frame with its timestamp. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
   <script>(function(){{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.cam').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));}}));}})();</script>
 """
-RIC_SUB=[('TBRPC+ Live','information-center.html',False),('Vital Signs','vital-signs.html',False),('Webcams','webcams.html',False),('Meetings and Video','information-center.html#recent-h',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('DRI Records','dri.html',False)]
+RIC_SUB=[('TBRPC+ Live','information-center.html',False),('Vital Signs','vital-signs.html',False),('Webcams','webcams.html',False),('Live Meetings','information-center.html#live-h',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('DRI Records','dri.html',False)]
 def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
 (OUT/'webcams.html').write_text(page('Live Webcams | TBRPC+ | TBRPC Concept B','Concept B, Live Webcams page under TBRPC+. Camera list and operators are illustrative; stills stand in for streams.',CAM_CSS,WEBCAMS,'ric',ric_sub('Webcams')))
 
@@ -2911,7 +2892,7 @@ DOCS=[
  ('Tampa Bay Coastal Master Plan: Phase 1 Findings','Report','Resiliency','2026','seagrass.jpg',['Flooding','Shorelines','Tampa Bay'],'Resiliency Coalition','Coastal Master Plan'),
 ]
 DOCS_PAGE=f"""
-  {page_head('Plans, Documents and Reports','Every adopted plan, study, report, budget and policy the Council has published, in one searchable library. Current documents are uploaded here as accessible PDFs; the archive is available on request.',("Multimedia","tools.html"),("Plans, Documents and Reports",None))}
+  {page_head('Plans, Documents and Reports','Every adopted plan, study, report, budget and policy the Council has published, in one searchable library. Current documents are uploaded here as accessible PDFs; the archive is available on request.',("Resources","tools.html"),("Plans, Documents and Reports",None))}
   <div class="wrap">
     <div class="ftools"><label class="visually-hidden" for="dq">Search documents</label><input id="dq" type="search" placeholder="Search titles"><label class="visually-hidden" for="dt">Type</label><select id="dt"><option value="">All types</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[1] for d in DOCS)))}</select><label class="visually-hidden" for="dp">Program</label><select id="dp"><option value="">All programs</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[2] for d in DOCS)))}</select><label class="visually-hidden" for="dy">Year</label><select id="dy"><option value="">All years</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[3] for d in DOCS),reverse=True))}</select></div>
     <p class="hint" style="margin:0 0 1rem"><span id="dcount">{len(DOCS)}</span> documents</p>
@@ -2923,7 +2904,7 @@ DOCS_PAGE=f"""
   <section class="band" aria-labelledby="fin-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="fin-h" style="margin-top:0">Budgets and Financial Reports</h2><p>The Council adopts its budget each September and publishes audited financial statements each spring.</p><table class="tbl"><thead><tr><th>Fiscal year</th><th>Adopted budget</th><th>Audited statements</th></tr></thead><tbody><tr><td>FY 2026–2027</td><td><a href="#">PDF</a></td><td>Spring 2027</td></tr><tr><td>FY 2025–2026</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr><tr><td>FY 2024–2025</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr></tbody></table></div><div class="prose"><h2 style="margin-top:0">Meeting Materials</h2><p>Agendas, packets and minutes for the Council and every committee, by body and date.</p><ul style="list-style:none;padding:0"><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-council.html">Tampa Bay Regional Planning Council</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-abcm.html">Agency on Bay and Coastal Management</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-coalition.html">Regional Resiliency Coalition</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-lepc.html">Local Emergency Planning Committee</a></li><li style="padding:.5rem 0"><a href="committee-stormwater.html">Stormwater Education and Training Committee</a></li></ul></div></div></section>
   <script>(function(){{const q=document.getElementById('dq'),t=document.getElementById('dt'),p=document.getElementById('dp'),y=document.getElementById('dy');let tag='';function f(){{const s=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.tbl tbody tr[data-t]').forEach(r=>{{const ok=(!t.value||r.dataset.t===t.value)&&(!p.value||r.dataset.p===p.value)&&(!y.value||r.dataset.y===y.value)&&(!tag||r.dataset.tags.split('|').includes(tag))&&(!s||r.textContent.toLowerCase().includes(s));r.hidden=!ok;if(ok)n++;}});document.getElementById('dcount').textContent=n;document.getElementById('activetag').hidden=!tag;document.getElementById('activetagname').textContent=tag;}}[q,t,p,y].forEach(e=>e.addEventListener('input',f));document.querySelectorAll('.tbl .tag.t-topic').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();tag=a.dataset.tag;f();window.scrollTo({{top:document.querySelector('.ftools').offsetTop-120,behavior:'smooth'}});}}));document.getElementById('cleartag').addEventListener('click',e=>{{e.preventDefault();tag='';f();}});}})();</script>
 """
-(OUT/'documents.html').write_text(page('Plans, Documents and Reports | TBRPC Concept B','Concept B, document library under Multimedia with shared topic, program, committee and project tags. Entries are illustrative.',GEN_CSS,DOCS_PAGE,'tools',[(t,h,t=='Plans, Documents and Reports') for t,h,_ in TOOLS_SUB]))
+(OUT/'documents.html').write_text(page('Plans, Documents and Reports | TBRPC Concept B','Concept B, document library under Resources with shared topic, program, committee and project tags. Entries are illustrative.',GEN_CSS,DOCS_PAGE,'tools',[(t,h,t=='Plans, Documents and Reports') for t,h,_ in TOOLS_SUB]))
 
 # ============================================================ NEWSLETTERS, MEDIA, BRAND, ACCESSIBILITY, PRIVACY
 NEWSL=f"""
@@ -3004,10 +2985,10 @@ print('built webcams + documents + newsletters + media + brand + accessibility +
 
 # ============================================================ RESOURCE DETAIL
 RES = f"""
-  <div class="wrap art-head">{crumbs(("Home","index.html"),("Multimedia","tools.html"),("Plans, Documents and Reports","documents.html"))}<span class="kind" style="color:var(--teal)">Report · 2026</span><h1>Tampa Bay Regional Tree Canopy Study</h1><div class="meta"><span>Published October 12, 2026</span><span>·</span><span>84 pages</span><span>·</span><span>Accessible PDF and HTML</span></div></div>
+  <div class="wrap art-head">{crumbs(("Home","index.html"),("Resources","tools.html"),("Plans, Documents and Reports","documents.html"))}<span class="kind" style="color:var(--teal)">Report · 2026</span><h1>Tampa Bay Regional Tree Canopy Study</h1><div class="meta"><span>Published October 12, 2026</span><span>·</span><span>84 pages</span><span>·</span><span>Accessible PDF and HTML</span></div></div>
   <div class="wrap two-col">
     <div class="prose"><img class="art-img" src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594" style="margin-bottom:1.5rem"><h2 style="margin-top:0">Summary</h2><p>The first region-wide assessment of tree canopy across the six counties, built from 2024 satellite imagery and county inventories. The study finds canopy cover of 29 percent in the urban core, down two points since 2016, with the steepest losses in fast-growing suburbs of Pasco and Manatee counties. It recommends canopy goals for each member government, a shared planting priority map and a regional nursery agreement.</p><h2>Contents</h2><ol><li>Methods and data sources</li><li>Canopy cover by county and municipality</li><li>Change since 2016</li><li>Heat, stormwater and property value benefits</li><li>Management practices in use today</li><li>Opportunities for growth and recommendations</li></ol><p><a class="btn btn-dark" href="#">Download PDF (12 MB)</a> <a class="btn btn-outline" href="#" style="margin-left:.5rem">Read as HTML</a></p>
-    <h2>Related</h2><ul class="cards3" style="margin-top:1rem">{card3('council.jpg','Recording','Council Meeting, November 9, 2026','Canopy study findings presented to the Council.','1:42:10','recording.html')}{card3('oaks.jpg','StoryMap','The Regional Tree Canopy','Where the canopy is growing and thinning.','Multimedia','tools.html')}{card3('vital-signs.html'.replace('vital-signs.html','heron.jpg'),'Vital Sign','Tree Canopy, Urban Core','29%, down 2 points since 2016.','TBRPC+ Live','vital-signs.html')}</ul></div>
+    <h2>Related</h2><ul class="cards3" style="margin-top:1rem">{card3('council.jpg','Recording','Council Meeting, November 9, 2026','Canopy study findings presented to the Council.','1:42:10','recording.html')}{card3('oaks.jpg','StoryMap','The Regional Tree Canopy','Where the canopy is growing and thinning.','Resources','tools.html')}{card3('vital-signs.html'.replace('vital-signs.html','heron.jpg'),'Vital Sign','Tree Canopy, Urban Core','29%, down 2 points since 2016.','TBRPC+ Live','vital-signs.html')}</ul></div>
     <aside class="side-box"><h2>Details</h2><dl><dt>Type</dt><dd>Report</dd><dt>Program</dt><dd><a href="program-environment.html">Environmental Planning</a>, <a href="program-maps.html">Maps and Data</a></dd><dt>Committee</dt><dd><a href="committee-abcm.html">Agency on Bay and Coastal Management</a></dd><dt>Project</dt><dd><a href="project.html">Tree Canopy Study</a></dd><dt>Partners</dt><dd>Six county governments, University of South Florida</dd><dt>Author</dt><dd>TBRPC Environmental Planning and GIS</dd><dt>Tags</dt><dd>{tagset(['Tree Canopy','Heat','Stormwater'],'Environment','ABCM','Tree Canopy Study')}</dd></dl><hr><a class="btn btn-outline" href="documents.html">Everything Tagged Tree Canopy</a><a class="btn btn-outline" href="#">Cite This Report</a></aside>
   </div>
 """
@@ -3028,7 +3009,7 @@ SUMMIT = f"""
   <section class="page-hero" aria-labelledby="sh" style="min-height:min(60vh,560px)"><img src="img/summit.jpg" alt="" width="1000" height="667"><div class="wrap">{crumbs(("Home","index.html"),("News and Events","news.html"),("Regional Resiliency Summit",None))}<h1 id="sh">2027 Regional Resiliency Leadership Summit</h1><p>March 18 and 19, 2027 · Tampa Convention Center. Two days with the people planning Tampa Bay’s response to flooding, heat and storms.</p><p><a class="btn btn-sun" href="#">Register</a> <a class="btn btn-ghost" href="#" style="margin-left:.5rem">Call for Speakers</a></p></div></section>
   <div class="wrap" style="padding-top:2.5rem"><ul class="facts"><li><b>600+</b><span>Attendees in 2026</span></li><li><b>40</b><span>Sessions and workshops</span></li><li><b>7</b><span>Counties represented</span></li><li><b>10th</b><span>Annual summit</span></li></ul></div>
   <section class="band" aria-labelledby="tr-h"><div class="wrap"><div class="sec-head"><h2 id="tr-h">2027 Tracks</h2></div><ul class="cards3">{card3('flooding.jpg','Track','After the Storms','What 2024 taught the region about evacuation, recovery and rebuilding.','8 sessions')}{card3('seagrass.jpg','Track','The Coastal Master Plan','Living shorelines, surge barriers and the unified regional strategy.','6 sessions')}{card3('heron.jpg','Track','Heat and Health','Canopy, cooling centers and extreme heat planning.','5 sessions')}{card3('datacenter.jpg','Track','Paying for Resilience','FEMA, Resilient Florida, bonds and the private sector.','7 sessions')}{card3('clearwater.jpg','Track','Seeing the Future','3D, AR and simulation for public decisions.','4 sessions')}{card3('council.jpg','Track','Leadership Forum','Elected officials only: regional priorities for 2027.','Invitation')}</ul></div></section>
-  <section class="band dark-band" aria-labelledby="past-h"><div class="wrap"><div class="sec-head"><h2 id="past-h">Past Summits</h2><a href="information-center.html">All Session Recordings</a></div><ul class="cards3" style="color:var(--ink)">{card3('summit.jpg','2026','9th Summit, St. Petersburg','Opening plenary, 38 session recordings, presentations.','March 2026','recording.html')}{card3('summit-collage.jpg','2025','8th Summit, Tampa','Recordings and presentations.','March 2025','recording.html')}{card3('council.jpg','2024','7th Summit, Clearwater','Recordings and presentations.','March 2024','recording.html')}</ul></div></section>
+  <section class="band dark-band" aria-labelledby="past-h"><div class="wrap"><div class="sec-head"><h2 id="past-h">Past Summits</h2><a href="videos.html">All Session Recordings</a></div><ul class="cards3" style="color:var(--ink)">{card3('summit.jpg','2026','9th Summit, St. Petersburg','Opening plenary, 38 session recordings, presentations.','March 2026','recording.html')}{card3('summit-collage.jpg','2025','8th Summit, Tampa','Recordings and presentations.','March 2025','recording.html')}{card3('council.jpg','2024','7th Summit, Clearwater','Recordings and presentations.','March 2024','recording.html')}</ul></div></section>
   <section class="band" aria-labelledby="sp-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="sp-h" style="margin-top:0">Sponsor the Summit</h2><p>Sponsors reach every resiliency decision-maker in the region in two days. Packages from $2,500. Member governments attend at member rates.</p><p><a class="btn btn-dark" href="#">Sponsorship Prospectus (PDF)</a></p></div><div class="prose"><h2 style="margin-top:0">Logistics</h2><p>Tampa Convention Center, 333 S. Franklin St. Room block at the Embassy Suites Downtown through February 20. Registration includes meals, materials and recordings.</p><p>Accommodation requests: 727-570-5151 or summit@tbrpc.org by March 4.</p></div></div></section>
 """
 (OUT/'summit.html').write_text(page('Regional Resiliency Leadership Summit | TBRPC Concept B','Concept B, Summit page. Dates, counts and tracks are illustrative.',GEN_CSS,SUMMIT,'news',[(t,h,t=='Resiliency Summit') for t,h,_ in NEWS_SUB]))
@@ -3079,8 +3060,8 @@ SITEMAP_DATA = [
  ('What We Do',[('Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html'),('Request Technical Assistance','request-assistance.html')]),
  ('Council and Committees',[('Tampa Bay Regional Planning Council','committee-council.html'),('Agency on Bay and Coastal Management','committee-abcm.html'),('Regional Resiliency Coalition','committee-coalition.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),('How to Attend a Meeting','attend.html'),('Get Involved','get-involved.html')]),
  ('News and Events',[('News Releases','news.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
- ('Multimedia',[('Multimedia','tools.html'),('Plans, Documents and Reports','documents.html'),('Example Resource','resource.html')]),
- ('TBRPC+ Live',[('Regional Information Center','information-center.html'),('Regional Vital Signs','vital-signs.html'),('Live Webcams','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html'),('Example Recording','recording.html')]),
+ ('Resources',[('Resources','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
+ ('TBRPC+ Live',[('Regional Information Center','information-center.html'),('Regional Vital Signs','vital-signs.html'),('Live Webcams','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html')]),
  ('Utility',[('Search','search.html'),('Accessibility Statement','accessibility.html'),('Privacy Policy','privacy.html'),('Request a Public Record','public-records.html'),('Example Article','article.html'),('Example Event','event.html'),('Example Project','project.html')]),
 ]
 def _smcol(g,items):
@@ -3093,3 +3074,73 @@ SITEMAP = f"""
 """
 (OUT/'sitemap.html').write_text(page('Sitemap | TBRPC Concept B','Concept B, sitemap of all prototype pages.',GEN_CSS,SITEMAP,''))
 print('built resource + search + summit + awards + hub + subscribe + public-records + request-assistance + sitemap')
+
+# ============================================================ VIDEOS AND RECORDINGS (Resources)
+VID_CSS = RIC_CSS
+VIDEOS = f"""
+  <div class="wrap ric-head">
+    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="tools.html">Resources</a> <span class="sep" aria-hidden="true">/</span> Videos and Recordings</p>
+    <h1>Videos and Recordings</h1>
+    <p>Every public meeting of the Council and its committees, recorded with captions and chapters, plus project films, simulations and explainers. Live streams are on <a href="information-center.html" style="color:#fff">TBRPC+ Live</a>.</p>
+    <ul class="chips" aria-label="Filter by type">
+      <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
+      <li><button type="button" aria-pressed="false" data-filter="recording">Meeting Recordings</button></li>
+      <li><button type="button" aria-pressed="false" data-filter="film">Project Films</button></li>
+      <li><button type="button" aria-pressed="false" data-filter="hub">Summit Sessions</button></li>
+    </ul>
+    <article class="stage" aria-label="Latest recording">
+      <img src="img/council.jpg" alt="" width="900" height="594">
+      <div class="t">
+        <span class="kind">Latest Council Meeting</span>
+        <h2>Council Meeting, November 9, 2026</h2>
+        <p>Regional canopy study findings, the 2027 budget outlook, and a resolution supporting the Tampa Bay Coastal Master Plan. Chaptered, with captions and a transcript.</p>
+        <a class="btn btn-sun play" href="recording.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch Recording <span style="font-weight:500">· 1 hr 42 min</span></a>
+        <a class="btn btn-ghost" href="event.html" style="margin-left:.5rem">Agenda and Materials</a>
+      </div>
+    </article>
+  </div>
+  {row('recent','Latest Meeting Recordings','Every public meeting, searchable by body and date.',[
+    vcard('Council','council.jpg','Council Meeting','November 9, 2026','1:42:10'),
+    vcard('LEPC','phoenix.jpg','Tampa Bay Local Emergency Planning Committee','November 18, 2026','1:05:33'),
+    vcard('Work Group','standing-water.jpg','Resilient Infrastructure and Stormwater Work Group','November 18, 2026','58:20'),
+    vcard('ABCM','tarpon.jpg','Agency on Bay and Coastal Management','November 12, 2026','2:10:45'),
+    vcard('Committee','river.jpg','Stormwater Education and Training Committee','October 27, 2026','49:12'),
+    vcard('Coalition','summit.jpg','Regional Resiliency Coalition Quarterly Meeting','October 15, 2026','1:31:04')])}
+
+
+  {row('films','Project Films and Explainers','Short videos about the Council\u2019s work.',[
+    vcard('Film','phoenix.jpg','Project Phoenix 2.0: The Simulation','12-minute visualization of the modeled storm','12:08','film'),
+    vcard('Film','clearwater.jpg','Visualizing Downtown Clearwater','3D flythrough','6:48','film'),
+    vcard('Explainer','oaks.jpg','What the Tree Canopy Study Found','Four minutes with the lead planner','4:12','film'),
+    vcard('Film','seagrass.jpg','The Coastal Master Plan, Explained','Why the region needs one shoreline strategy','5:30','film')])}
+
+  {row('summitv','Summit Sessions','Recordings from the Regional Resiliency Leadership Summit.',[
+    vcard('2026 Summit','summit.jpg','Opening Plenary','March 2026','54:30','hub'),
+    vcard('2026 Summit','flooding.jpg','After the Storms: Lessons From 2024','Panel','1:02:15','hub'),
+    vcard('2026 Summit','datacenter.jpg','Paying for Resilience','Panel','58:40','hub'),
+    vcard('2025 Summit','summit-collage.jpg','Keynote: The Next Fifty Years of the Bay','March 2025','49:05','hub')])}
+  <section class="row" aria-labelledby="bodies-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="bodies-h">Browse Recordings by Body</h2></div></div>
+      <ul class="bodies">
+        <li><a href="#"><span>Tampa Bay Regional Planning Council<small>Monthly, second Monday</small></span>{SVG_ARROW}</a></li>
+        <li><a href="#"><span>Agency on Bay and Coastal Management<small>Monthly, second Thursday</small></span>{SVG_ARROW}</a></li>
+        <li><a href="#"><span>Local Emergency Planning Committee<small>Quarterly</small></span>{SVG_ARROW}</a></li>
+        <li><a href="#"><span>Regional Resiliency Coalition<small>Quarterly, plus work groups</small></span>{SVG_ARROW}</a></li>
+        <li><a href="#"><span>Stormwater Education and Training Committee<small>Quarterly</small></span>{SVG_ARROW}</a></li>
+        <li><a href="#"><span>Executive Budget Committee<small>As scheduled</small></span>{SVG_ARROW}</a></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="req">
+    <div class="wrap">
+      <p>Looking for an older recording? Records before 2024 are available on request under Florida's public records law.</p>
+      <a class="btn btn-sun" href="public-records.html">Request a Record</a>
+    </div>
+  </section>
+"""
+(OUT/'videos.html').write_text(page('Videos and Recordings | Resources | TBRPC Concept B','Concept B, Videos and Recordings under Resources: meeting recordings, project films and summit sessions. Durations are placeholders.',VID_CSS,VIDEOS+RIC_SCRIPT,'tools',[(t,h,t=='Videos') for t,h,_ in TOOLS_SUB]))
+print('built videos')
+
