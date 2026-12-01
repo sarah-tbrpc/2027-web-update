@@ -91,8 +91,8 @@ CSS = r'''
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
   .plus-link[aria-current="page"]{text-decoration:none!important}
-  .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E49741;color:#fff;border-radius:2px;line-height:1.25}
-  .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#C97A1F;border-color:#C97A1F;color:#fff}
+  .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
+  .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .subnav{background:var(--night-2);border-top:1px solid rgba(255,255,255,.1)}
   .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:safe center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
@@ -248,7 +248,7 @@ def header(current='', subnav_items=None):
       <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Resources {SVG_CHEV}</button>
       <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Resources <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
-      <a class="plus-link" href="information-center.html"{cur('ric')}>RIC <span class="live">Live</span></a>
+      <a class="plus-link" href="information-center.html"{cur('ric')}><span class="live">Live Data</span></a>
     </nav>
     <div class="bar-left">
       <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
@@ -267,7 +267,7 @@ def header(current='', subnav_items=None):
         {tabs}
         <li class="m-only"><a href="news.html">News and Events</a></li>
         <li class="m-only"><a href="tools.html">Resources</a></li>
-        <li class="m-only"><a href="information-center.html">RIC Live</a></li>
+        <li class="m-only"><a href="information-center.html">Live Data</a></li>
         <li class="lang"><a href="#" lang="es">Español</a></li>
       </ul>
       <div class="panels">
@@ -332,7 +332,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
         <a class="join" href="get-involved.html">Join Us <span class="arrow">{SVG_ARROW}</span></a>
       </div>
       <nav class="f-tree" aria-label="Site">
-        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">RIC Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
         <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps and Data</a></li></ul>
         <ul><li><a href="committee-council.html">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#" lang="es">TBRPC en Español</a></li></ul>
       </nav>
@@ -683,7 +683,7 @@ VITALS = f"""
 RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
-    <h1>RIC <span class="live" style="vertical-align:middle;font-size:.9rem;background:#C97A1F;border-color:#C97A1F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Tampa Bay’s Regional Information Center</span></h1>
+    <h1><span class="live" style="vertical-align:middle;font-size:1rem;background:#E3A538;border-color:#E3A538;color:#15262C">Live Data</span><br>Tampa Bay’s Regional Information Center</h1>
     <p>Live data about the Tampa Bay region, in one place: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy and disaster recovery. Nothing here is typed in by hand. Meetings and recordings are under <a href="news.html" style="color:#fff">News and Events</a> and <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
@@ -694,7 +694,7 @@ RIC = f'''
     <article class="stage" aria-label="Featured webcam">
       <img src="img/hero-skyway.jpg" alt="" width="1800" height="624">
       <div class="t">
-        <span class="kind">Featured Camera <span class="live" style="font-size:.7rem;background:#C97A1F;border-color:#C97A1F;color:#fff;margin-left:.4rem">Live</span></span>
+        <span class="kind">Featured Camera <span class="live" style="font-size:.7rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.4rem">Live</span></span>
         <h2>Sunshine Skyway Bridge</h2>
         <p>Live from the FDOT camera at the top of the span. In production this tile embeds the operator’s stream and rotates through the region’s landmark cameras: Gulfport, Clearwater Beach, the Riverwalk, Anna Maria.</p>
         <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Cameras</a>
@@ -866,11 +866,11 @@ RIC_SCRIPT = r'''  <script>
 '''
 
 NOTE_B = 'Concept B prototype: 55 linked pages. Content comes from tbrpc.org and the 2025–2029 Initiatives Plan; items marked "to be confirmed" or "illustrative" need staff input.'
-NOTE_RIC = 'Concept B, RIC Live: the Regional Information Center as a live-data hub, modeled on NASA+. Cameras and feeds shown are the intended sources; values are placeholders.'
+NOTE_RIC = 'Concept B, Live Data: the Regional Information Center as a live-data hub, modeled on NASA+. Cameras and feeds shown are the intended sources; values are placeholders.'
 NOTE_GI = 'Concept B, Get Involved page: modeled on nasa.gov/get-involved. Programs named are real; details such as term lengths should be checked before publishing.'
 
 (OUT/'index.html').write_text(page('Concept B: Explore | TBRPC Homepage', NOTE_B, HOME_CSS, HOME))
-(OUT/'information-center.html').write_text(page('RIC Live | Regional Information Center | TBRPC Concept B', NOTE_RIC, RIC_CSS, RIC+RIC_SCRIPT, 'ric'))
+(OUT/'information-center.html').write_text(page('Live Data | Regional Information Center | TBRPC Concept B', NOTE_RIC, RIC_CSS, RIC+RIC_SCRIPT, 'ric'))
 (OUT/'get-involved.html').write_text(page('Get Involved | TBRPC Concept B', NOTE_GI, GI_CSS, GI))
 
 # ============================================================ NEWS AND EVENTS
@@ -2837,7 +2837,7 @@ CAM_CSS = r"""
   .cam{background:var(--night-2);border-radius:8px;overflow:hidden}
   .cam .frame{position:relative;aspect-ratio:16/9;background:#000}
   .cam .frame img{width:100%;height:100%;object-fit:cover;opacity:.9}
-  .cam .badge{position:absolute;left:.6rem;top:.6rem;background:#C97A1F;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;padding:.15rem .45rem;border-radius:3px}
+  .cam .badge{position:absolute;left:.6rem;top:.6rem;background:#E3A538;color:#15262C;font-size:.7rem;font-weight:800;letter-spacing:.1em;padding:.15rem .45rem;border-radius:3px}
   .cam .stamp{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:3px;font-variant-numeric:tabular-nums}
   .cam .body{padding:.9rem 1.1rem 1.1rem}
   .cam h3{font-size:1.05rem}
@@ -2874,15 +2874,15 @@ CAMS=[
  ('plant-park.jpg','Tampa SkyTower','East and west views over the city','cities','FOX 13','https://www.fox13news.com/tampa-webcam-skytower-east-view'),
 ]
 WEBCAMS=f"""
-  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">RIC Live</a> <span class="sep" aria-hidden="true">/</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers and the bay, from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
+  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">/</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers and the bay, from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches and Piers</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay and Wildlife</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Port</button></li></ul></div>
   <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="badge">Live</span><span class="stamp">Refreshed 12:4{i%6} p.m.</span></div><div class="body"><h3>{t}</h3><span class="src">{d} · Source: <a href="{u}">{src}</a></span></div></li>' for i,(img,t,d,f,src,u) in enumerate(CAMS))}</ul>
   <div class="note"><b style="color:#fff">About these feeds.</b> Still images here stand in for the live streams. In production each tile embeds the operator’s own player or snapshot URL, with the operator credited and linked. Cameras that go offline show their last frame with its timestamp. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
   <script>(function(){{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.cam').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));}}));}})();</script>
 """
-RIC_SUB=[('RIC Live','information-center.html',False),('Indicators','vital-signs.html',False),('Cameras','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
+RIC_SUB=[('Live Data','information-center.html',False),('Indicators','vital-signs.html',False),('Cameras','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
 def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
-(OUT/'webcams.html').write_text(page('Live Cameras | RIC | TBRPC Concept B','Concept B, Live Cameras page under RIC Live. Camera list and operators are illustrative; stills stand in for streams.',CAM_CSS,WEBCAMS,'ric',ric_sub('Cameras')))
+(OUT/'webcams.html').write_text(page('Live Cameras | Live Data | TBRPC Concept B','Concept B, Live Cameras page under Live Data. Camera list and operators are illustrative; stills stand in for streams.',CAM_CSS,WEBCAMS,'ric',ric_sub('Cameras')))
 
 # ============================================================ DOCUMENTS (Plans, Documents and Reports)
 DOCS=[
@@ -3041,13 +3041,13 @@ AWARDS = f"""
 (OUT/'awards.html').write_text(page('Future of the Region Awards | TBRPC Concept B','Concept B, Awards page. Categories, winners and dates are illustrative.',GEN_CSS,AWARDS,'news',[(t,h,t=='Future of the Region Awards') for t,h,_ in NEWS_SUB]))
 
 HUB = f"""
-  <section class="page-hero" aria-labelledby="hh" style="min-height:min(50vh,440px)"><img src="img/palms-wind.jpg" alt="" width="700" height="438"><div class="wrap">{crumbs(("Home","index.html"),("RIC Live","information-center.html"),("Hurricane Resource Hub",None))}<h1 id="hh">Hurricane Resource Hub</h1><p>Prepare, respond, recover. Live conditions and the region’s official resources, in one place, updated through the season.</p></div></section>
+  <section class="page-hero" aria-labelledby="hh" style="min-height:min(50vh,440px)"><img src="img/palms-wind.jpg" alt="" width="700" height="438"><div class="wrap">{crumbs(("Home","index.html"),("Live Data","information-center.html"),("Hurricane Resource Hub",None))}<h1 id="hh">Hurricane Resource Hub</h1><p>Prepare, respond, recover. Live conditions and the region’s official resources, in one place, updated through the season.</p></div></section>
   <div class="wrap" style="padding-top:2rem"><div class="callout" style="max-width:none;border-left-color:#D8402B"><b>Current status: no active tropical threat to Tampa Bay</b>National Hurricane Center, updated 1:00 p.m.. During a watch or warning this box shows evacuation orders, shelter openings and county emergency lines, pulled from each county’s feed.</div></div>
   <section class="band" aria-labelledby="live-h"><div class="wrap"><div class="sec-head"><h2 id="live-h">Live Right Now</h2><a href="information-center.html">All Live Data</a></div><ul class="cards3">{card3('hurricane-sat.jpg','NHC · Live','Tropical Outlook','Atlantic basin, next 7 days.','Source: National Hurricane Center')}{card3('seagrass.jpg','NOAA · Live','Tides and Surge, St. Petersburg','Observed and predicted water levels.','Source: NOAA station 8726520')}{card3('hero-skyway.jpg','FDOT · Live','Bridges and Evacuation Routes','Skyway, Howard Frankland, Gandy, Courtney Campbell.','Source: FL511')}</ul></div></section>
   <section class="band" style="padding-top:0" aria-labelledby="prep-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr 1fr"><div class="prose"><h2 id="prep-h" style="margin-top:0">Prepare</h2><ul><li><a href="#">Know your evacuation zone</a> (by county)</li><li><a href="#">Build a kit and a plan</a></li><li><a href="#">Flood insurance and the 30-day wait</a></li><li><a href="#">Special needs registry</a></li><li><a href="#">Project Phoenix: what a Category 4 would do</a></li></ul></div><div class="prose"><h2 style="margin-top:0">Respond</h2><ul><li><a href="#">County emergency management lines</a></li><li><a href="#">Shelter status</a> (live during events)</li><li><a href="#">Sandbag locations</a></li><li><a href="#">Power outage maps</a></li><li><a href="#">Report hazardous materials releases</a></li></ul></div><div class="prose"><h2 style="margin-top:0">Recover</h2><ul><li><a href="#">FEMA Individual Assistance</a></li><li><a href="#">Disaster Recovery Hub</a> for local governments</li><li><a href="#">Debris pickup schedules</a></li><li><a href="#">Permits for repairs and the 50 percent rule</a></li><li><a href="#">Mental health and legal aid</a></li></ul></div></div></section>
   <section class="band dark-band" aria-labelledby="gov-h"><div class="wrap"><div class="sec-head"><div><h2 id="gov-h">For Local Governments</h2><p>Resources from the Council’s emergency management program.</p></div></div><ul class="cards3" style="color:var(--ink)">{card3('phoenix.jpg','Exercise','Project Phoenix 2.0','Run the regional simulation with your staff.','','project.html')}{card3('hurricane-sat.jpg','Report','Debby, Helene, Milton Post-Hurricanes Session','Findings and recommendations.','','resource.html')}{card3('standing-water.jpg','Committee','Local Emergency Planning Committee','Hazardous materials planning and training.','','committee-lepc.html')}</ul></div></section>
 """
-(OUT/'hub-hurricane.html').write_text(page('Hurricane Resource Hub | TBRPC Concept B','Concept B, resource hub template under RIC Live with live status feeds. Links are placeholders.',GEN_CSS,HUB,'ric',ric_sub('')))
+(OUT/'hub-hurricane.html').write_text(page('Hurricane Resource Hub | TBRPC Concept B','Concept B, resource hub template under Live Data with live status feeds. Links are placeholders.',GEN_CSS,HUB,'ric',ric_sub('')))
 
 SUB = f"""
   {page_head('Subscribe','Choose what you want to hear about. One email address, as many or as few lists as you like, unsubscribe any time.',("Subscribe",None))}
@@ -3079,7 +3079,7 @@ SITEMAP_DATA = [
  ('Council and Committees',[('Tampa Bay Regional Planning Council','committee-council.html'),('Agency on Bay and Coastal Management','committee-abcm.html'),('Regional Resiliency Coalition','committee-coalition.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),('How to Attend a Meeting','attend.html'),('Get Involved','get-involved.html')]),
  ('News and Events',[('News Releases','news.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
  ('Resources',[('Resources','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
- ('RIC Live',[('Regional Information Center','information-center.html'),('Regional Indicators','vital-signs.html'),('Live Cameras','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html')]),
+ ('Live Data',[('Regional Information Center','information-center.html'),('Regional Indicators','vital-signs.html'),('Live Cameras','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html')]),
  ('Utility',[('Search','search.html'),('Accessibility Statement','accessibility.html'),('Privacy Policy','privacy.html'),('Request a Public Record','public-records.html'),('Example Article','article.html'),('Example Event','event.html'),('Example Project','project.html')]),
 ]
 def _smcol(g,items):
@@ -3099,7 +3099,7 @@ VIDEOS = f"""
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="tools.html">Resources</a> <span class="sep" aria-hidden="true">/</span> Videos and Recordings</p>
     <h1>Videos and Recordings</h1>
-    <p>Every public meeting of the Council and its committees, recorded with captions and chapters, plus project films, simulations and explainers. Live data is on <a href="information-center.html" style="color:#fff">RIC Live</a>.</p>
+    <p>Every public meeting of the Council and its committees, recorded with captions and chapters, plus project films, simulations and explainers. Live data is on the <a href="information-center.html" style="color:#fff">Regional Information Center</a>.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
       <li><button type="button" aria-pressed="false" data-filter="recording">Meeting Recordings</button></li>
