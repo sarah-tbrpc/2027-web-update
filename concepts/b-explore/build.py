@@ -91,7 +91,7 @@ CSS = r'''
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
   .top-links a.plus-link,.top-links a.plus-link:hover,.top-links a.plus-link[aria-current="page"]{background:none;padding:.75rem .5rem;text-decoration:none}
-  .plus-link .live{transition:background-color .15s,color .15s}
+  .plus-link .live{transition:background-color .15s,color .15s;font-size:.72rem!important;padding:.2rem .55rem!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
