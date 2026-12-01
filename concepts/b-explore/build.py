@@ -410,6 +410,7 @@ def page(title, note, body_css, body, current='', subnav_items=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2913,7 +2914,7 @@ WEBCAMS=f"""
   const PREVIEW=/claude|anthropic|usercontent/i.test(location.hostname);
   if(PREVIEW){{document.querySelectorAll('.preview-tag').forEach(t=>t.hidden=false);}}
   else{{const mount=ph=>{{if(ph.dataset.done)return;ph.dataset.done='1';const k=ph.dataset.kind,src=ph.dataset.src,t=ph.dataset.title;let el;
-    if(k==='hls'){{el=document.createElement('video');el.muted=true;el.playsInline=true;el.autoplay=true;el.loop=true;el.setAttribute('aria-label',t+' live camera');el.setAttribute('tabindex','-1');if(el.canPlayType('application/vnd.apple.mpegurl')){{el.src=src;}}else if(window.Hls&&Hls.isSupported()){{const h=new Hls({{maxBufferLength:10}});h.loadSource(src);h.attachMedia(el);}}el.play().catch(()=>{{}});}}
+    if(k==='hls'){{el=document.createElement('video');el.muted=true;el.playsInline=true;el.autoplay=true;el.loop=true;el.setAttribute('aria-label',t+' live camera');el.setAttribute('tabindex','-1');const fail=()=>{{el.remove();}};const timer=setTimeout(fail,10000);el.addEventListener('playing',()=>clearTimeout(timer),{{once:true}});el.addEventListener('error',fail);if(el.canPlayType('application/vnd.apple.mpegurl')){{el.src=src;}}else if(window.Hls&&Hls.isSupported()){{const h=new Hls({{maxBufferLength:10}});h.on(Hls.Events.ERROR,(e,d)=>{{if(d.fatal){{h.destroy();fail();}}}});h.loadSource(src);h.attachMedia(el);}}else{{fail();}}el.play().catch(()=>{{}});}}
     else{{el=document.createElement('iframe');el.src=src;el.title=t+' live camera';el.allow='autoplay; encrypted-media';el.setAttribute('tabindex','-1');el.referrerPolicy='strict-origin-when-cross-origin';el.loading='lazy';}}
     ph.replaceWith(el);}};
     const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{mount(e.target);io.unobserve(e.target);}}}}),{{rootMargin:'300px'}});
