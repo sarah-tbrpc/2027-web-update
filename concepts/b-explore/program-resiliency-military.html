@@ -387,12 +387,14 @@
   .ptabs a:hover{background:#1F6A80;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px}
   .ptabs a[aria-current="page"]{background:var(--paper);color:var(--night);border-top-color:var(--sun)}
   .ptabs a[aria-current="page"]:hover{text-decoration:none}
+  /* narrower screens: still real folder tabs, one row that scrolls sideways; the edge fades to show there is more */
   @media (max-width:1240px){
-    .page-hero.has-tabs .wrap{padding-bottom:2rem}
-    .ptabs{margin-top:1.75rem}
-    .ptabs ul{flex-wrap:wrap;gap:.5rem}
-    .ptabs a{border-radius:6px;border-top:0;padding:.55rem .9rem;font-size:.9rem;white-space:normal;background:rgba(24,85,104,.92)}
-    .ptabs a[aria-current="page"]{background:#fff;box-shadow:inset 0 -3px 0 var(--sun)}}
+    .ptabs{margin-right:calc(-1 * clamp(20px,5vw,96px));position:relative}
+    .ptabs ul{overflow-x:auto;scrollbar-width:none;padding-right:clamp(20px,5vw,96px);scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    .ptabs ul::-webkit-scrollbar{display:none}
+    .ptabs li{flex:none;scroll-snap-align:start}
+    .ptabs a{padding:.7rem .95rem;font-size:.9rem}
+    .ptabs.at-end ul{-webkit-mask-image:none;mask-image:none}}
   .sub-offer{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
@@ -531,7 +533,7 @@
 </header>
 <main id="main">
 
-  <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/resiliency.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">What We Do</a> <span class="sep" aria-hidden="true">›</span> <a href="program-resiliency.html" style="color:var(--teal)">Resiliency Planning</a> <span class="sep" aria-hidden="true">›</span> Military Installation Resilience Review</p><h1 id="ph">Military Installation Resilience Review</h1><p>MacDill Air Force Base and its neighbors.</p><nav class="ptabs" aria-label="Resiliency Planning sections"><ul><li><a href="program-resiliency.html">Overview</a></li><li><a href="program-resiliency-coalition.html">Coalition</a></li><li><a href="program-resiliency-action-plan.html">Action Plan</a></li><li><a href="program-resiliency-coastal-master-plan.html">Coastal Master Plan</a></li><li><a href="program-resiliency-vulnerability.html">Vulnerability Assessments</a></li><li><a href="program-resiliency-military.html" aria-current="page">Military Review</a></li><li><a href="program-resiliency-summit.html">Summit</a></li></ul></nav></div></section>
+  <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/resiliency.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">What We Do</a> <span class="sep" aria-hidden="true">›</span> <a href="program-resiliency.html" style="color:var(--teal)">Resiliency Planning</a> <span class="sep" aria-hidden="true">›</span> Military Installation Resilience Review</p><h1 id="ph">Military Installation Resilience Review</h1><p>MacDill Air Force Base and its neighbors.</p><nav class="ptabs" aria-label="Resiliency Planning sections"><ul><li><a href="program-resiliency.html">Overview</a></li><li><a href="program-resiliency-coalition.html">Coalition</a></li><li><a href="program-resiliency-action-plan.html">Action Plan</a></li><li><a href="program-resiliency-coastal-master-plan.html">Coastal Master Plan</a></li><li><a href="program-resiliency-vulnerability.html">Vulnerability Assessments</a></li><li><a href="program-resiliency-military.html" aria-current="page">Military Review</a></li><li><a href="program-resiliency-summit.html">Summit</a></li></ul></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script></div></section>
   <div class="wrap lead-row">
     <div class="prose"><p>MacDill Air Force Base and its neighbors.</p><div class="sub-cta"><a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div></div>
     <div class="sub-side"><div class="contact"><div class="who"><span class="av" aria-hidden="true">AB</span><div><b>Amy Bidwell</b><span>Manager of Resiliency and Emergency Management</span><span>727-570-5151 ext. 34 · amy@tbrpc.org</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div></div>

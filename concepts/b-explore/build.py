@@ -2655,12 +2655,14 @@ PROG_CSS = GEN_CSS + r"""
   .ptabs a:hover{background:#1F6A80;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px}
   .ptabs a[aria-current="page"]{background:var(--paper);color:var(--night);border-top-color:var(--sun)}
   .ptabs a[aria-current="page"]:hover{text-decoration:none}
+  /* narrower screens: still real folder tabs, one row that scrolls sideways; the edge fades to show there is more */
   @media (max-width:1240px){
-    .page-hero.has-tabs .wrap{padding-bottom:2rem}
-    .ptabs{margin-top:1.75rem}
-    .ptabs ul{flex-wrap:wrap;gap:.5rem}
-    .ptabs a{border-radius:6px;border-top:0;padding:.55rem .9rem;font-size:.9rem;white-space:normal;background:rgba(24,85,104,.92)}
-    .ptabs a[aria-current="page"]{background:#fff;box-shadow:inset 0 -3px 0 var(--sun)}}
+    .ptabs{margin-right:calc(-1 * clamp(20px,5vw,96px));position:relative}
+    .ptabs ul{overflow-x:auto;scrollbar-width:none;padding-right:clamp(20px,5vw,96px);scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    .ptabs ul::-webkit-scrollbar{display:none}
+    .ptabs li{flex:none;scroll-snap-align:start}
+    .ptabs a{padding:.7rem .95rem;font-size:.9rem}
+    .ptabs.at-end ul{-webkit-mask-image:none;mask-image:none}}
   .sub-offer{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
@@ -2749,7 +2751,8 @@ CUR = ' aria-current="page"'
 def ptabs(key, d, cur_slug=None):
     items = [('Overview', f'program-{key}.html', cur_slug is None)] + [(tab, sub_href(key, slug), slug == cur_slug) for _t, slug, tab in SUB_TABS[key]]
     lis = ''.join(f'<li><a href="{h}"{CUR if on else ""}>{t}</a></li>' for t, h, on in items)
-    return f'<nav class="ptabs" aria-label="{d["title"]} sections"><ul>{lis}</ul></nav>'
+    js = "<script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script>"
+    return f'<nav class="ptabs" aria-label="{d["title"]} sections"><ul>{lis}</ul></nav>{js}'
 def contact_box(d):
     cn, ct, cp = d['contact']; ini = ''.join(w[0] for w in cn.split()[:2])
     return f'<div class="contact"><div class="who"><span class="av" aria-hidden="true">{ini}</span><div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
