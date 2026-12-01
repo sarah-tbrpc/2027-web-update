@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: Explore | TBRPC homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0E2229; --night-2:#163440; --teal:#185568; --teal-light:#5C9DA5; --teal-pale:#A9CBD1;
+    --sun:#E3A538; --sun-deep:#C98A1E; --ink:#15262C; --ink-2:#4A5C62; --line:#D7E2E5; --paper:#FFFFFF; --mist:#F1F6F7;
+    --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;
+    --max:1280px; --gutter:clamp(20px,4vw,56px); --radius:8px;
+    --focus:0 0 0 3px #fff,0 0 0 6px var(--sun);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper)}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  :focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
+  h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+  h1{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:800;color:#fff}
+  h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;color:var(--night)}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  p{margin:0 0 1em}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:var(--gutter);top:-100px;background:var(--sun);color:var(--ink);padding:.75rem 1rem;z-index:200;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.65rem 1.3rem;font:700 1rem/1.2 var(--sans);text-decoration:none;border-radius:999px;border:2px solid transparent;cursor:pointer}
+  .btn-sun{background:var(--sun);color:var(--ink)}
+  .btn-sun:hover{background:#F0B651}
+  .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .btn-dark{background:var(--night);color:#fff}
+  .btn-dark:hover{background:var(--teal)}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Header ---------- */
+  header.site{background:var(--night);color:#fff;position:sticky;top:0;z-index:50}
+  .bar{display:flex;align-items:center;gap:1rem;min-height:76px}
+  .logo{margin-right:auto;display:flex;align-items:center}
+  .logo img{width:min(270px,50vw)}
+  .explore{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font:700 1rem/1 var(--sans);cursor:pointer}
+  .explore:hover,.explore[aria-expanded="true"]{background:#fff;color:var(--night);border-color:#fff}
+  .explore .plus{width:14px;height:14px;position:relative}
+  .explore .plus::before,.explore .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;inset:6px 0;transition:transform .2s}
+  .explore .plus::after{inset:0 6px}
+  .explore[aria-expanded="true"] .plus::after{transform:rotate(90deg)}
+  .search{display:flex;align-items:center;background:var(--night-2);border-radius:999px;padding:0 .25rem 0 1rem;min-height:48px;border:1px solid rgba(255,255,255,.18)}
+  .search input{background:transparent;border:0;color:#fff;font:500 1rem var(--sans);width:200px;min-width:0}
+  .search input::placeholder{color:#B9CDD3}
+  .search input:focus{outline:none}
+  .search:focus-within{box-shadow:var(--focus)}
+  .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+  .search button:hover{background:rgba(255,255,255,.12)}
+  .search svg{width:20px;height:20px}
+  .top-links{display:flex;gap:.25rem}
+  .top-links a{color:#fff;text-decoration:none;font-weight:600;padding:.75rem .85rem;border-radius:999px}
+  .top-links a:hover{background:rgba(255,255,255,.12)}
+  @media (max-width:900px){.top-links,.search input{display:none}.search{padding:0;background:transparent;border:0}}
+
+  .mega{display:none;background:var(--night-2);color:#fff;border-top:1px solid rgba(255,255,255,.12)}
+  .mega[data-open="true"]{display:block}
+  .mega .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding-top:2rem;padding-bottom:2.5rem}
+  .mega h2{font-size:.95rem;font-weight:700;color:var(--teal-pale);margin-bottom:.75rem;letter-spacing:0}
+  .mega ul{list-style:none;margin:0;padding:0}
+  .mega li{padding:.3rem 0}
+  .mega a{color:#fff;text-decoration:none;font-weight:500;display:inline-block;padding:.2rem 0}
+  .mega a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+  .mega .cta{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:1.25rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;color:#D5E4E8}
+  @media (max-width:900px){.mega .wrap{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.mega .wrap{grid-template-columns:1fr}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--night)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,41,.15) 0%,rgba(14,34,41,.25) 45%,rgba(14,34,41,.88) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:6rem;padding-bottom:3rem;width:100%}
+  .hero p{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:38em;color:#E6EEF0;margin:1.25rem 0 1.5rem}
+  .hero .cta{display:flex;gap:.75rem;flex-wrap:wrap}
+  .credit{position:absolute;right:var(--gutter);bottom:.6rem;font-size:.75rem;color:#B9CDD3;z-index:2}
+
+  /* ---------- Featured ---------- */
+  .featured{background:var(--night);color:#fff;padding:0 0 3.5rem}
+  .featured .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--night-2);display:flex;flex-direction:column}
+  .card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .card .body{padding:1.1rem 1.2rem 1.3rem}
+  .card .kind{font-size:.85rem;font-weight:600;color:var(--teal-pale)}
+  .card h3{margin-top:.3rem}
+  .card h3 a{color:#fff;text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0}
+  .card:hover{background:#1C4150}
+  .card:has(a:focus-visible){box-shadow:var(--focus)}
+  @media (max-width:860px){.featured .wrap{grid-template-columns:1fr}}
+
+  /* ---------- Topics ---------- */
+  section.band{padding:clamp(3rem,6vw,5.5rem) 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+  .sec-head p{margin:0;color:var(--ink-2);max-width:40em}
+  .topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--night);color:#fff;display:flex;align-items:flex-end}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tile:hover img{transform:scale(1.04)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,41,0) 35%,rgba(14,34,41,.9) 100%)}
+  .tile .t{position:relative;z-index:2;padding:1.25rem}
+  .tile h3{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+  .tile h3 a{color:#fff;text-decoration:none}
+  .tile h3 a::after{content:"";position:absolute;inset:0}
+  .tile p{margin:.35rem 0 0;color:#DCE7EA;font-size:.98rem;line-height:1.45}
+  .tile:has(a:focus-visible){box-shadow:var(--focus)}
+  @media (max-width:860px){.topics{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.topics{grid-template-columns:1fr}}
+
+  /* ---------- Meetings scroller ---------- */
+  .meet{background:var(--mist)}
+  .scroller{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem 0 1rem;scrollbar-width:thin;scrollbar-color:var(--teal-light) transparent}
+  .scroller>*{scroll-snap-align:start;flex:0 0 min(320px,80vw);min-width:0}
+  .mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;min-height:170px}
+  .mcard .when{font-weight:800;font-size:1.3rem;color:var(--teal);letter-spacing:-.01em}
+  .mcard .when small{font-weight:600;font-size:.9rem;color:var(--ink-2);margin-left:.4rem}
+  .mcard h3{font-size:1.08rem}
+  .mcard h3 a{color:var(--ink);text-decoration:none}
+  .mcard h3 a:hover{text-decoration:underline}
+  .mcard .where{color:var(--ink-2);font-size:.95rem;margin-top:auto}
+  .scroll-nav{display:flex;gap:.5rem}
+  .scroll-nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--night);background:#fff;color:var(--night);cursor:pointer;display:grid;place-items:center}
+  .scroll-nav button:hover{background:var(--night);color:#fff}
+  .scroll-nav svg{width:18px;height:18px}
+
+  /* ---------- News ---------- */
+  .news-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+  .lead-story{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;min-height:420px;display:flex;align-items:flex-end;background:var(--night)}
+  .lead-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .lead-story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,41,0) 30%,rgba(14,34,41,.92) 100%)}
+  .lead-story .t{position:relative;z-index:2;padding:1.5rem}
+  .lead-story .kind{color:var(--teal-pale);font-weight:600;font-size:.9rem}
+  .lead-story h3{font-size:1.6rem;font-weight:800;margin-top:.3rem}
+  .lead-story h3 a{color:#fff;text-decoration:none}
+  .lead-story h3 a::after{content:"";position:absolute;inset:0}
+  .lead-story:has(a:focus-visible){box-shadow:var(--focus)}
+  .news-list{list-style:none;margin:0;padding:0}
+  .news-list li{border-top:1px solid var(--line);padding:.95rem 0}
+  .news-list li:last-child{border-bottom:1px solid var(--line)}
+  .news-list time{font-size:.9rem;color:var(--ink-2)}
+  .news-list h3{font-size:1.05rem;margin-top:.2rem}
+  .news-list h3 a{color:var(--ink);text-decoration:none}
+  .news-list h3 a:hover{text-decoration:underline}
+  @media (max-width:860px){.news-grid{grid-template-columns:1fr}.lead-story{min-height:320px}}
+
+  /* ---------- Region ---------- */
+  .region{background:var(--night);color:#fff}
+  .region h2{color:#fff}
+  .region .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .region p{color:#D5E4E8}
+  .region ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.5rem;font-weight:600}
+  .region li{border-bottom:1px solid rgba(255,255,255,.18);padding:.4rem 0}
+  .region img{border-radius:var(--radius);width:100%}
+  .region a.btn{margin-top:1.5rem}
+  @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
+
+  /* ---------- Footer ---------- */
+  footer{background:#071820;color:#C7D7DC;font-size:.95rem}
+  footer a{color:#fff}
+  footer .wrap{padding-top:3rem;padding-bottom:2rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+  footer h2{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.75rem;letter-spacing:0}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{padding:.25rem 0}
+  footer address{font-style:normal;line-height:1.6}
+  .legal{border-top:1px solid #1F3A45;margin-top:2.5rem;padding-top:1.25rem;font-size:.85rem;color:#9FB6BD;line-height:1.55}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .concept-note{background:#FBEFD3;color:#5A4414;font-size:.9rem}
+  .concept-note .wrap{padding:.5rem var(--gutter)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="concept-note"><div class="wrap">Concept B, "Explore": a photo-led direction inspired by nasa.gov. Links are placeholders; photos and content are from the live tbrpc.org.</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="Tampa Bay Regional Planning Council home"><img src="logo-horizontal-white.png" alt="" width="720" height="126"></a>
+    <nav class="top-links" aria-label="Quick links">
+      <a href="#">Meetings</a><a href="#">Documents</a><a href="#">Data</a><a href="#">Contact</a>
+    </nav>
+    <form class="search" role="search" onsubmit="event.preventDefault()">
+      <label class="visually-hidden" for="q">Search the site</label>
+      <input id="q" type="search" placeholder="Search">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </form>
+    <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
+  </div>
+  <nav class="mega" id="mega" aria-label="Main">
+    <div class="wrap">
+      <div><h2>What we do</h2><ul><li><a href="#">Resiliency planning</a></li><li><a href="#">Emergency management</a></li><li><a href="#">Environmental planning</a></li><li><a href="#">Economic development</a></li><li><a href="#">Civic technology</a></li><li><a href="#">Geographic information systems</a></li><li><a href="#">Request technical assistance</a></li></ul></div>
+      <div><h2>Council and committees</h2><ul><li><a href="#">Meeting calendar</a></li><li><a href="#">Agendas and materials</a></li><li><a href="#">Council members</a></li><li><a href="#">Agency on Bay and Coastal Management</a></li><li><a href="#">Regional Resiliency Coalition</a></li><li><a href="#">Local Emergency Planning Committee</a></li><li><a href="#">Stormwater Education Committee</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="#">Reports and plans</a></li><li><a href="#">Hurricane resource hub</a></li><li><a href="#">Disaster recovery hub</a></li><li><a href="#">Maps and GIS data</a></li><li><a href="#">Bay Soundings</a></li><li><a href="#">Regional Resiliency Summit</a></li><li><a href="#">Future of the Region Awards</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="#">Who we are</a></li><li><a href="#">Leadership</a></li><li><a href="#">Staff directory</a></li><li><a href="#">News</a></li><li><a href="#">Careers</a></li><li><a href="#">Requests for proposals</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="cta"><span>Need planning help for your city or county?</span><a class="btn btn-sun" href="#">Request technical assistance</a></div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
+    <div class="wrap">
+      <h1 id="hero-h">One region.<br>Six counties.<br>A plan for what comes next.</h1>
+      <p>The Tampa Bay Regional Planning Council brings local governments together to prepare for storms and sea level rise, grow the economy, protect the bay, and plan the region's future as one.</p>
+      <div class="cta"><a class="btn btn-sun" href="#topics">Explore our work</a><a class="btn btn-ghost" href="#">Upcoming meetings</a></div>
+    </div>
+    <span class="credit">Sunshine Skyway Bridge</span>
+  </section>
+
+  <section class="featured" aria-label="Featured">
+    <div class="wrap">
+      <article class="card"><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><div class="body"><span class="kind">Event</span><h3><a href="#">Registration is open for the 2027 Regional Resiliency Summit</a></h3></div></article>
+      <article class="card"><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><div class="body"><span class="kind">Report</span><h3><a href="#">Tampa Bay's regional tree canopy: current management and opportunities for growth</a></h3></div></article>
+      <article class="card"><img src="img/flooding.jpg" alt="A flooded neighborhood street after a storm" width="900" height="594"><div class="body"><span class="kind">Resource</span><h3><a href="#">Hurricane preparedness and recovery resources for residents and local governments</a></h3></div></article>
+    </div>
+  </section>
+
+  <section class="band" id="topics" aria-labelledby="topics-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="topics-h">Explore our work</h2><p>Six programs. Each one gathers its projects, reports, meetings and the staff to call.</p></div>
+      <ul class="topics">
+        <li class="tile"><img src="img/resiliency.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="#">Resiliency planning</a></h3><p>Sea level rise, flooding and heat, planned for region-wide.</p></div></li>
+        <li class="tile"><img src="img/hurricane.jpg" alt="" width="900" height="594"><div class="t"><h3><a href="#">Emergency management</a></h3><p>Hurricane planning, hazardous materials safety and recovery.</p></div></li>
+        <li class="tile"><img src="img/mangrove.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="#">Environmental planning</a></h3><p>The bay, its watershed and the air above it.</p></div></li>
+        <li class="tile"><img src="img/skyline.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="#">Economic development</a></h3><p>The region's economic strategy and fiscal impact analysis.</p></div></li>
+        <li class="tile"><img src="img/clearwater.jpg" alt="" width="900" height="594"><div class="t"><h3><a href="#">Civic technology</a></h3><p>3D, augmented reality and storm simulation for public decisions.</p></div></li>
+        <li class="tile"><img src="img/map.jpg" alt="" width="1200" height="453"><div class="t"><h3><a href="#">Maps and data</a></h3><p>GIS analysis and the regional GeoHub.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band meet" aria-labelledby="meet-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="meet-h">Upcoming meetings</h2><p>Open to the public, in the Council chambers and online.</p></div>
+        <div class="scroll-nav"><button type="button" data-dir="-1" aria-label="Scroll meetings left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll meetings right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <ul class="scroller" id="scroller" tabindex="0" aria-label="Upcoming meetings, scrollable">
+        <li class="mcard"><div class="when">Dec 3<small>Thu, 1:00 pm</small></div><h3><a href="#">Tampa Bay Coastal Master Plan joint workgroup</a></h3><div class="where">Online</div></li>
+        <li class="mcard"><div class="when">Dec 10<small>Thu, 9:00 am</small></div><h3><a href="#">Agency on Bay and Coastal Management</a></h3><div class="where">Council chambers and online</div></li>
+        <li class="mcard"><div class="when">Dec 10<small>Thu, 3:00 pm</small></div><h3><a href="#">Nominating Committee</a></h3><div class="where">Online</div></li>
+        <li class="mcard"><div class="when">Dec 14<small>Mon, 9:00 am</small></div><h3><a href="#">Executive Budget Committee</a></h3><div class="where">Council chambers and online</div></li>
+        <li class="mcard"><div class="when">Dec 14<small>Mon, 10:00 am</small></div><h3><a href="#">Council meeting</a></h3><div class="where">Council chambers and online</div></li>
+        <li class="mcard"><div class="when">Dec 15<small>Tue</small></div><h3><a href="#">LEPC how-to-comply workshop: EPCRA E-Plan guidance</a></h3><div class="where">Virtual workshop</div></li>
+      </ul>
+      <p style="margin:0"><a href="#">Full calendar</a> or <a href="#">meeting materials library</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="news-h">News</h2><a href="#">All news</a></div>
+      <div class="news-grid">
+        <article class="lead-story"><img src="img/council.jpg" alt="" width="900" height="594"><div class="t"><span class="kind">Award</span><h3><a href="#">TBRPC honored with 2026 Impact Award from the National Association of Development Organizations</a></h3></div></article>
+        <ul class="news-list">
+          <li><time datetime="2026-11-19">November 19, 2026</time><h3><a href="#">Award of Merit for the economic analysis of multi-use trails in Hillsborough County</a></h3></li>
+          <li><time datetime="2026-11-04">November 4, 2026</time><h3><a href="#">Council newsletter, October 2026</a></h3></li>
+          <li><time datetime="2026-10-19">October 19, 2026</time><h3><a href="#">Economic analysis of multi-use trails in Hillsborough County</a></h3></li>
+          <li><time datetime="2026-10-12">October 12, 2026</time><h3><a href="#">Debrief on the dengue fever outbreak</a></h3></li>
+          <li><time datetime="2026-09-29">September 29, 2026</time><h3><a href="#">Southwest Florida Resiliency Hub: resilient futures and StoryMaps</a></h3></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band region" aria-labelledby="region-h">
+    <div class="wrap">
+      <div>
+        <h2 id="region-h">Who we serve</h2>
+        <p style="margin-top:1rem">Created in 1962, the Council is a public agency governed by elected officials and gubernatorial appointees from its member counties and cities. Members set the direction. Staff do the work.</p>
+        <ul><li>Citrus County</li><li>Manatee County</li><li>Hernando County</li><li>Pasco County</li><li>Hillsborough County</li><li>Pinellas County</li></ul>
+        <a class="btn btn-sun" href="#">Meet the Council</a>
+      </div>
+      <img src="img/map.jpg" alt="Map of the Tampa Bay region showing the member counties along the Gulf coast" width="1200" height="453">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="260" height="46" style="width:260px"><address style="margin-top:1rem">4000 Gateway Centre Blvd., Suite 100<br>Pinellas Park, Florida 33782<br>727-570-5151<br><a href="#">info@tbrpc.org</a></address></div>
+      <div><h2>About</h2><ul><li><a href="#">Who we are</a></li><li><a href="#">Council members</a></li><li><a href="#">Staff directory</a></li><li><a href="#">Careers</a></li><li><a href="#">Requests for proposals</a></li></ul></div>
+      <div><h2>Visit</h2><ul><li><a href="#">Meeting calendar</a></li><li><a href="#">Document library</a></li><li><a href="#">Open data and maps</a></li><li><a href="#">Reserve the Council chambers</a></li><li><a href="#">Public records requests</a></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="#">Email updates</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><a href="#">Accessibility statement</a> · <a href="#">Non-discrimination and civil rights</a> · <a href="#">Privacy</a> · <a href="#">Sitemap</a></p>
+      <p>Under Florida law, email addresses are public records. If you do not want your email address released in response to a public records request, do not send electronic mail to this entity. Instead, contact this office by phone or in writing.</p>
+      <p>© 2026 Tampa Bay Regional Planning Council.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const ex=document.querySelector('.explore'), mega=document.getElementById('mega');
+  function setMega(open){ ex.setAttribute('aria-expanded',String(open)); mega.dataset.open=String(open); if(open){ mega.querySelector('a').focus(); } }
+  ex.addEventListener('click',()=>setMega(ex.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&mega.dataset.open==='true'){ setMega(false); ex.focus(); } });
+  document.addEventListener('click',e=>{ if(mega.dataset.open==='true'&&!mega.contains(e.target)&&!ex.contains(e.target)) setMega(false); });
+  const sc=document.getElementById('scroller');
+  document.querySelectorAll('.scroll-nav button').forEach(b=>b.addEventListener('click',()=>sc.scrollBy({left:Number(b.dataset.dir)*340,behavior:'smooth'})));
+  sc.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){sc.scrollBy({left:340,behavior:'smooth'});e.preventDefault();} if(e.key==='ArrowLeft'){sc.scrollBy({left:-340,behavior:'smooth'});e.preventDefault();} });
+</script>
+</body>
+</html>
