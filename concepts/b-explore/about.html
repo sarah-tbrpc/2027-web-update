@@ -24,7 +24,7 @@
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -93,6 +93,7 @@
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -252,7 +253,7 @@
   .explore-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
   .explore-more a{display:block;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);min-height:110px}
   .explore-more a:hover{border-color:var(--teal)}
-  .explore-more b{display:block;color:var(--night);margin-bottom:.25rem}
+  .explore-more b{display:block;color:var(--night);margin-bottom:.25rem;line-height:1.25}
   .explore-more span{font-size:.92rem;color:var(--ink-2)}
   @media (max-width:860px){.explore-more{grid-template-columns:1fr 1fr}}
 </style>

@@ -24,7 +24,7 @@
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -93,6 +93,7 @@
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -294,7 +295,7 @@
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -467,7 +468,7 @@
   <section class="band" style="padding-top:0" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Recent Projects</h2><a href="projects.html">All Resiliency Planning Projects</a></div><ul class="cards3"><li><img src="img/cover-roadmap.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Map</span><h3><a href="project.html">Resilience Roadmap</a></h3><p>Every adaptation project in the region, mapped and tracked.</p><span class="meta">2026</span></div></li><li><img src="img/safety-harbor.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Assessment</span><h3><a href="project.html">2025 Hernando County Vulnerability Assessment</a></h3><p>Flood exposure of critical assets under current and future conditions.</p><span class="meta">2025</span></div></li><li><img src="img/cover-reach.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Resource Hub</span><h3><a href="project.html">REACH: Resilient Shorelines Resource Hub</a></h3><p>Living shoreline guidance for property owners and governments.</p><span class="meta">2025</span></div></li></ul></div></section>
   <section class="band" style="padding-top:0" aria-label="News and meetings"><div class="wrap two-col" style="grid-template-columns:1fr 1fr">
     <div><div class="sec-head"><h2>Latest News</h2><a href="news.html">All News</a></div><ul class="news-list"><li><time datetime="2026-11-19">November 19, 2026</time><h3><a href="article.html">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3></li><li><time datetime="2026-09-29">September 29, 2026</time><h3><a href="article.html">Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps</a></h3></li><li><time datetime="2026-09-14">September 14, 2026</time><h3><a href="article.html">Resilience Roadmap Launches With 140 Mapped Projects</a></h3></li><li><time datetime="2025-12-11">December 11, 2025</time><h3><a href="article.html">Hernando County Vulnerability Assessment Complete</a></h3></li></ul></div>
-    <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0"><li class="evrow" data-type="Work Group"><div class="d"><span>Dec</span><b>3</b></div><div><span class="type">Work Group</span><h3><a href="event.html">Tampa Bay Coastal Master Plan Joint Workgroup</a></h3><p class="meta">Thursday, 1:00 pm · Online</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Coalition"><div class="d"><span>Jan</span><b>22</b></div><div><span class="type">Coalition</span><h3><a href="event.html">Regional Resiliency Coalition Quarterly Meeting</a></h3><p class="meta">Thursday, 10:00 am · Council chambers and online</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Summit"><div class="d"><span>Mar</span><b>18</b></div><div><span class="type">Summit</span><h3><a href="event.html">2027 Regional Resiliency Leadership Summit</a></h3><p class="meta">Two days · Tampa</p></div><div class="acts"><a href="event.html">Details</a></div></li></ul></div>
+    <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0"><li class="evrow" data-type="Work Group"><div class="d" style="background:#E49741;color:#15262C"><span>Dec</span><b>3</b></div><div><span class="type">Work Group</span><h3><a href="event.html">Tampa Bay Coastal Master Plan Joint Workgroup</a></h3><p class="meta">Thursday, 1:00 pm · Online</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Coalition"><div class="d" style="background:#E49741;color:#15262C"><span>Jan</span><b>22</b></div><div><span class="type">Coalition</span><h3><a href="event.html">Regional Resiliency Coalition Quarterly Meeting</a></h3><p class="meta">Thursday, 10:00 am · Council chambers and online</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Summit"><div class="d" style="background:#0E2229;color:#fff"><span>Mar</span><b>18</b></div><div><span class="type">Summit</span><h3><a href="event.html">2027 Regional Resiliency Leadership Summit</a></h3><p class="meta">Two days · Tampa</p></div><div class="acts"><a href="event.html">Details</a></div></li></ul></div>
   </div></section>
 
 </main>

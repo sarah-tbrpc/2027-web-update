@@ -24,7 +24,7 @@
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -93,6 +93,7 @@
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -294,7 +295,7 @@
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -462,7 +463,7 @@
 </header>
 <main id="main">
 
-  <div class="wrap art-head"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> › <a href="news.html" style="color:var(--teal)">News and Events</a> › <a href="events.html" style="color:var(--teal)">Events</a></p><span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, December 14, 2026</h1><div class="meta"><span>Monday, December 14, 2026 · 10:00 am to about noon</span></div></div>
+  <div class="wrap art-head"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> › <a href="news.html" style="color:var(--teal)">News and Events</a> › <a href="events.html" style="color:var(--teal)">Events</a></p><span class="kind" style="color:var(--teal)">Council Meeting</span><h1><span class="mdate" style="display:inline-block;vertical-align:middle;background:#185568;color:#fff;border-radius:6px;padding:.3rem .6rem;line-height:1.05;text-align:center;margin-right:.75rem;font-family:var(--sans)"><small style="display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase">Dec</small><b style="font-size:1.6rem">14</b></span>Council Meeting, December 14, 2026</h1><div class="meta"><span>Monday, December 14, 2026 · 10:00 am to about noon</span></div></div>
   <div class="wrap"><ul class="ev-info"><li><b>Where</b>Council chambers, 4000 Gateway Centre Blvd., Suite 100, Pinellas Park<br><a href="#">Map and parking</a></li><li><b>Online</b>Live stream and remote public comment<br><a href="#">Join link (opens at 9:45 am)</a></li><li><b>Public comment</b>Three minutes per speaker at the start of the meeting. <a href="attend.html">How it works</a></li></ul></div>
   <div class="wrap two-col" style="padding-top:2.5rem">
     <div class="prose">

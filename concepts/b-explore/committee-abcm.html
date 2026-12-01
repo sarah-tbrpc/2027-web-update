@@ -24,7 +24,7 @@
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -93,6 +93,7 @@
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -294,7 +295,7 @@
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -435,7 +436,7 @@
       <h2 style="margin-top:0">Purpose</h2><p>A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources, and a voice for their protection, restoration and wise use. Instituted in 1985 as the first management entity for Tampa Bay.</p>
       <h2>Membership</h2><p>An association of representatives from the recreational, industrial, regulatory, academic and scientific sectors and from local, regional, state and federal governments. Membership is open to organizations with a stake in the bay.</p>
       <h2>Meetings</h2><p>Second Thursday of each month, 9:00 am. Council chambers and online. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
-      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0"><li class="evrow" data-type="Meeting"><div class="d past"><span>Nov</span><b>12</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d past"><span>Oct</span><b>8</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d past"><span>Sep</span><b>10</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li></ul>
+      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0"><li class="evrow" data-type="Meeting"><div class="d" style="background:var(--mist);color:var(--night);border-left:5px solid #E1B132"><span>Nov</span><b>12</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d" style="background:var(--mist);color:var(--night);border-left:5px solid #E1B132"><span>Oct</span><b>8</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d" style="background:var(--mist);color:var(--night);border-left:5px solid #E1B132"><span>Sep</span><b>10</b></div><div><span class="type">Meeting</span><h3><a href="event.html">ABCM Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="#">Materials</a></div></li></ul>
       <p style="margin-top:1rem"><a href="information-center.html">All ABCM recordings</a> · <a href="documents.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">

@@ -21,7 +21,7 @@ CSS = r'''
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
-  h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+  h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
   .wide{max-width:none;padding:0 clamp(20px,5vw,96px)}
@@ -90,6 +90,7 @@ CSS = r'''
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1.5px solid #E03A2F;color:#fff;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E03A2F;border-color:#E03A2F;color:#fff}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -179,6 +180,14 @@ CSS = r'''
   .scroll-nav button:hover{background:var(--sun);color:var(--ink);border-color:var(--sun)}
   .scroll-nav svg{width:18px;height:18px}
 '''
+
+
+# ---- event color and image by body ----
+EV_STYLE=[('Coastal Master Plan','#E49741','#15262C','seagrass.jpg'),('Agency on Bay','#E1B132','#15262C','mangrove.jpg'),('ABCM','#E1B132','#15262C','mangrove.jpg'),('Nominating','#5C9DA5','#15262C','council.jpg'),('Executive Budget','#5C9DA5','#15262C','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#5C9DA5','#15262C','river.jpg'),('Resiliency Coalition','#E49741','#15262C','summit.jpg'),('Coalition','#E49741','#15262C','summit.jpg'),('Summit','#0E2229','#fff','summit.jpg'),('Awards','#E3A538','#15262C','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#E49741','#15262C','seagrass.jpg')]
+def ev_style(title, typ=''):
+    for k,bg,fg,img in EV_STYLE:
+        if k.lower() in (title+' '+typ).lower(): return bg,fg,img
+    return '#185568','#fff','council.jpg'
 
 SVG_ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 SVG_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
@@ -439,9 +448,14 @@ HOME_CSS = r'''
   @media (max-width:860px){.topics{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.topics{grid-template-columns:1fr}}
   .meet{background:var(--mist)}
-  .mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;min-height:170px}
-  .mcard .when{font-weight:800;font-size:1.3rem;color:var(--teal);letter-spacing:-.01em}
-  .mcard .when small{font-weight:600;font-size:.9rem;color:var(--ink-2);margin-left:.4rem}
+  .mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .mcard .mimg{position:relative;aspect-ratio:16/8;background:var(--night)}
+  .mcard .mimg img{width:100%;height:100%;object-fit:cover}
+  .mcard .mdate{position:absolute;left:.75rem;bottom:-.9rem;min-width:58px;padding:.35rem .5rem;border-radius:6px;text-align:center;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .mcard .mdate small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .mcard .mdate b{display:block;font-size:1.5rem;font-weight:800}
+  .mcard .mbody{padding:1.4rem 1.2rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .mcard .when{font-weight:700;font-size:.9rem;letter-spacing:.01em}
   .mcard h3{font-size:1.08rem}
   .mcard h3 a{color:var(--ink);text-decoration:none}
   .mcard h3 a:hover{text-decoration:underline}
@@ -475,6 +489,10 @@ HOME_CSS = r'''
   @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
 '''
 
+HOME_MEETINGS=[('Dec','3','Thu, 1:00 pm','Tampa Bay Coastal Master Plan Joint Workgroup','Online'),('Dec','10','Thu, 9:00 am','Agency on Bay and Coastal Management','Council chambers and online'),('Dec','10','Thu, 3:00 pm','Nominating Committee','Online'),('Dec','14','Mon, 9:00 am','Executive Budget Committee','Council chambers and online'),('Dec','14','Mon, 10:00 am','Council Meeting','Council chambers and online'),('Dec','15','Tue','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual workshop')]
+def mcard(mon,day,when,title,where):
+    bg,fg,img=ev_style(title)
+    return f'<li class="mcard"><div class="mimg"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="mdate" style="background:{bg};color:{fg}"><small>{mon}</small><b>{day}</b></span></div><div class="mbody"><div class="when" style="color:{bg if fg=="#fff" else "var(--night)"}">{when}</div><h3><a href="event.html">{title}</a></h3><div class="where">{where}</div></div></li>'
 HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
@@ -513,12 +531,7 @@ HOME = f'''
       <div class="sec-head"><div><h2 id="meet-h">Upcoming Meetings</h2><p>Open to the public, in the Council chambers and online.</p></div>
         <div class="scroll-nav" data-scroll-for="scroller"><button type="button" data-dir="-1" aria-label="Scroll meetings left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll meetings right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <ul class="scroller" id="scroller" data-scroller tabindex="0" aria-label="Upcoming meetings, scrollable">
-        <li class="mcard"><div class="when">Dec 3<small>Thu, 1:00 pm</small></div><h3><a href="#">Tampa Bay Coastal Master Plan Joint Workgroup</a></h3><div class="where">Online</div></li>
-        <li class="mcard"><div class="when">Dec 10<small>Thu, 9:00 am</small></div><h3><a href="#">Agency on Bay and Coastal Management</a></h3><div class="where">Council chambers and online</div></li>
-        <li class="mcard"><div class="when">Dec 10<small>Thu, 3:00 pm</small></div><h3><a href="#">Nominating Committee</a></h3><div class="where">Online</div></li>
-        <li class="mcard"><div class="when">Dec 14<small>Mon, 9:00 am</small></div><h3><a href="#">Executive Budget Committee</a></h3><div class="where">Council chambers and online</div></li>
-        <li class="mcard"><div class="when">Dec 14<small>Mon, 10:00 am</small></div><h3><a href="#">Council Meeting</a></h3><div class="where">Council chambers and online</div></li>
-        <li class="mcard"><div class="when">Dec 15<small>Tue</small></div><h3><a href="#">LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance</a></h3><div class="where">Virtual workshop</div></li>
+        {''.join(mcard(*m) for m in HOME_MEETINGS)}
       </ul>
       <p style="margin:0"><a href="events.html">Full Calendar</a> or <a href="information-center.html">Meeting Recordings</a></p>
     </div>
@@ -598,10 +611,10 @@ RIC_CSS = r'''
   .vcard[hidden]{display:none}
   .row[data-empty="true"]{display:none}
   .bodies{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
-  .bodies a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;text-decoration:none;font-weight:600;color:#fff}
+  .bodies a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;text-decoration:none;font-weight:600;color:#fff;line-height:1.3}
   .bodies a:hover{border-color:var(--sun);color:var(--sun)}
   .bodies svg{width:16px;height:16px;flex:none}
-  .bodies small{display:block;font-weight:400;color:#B9CDD3;font-size:.85rem}
+  .bodies small{display:block;font-weight:400;color:#B9CDD3;font-size:.85rem;margin-top:.25rem}
   @media (max-width:860px){.bodies{grid-template-columns:1fr}.stage .t{padding:1.5rem}}
   .vitals{padding-top:2.5rem;padding-bottom:1rem}
   .vitals .sec-head p{color:#B9CDD3}
@@ -940,7 +953,8 @@ def gi(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><span class="kind dark">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></li>'
 
 def ev(mon, day, title, where):
-    return f'<li class="ev"><div class="d"><span>{mon}</span><b>{day}</b></div><div><h3><a href="#">{title}</a></h3><p>{where}</p></div></li>'
+    bg,fg,img=ev_style(title)
+    return f'<li class="ev"><div class="d" style="background:{bg};color:{fg}"><span>{mon}</span><b>{day}</b></div><div><h3><a href="#">{title}</a></h3><p>{where}</p></div></li>'
 
 NEWS = f"""
   <section class="news-hero" aria-labelledby="news-h">
@@ -1030,7 +1044,7 @@ TOOLS_CSS = r"""
   .types ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
   .types a{display:block;padding:1.25rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;text-decoration:none;min-height:130px}
   .types a:hover{border-color:var(--sun)}
-  .types strong{display:block;font-size:1.15rem;font-weight:800;margin-bottom:.35rem}
+  .types strong{display:block;font-size:1.15rem;font-weight:800;margin-bottom:.35rem;line-height:1.25}
   .types span{color:#C9D9DE;font-size:.95rem}
   @media (max-width:860px){.types ul{grid-template-columns:1fr}}
 """
@@ -1222,8 +1236,11 @@ EV_CSS = r"""
   .ev-filters button{min-height:40px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
   .ev-filters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
   .month{font-size:1.1rem;font-weight:800;color:var(--night);margin:2rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto 180px;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
   .evrow[hidden]{display:none}
+  .evrow .ethumb{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--night)}
+  .evrow .ethumb img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:900px){.evrow{grid-template-columns:70px 1fr}.evrow .ethumb{display:none}}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -1238,7 +1255,7 @@ EV_CSS = r"""
   .evrow .acts a{font-size:.9rem;font-weight:600;color:var(--teal);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:.35rem .8rem}
   .evrow .acts a:hover{border-color:var(--teal)}
   .evsec[hidden]{display:none}
-  @media (max-width:700px){.evrow{grid-template-columns:70px 1fr}.evrow .acts{grid-column:2;justify-content:flex-start}}
+  @media (max-width:900px){.evrow .acts{grid-column:2;justify-content:flex-start}}
   .annual{background:var(--night);color:#fff}
   .annual h2{color:#fff}
   .annual .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
@@ -1255,7 +1272,9 @@ EV_CSS = r"""
 
 def evrow(mon, day, typ, title, meta, acts, past=False):
     a=''.join(f'<a href="{h}">{t}</a>' for t,h in acts)
-    return f'<li class="evrow" data-type="{typ}"><div class="d{" past" if past else ""}"><span>{mon}</span><b>{day}</b></div><div><span class="type">{typ}</span><h3><a href="#">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
+    bg,fg,img=ev_style(title,typ)
+    st=f'style="background:{bg};color:{fg}"' if not past else f'style="background:var(--mist);color:var(--night);border-left:5px solid {bg}"'
+    return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type" style="background:{bg}22;color:var(--night)">{typ}</span><h3><a href="event.html">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div><div class="ethumb"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"></div></li>'
 
 EVENTS = f"""
   <div class="wrap eh">
@@ -1358,7 +1377,7 @@ ORG_CSS = r"""
   .cgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
   .cgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);min-height:120px}
   .cgrid a:hover{border-color:var(--teal)}
-  .cgrid strong{display:block;color:var(--night);font-size:1.05rem;margin-bottom:.3rem}
+  .cgrid strong{display:block;color:var(--night);font-size:1.05rem;margin-bottom:.3rem;line-height:1.25}
   .cgrid span{color:var(--ink-2);font-size:.92rem}
   @media (max-width:860px){.cgrid{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.cgrid{grid-template-columns:1fr}}
@@ -2308,7 +2327,7 @@ AB_CSS = PAGE_HEAD_CSS + r"""
   .explore-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
   .explore-more a{display:block;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);min-height:110px}
   .explore-more a:hover{border-color:var(--teal)}
-  .explore-more b{display:block;color:var(--night);margin-bottom:.25rem}
+  .explore-more b{display:block;color:var(--night);margin-bottom:.25rem;line-height:1.25}
   .explore-more span{font-size:.92rem;color:var(--ink-2)}
   @media (max-width:860px){.explore-more{grid-template-columns:1fr 1fr}}
 """
@@ -2434,7 +2453,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -2484,7 +2503,9 @@ def card3(img, kind, title, text, meta='', href='#'):
 
 def evrow2(mon, day, typ, title, meta, acts, past=False, href='event.html'):
     a=''.join(f'<a href="{h}">{t}</a>' for t,h in acts)
-    return f'<li class="evrow" data-type="{typ}"><div class="d{" past" if past else ""}"><span>{mon}</span><b>{day}</b></div><div><span class="type">{typ}</span><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
+    bg,fg,img=ev_style(title,typ)
+    st=f'style="background:{bg};color:{fg}"' if not past else f'style="background:var(--mist);color:var(--night);border-left:5px solid {bg}"'
+    return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type">{typ}</span><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
 
 STAFF = [
  ('Executive Director','Wren Krahl, CP-PHR','wren@tbrpc.org · ext. 10','Administration'),
@@ -2717,7 +2738,7 @@ ARTICLE = f"""
 (OUT/'article.html').write_text(page('TBRPC Honored With 2026 Impact Award | TBRPC Concept B','Concept B, single news article template. Body text is illustrative, written from the headline on the live site.',SINGLE_CSS,ARTICLE,'news',NEWS_SUB))
 
 EVENT = f"""
-  <div class="wrap art-head">{crumbs(("Home","index.html"),("News and Events","news.html"),("Events","events.html"))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, December 14, 2026</h1><div class="meta"><span>Monday, December 14, 2026 · 10:00 am to about noon</span></div></div>
+  <div class="wrap art-head">{crumbs(("Home","index.html"),("News and Events","news.html"),("Events","events.html"))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1><span class="mdate" style="display:inline-block;vertical-align:middle;background:#185568;color:#fff;border-radius:6px;padding:.3rem .6rem;line-height:1.05;text-align:center;margin-right:.75rem;font-family:var(--sans)"><small style="display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase">Dec</small><b style="font-size:1.6rem">14</b></span>Council Meeting, December 14, 2026</h1><div class="meta"><span>Monday, December 14, 2026 · 10:00 am to about noon</span></div></div>
   <div class="wrap"><ul class="ev-info"><li><b>Where</b>Council chambers, 4000 Gateway Centre Blvd., Suite 100, Pinellas Park<br><a href="#">Map and parking</a></li><li><b>Online</b>Live stream and remote public comment<br><a href="#">Join link (opens at 9:45 am)</a></li><li><b>Public comment</b>Three minutes per speaker at the start of the meeting. <a href="attend.html">How it works</a></li></ul></div>
   <div class="wrap two-col" style="padding-top:2.5rem">
     <div class="prose">
