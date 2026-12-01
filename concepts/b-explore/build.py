@@ -684,7 +684,7 @@ VITALS = f"""
 RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
-    <h1 style="font-size:clamp(2rem,3.6vw,3.2rem);text-wrap:pretty;max-width:none">Tampa Bay’s Regional Information Center <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.5rem">Live Data</span></h1>
+    <h1 style="font-size:clamp(2rem,3.6vw,3.2rem);text-wrap:pretty;max-width:none">Tampa Bay’s Regional Information Center&nbsp;<span class="live" style="vertical-align:middle;font-size:.85rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.25rem;white-space:nowrap">Live Data</span></h1>
     <p>Live data about the Tampa Bay region, in one place: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy and disaster recovery.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
