@@ -320,7 +320,7 @@ FOOTER_CSS = r"""
   @media (max-width:640px){.f-top{grid-template-columns:1fr}.f-tree{grid-template-columns:1fr 1fr}}
 """
 
-def footer(page_editor='Sarah Vitale', official='Wren Krahl, Executive Director', updated='Dec 01, 2026'):
+def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Information Officer', updated='Dec 01, 2026'):
     return f"""<footer>
   <div class="wrap wide">
     <div class="f-top">
@@ -493,7 +493,7 @@ HOME_CSS = r'''
   @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
 '''
 
-HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online (Zoom)'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online (Zoom)'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online'),('Dec','15','Tuesday, December 15 at 10:00 a.m.','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
+HOME_MEETINGS=[('Dec','3','Thursday, December 3 at 1:00 p.m.','Tampa Bay Coastal Master Plan Joint Workgroup','Online (Zoom)'),('Dec','10','Thursday, December 10 at 9:00 a.m.','Agency on Bay and Coastal Management','Council Chambers and Online (Zoom)'),('Dec','10','Thursday, December 10 at 3:00 p.m.','Nominating Committee','Online (Zoom)'),('Dec','14','Monday, December 14 at 9:00 a.m.','Executive Budget Committee','Council Chambers and Online (Zoom)'),('Dec','14','Monday, December 14 at 10:00 a.m.','Council Meeting','Council Chambers and Online (Zoom)'),('Dec','15','Tuesday, December 15 at 10:00 a.m.','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual Workshop')]
 def mcard(mon,day,when,title,where):
     bg,fg,img=ev_style(title)
     return f'<li class="mcard"><div class="mimg"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="mdate" style="background:{bg};color:{fg}"><small>{mon}</small><b>{day}</b></span></div><div class="mbody"><div class="when" style="color:{bg}">{when}</div><h3><a href="event.html">{title}</a></h3><div class="where">{where}</div></div></li>'
@@ -532,7 +532,7 @@ HOME = f'''
 
   <section class="band meet" aria-labelledby="meet-h">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="meet-h">Upcoming Meetings</h2><p>Open to the public, in the Council Chambers and online.</p></div>
+      <div class="sec-head"><div><h2 id="meet-h">Upcoming Meetings</h2><p>Open to the public, in the Council Chambers and online (Zoom).</p></div>
         <div class="scroll-nav" data-scroll-for="scroller"><button type="button" data-dir="-1" aria-label="Scroll meetings left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll meetings right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <ul class="scroller" id="scroller" data-scroller tabindex="0" aria-label="Upcoming meetings, scrollable">
         {''.join(mcard(*m) for m in HOME_MEETINGS)}
@@ -976,8 +976,8 @@ NEWS = f"""
       <div class="sec-head"><div><h2 id="ev-h">Upcoming Events and Meetings</h2><p>Public meetings, workshops and the region's annual gatherings.</p></div><a href="#">Full Calendar</a></div>
       <ul class="evlist">
         {ev('Dec','3','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)')}
-        {ev('Dec','10','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online')}
-        {ev('Dec','14','Council Meeting','Monday, January 11, 10:00 a.m. · Council Chambers and Online')}
+        {ev('Dec','10','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online (Zoom)')}
+        {ev('Dec','14','Council Meeting','Monday, January 11, 10:00 a.m. · Council Chambers and Online (Zoom)')}
         {ev('Dec','15','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday · Virtual Workshop')}
         {ev('Jan','12','Future of the Region Awards: Nominations Open','Submit Through February 27')}
         {ev('Mar','18','2027 Regional Resiliency Summit','Two days · Registration open')}
@@ -1269,17 +1269,17 @@ EVENTS = f"""
       <h2 class="month">December 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
         {evrow('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, December 3, 1:00 to 3:00 p.m. · Online (Zoom)',[('Join Online','#'),('Agenda','#')])}
-        {evrow('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, December 10, 9:00 a.m. to noon · Council Chambers and Online',[('Agenda and Materials','#'),('Join Online','#')])}
+        {evrow('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, December 10, 9:00 a.m. to noon · Council Chambers and Online (Zoom)',[('Agenda and Materials','#'),('Join Online','#')])}
         {evrow('Dec','10','Committee','Nominating Committee','Thursday, December 10, 3:00 to 3:30 p.m. · Online (Zoom)',[('Agenda','#')])}
-        {evrow('Dec','14','Committee','Executive Budget Committee','Monday, December 14, 9:00 a.m. · Council Chambers and Online',[('Agenda','#')])}
-        {evrow('Dec','14','Council Meeting','Council Meeting','Monday, December 14, 10:00 a.m. · Council Chambers and Online · Public comment at the start',[('Agenda and Materials','#'),('Join Online','#')])}
+        {evrow('Dec','14','Committee','Executive Budget Committee','Monday, December 14, 9:00 a.m. · Council Chambers and Online (Zoom)',[('Agenda','#')])}
+        {evrow('Dec','14','Council Meeting','Council Meeting','Monday, December 14, 10:00 a.m. · Council Chambers and Online (Zoom) · Public comment at the start',[('Agenda and Materials','#'),('Join Online','#')])}
         {evrow('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday, December 15, 10:00 a.m. to noon · Virtual Workshop for Facilities',[('Register','#')])}
       </ul>
       <h2 class="month">January 2027</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Jan','11','Council Meeting','Council Meeting','Monday, January 11, 10:00 a.m. · Council Chambers and Online',[('Agenda posts Jan 4','#')])}
+        {evrow('Jan','11','Council Meeting','Council Meeting','Monday, January 11, 10:00 a.m. · Council Chambers and Online (Zoom)',[('Agenda posts Jan 4','#')])}
         {evrow('Jan','12','Awards','Future of the Region Awards: Nominations Open','Submit Through February 27',[('Nominate','#')])}
-        {evrow('Jan','21','Committee','Tampa Bay Local Emergency Planning Committee','Thursday, January 21, 10:00 a.m. · Council Chambers and Online',[('Agenda','#')])}
+        {evrow('Jan','21','Committee','Tampa Bay Local Emergency Planning Committee','Thursday, January 21, 10:00 a.m. · Council Chambers and Online (Zoom)',[('Agenda','#')])}
       </ul>
       <h2 class="month">March 2027</h2>
       <ul style="list-style:none;margin:0;padding:0">
@@ -1289,15 +1289,15 @@ EVENTS = f"""
     <div class="evsec" id="sec-past" hidden>
       <h2 class="month">November 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
-        {evrow('Nov','18','Committee','Tampa Bay Local Emergency Planning Committee','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','18','Committee','Tampa Bay Local Emergency Planning Committee','Thursday · Council Chambers and Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
         {evrow('Nov','18','Work Group','Resilient Infrastructure and Stormwater Work Group','Wednesday · Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
-        {evrow('Nov','12','Committee','Agency on Bay and Coastal Management','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
-        {evrow('Nov','9','Council Meeting','Council Meeting','Monday · Council Chambers and Online',[('Recording','recording.html'),('Minutes','#'),('Materials','#')],True)}
+        {evrow('Nov','12','Committee','Agency on Bay and Coastal Management','Thursday · Council Chambers and Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Nov','9','Council Meeting','Council Meeting','Monday · Council Chambers and Online (Zoom)',[('Recording','recording.html'),('Minutes','#'),('Materials','#')],True)}
       </ul>
       <h2 class="month">October 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
         {evrow('Oct','27','Committee','Stormwater Education and Training Committee','Tuesday · Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
-        {evrow('Oct','15','Committee','Regional Resiliency Coalition Quarterly Meeting','Thursday · Council Chambers and Online',[('Recording','recording.html'),('Materials','#')],True)}
+        {evrow('Oct','15','Committee','Regional Resiliency Coalition Quarterly Meeting','Thursday · Council Chambers and Online (Zoom)',[('Recording','recording.html'),('Materials','#')],True)}
       </ul>
       <h2 class="month">Earlier in 2026</h2>
       <ul style="list-style:none;margin:0;padding:0">
@@ -1394,7 +1394,7 @@ ORG = f"""
         {node('Environmental Planning','Agency on Bay and Coastal Management, stormwater education, Clean Air Tampa Bay, the Coastal Master Plan.',('Program Lead','Name to be confirmed'),('Program Page','#'))}
         {node('Economic Development','The Economic Development District, the regional economic strategy, and economic and fiscal impact analysis.',('Program Lead','Name to be confirmed'),('Program Page','#'))}
         {node('Civic Technology and GIS','Visualization, 3D and augmented reality, StoryMaps, the GeoHub and open data.',('Program Lead','Name to be confirmed'),('Program Page','#'))}
-        {node('Communications and Public Information','News, newsletters, the website, public records and civil rights compliance.',('Maria Robles','Communications and Civil Rights Coordinator'),('Media Contacts','#'))}
+        {node('Communications and Public Information','News, newsletters, the website, public records and civil rights compliance.',('Maria Robles','Public Information Officer'),('Media Contacts','#'))}
         {node('Administration and Finance','Budget, grants administration, procurement, human resources and the Council Chambers.',('Program Lead','Name to be confirmed'),('Requests for Proposals','#'))}
       </div>
     </div>
@@ -2489,7 +2489,7 @@ STAFF = [
  ('Executive Director','Wren Krahl, CP-PHR','wren@tbrpc.org · ext. 10','Administration'),
  ('Planning Director and Deputy Executive Director','Cara Woods Serra, AICP, CFM','ext. 28','Planning'),
  ('Manager of Resiliency and Emergency Management','Amy Bidwell','ext. 34','Resiliency'),
- ('Communications and Civil Rights Coordinator','Maria Robles','ext. 11','Communications'),
+ ('Public Information Officer','Maria Robles','ext. 11','Communications'),
  ('Senior Planner, Environmental','Name to be confirmed','','Environment'),
  ('Economic Development Manager','Name to be confirmed','','Economy'),
  ('Civic Technology Manager','Name to be confirmed','','Technology'),
@@ -2543,28 +2543,28 @@ PROGRAMS = {
    subs=[('summit.jpg','Tampa Bay Regional Resiliency Coalition','7 counties, 26 municipalities and 100+ private partners.','committee-coalition.html'),('cover-ready.jpg','Regional Resiliency Action Plan','Shared goals and local actions, second edition.','#'),('seagrass.jpg','Tampa Bay Coastal Master Plan','A unified strategy for reducing flood risk.','#'),('safety-harbor.jpg','Vulnerability Assessments','County assessments to the Resilient Florida standard.','#'),('skyline.jpg','Military Installation Resilience Review','MacDill Air Force Base and its neighbors.','#'),('summit-collage.jpg','Regional Resiliency Leadership Summit','Every spring. Registration open for 2027.','summit.html')],
    projects=[('cover-roadmap.jpg','Map','Resilience Roadmap','Every adaptation project in the region, mapped and tracked.','2026'),('safety-harbor.jpg','Assessment','2025 Hernando County Vulnerability Assessment','Flood exposure of critical assets under current and future conditions.','2025'),('cover-reach.jpg','Resource Hub','REACH: Resilient Shorelines Resource Hub','Living shoreline guidance for property owners and governments.','2025')],
    news=[('2026-11-19','Registration Is Open for the 2027 Regional Resiliency Summit'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-09-14','Resilience Roadmap Launches With 140 Mapped Projects'),('2025-12-11','Hernando County Vulnerability Assessment Complete')],
-   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Jan','22','Coalition','Regional Resiliency Coalition Quarterly Meeting','Thursday, January 21, 10:00 a.m. · Council Chambers and Online'),('Mar','18','Summit','2027 Regional Resiliency Leadership Summit','Two Days · Tampa')]),
+   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Jan','22','Coalition','Regional Resiliency Coalition Quarterly Meeting','Thursday, January 21, 10:00 a.m. · Council Chambers and Online (Zoom)'),('Mar','18','Summit','2027 Regional Resiliency Leadership Summit','Two Days · Tampa')]),
  'emergency': dict(title='Emergency Management', hero='hurricane.jpg', lead='A whole-community, all-hazards partner to county emergency managers since 1978.',
    body=["The Council has coordinated regional emergency planning for almost fifty years. It is home to the Tampa Bay Local Emergency Planning Committee, which plans for hazardous materials incidents and helps facilities comply with federal right-to-know law, and it administers the federal Hazardous Materials Emergency Preparedness grant for the region.","After a disaster, the program shifts to recovery: debriefs with local emergency managers, coordination of recovery grants, and the Disaster Recovery Hub that keeps guidance and contacts in one place."],
    contact=('Amy Bidwell','Manager of Resiliency and Emergency Management','727-570-5151 ext. 34'),
    subs=[('flooding.jpg','Disaster Preparedness and Recovery','Plans, the quarterly EM newsletter and recovery coordination.','#'),('phoenix.jpg','Project Phoenix Hurricane Simulation','A simulated Category 4 landfall for decision rehearsal.','project.html'),('hurricane-sat.jpg','Hazard Mitigation and Vulnerability Assessments','Local mitigation strategies, HIRA and CRS visits.','#'),('standing-water.jpg','Local Emergency Planning Committee','Hazardous materials planning and EPCRA compliance.','committee-lepc.html'),('palms-wind.jpg','Hurricane Resource Hub','Prepare, respond, recover.','hub-hurricane.html'),('pines.jpg','Disaster Recovery Hub','Grants, guidance and contacts after a storm.','#')],
    projects=[('phoenix.jpg','Exercise','Project Phoenix 2.0','A simulated Category 4 landfall used to rehearse evacuation, shelter and recovery decisions.','2026'),('hurricane-sat.jpg','Report','Debby, Helene, Milton Post-Hurricanes Session','Lessons from the 2024 season, captured with local emergency managers.','2025'),('standing-water.jpg','Plan','2025 Hazardous Materials Emergency Plan','The LEPC plan for hazardous materials incidents across the region.','2025')],
    news=[('2026-10-12','TBRPC Releases a Debrief on the Dengue Fever Outbreak'),('2026-09-03','Hurricane Preparedness Resources for the 2026 Season'),('2026-04-09','Project Phoenix 2.0 Puts Officials Through a Category 4 Landfall'),('2025-07-11','New Hazardous Materials Plan Covers 800 Facilities')],
-   meetings=[('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday · Virtual Workshop'),('Jan','21','Committee','Tampa Bay Local Emergency Planning Committee','Thursday, January 21, 10:00 a.m. · Council Chambers and Online')]),
+   meetings=[('Dec','15','Workshop','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday · Virtual Workshop'),('Jan','21','Committee','Tampa Bay Local Emergency Planning Committee','Thursday, January 21, 10:00 a.m. · Council Chambers and Online (Zoom)')]),
  'environment': dict(title='Environmental Planning', hero='mangrove.jpg', lead='Protecting Tampa Bay, its watershed and the air above it.',
    body=["The Agency on Bay and Coastal Management, instituted in 1985 as the first management entity for Tampa Bay, is the region's forum for the bay's protection, restoration and wise use. The Council staffs it, publishes Bay Soundings, coordinates the FDOT-funded stormwater education committee and its annual grants, and leads Clean Air Tampa Bay climate action planning.","With the Coastal Master Plan now in development, the environmental and resiliency programs are converging on one question: how the region's shoreline should look in fifty years."],
    contact=('Name to be confirmed','Senior Planner, Environmental','727-570-5151'),
    subs=[('tarpon.jpg','Agency on Bay and Coastal Management','The bay’s forum since 1985.','committee-abcm.html'),('river.jpg','Stormwater Outreach and Education Funding','Annual grants in Pinellas, Hillsborough and Pasco.','#'),('standing-water.jpg','Stormwater Education and Training Committee','Quarterly, FDOT-funded.','committee-stormwater.html'),('cover-baysoundings.jpg','Bay Soundings','News from the Tampa Bay estuary.','#'),('heron.jpg','Clean Air Tampa Bay','Climate action planning and pollution reduction.','#'),('seagrass.jpg','Tampa Bay Coastal Master Plan','With the joint workgroup.','#')],
    projects=[('oaks.jpg','Report','Tampa Bay Regional Tree Canopy Study','Current management practices and opportunities for growth.','2026'),('heron.jpg','Plan','Clean Air Tampa Bay Climate Action Plan','Regional greenhouse gas inventory and action planning.','2025'),('seagrass.jpg','Plan','Tampa Bay Coastal Master Plan','A shared plan for the bay’s shoreline.','In progress')],
    news=[('2026-10-12','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth'),('2026-06-20','Stormwater Education Grants Awarded to Nine Projects'),('2026-03-02','Bay Soundings Spring Issue: Seagrass Recovery'),('2025-09-15','Clean Air Tampa Bay Climate Action Plan Adopted')],
-   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online'),('Jan','27','Committee','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online (Zoom)')]),
+   meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Dec','10','Committee','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online (Zoom)'),('Jan','27','Committee','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online (Zoom)')]),
  'economy': dict(title='Economic Development', hero='skyline.jpg', lead="The region's Economic Development District, and the numbers behind its decisions.",
    body=["The Council is the federally designated Economic Development District for the Tampa Bay region. It writes and updates the Comprehensive Economic Development Strategy, which unlocks U.S. Economic Development Administration funding for member projects, and it is establishing an Economic Prosperity Advisory Committee to guide implementation.","The program's analysts produce economic and fiscal impact studies for projects, trails, events and policies, using regional economic models that stand up in a grant application or a council chamber."],
    contact=('Name to be confirmed','Economic Development Manager','727-570-5151'),
    subs=[('cover-region.jpg','Economic Development District (CEDS and EDA)','The regional strategy and federal eligibility.','#'),('cover-trails.jpg','Economic and Fiscal Impact Analysis','Jobs, output and tax revenue for projects and policies.','#'),('datacenter.jpg','Data Center Resource Hub','Guidance for local governments weighing proposals.','#'),('skyline.jpg','Economic Prosperity Advisory Committee','New under the Initiatives Plan.','#'),('vital-signs.html','Regional Indicators','Economy and competitiveness indicators.','vital-signs.html'),('cover-coast.jpg','Brownfields Redevelopment','Convening partners on reuse of contaminated sites.','#')],
    projects=[('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Award of Merit, Florida Planning and Zoning Association.','2026'),('datacenter.jpg','Resource Hub','Data Center Resource Hub','NADO Impact Award winner.','2026'),('cover-region.jpg','Strategy','Comprehensive Economic Development Strategy','2026 update.','2026')],
    news=[('2026-11-23','TBRPC Honored With 2026 Impact Award From NADO'),('2026-11-19','Award of Merit for the Economic Analysis of Multi-Use Trails'),('2026-08-06','TBRPC Launches New Data Center Hub to Support Local Governments'),('2026-01-15','2026 CEDS Update Adopted')],
-   meetings=[('Feb','5','Committee','Economic Prosperity Advisory Committee (inaugural meeting)','Thursday, January 21, 10:00 a.m. · Council Chambers and Online')]),
+   meetings=[('Feb','5','Committee','Economic Prosperity Advisory Committee (inaugural meeting)','Thursday, January 21, 10:00 a.m. · Council Chambers and Online (Zoom)')]),
  'civictech': dict(title='Civic Technology', hero='clearwater.jpg', lead='Show the plan before it is built, and the storm before it hits.',
    body=["Civic Technology is the Council's visualization studio. It builds 3D flythroughs, augmented reality experiences, StoryMaps and the Project Phoenix hurricane simulation so residents and officials can see what a plan or a storm would actually mean for their streets.","Under the Initiatives Plan the program is scaling up: a menu of 3D and AR services for member governments, a Regional Geospatial Technologies work group, a drone program, and quarterly newsletters on tools and workflows."],
    contact=('Name to be confirmed','Civic Technology Manager','727-570-5151'),
@@ -2611,15 +2611,15 @@ COMMITTEES = {
    purpose="The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees and three ex officio members meet monthly in public to set the work program, adopt the budget and plans, and take regional positions on issues before the state and federal government.",
    members="Members are appointed by their county or city commission. The Governor appoints three citizen members. Ex officio members represent the Southwest Florida Water Management District, the Florida Department of Transportation and the Florida Department of Environmental Protection.",
    chair=('Name to be confirmed','Chair'), staff=('Wren Krahl, CP-PHR','Executive Director')),
- 'abcm': dict(title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online',
+ 'abcm': dict(title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
    purpose="A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources, and a voice for their protection, restoration and wise use. Instituted in 1985 as the first management entity for Tampa Bay.",
    members="An association of representatives from the recreational, industrial, regulatory, academic and scientific sectors and from local, regional, state and federal governments. Membership is open to organizations with a stake in the bay.",
    chair=('Name to be confirmed','Chair'), staff=('Name to be confirmed','Senior Planner, Environmental')),
- 'coalition': dict(title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online',
+ 'coalition': dict(title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online (Zoom)',
    purpose="Convenes local governments to coordinate their efforts and enhance their abilities to prepare, adapt and mitigate for the effects of sea level rise and extreme weather in their communities and across the region. As of 2025, 7 counties, 26 municipalities and more than 100 private-sector organizations have joined.",
    members="Counties and municipalities join by resolution; membership is free. Private-sector and institutional partners join as supporting members. Work groups on resilient infrastructure and stormwater, natural systems, social resilience and the Coastal Master Plan meet between quarterly meetings.",
    chair=('Name to be confirmed','Chair'), staff=('Amy Bidwell','Manager of Resiliency and Emergency Management')),
- 'lepc': dict(title='Tampa Bay Local Emergency Planning Committee', short='LEPC', hero='standing-water.jpg', since='1988', when='Quarterly, third Thursday', where='Council Chambers and Online',
+ 'lepc': dict(title='Tampa Bay Local Emergency Planning Committee', short='LEPC', hero='standing-water.jpg', since='1988', when='Quarterly, third Thursday', where='Council Chambers and Online (Zoom)',
    purpose="Facilitates regional hazardous materials emergency response and compliance reporting, coordinates multi-jurisdictional full-scale hazmat exercises, and assists facilities to comply with the Florida Accidental Release Prevention and Risk Management Planning Act and the federal Emergency Planning and Community Right-to-Know Act.",
    members="Appointed by the State Emergency Response Commission from emergency management, fire service, law enforcement, health, industry, media, community groups and facilities that store hazardous materials.",
    chair=('Name to be confirmed','Chair'), staff=('Name to be confirmed','Emergency Planner, LEPC')),
@@ -2648,7 +2648,7 @@ def committee_page(key,d):
       <p style="margin-top:1rem"><a href="videos.html">All {d['short']} recordings</a> · <a href="documents.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">
-      <h2>Next Meeting</h2><p><b style="color:var(--night)">December 10, 2026 · 9:00 a.m.</b><br>Council Chambers and online</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
+      <h2>Next Meeting</h2><p><b style="color:var(--night)">December 10, 2026 · 9:00 a.m.</b><br>Council Chambers and online (Zoom)</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
       <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd><dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
@@ -2710,7 +2710,7 @@ ARTICLE = f"""
       <div style="margin-top:1.5rem">{tagset(['Awards','Data Centers'],'Economic Development','','Data Center Resource Hub')}</div>
       <div style="margin-top:1.5rem">{SHARE}</div>
     </div>
-    <aside class="side-box"><h2>Media Contact</h2><p>Maria Robles<br>Communications and Civil Rights Coordinator<br>727-570-5151 ext. 11</p><a class="btn btn-outline" href="media.html">Media Resources</a><hr><h2>Related</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Launches New Data Center Hub to Support Local Governments</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">Award of Merit for the Economic Analysis of Multi-Use Trails</a></li><li style="padding:.4rem 0"><a href="in-the-news.html">In the News: Tampa Bay Times coverage</a></li></ul></aside>
+    <aside class="side-box"><h2>Media Contact</h2><p>Maria Robles<br>Public Information Officer<br>727-570-5151 ext. 11</p><a class="btn btn-outline" href="media.html">Media Resources</a><hr><h2>Related</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Launches New Data Center Hub to Support Local Governments</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">Award of Merit for the Economic Analysis of Multi-Use Trails</a></li><li style="padding:.4rem 0"><a href="in-the-news.html">In the News: Tampa Bay Times coverage</a></li></ul></aside>
   </div>
 """
 (OUT/'article.html').write_text(page('TBRPC Honored With 2026 Impact Award | TBRPC Concept B','Concept B, single news article template. Body text is illustrative, written from the headline on the live site.',SINGLE_CSS,ARTICLE,'news',NEWS_SUB))
@@ -2938,7 +2938,7 @@ MEDIA=f"""
   {page_head('Media Resources','Contacts, logos, boilerplate and photos for journalists and partners covering the Council’s work.',("News and Events","news.html"),("Media Resources",None))}
   <div class="wrap two-col">
     <div class="prose">
-      <h2 style="margin-top:0">Media Contact</h2><p><b>Maria Robles</b><br>Communications and Civil Rights Coordinator<br>727-570-5151 ext. 11 · maria@tbrpc.org</p><p>We respond to deadline requests the same business day and can arrange interviews with program staff, data pulls and maps.</p>
+      <h2 style="margin-top:0">Media Contact</h2><p><b>Maria Robles</b><br>Public Information Officer<br>727-570-5151 ext. 11 · maria@tbrpc.org</p><p>We respond to deadline requests the same business day and can arrange interviews with program staff, data pulls and maps.</p>
       <h2>Boilerplate</h2><p>Since 1962, the Tampa Bay Regional Planning Council has convened local governments and gubernatorial appointees to coordinate planning for the region’s future. The Council provides a forum for analyzing issues, resolving problems and sharing solutions among the jurisdictions in Citrus, Hernando, Hillsborough, Manatee, Pasco and Pinellas counties.</p>
       <h2>Photo Library</h2><p>Regional photography free for editorial and member-government use with credit to “Tampa Bay Regional Planning Council.”</p>
       <ul class="cards3" style="margin-top:1rem">{card3('hero-skyway.jpg','Photo','Sunshine Skyway Bridge','Aerial, 6000 x 4000','Download','#')}{card3('plant-park.jpg','Photo','Plant Park, Tampa','8000 x 5333','Download','#')}{card3('council.jpg','Photo','Council Members, 2026','Group photo in the chambers','Download','#')}</ul><p><a href="#">Browse all 140 photos</a></p>
@@ -2984,7 +2984,7 @@ ACCESS=f"""
     <h2>Tell Us About a Problem</h2><p>If you cannot access something on this site, contact the accessibility coordinator. We respond within two business days and fix confirmed problems as quickly as we can.</p>
     <h2>Formal Complaints</h2><p>If you believe the Council has not met its obligations under the ADA or Section 504, you may file a grievance with the Civil Rights Coordinator at the address below or with the U.S. Department of Justice. The Council’s <a href="#">Title VI and Non-Discrimination Plan</a> describes the process.</p>
     <p class="hint">Statement last reviewed December 1, 2026. Conformance claims to be verified by audit before launch.</p>
-  </div><aside class="side-box"><h2>Accessibility Coordinator</h2><p>Maria Robles<br>Communications and Civil Rights Coordinator<br>727-570-5151 ext. 11<br>Florida Relay: 711<br>maria@tbrpc.org</p><p>4000 Gateway Centre Blvd., Suite 100<br>Pinellas Park, Florida 33782</p><a class="btn btn-dark" href="contact.html">Report an Accessibility Problem</a></aside></div>
+  </div><aside class="side-box"><h2>Accessibility Coordinator</h2><p>Maria Robles<br>Public Information Officer<br>727-570-5151 ext. 11<br>Florida Relay: 711<br>maria@tbrpc.org</p><p>4000 Gateway Centre Blvd., Suite 100<br>Pinellas Park, Florida 33782</p><a class="btn btn-dark" href="contact.html">Report an Accessibility Problem</a></aside></div>
 """
 (OUT/'accessibility.html').write_text(page('Accessibility Statement | TBRPC Concept B','Concept B, Accessibility Statement. Required under the DOJ Title II web rule; wording to be reviewed by counsel.',GEN_CSS,ACCESS,''))
 
