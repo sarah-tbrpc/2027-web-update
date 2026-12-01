@@ -304,3 +304,32 @@ Gaps: no public landmark camera found for Hernando County (Weeki Wachee or
 Hernando Beach), Tarpon Springs sponge docks, Safety Harbor pier or the
 Courtney Campbell Causeway. Those would be good partner asks. Vital Signs
 renamed Regional Indicators at Sarah's request.
+
+## Round six (2026-12-01, late evening)
+
+- Header: Explore and search beside the logo; News and Events, Multimedia, and
+  a yellow LIVE DATA badge at right. "Resources" renamed back to Multimedia.
+- Explore menu: Council and Committees split into The Council and Committees
+  and Coalitions; a Services section added; every panel title links to its
+  landing page (program pages, services, council, about).
+- Homepage: Recently Published row with link to a new `recent.html` feed;
+  homepage sections full width; "Convening the Tampa Bay Region Since 1962".
+- Live Cameras: real operator streams embedded click-to-play (FOX 13 wetmet
+  frames, EarthCam HLS, YouTube for Tampa Electric, Explore.org, Crystal River,
+  SkylineWebcams; Gulfport via The Gabber's Ozolio embed). Titles link to the
+  source. Four cameras remain stills (FDOT, USGS, Port, Fort De Soto). The
+  Claude preview blocks third-party video; streams play on the real site.
+  Operators should be asked for permission before launch.
+- Program pages now carry the live site's staff contacts (Alana Todd, Amy
+  Bidwell, Sarah Vitale, Ashley Mott, Sarah Haslinger), the live sub-activity
+  lists, and recent projects from each program's page. Staff directory lists
+  all 17 staff with extensions. Committee pages name their staff leads.
+- Copy: Oxford commas in series; two-item pairs left alone. Breadcrumbs use
+  chevrons. Vital Signs renamed Regional Indicators.
+
+### Live-site issues found in the audit (fix in the rebuild)
+Staging-host links on Upcoming Meetings "View All"; mailto mismatches on the
+Emergency Management and About pages; malformed "Hazard Vulnerability
+Assessments" link; RRAP link pointing to the Coalition page; inconsistent
+committee names; footer copyright 2018-2023; Disaster Recovery Hub and RIC on
+Notion; PDFs on SharePoint.
