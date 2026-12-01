@@ -179,7 +179,7 @@ CSS = r'''
   .page-hero p{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40em;color:#E6EEF0;margin:1rem 0 0}
   .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:1.25rem;line-height:1.5}
   .page-hero .crumbs{margin-bottom:1.5rem}
-  .crumbs .sep{opacity:.55;margin:0 .15rem}
+  .crumbs .sep{opacity:.7;margin:0 .2rem;font-size:1.15em;line-height:1}
   .crumbs a{color:#fff}
   .ph .crumbs,.eh .crumbs,.oh .crumbs,.lh .crumbs,.ih .crumbs,.ah .crumbs,.gh .crumbs,.mh .crumbs,.art-head .crumbs,.ric-head .crumbs,.vh .crumbs,.ch .crumbs,.tools-head .crumbs{margin-bottom:1.25rem}
   .scroller{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:.25rem;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--teal-light) transparent}
@@ -691,7 +691,7 @@ VITALS = f"""
 """
 RIC = f'''
   <div class="wrap ric-head">
-    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
+    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> Regional Information Center</p>
     <h1 style="font-size:clamp(2rem,3.6vw,3.2rem);text-wrap:pretty;max-width:none">Tampa Bay’s Regional Information Center&nbsp;<span class="live" style="vertical-align:middle;font-size:.85rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.25rem;white-space:nowrap">Live Data</span></h1>
     <p>Live data about the Tampa Bay region, in one place: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy, and disaster recovery.</p>
     <ul class="chips" aria-label="Filter by type">
@@ -808,7 +808,7 @@ GI = f'''
   <section class="page-hero" aria-labelledby="gi-h">
     <img src="img/summit.jpg" alt="" width="1000" height="667">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> About <span class="sep" aria-hidden="true">/</span> Get Involved</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> About <span class="sep" aria-hidden="true">›</span> Get Involved</p>
       <h1 id="gi-h">Get Involved</h1>
       <p>The Council is a public body. Its meetings are open, its committees welcome partners, and much of its work depends on residents, local governments, and organizations taking part.</p>
     </div>
@@ -1172,7 +1172,7 @@ def pcard(img, status, program, county, year, title, blurb):
 
 PROJECTS = f"""
   <div class="wrap ph">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> Projects</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> Projects</p>
     <h1>Projects</h1>
     <p>Everything the Council has built, studied, or planned for its member governments. Search by name, or narrow by status, program, and county.</p>
     <ul class="status-tabs" aria-label="Filter by status">
@@ -1264,7 +1264,7 @@ def evrow(mon, day, typ, title, meta, acts, past=False):
 
 EVENTS = f"""
   <div class="wrap eh">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="news.html" style="color:var(--teal)">News and Events</a> <span class="sep" aria-hidden="true">/</span> Events</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="news.html" style="color:var(--teal)">News and Events</a> <span class="sep" aria-hidden="true">›</span> Events</p>
     <h1>Events and Meetings</h1>
     <p>Public meetings of the Council and its committees, workshops, and the region's annual gatherings. Past events keep their recordings and materials.</p>
     <ul class="ev-tabs" role="tablist" aria-label="Upcoming or past">
@@ -1376,7 +1376,7 @@ def node(title, text, who=None, link=None, cls=''):
 
 ORG = f"""
   <div class="wrap oh">
-    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">/</span> About <span class="sep" aria-hidden="true">/</span> Organization</p>
+    <p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> About <span class="sep" aria-hidden="true">›</span> Organization</p>
     <h1>How the Council Is Organized</h1>
     <p>The Council is a public body governed by its member counties and cities. Elected and appointed members set policy. A professional staff, led by the Executive Director, carries it out through six program areas.</p>
   </div>
@@ -1444,7 +1444,7 @@ def about_sub(cur):
     return [(t,h,t==cur) for t,h in ABOUT_SUB]
 EXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def crumbs(*parts):
-    inner=' <span class="sep" aria-hidden="true">/</span> '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
+    inner=' <span class="sep" aria-hidden="true">›</span> '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
     return f'<p class="crumbs" style="color:var(--ink-2)">{inner}</p>'
 PAGE_HEAD_CSS = r"""
   .ph2{padding-top:3.5rem;padding-bottom:1.5rem}
@@ -2164,7 +2164,7 @@ def area(key,title,desc,tiles,note):
 VITAL = f"""
   <div class="wrap vh">
     <div>
-      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">Regional Information Center</a> <span class="sep" aria-hidden="true">/</span> Indicators</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Regional Information Center</a> <span class="sep" aria-hidden="true">›</span> Indicators</p>
       <h1>Regional Indicators</h1>
       <p>One picture of the Tampa Bay region across the economy, people, environment, resilience, and transportation. Every number is pulled automatically from its source, and every tile says where it came from.</p>
       <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}</ul>
@@ -2883,7 +2883,7 @@ CAMS=[
  ('plant-park.jpg','Tampa SkyTower','East, and west views over the city','cities','FOX 13','https://www.fox13news.com/tampa-webcam-skytower-east-view'),
 ]
 WEBCAMS=f"""
-  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">/</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers, and the bay, from cameras run by cities, counties, state agencies, and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
+  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">›</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers, and the bay, from cameras run by cities, counties, state agencies, and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches and Piers</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay and Wildlife</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Port</button></li></ul></div>
   <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="badge">Live</span><span class="stamp">Refreshed 12:4{i%6} p.m.</span></div><div class="body"><h3>{t}</h3><span class="src">{d} · Source: <a href="{u}">{src}</a></span></div></li>' for i,(img,t,d,f,src,u) in enumerate(CAMS))}</ul>
   <div class="note"><b style="color:#fff">About these feeds.</b> Still images here stand in for the live streams. In production each tile embeds the operator’s own player or snapshot URL, with the operator credited, and linked. Cameras that go offline show their last frame with its timestamp. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
@@ -3106,7 +3106,7 @@ print('built resource + search + summit + awards + hub + subscribe + public-reco
 VID_CSS = RIC_CSS
 VIDEOS = f"""
   <div class="wrap ric-head">
-    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="tools.html">Resources</a> <span class="sep" aria-hidden="true">/</span> Videos and Recordings</p>
+    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="tools.html">Resources</a> <span class="sep" aria-hidden="true">›</span> Videos and Recordings</p>
     <h1>Videos and Recordings</h1>
     <p>Every public meeting of the Council and its committees, recorded with captions, and chapters, plus project films, simulations, and explainers. Live data is on the <a href="information-center.html" style="color:#fff">Regional Information Center</a>.</p>
     <ul class="chips" aria-label="Filter by type">
