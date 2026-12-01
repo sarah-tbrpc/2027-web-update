@@ -2746,7 +2746,9 @@ SUB_RELATED = {
  'maps': [('Vulnerability Assessments', sub_href('resiliency','vulnerability'))],
 }
 # Researched content per sub-page, keyed (program, slug); filled from the fact-checked drafts.
-SUBCONTENT = {}
+import json as _json
+_SUBFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'subprograms.json'
+SUBCONTENT = {tuple(k.split('/')): v for k, v in (_json.loads(_SUBFILE.read_text()).items() if _SUBFILE.exists() else [])}
 CUR = ' aria-current="page"'
 def ptabs(key, d, cur_slug=None):
     items = [('Overview', f'program-{key}.html', cur_slug is None)] + [(tab, sub_href(key, slug), slug == cur_slug) for _t, slug, tab in SUB_TABS[key]]
