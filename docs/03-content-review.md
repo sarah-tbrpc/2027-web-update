@@ -228,3 +228,101 @@ Generated from the fact-checked drafts. Each item could not be confirmed on tbrp
 - The 2025 Hernando and Citrus report pages, the Roadmap to Adaptation page, and the technical assistance post cite 'F.S. 380.93'. The hazard mitigation and TBRIC pages cite Section 380.093, which this page uses. The live pages that say 380.93 should be corrected.
 - The Citrus County report page says the assessment was done on behalf of the County; the open house listing names the City of Inverness as a partner. Confirm that Inverness is covered by the final report.
 - 'Completed in 2025' is based on the report titles and their December 2025 posting dates; the open houses were held in February 2024.
+
+# New Pages
+
+## budget
+
+- Removed: the steps saying the Committee's recommendation goes to the full Council, that the Council votes on the budget, and that amendments follow the same steps. tbrpc.org says only that the Executive Budget Committee prepares the budget and its amendments. It does not say who adopts the budget or in which month.
+- Removed: 'It funds the Council's work program: its regional programs, its committees and coalitions, and contract work for member governments.' This is not stated on tbrpc.org.
+- Removed: the Member Dues section. tbrpc.org does not mention dues (site search for 'dues' returns nothing), and docs/02-design-direction.md lists dues as a placeholder that needs staff input.
+- Removed: 'held in the Council Chambers.' tbrpc.org gives the address but does not use the name 'Council Chambers' for Executive Budget Committee meetings. Only the December 14, 2026 meeting was checked and confirmed as hybrid.
+- Changed 'An independent auditor audits the Council's financial statements after each fiscal year ends' to the confirmed RFP facts. Whether audits are annual, and whether they are filed with the Florida Auditor General, is not stated on tbrpc.org.
+- Changed 'Audit results are reviewed in public' to the one confirmed event (the FY 2024 Audit Review Workshop).
+- tbrpc.org posts no budget, budget amendment, audit, or financial statement documents. Staff need to supply the files and fiscal years for 'Where to Find Budgets and Reports'.
+- It is not known whether a separate annual work program document is published.
+- The auditor chosen under the 2026 RFP is named in a document that could not be opened from this environment.
+- It is not known whether Public Trust CPAs still provides budget and accounting services after FY 2024–25. The memo gives the end date as 'September 31, 2025' (sic).
+- Other prototype pages conflict with these sources. documents.html says the budget is adopted each September and audits are published each spring. organization.html says the Executive Budget Committee reviews audits. committee-council and organization text say the Council meets monthly, and recording.html shows a September 14, 2026 Council meeting with budget adoption. The tbrpc.org calendar shows 2025 and 2026 Council meetings only in February, April, June, August, October, and December (second Monday, 10:00 a.m.). The Nominating Committee text also mentions a November meeting.
+- The 2026 Committee list has 11 members, more than the stated makeup (officers, six counties, and three Chair appointees) would suggest. Some members likely fill two roles.
+- membership.html and about.html carry placeholder dues and funding-share figures that are not confirmed.
+
+## civil-rights
+
+- Removed: 'The Council receives federal financial assistance, including grants from the EPA.' The rfps page mentions an FY27 Brownfields Assessment Grant and 'future EPA grants', but does not state current federal funding outright. Staff to confirm before restoring.
+- Removed: the sentences saying 40 C.F.R. Parts 5 and 7 carry out Title VI of the Civil Rights Act of 1964 and describing what Title VI prohibits. tbrpc.org does not mention Title VI, and the federal source could not be checked (web search was unavailable in this pass).
+- Removed: 'You may also file directly with the federal agency that funds the program, such as the EPA.' The federal complaint process could not be checked.
+- Removed: the 'Time Limit for Complaints' section and its 180-day figure (federal agency rule, for EPA 40 C.F.R. 7.120). The federal source could not be checked, and tbrpc.org states no Council deadline or response time.
+- Removed: Florida Relay 711. It does not appear on tbrpc.org and could not be checked externally. Other prototype pages (contact, attend, recording) still show it.
+- tbrpc.org names Maria Robles as the contact for civil rights complaints and website accessibility only. It does not say who handles meeting accommodation or language requests. Routing these to her is the prototype's assumption.
+- tbrpc.org publishes no Title VI plan, language assistance (LEP) plan, complaint form, or written complaint procedure. The list of what to include in a complaint is suggested wording for staff to confirm. tbrpc.org also does not say that written complaints may be mailed. The address used is the office address the site gives for written contact.
+- tbrpc.org does not say whether interpreters or translations other than Spanish are provided, or whether they are free. The live site's GTranslate widget offers several languages, and the rebuild plan lists GTranslate as 'decide later'.
+- tbrpc.org does not say how far ahead accommodation requests are needed. The prototype's attend.html says three business days, which is also unconfirmed.
+- tbrpc.org gives Maria Robles' title as 'Manager of Administration/Public Information'. Other prototype pages (staff, contact, accessibility, media) call her Public Information Officer and should be corrected.
+- Spelling: tbrpc.org uses 'Non-Discrimination' in the notice heading and 'nondiscrimination' in the C.F.R. reference. This page uses 'Non-Discrimination' in headings.
+
+## es
+
+- WebSearch was unavailable for this check (session search limit reached), so no external facts were confirmed online. The Title VI summary and the federal position that Title VI covers meaningful access for people with limited English proficiency are standard federal guidance but should be confirmed before launch.
+- Florida Relay 711 comes from build.py, not from tbrpc.org, and could not be confirmed online in this pass.
+- The Council meeting pattern is stated only as the 2026 calendar (second Monday of February, April, June, August, October, and December at 10:00 a.m.), not as a standing policy. It conflicts with the prototype's committee-council and attend pages in build.py, which say the second Monday of each month. One version should be confirmed and used everywhere.
+- Public comment rules (three minutes per speaker, giving your name and city or organization) come from the prototype attend page in build.py, not from tbrpc.org. Confirm against the Council's bylaws or agenda notices. The draft's instruction to email written comments to info@tbrpc.org was removed because build.py gives a different procedure (to the clerk by noon the day before) and neither is published on tbrpc.org.
+- The three-business-day notice for interpreters, translations, and accommodations comes from the prototype attend and accessibility pages in build.py. It is not published on tbrpc.org.
+- The draft's statement that these services are free was removed because tbrpc.org does not say so. Add it back if the Council confirms the wording.
+- tbrpc.org lists Maria Robles as trilingual, as the person in charge of Spanish translations, as the website accessibility contact, as Public Records Custodian, and as Civil Rights Coordinator. It does not name her as the contact for Spanish-speaking callers. Confirm the Council wants her named for that.
+- The live civil rights notice gives only Maria Robles's email for complaints. The draft's phone and mail complaint options and the advice on what to include were removed; the page now offers ext. 11 only for help. The live notice gives no filing deadline, complaint form, or federal agency option, so the page does not mention any.
+- The draft's note that the office closes on holidays was removed because the contact page does not say so (the events calendar does list holiday closures, such as Christmas Day).
+- 'Evacuate or Stay?' and 'All-Hazards Disaster Planning Guide' are given by their English names because tbrpc.org does not show official Spanish titles. On tbrpc.org/dpg the Spanish files are the 2026 Hurricane Season County Guide and Evacuation Map for Citrus, Hernando, and Manatee only, so the text now says that.
+- The next-meeting date (Monday, December 14, 2026) comes from the live calendar and will go out of date. It should be generated from the events feed.
+- Editorial note: the Spanish text follows Spanish punctuation, which does not use a serial comma before 'y'. The Oxford comma rule was applied to the English fields.
+
+## hub-datacenter
+
+- OUTSIDE LINKS NOT INDEPENDENTLY CONFIRMED: every outside URL matches a link on the Council's live hub page (fetched December 1, 2026). This session's proxy blocks non-tbrpc.org hosts, and the web search budget for this run was used up before any search ran, so none of the outside URLs could be opened or searched. Run a link check before launch.
+- PROTOTYPE ERROR FOUND: the 2026 NADO Aliceann Wohlbruck Impact Award went to Project Phoenix, not the Data Center Resource Hub (https://tbrpc.org/tbrpc-honored-with-2026-impact-award-from-nado/). build.py still credits the hub in the In the News and Recent entries 'Regional planning council wins national award for data center guidance' (Tampa Bay Times, 2026-11-24) and in the Economic Development project card. The home page lead story should also be checked. The award is not mentioned on this page.
+- build.py has a 'Data Center Tracker' dashboard card ('Proposed and permitted data centers, their power and water demand, by county.'), but no such tool exists on tbrpc.org. The press release mentions 'a regional inventory of existing data centers', but the live hub only links the StoryMap, so this page does not list a tracker or inventory.
+- The moratorium sentence comes from the August 6, 2026 press release and is now dated 'As of August 2026'. County moratoriums may have changed since then.
+- The APA Zoning Practice link title ('The Physical Footprint of Artificial Development') is copied word for word from the live hub. It may be a typo for the article's real title. It could not be checked because web search was unavailable.
+- The live hub has no official power or water source apart from the Council's Debrief and the NLC fact sheet. Two live-hub links were left out because they are not official sources: OpenInfraMap (a community map) and a Water Online/KETOS article (a trade publication whose URL carries email tracking parameters). Staff may want to add utility, Public Service Commission, or water management district guidance.
+- Corrected two spellings from the live hub: 'Loudon County' is now Loudoun County (the URL is loudoun.gov), and 'Brookings Institute' is now Brookings.
+- The live hub shows 'Cara Woods Serra, AICP'. The staff directory adds CFM and ext. 28, and the aside uses the directory version.
+- The August 10, 2026 Council Meeting presentation on data centers is not linked because it is unknown whether it took place or whether a recording exists.
+
+## hub-reach
+
+- TITLE KEPT AS 'Resilient Shorelines Resource Hub': on tbrpc.org, REACH is a different program, a housing and flood-risk initiative funded by a $500,000 JPMorgan Chase Foundation award on January 7, 2020 (https://tbrpc.org/reach/). The live site uses two forms of its name: 'Resilience and Energy Assessment of Communities and Housing' in the body text and 'Resilience & Energy Assessment of Housing and Communities' in the page title. The live shoreline hub is titled 'Resilient Shorelines Resource Hub' (https://tbrpc.org/shorelines/), as are the prototype breadcrumb and menus. The 'REACH: Resilient Shorelines' labels on the resiliency and environment project cards in build.py should be renamed or confirmed with staff. The slug hub-reach is unchanged.
+- OUTSIDE LINKS NOT INDEPENDENTLY CONFIRMED: every outside URL matches a link on the Council's live hub page (fetched December 1, 2026). This session's proxy blocks non-tbrpc.org hosts (flrules.org returned 403), and the web search budget for this run was used up before any search ran, so no state, federal, county, university, or nonprofit URL could be opened or searched. Run a link check before launch.
+- The Permits paragraph no longer suggests an order of steps (exemption rule first, then portals). The live hub gives no order, so the draft's sequence was removed.
+- The live hub names no staff contact, so the aside uses the main office line and info@tbrpc.org. Staff should pick a named contact. Possible choices from the staff directory: Meghan Maraia Blancher, Coastal Ecologist (Resiliency Coalition and Stormwater Management), ext. 24, meghan@tbrpc.org, or Amy Bidwell, Manager of Resiliency and Emergency Management, ext. 34, amy@tbrpc.org.
+- The live ordinance page calls the document the 'Resilient Shoreline Model Ordinance template'. The hub and prototype call it the 'Model Shoreline Ordinance Template'. Confirm the preferred name with staff.
+- The SharePoint 'Download Resources' folder for the model ordinance could not be opened, so the link text stays general ('template and resources').
+- No release date is given for the model ordinance. The live rollout webinar was October 25, 2022, and the ordinance page is dated November 4, 2022. Other posts may give a different month.
+- Left off from the live hub: floridalivingshorelines.com (its owner could not be confirmed), the UF/IFAS Escambia 'Weekly What is it?' post (duplicates the other IFAS links), the 'How green or gray should your shoreline be?' popup (its content is not in the page HTML), and the claim that 33% of U.S. shorelines will be hardened by 2100 (NOAA, 2023), which could not be checked against NOAA.
+- Sarasota County has no entry in the live hub's county list. Staff may want to add one.
+- Link labels for the county codes are shortened from the live hub ('Hernando County Sec 10-26.d.4' and 'Manatee County Sec 402.14.E' are now Sec. 10-26 and Sec. 402.14). Confirm that the subsection references are still right.
+- Not on this page, but found during research: build.py calls a Coastal Master Plan workgroup 'Living Shorelines and Seagrass'. This was not confirmed on the live TBCMP page.
+
+## hub-recovery
+
+- External links were not checked again in this pass. The web search budget for this run was used up, and this session can reach only tbrpc.org. Every external link should be opened in a browser before launch. The links kept are copied from the live tbrpc.org pages (FEMA Recovery Resource Roadmap, Florida Housing Coalition) or are top-level agency program pages (FEMA Public Assistance, FEMA Hazard Mitigation Assistance, EDA Disaster Recovery, Florida Division of Emergency Management Recovery, Resilient Florida Program, SBA Disaster Assistance, FloridaDisaster.biz, and DisasterAssistance.gov).
+- Deep links from the earlier draft were removed because they could not be confirmed. Add them back only after checking them: hud.gov/hud-partners/community-cdbg-dr (HUD CDBG-DR), eda.gov/strategic-initiatives/disaster-recovery/supplemental/2025 (EDA FY2025 Disaster Supplemental), floridadisaster.org/dem/recovery/recovery-programs/PA/ (Florida Public Assistance), floridadep.gov/rcp/resilient-florida-program/content/resilient-florida-grants, fema.gov/grants/mitigation/learn/hazard-mitigation (HMGP), and flhousing.org/home/services/resilience-and-recovery-2/.
+- The Council’s live Disaster Recovery Hub is a Notion page (notion.so/tbrpc/Disaster-Recovery-Hub-1ca69bc7b16680dbbe35f9d4660a5cc9). This session could not reach Notion, so this page was built from the live Disaster Preparedness and Recovery, Emergency Management, and EDD pages and related news posts. Staff should compare it with the Notion hub and add anything missing.
+- The Recovery Resource Roadmap link uses the URL on the live site (.../roadmap-resource-library-form). An earlier search found the current FEMA page at .../roadmap-resource-library, titled Roadmap to Federal Resources for Disaster Recovery. Use whichever one loads.
+- The SBA link uses sba.gov/funding-programs/disaster-assistance. SBA may have moved this content to sba.gov/disaster/.
+- The Project Summary Sheet, Federal and State Program Contacts, Disaster Recovery Grant Report, FIRE Listening Session Summary Report, and Business Continuity Planning Presentation are SharePoint files on the live site. Here they point to the Document Library page (documents.html).
+- The Florida Housing Coalition work group names and the CJ Reynolds contact (reynolds@flhousing.org) come from the live Disaster Preparedness and Recovery page. The descriptions there read like old meeting notes, so it is not confirmed that the groups are still active or that the linked page (flhousing.org/disaster-task-force-working-group/) still loads.
+- The earlier draft said the Florida Business Damage Assessment Survey only opens after specific disasters. This was not confirmed and was left off the page.
+- The live Project Phoenix description places Hurricane Idalia in 2024. Idalia made landfall in 2023. That text is not used here, but the live page should be corrected.
+
+## hub-redtide
+
+- External links were not checked again in this pass. The web search budget for this run was used up, and this session can reach only tbrpc.org. Every external link on this page is copied from the live tbrpc.org Red Tide hub. Open each one in a browser before launch.
+- Some live links kept here may be out of date: Hillsborough County (the county now uses hcfl.gov, and the old address may only redirect), CDC (cdc.gov/habs/ may have moved to cdc.gov/harmful-algal-blooms), NOAA satellite imagery (the gulf-of-mexico path may have been renamed), the NOAA HABSOS map, and the Mote red tide page.
+- Live links left off because they look out of date or could not be confirmed: the USF and FWC bloom tracking tool (ocgweb.marine.usf.edu), the respiratory forecast (habforecast.gcoos.org), the Manatee County red tide page, the Florida Department of Health aquatic toxins page, and the Florida Department of Agriculture and Consumer Services aquaculture page (freshfromflorida.com). FDACS is named in the text without a link.
+- Replacement links from the earlier draft that could not be confirmed and were removed: NOAA NCCOS Gulf Coast forecasts and satellite imagery (coastalscience.noaa.gov/.../gulf-coast/), USF tracking (ocl.marine.usf.edu/Models/TBCOM/HAB_tracking/), protectingfloridatogether.gov/water-quality-status, hcfl.gov/residents/public-safety/red-tide, Manatee County Check Beach Conditions, two Florida Department of Health HAB pages, FWC Red Tide FAQ, FWC red tide contacts, FWC About Red Tides, FWC fact sheets, FDACS Shellfish Harvesting Area Classification on fdacs.gov, cdc.gov/harmful-algal-blooms/about/, Mote Red Tide Institute, and FWC wildlife incident reporting.
+- The live link to the Economic Ripple Effects of Florida Red Tide PDF (tbrpc.org/wp-content/uploads/2019/01/...) returns a 404 error. The Document Library entry (published 2018) still exists and links to a SharePoint copy. The hub links to the resource template (resource.html).
+- On swimming, the live FAQ says swimming is safe for most people. The earlier draft reports that FWC’s current FAQ advises against swimming in or around red tide, which could not be confirmed in this pass. The hub only says to get out and rinse off if irritation starts and not to swim among dead fish. Staff should pick the guidance they want to publish.
+- The live hub has no Citrus County red tide link, and none was added.
+- The FWC Reporter app name and the 800-636-0511 number come from the live page. They were not confirmed against FWC’s current pages in this pass.
+- The live Red Tide hub does not name a staff contact, so the aside covers fish kill reporting rather than a Council contact.
+

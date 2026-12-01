@@ -3578,7 +3578,8 @@ def render_content(d, hero, crumb_parts, current='', subnav=None, note='', hub=F
   </div>
 """
     (OUT/f"{d['slug']}.html").write_text(page(f"{d['title']} | TBRPC Concept B", note or f"Concept B, {d['title']}. Content researched from tbrpc.org and official sources; items needing staff review are listed in the build notes.", CONTENT_CSS, body, current, subnav))
-CONTENT_PAGES = {}   # slug -> fact-checked content (PAGE schema)
+_PAGEFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'pages.json'
+CONTENT_PAGES = _json.loads(_PAGEFILE.read_text()) if _PAGEFILE.exists() else {}
 CONTENT_SETUP = {
  'es': dict(hero='council.jpg', crumbs=(("Inicio","index.html"),("Español",None)), current='', subnav=None, hub=False),
  'civil-rights': dict(hero='council.jpg', crumbs=(("Home","index.html"),("About","about.html"),("Non-Discrimination and Civil Rights",None)), current='', subnav=[(t,h,False) for t,h in ABOUT_SUB], hub=False),
