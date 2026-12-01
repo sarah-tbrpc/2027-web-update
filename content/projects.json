@@ -1,0 +1,2022 @@
+{
+ "resilience-roadmap": {
+  "title": "Resilience Roadmap",
+  "slug": "resilience-roadmap",
+  "program": "resiliency",
+  "kind": "Map",
+  "year": "2026",
+  "status": "Ongoing",
+  "counties": [
+   "Citrus",
+   "Hernando",
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas",
+   "Sarasota"
+  ],
+  "summary": "An online inventory of resiliency projects in the seven counties of the Tampa Bay Regional Resiliency Coalition.",
+  "paragraphs": [
+   "The Resilience Roadmap is a dashboard that lists resiliency projects within the Tampa Bay Regional Resiliency Coalition boundary: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties. Projects cover inland flooding, coastal flooding, extreme heat, clean air, water quality, and economic development. Users can add projects through the dashboard. The Council posted the Roadmap in September 2026.",
+   "A related Council effort, Roadmap to Adaptation, is funded by the Florida Department of Environmental Protection. It gives local governments ongoing support to turn vulnerability assessments into adaptation plans and projects that meet the requirements of section 380.093 of the Florida Statutes and the 2025 Florida Adaptation Planning Guidebook. It also offers targeted GIS technical assistance to strengthen local skills and improve the consistency, quality, and accessibility of resiliency data."
+  ],
+  "deliverables": [
+   "Resilience Roadmap dashboard",
+   "Project submission through the dashboard",
+   "Roadmap to Adaptation technical assistance for local governments"
+  ],
+  "partners": [
+   "Tampa Bay Regional Resiliency Coalition members",
+   "Florida Department of Environmental Protection (Roadmap to Adaptation)"
+  ],
+  "links": [
+   {
+    "text": "Open the Resilience Roadmap Dashboard",
+    "href": "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
+   },
+   {
+    "text": "Roadmap to Adaptation",
+    "href": "https://tbrpc.org/roadmap-to-adaptation/"
+   },
+   {
+    "text": "Tampa Bay Regional Resiliency Coalition",
+    "href": "committee-coalition.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/resilience-roadmap/",
+   "https://tbrpc.org/roadmap-to-adaptation/",
+   "https://tbrpc.org/about/services/emergency-management/hazard-mitigation/"
+  ],
+  "unverified": [
+   "Duplicate title: PROGRAMS['resiliency'] lists 'Resilience Roadmap and Roadmap to Adaptation'. Kept the PROJECTS_DATA title. On the live site these are two separate items (Resilience Roadmap, posted September 14, 2026; Roadmap to Adaptation, posted December 10, 2025).",
+   "The news headline in build.py, 'Resilience Roadmap Launches With 140 Mapped Projects', gives a project count that does not appear on the live site.",
+   "The build.py blurb 'Every adaptation project in the region, mapped and tracked' goes further than the live description, which calls it an inventory of resiliency-related projects.",
+   "The live page says only that the dashboard 'offers the ability to add projects'. It does not say who may add them.",
+   "The live Roadmap to Adaptation page cites 'F.S. 380.93'. The hazard mitigation page cites section 380.093, which is the version used here.",
+   "Roadmap to Adaptation funding amount, start date, and participating governments are not stated.",
+   "The live page lists 'clear water' as a topic. It is rendered here as 'water quality'."
+  ]
+ },
+ "2025-hernando-vulnerability-assessment": {
+  "title": "2025 Hernando County Vulnerability Assessment",
+  "slug": "2025-hernando-vulnerability-assessment",
+  "program": "resiliency",
+  "kind": "Assessment",
+  "year": "2025",
+  "status": "Completed",
+  "counties": [
+   "Hernando"
+  ],
+  "summary": "A Resilient Florida vulnerability assessment of flood risk to critical assets in Hernando County and the City of Brooksville.",
+  "paragraphs": [
+   "On behalf of Hernando County, the Council applied for and received funding from the Florida Department of Environmental Protection's Resilient Florida Grant Program. The assessment looks at how rising sea levels, high tides, and extreme rainfall affect critical and regionally significant assets throughout the county. It supports the county's commitment to becoming more resilient to flooding.",
+   "The final report, the Hernando County and City of Brooksville Vulnerability Assessment, documents each task, methodology, and outcome as required by section 380.093 of the Florida Statutes. The report and supporting files are available to download. Through its Roadmap to Adaptation work, the Council helps local governments turn vulnerability assessments into adaptation plans and projects."
+  ],
+  "deliverables": [
+   "Hernando County and City of Brooksville Vulnerability Assessment report",
+   "Supporting files in the Council download folder"
+  ],
+  "partners": [
+   "Hernando County",
+   "City of Brooksville",
+   "Florida Department of Environmental Protection"
+  ],
+  "links": [
+   {
+    "text": "2025 Hernando County Vulnerability Assessment",
+    "href": "https://tbrpc.org/2025-hernando-county-vulnerability-assessment/"
+   },
+   {
+    "text": "Roadmap to Adaptation",
+    "href": "https://tbrpc.org/roadmap-to-adaptation/"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/2025-hernando-county-vulnerability-assessment/",
+   "https://tbrpc.org/roadmap-to-adaptation/",
+   "https://tbrpc.org/about/services/emergency-management/hazard-mitigation/"
+  ],
+  "unverified": [
+   "PROGRAMS['resiliency'] combines this with Citrus as '2025 Hernando and Citrus County Vulnerability Assessments'. Split here into the two PROJECTS_DATA titles.",
+   "The City of Brooksville's role is inferred from the report title. The live page names only Hernando County as the applicant.",
+   "The live page cites 'F.S. 380.93'. Section 380.093 is used here, matching the hazard mitigation page.",
+   "Grant amount, start date, and the number of assets assessed are not stated."
+  ]
+ },
+ "2025-citrus-vulnerability-assessment": {
+  "title": "2025 Citrus County Vulnerability Assessment",
+  "slug": "2025-citrus-vulnerability-assessment",
+  "program": "resiliency",
+  "kind": "Assessment",
+  "year": "2025",
+  "status": "Completed",
+  "counties": [
+   "Citrus"
+  ],
+  "summary": "A Resilient Florida vulnerability assessment of flood risk to critical assets in Citrus County and the City of Inverness.",
+  "paragraphs": [
+   "Citrus County joined the Tampa Bay Regional Resiliency Coalition in 2018. On the county's behalf, the Council applied for and received funding from the Florida Department of Environmental Protection's Resilient Florida Grant Program. The assessment looks at how rising sea levels, high tides, and extreme rainfall affect critical and regionally significant assets throughout the county. The City of Inverness was also a partner.",
+   "Residents gave input at a public open house on February 28, 2024, at the Central Ridge Community Center in Beverly Hills. The event asked participants to identify areas that flood, recommend critical community assets, and help set priorities among the most significant risks. The final report documents each task, methodology, and outcome of the assessment as required by section 380.093 of the Florida Statutes."
+  ],
+  "deliverables": [
+   "Citrus County Vulnerability Assessment report",
+   "Public open house, February 28, 2024"
+  ],
+  "partners": [
+   "Citrus County",
+   "City of Inverness",
+   "Florida Department of Environmental Protection"
+  ],
+  "links": [
+   {
+    "text": "2025 Citrus County Vulnerability Assessment",
+    "href": "https://tbrpc.org/2025-citrus-county-vulnerability-assessment/"
+   },
+   {
+    "text": "Tampa Bay Regional Resiliency Coalition",
+    "href": "committee-coalition.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/2025-citrus-county-vulnerability-assessment/",
+   "https://tbrpc.org/event/citrus-county-vulnerability-assessment-open-house/"
+  ],
+  "unverified": [
+   "PROGRAMS['resiliency'] combines this with Hernando as '2025 Hernando and Citrus County Vulnerability Assessments'. Split here into the two PROJECTS_DATA titles.",
+   "The live page cites 'F.S. 380.93'. Section 380.093 is used here.",
+   "The open house page lists its goals. Actual turnout and input are not reported, so the paragraph describes what the event asked of participants.",
+   "Grant amount and the exact report title are not stated on the live page."
+  ]
+ },
+ "resilient-shorelines-resource-hub": {
+  "title": "REACH: Resilient Shorelines Resource Hub",
+  "slug": "resilient-shorelines-resource-hub",
+  "program": "resiliency",
+  "kind": "Resource Hub",
+  "year": "2024",
+  "status": "Ongoing",
+  "counties": [
+   "Citrus",
+   "Hernando",
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "Guidance on living shorelines and other shoreline protection, with permitting resources and the Council's Model Shoreline Ordinance template.",
+  "paragraphs": [
+   "The Resilient Shorelines Resource Hub compares green and gray approaches to protecting a shoreline. Living shorelines use plants, sand, and other natural materials to reduce erosion and improve water quality. Gray structures such as seawalls and bulkheads give immediate protection against erosion and flooding. The hub collects permitting forms and guidance, training for marine contractors, county resources, and a form to report projects to the Tampa Bay Living Shoreline Inventory.",
+   "The hub also hosts the Council's Resilient Shoreline Model Ordinance template. It was developed over two years with input from experts in coastal engineering, marine construction, shoreline ecology, floodplain management, permitting, and other fields. The template sets policies so that every type of shoreline protection is designed for changing sea levels and tidal flooding through 2070. Local governments may adopt all or part of it. The Council introduced it in an October 2022 webinar."
+  ],
+  "deliverables": [
+   "Resilient Shorelines Resource Hub web page",
+   "Resilient Shoreline Model Ordinance template",
+   "Tampa Bay Living Shoreline Inventory reporting form",
+   "Model ordinance rollout webinar, October 25, 2022"
+  ],
+  "partners": [
+   "Erin Deady, Deady PA (model ordinance subcontractor)"
+  ],
+  "links": [
+   {
+    "text": "Resilient Shorelines Resource Hub",
+    "href": "hub-reach.html"
+   },
+   {
+    "text": "Model Shoreline Ordinance Template",
+    "href": "https://tbrpc.org/model-shoreline-ordinance/"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/shorelines/",
+   "https://tbrpc.org/model-shoreline-ordinance/",
+   "https://tbrpc.org/reach/",
+   "https://tbrpc.org/about/services/environmental-planning/"
+  ],
+  "unverified": [
+   "Title conflict: on the live site, REACH is a different initiative, the Resilience and Energy Assessment of Communities and Housing. It was funded by a $500,000 JPMorgan Chase Foundation award made January 7, 2020. It covers housing and flood risk, not shorelines. Recommend renaming this project 'Resilient Shorelines Resource Hub'.",
+   "Duplicate title: PROGRAMS['environment'] lists the same project as 'REACH: Resilient Shorelines'. Neither title is in PROJECTS_DATA, so the resiliency title is kept.",
+   "build.py gives year 2025. The live hub page was published February 15, 2024. The model ordinance webinar was October 25, 2022. Year set to 2024.",
+   "The live hub page (tbrpc.org/shorelines/) is listed in sources only. The link list points to the prototype hub page so the same title is not linked twice.",
+   "The live 'How green or gray should your shoreline be?' content sits in a popup and was not reviewed."
+  ]
+ },
+ "resilient-ready-tampa-bay": {
+  "title": "Resilient Ready Tampa Bay",
+  "slug": "resilient-ready-tampa-bay",
+  "program": "resiliency",
+  "kind": "Technical Assistance",
+  "year": "2022",
+  "status": "Completed",
+  "counties": [
+   "Hillsborough",
+   "Pinellas"
+  ],
+  "summary": "Design studies in Tampa, St. Pete Beach, and Oldsmar showing how green infrastructure and resilient site design can reduce flood risk.",
+  "paragraphs": [
+   "Resilient Ready Tampa Bay was a regional technical assistance project to help communities assess, plan for, and adapt to flooding with multi-functional green infrastructure and resilient site design. Teams of planners, urban designers, landscape architects, engineers, and hydrologists held design charrettes with city staff, elected officials, and residents at three flood-prone sites: the North Tampa Closed Basin, Pass-a-Grille in St. Pete Beach, and R.E. Olds Park in Oldsmar.",
+   "The three sites represent common landscape types and the range of flood problems found across the region. The Council and ULI Tampa Bay presented the findings at a symposium on June 23, 2022, at the Tampa River Center. The project was funded by the Florida Department of Environmental Protection through the Resilient Florida Program. It received an Award of Merit from the Florida Chapter of the American Planning Association in 2023."
+  ],
+  "deliverables": [
+   "Resilient Ready Tampa Bay report",
+   "Design concepts for three case study sites",
+   "Resilient Ready Symposium materials and photos, June 23, 2022"
+  ],
+  "partners": [
+   "Florida Department of Environmental Protection",
+   "City of Tampa",
+   "City of St. Pete Beach",
+   "City of Oldsmar",
+   "ULI Tampa Bay"
+  ],
+  "links": [
+   {
+    "text": "Resilient Ready Tampa Bay",
+    "href": "https://tbrpc.org/resilient-ready/"
+   },
+   {
+    "text": "APA Florida Award of Merit",
+    "href": "https://tbrpc.org/resilient-ready-tampa-bay-receives-apa-award-of-merit/"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/resilient-ready/",
+   "https://tbrpc.org/tampa-bay-regional-planning-councils-resilient-ready-tampa-bay/",
+   "https://tbrpc.org/rr-symposium/",
+   "https://tbrpc.org/resilient-ready-tampa-bay-receives-apa-award-of-merit/",
+   "https://tbrpc.org/resilient-ready-tampa-bay-uses-oldsmar-tampa-st-pete-beach-to-build-a-strategy-for-sea-level-rise/"
+  ],
+  "unverified": [
+   "build.py lists kind 'Tool', year 2025, and the blurb 'Flood and heat exposure by neighborhood.' The live site describes a design-based technical assistance project completed in 2022, not a neighborhood exposure tool. Year and kind are corrected here.",
+   "The design team lead and cost estimates appear only in a reposted 83 Degrees Media article and are not used.",
+   "The live pages name the program as both 'Resilient Florida Coastlines Program' and 'Resilient Florida Program'.",
+   "The live press release spells the site 'Pass-a-Grill'. The standard spelling 'Pass-a-Grille' is used here."
+  ]
+ },
+ "taking-stock-heat-impacts": {
+  "title": "Taking Stock: Heat Impacts on the Regional Economy Through 2060",
+  "slug": "taking-stock-heat-impacts",
+  "program": "resiliency",
+  "kind": "Report",
+  "year": "2021",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A report on how a high-emissions climate scenario could affect agriculture, mortality, labor productivity, and energy demand through 2060.",
+  "paragraphs": [
+   "Taking Stock: Climate-Driven Heat Impacts on the Tampa Bay Regional Economy Through 2060 looks at a high greenhouse gas emissions climate scenario. It estimates the effects on four parts of the regional economy: agriculture, mortality rates, labor productivity, and energy demand. The report describes how large the key potential impacts could be relative to the region's economic and fiscal baseline.",
+   "The report also considers some indirect effects of climate change and how they interact with public policy. It does not evaluate adaptation or mitigation measures. The report leaves those questions to future work on how the region and the state can change course. The full report is available to download from the Council's document library."
+  ],
+  "deliverables": [
+   "Taking Stock report (PDF)"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Taking Stock Report",
+    "href": "https://tbrpc.org/taking-stock-climate-driven-heat-impacts-on-the-tampa-bay-regional-economy-through-2060/"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   },
+   {
+    "text": "Document Library",
+    "href": "documents.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/taking-stock-climate-driven-heat-impacts-on-the-tampa-bay-regional-economy-through-2060/",
+   "https://tbrpc.org/document/taking-stock-report/"
+  ],
+  "unverified": [
+   "build.py gives year 2024. The live post is dated November 6, 2021. The document library entry is dated November 1, 2021. Year set to 2021.",
+   "The build.py title shortens the live title, 'Taking Stock: Climate-Driven Heat Impacts on the Tampa Bay Regional Economy Through 2060'.",
+   "build.py says the report was prepared with the economic development program. The live site names the Council as author but does not say which staff or program prepared it.",
+   "Specific findings (dollar or percentage impacts) are not on the live page."
+  ]
+ },
+ "peril-of-flood-and-safe-shelter": {
+  "title": "Peril of Flood Workshops and Safe Shelter",
+  "slug": "peril-of-flood-and-safe-shelter",
+  "program": "resiliency",
+  "kind": "Workshops",
+  "year": "2022",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "Workshops on Florida's Peril of Flood requirements and a regional assessment of hurricane shelters at risk from future storm surge.",
+  "paragraphs": [
+   "Florida's Peril of Flood law, Senate Bill 1094, took effect July 1, 2015. It requires the coastal management element of a local comprehensive plan to address coastal flooding and sea level rise. With a 2018 grant from the Florida Resilient Coastlines Program, the Council met with community redevelopment agencies in Hillsborough and Pinellas counties about resiliency for business districts and affordable housing. It also held a one-day workshop on conducting social vulnerability assessments. A Peril of Flood checklist is available on the project page.",
+   "Safe Shelter Tampa Bay, funded by the Florida Department of Environmental Protection's Resilient Florida program, assessed 186 hurricane shelter locations against state sea level rise scenarios and flood hazards. No shelters were projected to flood from sea level rise alone in 2040 or 2070. By 2040, shelters in several counties would be at risk from Category 3 and 4 storm surge combined with the NOAA Intermediate High sea level rise projection. The study estimates that nearly 54,000 more shelter spaces will be needed by 2040 to replace at-risk shelters and meet population growth."
+  ],
+  "deliverables": [
+   "Peril of Flood checklist",
+   "Conducting Social Vulnerability Assessments workshop",
+   "Safe Shelter Tampa Bay shelter vulnerability assessment and maps"
+  ],
+  "partners": [
+   "Florida Department of Environmental Protection",
+   "NOAA Florida Coastal Management Program (Peril of Flood funding)",
+   "Community redevelopment agencies in Hillsborough and Pinellas counties",
+   "University of South Florida, University of Florida, and Manatee County (workshop presenters)"
+  ],
+  "links": [
+   {
+    "text": "Peril of Flood Checklist and Workshops",
+    "href": "https://tbrpc.org/peril-of-flood-workshops/"
+   },
+   {
+    "text": "Safe Shelter Hurricane Shelter Vulnerability Assessment",
+    "href": "https://tbrpc.org/safeshelter/"
+   },
+   {
+    "text": "Hurricane Resource Hub",
+    "href": "hub-hurricane.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/peril-of-flood-workshops/",
+   "https://tbrpc.org/safeshelter/",
+   "https://tbrpc.org/resilient-shelter/"
+  ],
+  "unverified": [
+   "build.py gives year 2023. The Peril of Flood grant was in 2018. Safe Shelter results were posted in November 2022. Year set to 2022.",
+   "The build.py blurb 'Helping governments meet state comprehensive plan requirements' describes the Peril of Flood work only.",
+   "Workshop dates are not stated.",
+   "Who prepared the Peril of Flood checklist is not stated. The live page title is 'Peril of Flood Checklist and Workshops', so the checklist is described only as available on the page."
+  ]
+ },
+ "sea-level-rise-street-view": {
+  "title": "Sea Level Rise Street View",
+  "slug": "sea-level-rise-street-view",
+  "program": "resiliency",
+  "kind": "3D Visualization",
+  "year": "2027",
+  "status": "Planned",
+  "counties": [
+   "Hillsborough"
+  ],
+  "summary": "A planned visualization showing projected water levels on real streets for 2040, 2070, and 2100.",
+  "paragraphs": [
+   "Sea Level Rise Street View is a planned project in Hillsborough County. It will render projected water levels on real streets for 2040, 2070, and 2100. The scope, locations, partners, and schedule have not yet been announced. It is listed under the Council's resiliency planning program.",
+   "The Council has produced similar visualizations before. In 2020, its visualization and 3D design program modeled the most severe flooding from a Category 3 hurricane with high sea level rise in 2045. It also modeled a storm that drops nine inches of rain in one day. The models showed that streets in downtown St. Petersburg and downtown Tampa could temporarily look like rivers."
+  ],
+  "deliverables": [
+   "Street-level visualizations for 2040, 2070, and 2100 (planned)"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "3D Models of Storm Surge and Sea Level Rise in Tampa Bay",
+    "href": "https://tbrpc.org/3d-slr-2020/"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/3d-slr-2020/",
+   "https://tbrpc.org/tbrpc-creates-3d-model-of-storm-surge-and-sea-level-rise-in-tampa-bay/",
+   "build.py PROJECTS_DATA (Sea Level Rise Street View entry)"
+  ],
+  "unverified": [
+   "No page for Sea Level Rise Street View exists on tbrpc.org. The county, year, status, and the 2040, 2070, and 2100 horizons come only from build.py PROJECTS_DATA.",
+   "It may be related to '3D Sea Level Rise Models' (2020) in PROGRAMS['civictech']. Not confirmed as the same project."
+  ]
+ },
+ "project-phoenix": {
+  "title": "Project Phoenix 2.0 Hurricane Simulation",
+  "slug": "project-phoenix",
+  "program": "emergency",
+  "kind": "Exercise",
+  "year": "2026",
+  "status": "Ongoing",
+  "counties": [
+   "Citrus",
+   "Hernando",
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "A facilitated hurricane recovery exercise for small businesses and emergency management agencies, built on a simulated Category 5 storm.",
+  "paragraphs": [
+   "Project Phoenix began in 2009 with the Tampa Bay Catastrophic Plan. The plan created Hurricane Phoenix, a fictitious Category 5 storm, to simulate a worst-case direct strike on the region. In 2020 the Council released Project Phoenix 2.0: The Recovery, a facilitated training exercise on the problems small businesses and emergency management agencies face during recovery. Its videos pair the simulated storm with advice from business owners affected by Hurricane Michael in 2018.",
+   "In spring 2026 the Council held six full-day tabletop sessions, one in each county: Hillsborough on April 20, Pinellas on April 22, Manatee on April 24, Pasco on April 27, Citrus on April 29, and Hernando on May 1. The sessions covered lessons from the 2024 hurricanes and recovery resources. A virtual final summary webinar on June 26, 2026, shared regional needs, communication gaps, and small business recovery resources."
+  ],
+  "deliverables": [
+   "Project Phoenix 2.0: The Recovery exercise materials and facilitator tools",
+   "Video series on the simulated storm",
+   "Six county tabletop sessions, April 20 to May 1, 2026",
+   "Final summary webinar and materials, June 26, 2026"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Project Phoenix 2.0: The Recovery",
+    "href": "https://tbrpc.org/tbrpc-phoenix/"
+   },
+   {
+    "text": "2026 Tabletop Sessions for Small Businesses",
+    "href": "https://tbrpc.org/small-businesses-are-invited-to-hurricane-preparedness-workshops/"
+   },
+   {
+    "text": "Hurricane Resource Hub",
+    "href": "hub-hurricane.html"
+   },
+   {
+    "text": "Disaster Recovery Hub",
+    "href": "hub-recovery.html"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tbrpc-phoenix/",
+   "https://tbrpc.org/small-businesses-are-invited-to-hurricane-preparedness-workshops/",
+   "https://tbrpc.org/event/project-phoenix-final-summary-webinar/",
+   "https://tbrpc.org/event/project-phoenix-tabletop-session-citrus-county/",
+   "https://tbrpc.org/about/services/emergency-management/disaster-preparedness-and-recovery/",
+   "https://tbrpc.org/tb-cat-plan/"
+  ],
+  "unverified": [
+   "Duplicate title: PROGRAMS['emergency'] lists 'Project Phoenix 2.0'. Kept the PROJECTS_DATA title 'Project Phoenix 2.0 Hurricane Simulation'.",
+   "build.py and the current project.html describe a Category 4 landfall, an April 2026 regional exercise with 41 findings, a storm modeled on Ian and Helene, HMEP funding, a 2025 to 2027 timeline, and named partners. None of this appears on the live site, which describes a Category 5 storm and county tabletop sessions. The project.html narrative should be replaced.",
+   "Version 2.0 (The Recovery) dates to 2020 on the live site. The 2026 sessions are a new round of training, not necessarily a new version.",
+   "The Disaster Preparedness and Recovery page also cites 'Hurricanes Idalia and Milton in 2024'. Idalia made landfall in 2023, so that line is not used.",
+   "Partners and funding for the 2026 sessions are not named. Sessions were held at county emergency operations centers and other local venues.",
+   "tbrpc.org/phoenix/ redirects to phoenix.tbrpc.org, which could not be loaded from this environment. The link uses the confirmed tbrpc.org page instead."
+  ]
+ },
+ "regional-evacuation-study": {
+  "title": "Regional Evacuation Study for Tampa Bay",
+  "slug": "regional-evacuation-study",
+  "program": "emergency",
+  "kind": "Study",
+  "year": "2010",
+  "status": "Completed",
+  "counties": [
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "The Statewide Regional Evacuation Study for the Tampa Bay Region: evacuation population estimates, clearance times, and public shelter demand.",
+  "paragraphs": [
+   "The Statewide Regional Evacuation Study for the Tampa Bay Region was developed by the Florida Division of Emergency Management, the state's Division of Community Planning, and the Florida Department of Transportation in coordination with the Council. It updated the region's evacuation population estimates, evacuation clearance times, and public shelter demand.",
+   "The study was released on August 26, 2010. It covers Hillsborough, Manatee, Pasco, and Pinellas counties and their municipalities. Study documents are available from the Florida Division of Emergency Management. For current evacuation levels, routes, and shelters, residents should use their county's All-Hazards Disaster Planning Guide or contact their county emergency management office."
+  ],
+  "deliverables": [
+   "Statewide Regional Evacuation Study for the Tampa Bay Region",
+   "Evacuation population estimates",
+   "Evacuation clearance times",
+   "Public shelter demand estimates"
+  ],
+  "partners": [
+   "Florida Division of Emergency Management",
+   "Florida Department of Transportation",
+   "Division of Community Planning (later the Department of Economic Opportunity)"
+  ],
+  "links": [
+   {
+    "text": "Regional Evacuation Study for Tampa Bay",
+    "href": "https://tbrpc.org/evac-study/"
+   },
+   {
+    "text": "Study Documents (Florida Division of Emergency Management)",
+    "href": "https://portal.floridadisaster.org/preparedness/RES/Studies/SitePages/RES.aspx#TBRPC"
+   },
+   {
+    "text": "Annual Disaster Planning Guides",
+    "href": "https://tbrpc.org/dpg/"
+   },
+   {
+    "text": "Hurricane Resource Hub",
+    "href": "hub-hurricane.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/evac-study/",
+   "https://tbrpc.org/dpg/"
+  ],
+  "unverified": [
+   "build.py gives year 2025. The live site says the study was released August 26, 2010. Year set to 2010. If a newer regional evacuation study exists, it is not on tbrpc.org. A web search to check for one could not be run (search limit reached).",
+   "The Florida Division of Emergency Management portal link is taken from tbrpc.org and could not be loaded from this environment.",
+   "The build.py blurb 'Clearance times, zones, and shelter demand' mentions zones. The live page does not."
+  ]
+ },
+ "tampa-bay-catastrophic-plan": {
+  "title": "Tampa Bay Catastrophic Plan",
+  "slug": "tampa-bay-catastrophic-plan",
+  "program": "emergency",
+  "kind": "Plan",
+  "year": "2009",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A regional plan for requesting, receiving, and managing critical resources after a catastrophic event in the Tampa Bay area.",
+  "paragraphs": [
+   "The Tampa Bay Catastrophic Plan addresses response and recovery after a catastrophic incident: any natural or manmade incident, including terrorism, that causes extraordinary levels of mass casualties, damage, or disruption. An event on that scale could quickly exceed state, local, and private-sector resources in the affected area. The Council developed the plan in 2009. It calls for coordinated planning to speed federal and state assistance.",
+   "The plan sets out the procedures, communication channels, and coordination strategies needed to request and receive critical resources quickly after an event. It covers damage assessment, calculating resource needs, requests for assistance, and managing those resources. It also describes the roles of the private sector, nonprofits, volunteer and faith-based organizations, and survivors. The plan introduced Hurricane Phoenix, a fictitious Category 5 storm used to simulate a worst-case strike."
+  ],
+  "deliverables": [
+   "Tampa Bay Catastrophic Plan (PDF)",
+   "Hurricane Phoenix scenario and 10-minute video"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Tampa Bay Catastrophic Plan",
+    "href": "https://tbrpc.org/tb-cat-plan/"
+   },
+   {
+    "text": "Project Phoenix Hurricane Simulation",
+    "href": "project.html"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tb-cat-plan/",
+   "https://tbrpc.org/tbrpc-phoenix/",
+   "https://tbrpc.org/small-businesses-are-invited-to-hurricane-preparedness-workshops/"
+  ],
+  "unverified": [
+   "build.py gives year 2024. The live site dates the plan to 2009. Year set to 2009.",
+   "Any later revisions of the plan are not stated on the live site."
+  ]
+ },
+ "annual-disaster-planning-guides": {
+  "title": "Annual Disaster Planning Guides",
+  "slug": "annual-disaster-planning-guides",
+  "program": "emergency",
+  "kind": "Guides",
+  "year": "Annual",
+  "status": "Ongoing",
+  "counties": [
+   "Citrus",
+   "Hernando",
+   "Manatee"
+  ],
+  "summary": "County All-Hazards Disaster Planning Guides with hurricane evacuation maps and preparedness information, published each season in English and Spanish.",
+  "paragraphs": [
+   "For more than 30 years the Council has produced the All-Hazards Disaster Planning Guide. It covers preparedness for hurricanes, floods, tornadoes, hazardous materials incidents, and pandemic disease. Each guide includes a color-coded hurricane evacuation map for participating coastal counties. The maps show evacuation levels A through E, evacuation routes, and shelters or evacuation centers.",
+   "For the 2026 hurricane season, guides and evacuation maps were published for Citrus, Hernando, and Manatee counties, each with a Spanish translation. Printed copies are available in participating counties. An interactive StoryMap version is also available online. Residents of Hillsborough, Pasco, Pinellas, and Sarasota counties should contact their county emergency management office for local guides."
+  ],
+  "deliverables": [
+   "2026 guides for Citrus, Hernando, and Manatee counties",
+   "County hurricane evacuation maps",
+   "Spanish translations of each guide and map",
+   "Interactive StoryMap version",
+   "Evacuate or Stay board game (English and Spanish)"
+  ],
+  "partners": [
+   "Citrus County",
+   "Hernando County",
+   "Manatee County"
+  ],
+  "links": [
+   {
+    "text": "Annual Disaster Planning Guides",
+    "href": "https://tbrpc.org/dpg/"
+   },
+   {
+    "text": "Know Your Evacuation Zone",
+    "href": "https://www.floridadisaster.org/knowyourzone/"
+   },
+   {
+    "text": "Hurricane Resource Hub",
+    "href": "hub-hurricane.html"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/dpg/",
+   "https://tbrpc.org/about/services/emergency-management/disaster-preparedness-and-recovery/",
+   "https://tbrpc.org/disaster-planning-guides-help-thousands-of-area-residents/"
+  ],
+  "unverified": [
+   "Print quantities and pick-up locations for 2026 are not stated. Earlier coverage (2019) mentions 16-page guides at post offices, libraries, and government buildings, which may no longer apply.",
+   "Participating counties change by year. Only the 2026 list is used here.",
+   "The live page lists the three counties as participating counties, not as named partners."
+  ]
+ },
+ "2025-hazardous-materials-plan": {
+  "title": "2025 Hazardous Materials Emergency Plan",
+  "slug": "2025-hazardous-materials-plan",
+  "program": "emergency",
+  "kind": "Plan",
+  "year": "2025",
+  "status": "Completed",
+  "counties": [
+   "Citrus",
+   "Hernando",
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "The Tampa Bay Local Emergency Planning Committee's regional plan for hazardous materials emergencies, posted in July 2025.",
+  "paragraphs": [
+   "The Tampa Bay Local Emergency Planning Committee is the hazardous materials preparedness committee for Citrus, Hernando, Hillsborough, Manatee, Pasco, and Pinellas counties. The Council has facilitated it since 1988. Federal and state law charge the committee with facilitating regional hazardous materials emergency response and compliance with hazardous materials reporting laws. The committee is a planning forum, not a response agency.",
+   "The 2025 Hazardous Materials Emergency Plan was posted in July 2025. The previous edition was the 2023 plan. The committee also coordinates full-scale, functional, or tabletop hazmat exercises each year. The Council helps facilities comply with Florida's Accidental Release Prevention and Risk Management Planning Act. It also posts materials from meetings on the federal Hazardous Materials Emergency Preparedness grant program, which can fund training, response equipment, plan updates, and exercises."
+  ],
+  "deliverables": [
+   "2025 Hazardous Materials Emergency Plan (PDF)",
+   "2025 Tampa Bay LEPC Members Roster",
+   "Hazard Analysis Program"
+  ],
+  "partners": [
+   "Tampa Bay Local Emergency Planning Committee"
+  ],
+  "links": [
+   {
+    "text": "Download the 2025 Plan",
+    "href": "https://tbrpc.org/document/2025-hazardous-materials-emergency-plan/"
+   },
+   {
+    "text": "Local Emergency Planning Committee",
+    "href": "committee-lepc.html"
+   },
+   {
+    "text": "LEPC Meeting Materials",
+    "href": "https://tbrpc.org/about/services/emergency-management/lepc/"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/about/services/emergency-management/lepc/",
+   "https://tbrpc.org/document/2025-hazardous-materials-emergency-plan/",
+   "https://tbrpc.org/lepc-hazmat-survey/",
+   "https://tbrpc.org/tbrpc-offers-technical-assistance-services-to-support-emergency-management-and-mitigation/"
+  ],
+  "unverified": [
+   "The emergency program news headline in build.py, 'New Hazardous Materials Plan Covers 800 Facilities', gives a facility count that does not appear on the live site.",
+   "The plan itself (hosted on SharePoint) was not reviewed, so its contents are not described.",
+   "build.py says the Council administers the HMEP grant for the region. The live site describes the HMEP program and posts HMEP meeting materials but does not state who administers the grant."
+  ]
+ },
+ "local-mitigation-strategy-updates": {
+  "title": "Local Mitigation Strategy Updates",
+  "slug": "local-mitigation-strategy-updates",
+  "program": "emergency",
+  "kind": "Plans",
+  "year": "Ongoing",
+  "status": "Ongoing",
+  "counties": [
+   "Citrus",
+   "Hernando"
+  ],
+  "summary": "Technical assistance to county Local Mitigation Strategy working groups on the five-year updates that keep counties eligible for federal mitigation grants.",
+  "paragraphs": [
+   "A Local Mitigation Strategy is a county plan to reduce or eliminate risks from natural and manmade hazards, prepared in accordance with the federal Disaster Mitigation Act of 2000. It must be updated every five years to remain compliant with FEMA requirements. Without an approved plan, a county cannot apply for many federal grants. Each county's working group completes the update and revises its mitigation project list once a year.",
+   "Council staff helped Citrus and Hernando counties with their 2020 five-year updates. In 2025 the Council worked with Citrus County and its municipalities on the county's update, which took public input and had been sent to the state for approval by July 2025. The Citrus County plan also serves as the county's floodplain management plan and earns Community Rating System credit. The Council convenes a regional group of hazard mitigation professionals to share resources and best practices."
+  ],
+  "deliverables": [
+   "2025 Citrus County Local Mitigation Strategy update",
+   "2020 five-year updates for Citrus and Hernando counties",
+   "Recent LMS plan updates (download folder)"
+  ],
+  "partners": [
+   "Citrus County and its municipalities",
+   "Hernando County",
+   "Florida Division of Emergency Management (plan approval)"
+  ],
+  "links": [
+   {
+    "text": "Local Mitigation Strategy Updates",
+    "href": "https://tbrpc.org/lms/"
+   },
+   {
+    "text": "2025 Citrus County LMS Update",
+    "href": "https://tbrpc.org/tbrpc-is-seeking-public-input-for-the-citrus-county-local-mitigation-strategy-update/"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/lms/",
+   "https://tbrpc.org/about/services/emergency-management/hazard-mitigation/",
+   "https://tbrpc.org/tbrpc-is-seeking-public-input-for-the-citrus-county-local-mitigation-strategy-update/",
+   "https://tbrpc.org/tbrpc-offers-technical-assistance-services-to-support-emergency-management-and-mitigation/"
+  ],
+  "unverified": [
+   "The live LMS page names Cara Woods Serra as project manager. She is now listed as Planning Director and Deputy Executive Director, so no contact is given here.",
+   "State approval status of the 2025 Citrus County update after July 2025 is not stated.",
+   "Other counties served by LMS updates are not named on the live site."
+  ]
+ },
+ "debby-helene-milton-session": {
+  "title": "Debby, Helene, Milton Post-Hurricanes Session",
+  "slug": "debby-helene-milton-session",
+  "program": "emergency",
+  "kind": "Report",
+  "year": "2025",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A December 2024 session with the University of South Florida on the impacts of the 2024 hurricanes and the region's recovery.",
+  "paragraphs": [
+   "On December 2, 2024, the Council and the University of South Florida held the Debby, Helene, and Milton: Hurricane Impacts and Recovery Session at the USF Patel College of Global Sustainability. In the morning, county emergency management directors and local, regional, state, and federal agencies discussed impacts, response, best practices, and lessons learned. Speakers included Congresswoman Kathy Castor, USF President Rhea Law, and Council Executive Director Wren Krahl.",
+   "Afternoon breakout sessions covered hazardous materials and debris management, water system impacts, economic and supply chain issues, and post-disaster redevelopment. The aim was to assess impacts, recovery status, unmet needs, and long-term recovery strategy. The final report, published in February 2025, describes unexpected challenges, successes, and future opportunities. After the 2024 season the Council also launched the Tampa Bay Emergency Management Hub."
+  ],
+  "deliverables": [
+   "Final report, February 2025",
+   "Recording of the session"
+  ],
+  "partners": [
+   "University of South Florida",
+   "USF Patel College of Global Sustainability",
+   "County emergency management directors"
+  ],
+  "links": [
+   {
+    "text": "Session Summary and Recording",
+    "href": "https://tbrpc.org/the-tbrpc-and-usf-hosted-the-debby-helene-and-milton-hurricane-impacts-and-recovery-session/"
+   },
+   {
+    "text": "Final Report",
+    "href": "https://tbrpc.org/document/debby-helene-milton-post-hurricanes-session-final-report-2025/"
+   },
+   {
+    "text": "Disaster Recovery Hub",
+    "href": "hub-recovery.html"
+   },
+   {
+    "text": "Emergency Management",
+    "href": "program-emergency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/the-tbrpc-and-usf-hosted-the-debby-helene-and-milton-hurricane-impacts-and-recovery-session/",
+   "https://tbrpc.org/document/debby-helene-milton-post-hurricanes-session-final-report-2025/",
+   "https://tbrpc.org/tbrpc-offers-technical-assistance-services-to-support-emergency-management-and-mitigation/"
+  ],
+  "unverified": [
+   "The session was held in 2024. The year 2025 in build.py matches the final report date (February 2025).",
+   "The live posts also call the emergency management hub the Emergency Management Regional Information Center (EMRIC). It is hosted on Notion. Its relation to the prototype's Disaster Recovery Hub is not confirmed."
+  ]
+ },
+ "regional-tree-canopy-study": {
+  "title": "Tampa Bay Regional Tree Canopy Study",
+  "slug": "regional-tree-canopy-study",
+  "program": "environment",
+  "kind": "Report",
+  "year": "2026",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A Clean Air Tampa Bay companion study on how the regional tree canopy is managed and how it can grow.",
+  "paragraphs": [
+   "Tampa Bay's Regional Tree Canopy: Current Management Practices and Opportunities for Growth was developed by the Clean Air Tampa Bay team as a companion to the Comprehensive Climate Action Plan. It supports the plan's forestry goals to preserve and expand the regional tree canopy. The report reviews current management practices and explains the benefits and challenges of urban forestry.",
+   "The study draws on peer-reviewed research, the USDA Forest Service iTree Landscape mapping tool, the American Forests Tree Equity tool, and interviews with local experts. It identifies successful practices, the benefits of expansion, barriers to progress, and opportunities for growth. Municipalities and local organizations can use it as a guidebook for their tree management goals. The full report and an executive summary were published in October 2026."
+  ],
+  "deliverables": [
+   "Full report",
+   "Executive summary"
+  ],
+  "partners": [
+   "Clean Air Tampa Bay team"
+  ],
+  "links": [
+   {
+    "text": "Read the Study",
+    "href": "https://tbrpc.org/tampa-bays-regional-canopy-current-management-and-opportunities-for-growth/"
+   },
+   {
+    "text": "Report Details",
+    "href": "resource.html"
+   },
+   {
+    "text": "Clean Air Tampa Bay",
+    "href": "https://tbrpc.org/cleanairtb/"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tampa-bays-regional-canopy-current-management-and-opportunities-for-growth/",
+   "https://tbrpc.org/document/tampa-bays-regional-tree-canopy-current-management-practices-and-opportunities-for-growth/"
+  ],
+  "unverified": [
+   "The prototype resource.html lists partners 'Six county governments, University of South Florida', a length of 84 pages, and a 29 percent urban-core canopy indicator. None of these appear on the live site.",
+   "The search page in build.py describes it as 'the first region-wide assessment of tree canopy across the six counties'. The live site does not say this.",
+   "The live title is 'Tampa Bay's Regional Tree Canopy: Current Management Practices and Opportunities for Growth'. The build.py title is kept."
+  ]
+ },
+ "decline-of-seagrasses-storymap": {
+  "title": "Decline of Seagrasses",
+  "slug": "decline-of-seagrasses-storymap",
+  "program": "environment",
+  "kind": "StoryMap",
+  "year": "2023",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A StoryMap on the types of seagrass in Tampa Bay, why they matter, and the recent decline in seagrass coverage.",
+  "paragraphs": [
+   "Seagrasses provide habitat and food for marine life, store carbon, and help protect coastlines from storm surge. They are also an indicator species: their condition reflects water quality and other environmental conditions that inform management decisions. Habitat monitoring over the eight years before 2023 showed a decline in seagrass acreage across the Tampa Bay estuary, the first decline in more than two decades.",
+   "The Council released the Decline of Seagrasses in Tampa Bay StoryMap in August 2023. It explains the types of seagrass found in the bay, trends in their rise and fall, and steps that can help protect them. The StoryMap page reports a 12 percent decline in the two years before its release. The Council is currently updating the StoryMap."
+  ],
+  "deliverables": [
+   "Decline of Seagrasses in Tampa Bay StoryMap"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Decline of Seagrasses in Tampa Bay StoryMap",
+    "href": "https://tbrpc.org/seagrasses-storymap/"
+   },
+   {
+    "text": "Agency on Bay and Coastal Management",
+    "href": "committee-abcm.html"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   },
+   {
+    "text": "Maps and Data",
+    "href": "program-maps.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/seagrasses-storymap/",
+   "https://tbrpc.org/seagrass-decline-storymap/"
+  ],
+  "unverified": [
+   "build.py gives year 2025. The StoryMap was released in August 2023. Year set to 2023.",
+   "Also listed in PROGRAMS['maps'] under the same title.",
+   "The live StoryMap page says it is being updated. The embedded map is not currently shown.",
+   "The data source behind the 12 percent figure is not named on the live page."
+  ]
+ },
+ "red-tide-resource-hub": {
+  "title": "Red Tide Resource Hub",
+  "slug": "red-tide-resource-hub",
+  "program": "environment",
+  "kind": "Resource Hub",
+  "year": "Ongoing",
+  "status": "Ongoing",
+  "counties": [
+   "Hernando",
+   "Hillsborough",
+   "Manatee",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "A single page of red tide tracking tools, county updates, health guidance, and answers to common questions.",
+  "paragraphs": [
+   "Red tide is a harmful algal bloom. In Florida it is caused mostly by Karenia brevis, which produces toxins that can kill fish, seabirds, turtles, and marine mammals. The toxins can cause respiratory irritation when they become airborne and can make shellfish unsafe to eat. Blooms also hurt tourism and the fishing industry. The Red Tide Resource Hub gathers information from state, federal, and research sources in one place.",
+   "The hub links to bloom forecasts from the University of South Florida and the Florida Fish and Wildlife Conservation Commission, beach conditions from Mote Marine Laboratory, and NOAA respiratory forecasts and satellite imagery. It lists red tide pages for Hernando, Hillsborough, Manatee, Pasco, and Pinellas counties. It answers common questions about swimming, seafood, and pets. Fish kills can be reported to the commission at 800-636-0511."
+  ],
+  "deliverables": [
+   "Red Tide Resource Hub web page",
+   "Economic Ripple Effects of Florida Red Tide report (document library)"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Red Tide Resource Hub",
+    "href": "hub-redtide.html"
+   },
+   {
+    "text": "Report a Fish Kill",
+    "href": "http://MyFWC.com/fishkill"
+   },
+   {
+    "text": "Economic Ripple Effects of Florida Red Tide",
+    "href": "https://tbrpc.org/document/economic-ripple-effects-of-florida-red-tide/"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/redtide/",
+   "https://tbrpc.org/document/economic-ripple-effects-of-florida-red-tide/"
+  ],
+  "unverified": [
+   "The hub's agencies (FWC, FDEP, NOAA, Mote Marine Laboratory, Tampa Bay Estuary Program, and UF IFAS/Florida Sea Grant) are listed on the live page as related agencies, not as partners. The partners field is left empty.",
+   "The Economic Ripple Effects of Florida Red Tide document library entry is dated April 20, 2018. The report's own publication date is not stated. The hub's older direct PDF link (tbrpc.org/wp-content/uploads/2019/01/...) returns 404.",
+   "The fish kill link (http://MyFWC.com/fishkill) and phone number are taken from tbrpc.org. They could not be checked against the FWC site from this environment.",
+   "The live hub page (tbrpc.org/redtide/) is listed in sources only. The link list points to the prototype hub page so the same title is not linked twice.",
+   "Citrus County is not listed among the hub's county resources."
+  ]
+ },
+ "2023-economic-valuation-tampa-bay": {
+  "title": "2023 Economic Valuation of Tampa Bay",
+  "slug": "2023-economic-valuation-tampa-bay",
+  "program": "environment",
+  "kind": "Report",
+  "year": "2023",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "What the Tampa Bay estuary contributes to the regional economy: jobs and output, waterfront property values, and ecosystem services.",
+  "paragraphs": [
+   "The 2023 Economic Valuation of Tampa Bay, produced by the Council with the Tampa Bay Estuary Program, measures what the estuary contributes to the region. Bay-dependent industries support 207,068 jobs, $10.4 billion in personal income, and $32.1 billion in total output each year. That is about one in ten jobs in the watershed. Homes within a quarter mile of the bay and its four major rivers carry an assessed value premium of about $52,769.",
+   "In total, that proximity effect adds $3.23 billion to property values. Estuary habitats provide $52.29 million a year in carbon sequestration, $714.51 million a year in denitrification, and $924.44 million in flood protection over 30 years for a flood with a 1 percent annual chance. The study also sets a repeatable method for future valuations. It was funded by the Tampa Bay Environmental Restoration Fund."
+  ],
+  "deliverables": [
+   "Short and long versions of the report",
+   "Tampa Bay Economic Valuation Dashboard (Tampa Bay Estuary Program)",
+   "Press release"
+  ],
+  "partners": [
+   "Tampa Bay Estuary Program",
+   "Tampa Bay Environmental Restoration Fund (funding)"
+  ],
+  "links": [
+   {
+    "text": "2023 Economic Valuation of Tampa Bay",
+    "href": "https://tbrpc.org/valueoftampabay/"
+   },
+   {
+    "text": "Economic Valuation Dashboard",
+    "href": "https://tbep.org/tbev-dash/"
+   },
+   {
+    "text": "Agency on Bay and Coastal Management",
+    "href": "committee-abcm.html"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/valueoftampabay/",
+   "https://tbrpc.org/valueoftampabay-pressrelease/"
+  ],
+  "unverified": [
+   "The press release rounds the ecosystem values to $52.3 million, $714.5 million, and $924.4 million. The report page figures are used here.",
+   "The Tampa Bay Estuary Program dashboard is linked from tbrpc.org but could not be loaded from this environment."
+  ]
+ },
+ "stormwater-stewardship-month": {
+  "title": "Stormwater Stewardship Month",
+  "slug": "stormwater-stewardship-month",
+  "program": "environment",
+  "kind": "Campaign",
+  "year": "Annual",
+  "status": "Ongoing",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A regional public education campaign each May on stormwater runoff, its sources of pollution, and simple ways to reduce it.",
+  "paragraphs": [
+   "Stormwater Stewardship Month is a regional campaign held each May to teach residents and visitors about stormwater runoff, common sources of pollution, and what they can do to help. The Council organizes it with local governments, partner organizations, and the University of Florida Institute of Food and Agricultural Sciences. Most residents do not realize that stormwater is not treated before it reaches local waterways.",
+   "Each week has a theme: what stormwater is and the path it takes, the impacts of runoff, and common problems and solutions such as yard debris, pet waste, pool water, trash, and fertilizer. The Council provides free graphics and social media content. Local governments and organizations can add their own logos and share them. Other resources include a proclamation template, a stewardship pledge, and a list of related events in the region."
+  ],
+  "deliverables": [
+   "Weekly themed graphics and captions",
+   "Proclamation template",
+   "Stormwater Steward pledge",
+   "Stormwater Bingo and student worksheet"
+  ],
+  "partners": [
+   "University of Florida Institute of Food and Agricultural Sciences",
+   "Local governments and partner organizations"
+  ],
+  "links": [
+   {
+    "text": "Stormwater Stewardship Month",
+    "href": "https://tbrpc.org/stormwaterstewardship/"
+   },
+   {
+    "text": "Stormwater Management Public Education and Training Committee",
+    "href": "committee-stormwater.html"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/stormwaterstewardship/",
+   "https://tbrpc.org/join-us-this-may-in-celebrating-stormwater-stewardship-month-in-the-tampa-bay-region/"
+  ],
+  "unverified": [
+   "The first campaign year is not stated. The project page was published in March 2025.",
+   "Specific participating local governments are not named, apart from those listed as related agencies on the campaign page."
+  ]
+ },
+ "tampa-bay-coastal-master-plan": {
+  "title": "Tampa Bay Coastal Master Plan",
+  "slug": "tampa-bay-coastal-master-plan",
+  "program": "environment",
+  "kind": "Plan",
+  "year": "2026",
+  "status": "In Progress",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "A regional plan, now in development, to identify flood-vulnerable communities and set priorities for flood reduction and restoration projects.",
+  "paragraphs": [
+   "The Tampa Bay Coastal Master Plan, titled Flood Risk to Resilience, responds to sea level rise, storm surge, intense rainfall, and high-tide flooding in a fast-growing region where flood work is often fragmented. Through a four-year grant-funded project, the plan will identify flood-vulnerable communities, set priorities for restoration and flood reduction projects, and guide adaptation strategies across more than 2,200 square miles.",
+   "The plan will give the region a roadmap for funding and building flood risk projects. A kickoff workshop was held on May 30, 2025, at Stetson University College of Law in Gulfport to develop the plan's vision, goals, and objectives. Online meetings of a Joint Community and Technical Workgroup focus on its development. The Council describes it as Florida's first comprehensive, regionally coordinated climate adaptation plan."
+  ],
+  "deliverables": [
+   "Tampa Bay Coastal Master Plan (in development)",
+   "Project website",
+   "Kickoff workshop, May 30, 2025",
+   "Joint Community and Technical Workgroup meetings"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Tampa Bay Coastal Master Plan",
+    "href": "https://tbrpc.org/tbcmp/"
+   },
+   {
+    "text": "Coastal Master Plan Website",
+    "href": "https://www.coastaltampabay.org/"
+   },
+   {
+    "text": "Workgroup Meetings",
+    "href": "events.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tbcmp/",
+   "https://tbrpc.org/event/tampa-bay-coastal-master-plan-kick-off-workshop/",
+   "https://tbrpc.org/event/tampa-bay-coastal-master-plan-joint-workgroup-meeting-3/"
+  ],
+  "unverified": [
+   "The grant funder and amount are not stated on tbrpc.org. A web search to check could not be run (search limit reached).",
+   "The year field (2026) reflects current activity. The project page was posted in December 2024 and the kickoff was May 30, 2025.",
+   "The kickoff event page describes the workshop's purpose. Its results are not reported.",
+   "coastaltampabay.org is linked from tbrpc.org but could not be loaded from this environment.",
+   "The live nav lists the plan under both Environmental Planning and Resiliency Planning."
+  ]
+ },
+ "clean-air-tampa-bay": {
+  "title": "Clean Air Tampa Bay Climate Action Plan",
+  "slug": "clean-air-tampa-bay",
+  "program": "environment",
+  "kind": "Plan",
+  "year": "2025",
+  "status": "In Progress",
+  "counties": [
+   "Hernando",
+   "Hillsborough",
+   "Pasco",
+   "Pinellas"
+  ],
+  "summary": "EPA-funded climate action planning for the Tampa-St. Petersburg-Clearwater metropolitan area, led by the Council.",
+  "paragraphs": [
+   "Clean Air Tampa Bay is the Council's four-year climate action planning program for the Tampa-St. Petersburg-Clearwater metropolitan statistical area. The Council is the lead entity under the U.S. Environmental Protection Agency's Climate Pollution Reduction Grants program and received nearly $1 million in planning funds in 2023. The project team includes the Council, the USF Patel College of Global Sustainability, ICLEI, and the Sustany Foundation.",
+   "In March 2024 the team submitted the Priority Climate Action Plan, the first regional greenhouse gas assessment for the metropolitan area. The Comprehensive Climate Action Plan followed, covering Hernando, Hillsborough, Pasco, and Pinellas counties. It was open for public comment until April 23, 2026. The team is now preparing a status report, the grant's final requirement, on progress toward the plan's emission reduction measures."
+  ],
+  "deliverables": [
+   "Priority Climate Action Plan (March 2024)",
+   "Comprehensive Climate Action Plan",
+   "Status report (in progress)",
+   "Regional tree canopy companion study (October 2026)"
+  ],
+  "partners": [
+   "U.S. Environmental Protection Agency",
+   "USF Patel College of Global Sustainability",
+   "ICLEI",
+   "Sustany Foundation"
+  ],
+  "links": [
+   {
+    "text": "Clean Air Tampa Bay",
+    "href": "https://tbrpc.org/cleanairtb/"
+   },
+   {
+    "text": "Clean Air Tampa Bay Website",
+    "href": "http://www.cleanairtb.org/"
+   },
+   {
+    "text": "Tampa Bay Regional Tree Canopy Study",
+    "href": "resource.html"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/cleanairtb/",
+   "https://tbrpc.org/catb-pressrelease/",
+   "https://tbrpc.org/tbrpc-will-serve-as-the-lead-entity-for-the-epas-climate-pollution-reduction-grants-program/",
+   "https://tbrpc.org/tbrpc-resiliency-team-submits-epa-funded-priority-climate-action-plan-pcap/",
+   "https://tbrpc.org/tbrpc-clean-air-team-is-seeking-public-input-for-the-comprehensive-climate-action-plan/",
+   "https://tbrpc.org/tbrpc-clean-air-team-requests-resiliency-project-updates/"
+  ],
+  "unverified": [
+   "PROJECTS_DATA marks this completed in 2025. The environment program news in build.py says 'Clean Air Tampa Bay Climate Action Plan Adopted' (2025-09-15). The live site shows the plan open for comment until April 23, 2026. The final status report was still in progress in 2026. No adoption date was found. Status set to In Progress.",
+   "The program page says the metropolitan area was 'awarded $1 million'. The November 2023 press release says 'nearly $1 million'. The press release wording is used.",
+   "The program's own website is linked from tbrpc.org as http://www.cleanairtb.org/ and could not be loaded from this environment. The link uses the tbrpc.org form."
+  ]
+ },
+ "hillsborough-trails-economic-analysis": {
+  "title": "Economic Analysis of Multi-Use Trails in Hillsborough County",
+  "slug": "hillsborough-trails-economic-analysis",
+  "program": "economy",
+  "kind": "Analysis",
+  "year": "2026",
+  "status": "Completed",
+  "counties": [
+   "Hillsborough"
+  ],
+  "summary": "A study with the Hillsborough TPO that estimates what the county's multi-use trails add in visitor spending, jobs, property value, and household savings.",
+  "paragraphs": [
+   "The Council worked with the Hillsborough Transportation Planning Organization to measure what multi-use trails contribute to the local economy. The study covers about 48 miles of existing SUN Trail and greenway facilities. It estimates nearly $10 million a year in economic output from trail-related visitor spending, supporting 79 jobs, $3.4 million in wages, and $1.4 million in tax revenue. About 57,660 homes sit within a quarter mile of a trail, with $23.1 billion in taxable value.",
+   "Adding about 25 miles would create a 73-mile network comparable to the Pinellas Trail. At that scale, annual output could exceed $21 million, supporting 171 jobs and $3.1 million in tax revenue. The study finds the larger opportunity is closing gaps and connecting trails to neighborhoods, jobs, and business districts. It uses the IMPLAN and REMI economic models, GIS parcel data, and Pinellas Trail usage as a benchmark. The study received a 2026 Award of Merit from the Hillsborough County City-County Planning Commission."
+  ],
+  "deliverables": [
+   "Economic analysis report with planning-level estimates",
+   "Estimates of visitor spending, jobs, wages, and tax revenue from existing trails",
+   "Household transportation savings and nearby property value analysis",
+   "Estimates for a 25-mile expansion to a 73-mile network"
+  ],
+  "partners": [
+   "Hillsborough Transportation Planning Organization"
+  ],
+  "links": [
+   {
+    "text": "Read the Study",
+    "href": "https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/"
+   },
+   {
+    "text": "Project Page on Plan Hillsborough",
+    "href": "https://planhillsborough.org/economic-analysis-of-multiuse-trails-in-hillsborough-county/"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/hillsborough-trails-economic-analysis/",
+   "https://tbrpc.org/tbrpc-receives-award-of-merit-for-economic-analysis-of-multiuse-trails-in-hillsborough-county/",
+   "https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/"
+  ],
+  "unverified": [
+   "The build.py project card says the Award of Merit came from the Florida Planning and Zoning Association. tbrpc.org says the Hillsborough County City-County Planning Commission presented it at its 44th Annual Planning and Design Awards on October 29, 2026. Fix the card blurb.",
+   "tbrpc.org names Sarah Vitale, AICP, Director of Civic Technology, as the contact for this study. build.py lists Sarah Haslinger as the economy program contact.",
+   "The planhillsborough.org link is copied from the tbrpc.org award post. That host is blocked from this environment, and the web search budget was used up, so the link has not been checked independently."
+  ]
+ },
+ "data-center-resource-hub": {
+  "title": "Data Center Resource Hub",
+  "slug": "data-center-resource-hub",
+  "program": "economy",
+  "kind": "Resource Hub",
+  "year": "2026",
+  "status": "Ongoing",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "An online collection of sample ordinances, best practices, and regional data for local governments reviewing data center proposals.",
+  "paragraphs": [
+   "Demand for artificial intelligence, cloud computing, edge computing, and digital services has increased pressure to build data centers in the region. Many counties in the region have placed moratoriums on data center development to allow time for stronger growth management strategies. The Council launched the Data Center Resource Hub in August 2026 to give local governments one place to weigh impacts on environmental resources, electrical infrastructure, water, and more.",
+   "The hub collects sample ordinances and zoning policies, national best practices, and a regional inventory of existing data centers. The Council's Data Center Debrief explains the types of data centers and the noise, water, and heat impacts of large and hyperscale facilities. It also covers mitigation strategies and policy considerations for local governments. A Data Center StoryMap compares the region's current data centers with hyperscale facilities elsewhere in the United States."
+  ],
+  "deliverables": [
+   "Data Center Debrief white paper (2026)",
+   "Data Center StoryMap",
+   "Collection of sample ordinances and zoning policies from other communities",
+   "Regional inventory of existing data centers",
+   "Links to national policy and revenue resources"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Data Center Resource Hub",
+    "href": "hub-datacenter.html"
+   },
+   {
+    "text": "Read the Data Center Debrief",
+    "href": "https://tbrpc.org/document/data-center-white-paper-tbrpc-2022/"
+   },
+   {
+    "text": "Data Center StoryMap",
+    "href": "https://storymaps.arcgis.com/stories/9c4da244e480433fbe81a3733bcc41d2"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/data-centers/",
+   "https://tbrpc.org/tbrpc-launches-new-data-center-hub-to-support-local-governments/",
+   "https://tbrpc.org/document/data-center-white-paper-tbrpc-2022/",
+   "https://tbrpc.org/about/services/civic-technology/"
+  ],
+  "unverified": [
+   "The build.py project card says 'NADO Impact Award winner.' The 2026 NADO Impact Award on tbrpc.org (November 23, 2026) was for Project Phoenix, not the Data Center Resource Hub. build.py also lists a Tampa Bay Times item (November 24, 2026) about a national award for data center guidance, and the news page lead (around line 1059) says the NADO award recognizes the hub. None of these appear on tbrpc.org. Remove all three.",
+   "The live hub names Cara Woods Serra, AICP, Planning Director/Deputy Executive Director (cara@tbrpc.org), as the staff contact. build.py lists Sarah Haslinger for the economy program.",
+   "tbrpc.org lists the hub under 'Activities' on the Civic Technology page and under Resources in the main menu. build.py files it under Economic Development.",
+   "The press release says the Council serves seven counties, including Sarasota. Other tbrpc.org pages say six counties. This page does not use the figure.",
+   "The Data Center Debrief document entry is titled 'Data Center White Paper TBRPC, 2026,' but its URL slug ends in 2022. The link is used as published.",
+   "The live hub embeds a second StoryMap (storymaps.arcgis.com/stories/819812e7df264de08d0f2df803faa374) that may be the regional inventory. Not confirmed.",
+   "The storymaps.arcgis.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "florida-aquarium-economic-impact": {
+  "title": "Economic Impact of the Florida Aquarium",
+  "slug": "florida-aquarium-economic-impact",
+  "program": "economy",
+  "kind": "Analysis",
+  "year": "2024",
+  "status": "Completed",
+  "counties": [
+   "Hillsborough"
+  ],
+  "summary": "An analysis of The Florida Aquarium's 2023 economic and tourism impact on Hillsborough County and the Tampa Bay region.",
+  "paragraphs": [
+   "The Council analyzed the economic and tourism impact of The Florida Aquarium on Hillsborough County and the broader Tampa Bay region in 2023. The Aquarium welcomed more than one million visitors that year. Out-of-town visitors made up 45 percent of attendance. Their spending particularly benefited the hospitality and retail sectors.",
+   "The Aquarium directly supported 249 full-time equivalent jobs in 2023 and 407 jobs in total when indirect and induced employment are included. It generated $53.6 million in total economic output in Hillsborough County and contributed $28.8 million to Gross County Product. Its operational spending in the county totaled $5.2 million, supporting another 39 jobs and $7.7 million in output. The report says the Aquarium's planned expansion is expected to add jobs and visitors."
+  ],
+  "deliverables": [
+   "Economic impact and tourism analysis report",
+   "Estimates of jobs, economic output, and Gross County Product contribution"
+  ],
+  "partners": [
+   "The Florida Aquarium"
+  ],
+  "links": [
+   {
+    "text": "Read the Report",
+    "href": "https://tbrpc.org/document/economic-impact-and-tourism-analysis-of-the-florida-aquariums-business-activities/"
+   },
+   {
+    "text": "The Florida Aquarium",
+    "href": "https://www.flaquarium.org/"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/economic-impact-and-tourism-analysis-of-the-florida-aquariums-business-activities/",
+   "https://tbrpc.org/document/economic-impact-and-tourism-analysis-of-the-florida-aquariums-business-activities/"
+  ],
+  "unverified": [
+   "The full title on tbrpc.org is 'Economic Impact and Tourism Analysis of The Florida Aquarium's Business Activities.'",
+   "build.py gives the year as 2025. tbrpc.org published the report on October 8, 2024, and it covers 2023.",
+   "tbrpc.org does not say whether The Florida Aquarium commissioned the study. It is listed as a partner because the study is about its activities.",
+   "The flaquarium.org link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "industrial-land-hernando-pasco": {
+  "title": "Industrial Land Strategies for Hernando and Pasco Counties",
+  "slug": "industrial-land-hernando-pasco",
+  "program": "economy",
+  "kind": "Strategy",
+  "year": "2024",
+  "status": "Completed",
+  "counties": [
+   "Hernando",
+   "Pasco"
+  ],
+  "summary": "Two county studies of industrial land supply and how to keep enough of it for future job growth.",
+  "paragraphs": [
+   "At the request of the Hernando County Office of Economic Development, the Council studied the county's industrial land and strategies to support future employment growth. The 2024 study analyzes the current industrial landscape and explores options for preserving industrial land over the long term. Communities differ on how to treat underused industrial land. Some see it as ripe for redevelopment. Others use regulations and incentives to keep it, so it can foster new jobs and diversify the local tax base.",
+   "An earlier study for Pasco County, published in 2022, looked at land for target industries in the Employment Center and Industrial-Light future land use designations. It analyzed the job-creating capacity of the county's industrial land and of projects within Planned Developments to scope the need for more. A related goal is to raise target industry jobs from one in ten jobs to one in four, the share in Hillsborough and Pinellas counties. The Council received a 2022 NADO Impact Award for its Pasco County Industrial Land-use Study."
+  ],
+  "deliverables": [
+   "An Industrial Land Strategy for Hernando County (2024)",
+   "An Industrial Land Strategy for Pasco County (2022)"
+  ],
+  "partners": [
+   "Hernando County Office of Economic Development",
+   "Pasco County"
+  ],
+  "links": [
+   {
+    "text": "Read the Hernando County Strategy",
+    "href": "https://tbrpc.org/document/hernando-county-industrial-land-strategy-2024/"
+   },
+   {
+    "text": "Read the Pasco County Strategy",
+    "href": "https://tbrpc.org/document/an-industrial-land-strategy-for-pasco-county/"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/an-industrial-land-strategy-for-hernando-county/",
+   "https://tbrpc.org/industrial-land-strategy-pasco/",
+   "https://tbrpc.org/tbrpc-received-2-nado-impact-awards-at-the-2022-annual-conference/",
+   "https://tbrpc.org/document/hernando-county-industrial-land-strategy-2024/",
+   "https://tbrpc.org/document/an-industrial-land-strategy-for-pasco-county/"
+  ],
+  "unverified": [
+   "build.py puts two separate studies under one title: An Industrial Land Strategy for Hernando County (July 2024) and An Industrial Land Strategy for Pasco County (March 2022). Consider two project pages.",
+   "The 2022 NADO post names the 'Pasco County Industrial Land-use Study' and links it to tbrpc.org/eap/, which now returns 404. It is assumed to be this study."
+  ]
+ },
+ "tampa-bay-ceds": {
+  "title": "Comprehensive Economic Development Strategy",
+  "slug": "tampa-bay-ceds",
+  "program": "economy",
+  "kind": "Strategy",
+  "year": "2026",
+  "status": "Ongoing",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "The region's economic development strategy, which the Council maintains as the federally designated Economic Development District.",
+  "paragraphs": [
+   "The U.S. Economic Development Administration designated the Council as the Economic Development District for the Tampa Bay region in 2003. The district covers Citrus, Hernando, Hillsborough, Manatee, Pasco, and Pinellas counties and all municipalities within them. As the district, the Council prepares and maintains the Tampa Bay Comprehensive Economic Development Strategy, known as the CEDS. EDA requires a full update every five years. The Council also updates the strategy each year.",
+   "Counties and municipalities in the district are eligible for a number of federal grants when their projects are consistent with the CEDS. To apply to EDA, project proponents need a letter of support from the Council confirming that consistency. The Council's CEDS Committee met on September 14 and November 9, 2026. The November meeting, the committee's second, focused on workforce constraints in the regional economy: housing, affordability, and childcare."
+  ],
+  "deliverables": [
+   "Tampa Bay Comprehensive Economic Development Strategy",
+   "Annual updates to the strategy",
+   "Letters of support for EDA grant applications",
+   "CEDS Committee meetings and materials"
+  ],
+  "partners": [
+   "U.S. Economic Development Administration"
+  ],
+  "links": [
+   {
+    "text": "Read the CEDS",
+    "href": "https://tbrpc.org/document/ceds-tbrpc/"
+   },
+   {
+    "text": "CEDS Committee Materials, November 9, 2026",
+    "href": "https://tbrpc.org/document/ceds-committee-november-9-2026/"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   },
+   {
+    "text": "Regional Indicators",
+    "href": "vital-signs.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/about/services/economic-development/edd/",
+   "https://tbrpc.org/about/",
+   "https://tbrpc.org/event/comprehensive-economic-development-strategy-ceds-committee/",
+   "https://tbrpc.org/event/comprehensive-economic-development-strategy-ceds-committee-workforce-constraints-housing-affordability-and-childcare/",
+   "https://tbrpc.org/document/ceds-tbrpc/",
+   "https://tbrpc.org/document/ceds-committee-november-9-2026/"
+  ],
+  "unverified": [
+   "build.py describes a '2026 update' and lists a news item, '2026 CEDS Update Adopted' (January 15, 2026). tbrpc.org has no adoption notice. build.py's documents card says the CEDS is 'updated every five years,' while the EDD page says it is updated each year. The status is set to 'Ongoing' because the strategy is maintained continuously. Confirm whether a formal update is in progress.",
+   "The CEDS document library entry was posted January 1, 2026. The page does not show the edition year.",
+   "The EDD page says the Council updates the CEDS each year. A 2021 tbrpc.org post says the district 'has routinely updated its CEDS every three years.' Confirm current practice.",
+   "build.py's Economic Prosperity Advisory Committee may be the same body as the CEDS Committee on tbrpc.org. Confirm.",
+   "The event pages give the dates without a year. 2026 is inferred from their posting dates, August 25 and October 2, 2026."
+  ]
+ },
+ "coast-to-coast-trail-economic-impact": {
+  "title": "Coast to Coast Trail Economic Impact",
+  "slug": "coast-to-coast-trail-economic-impact",
+  "program": "economy",
+  "kind": "Analysis",
+  "year": "2017",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "An economic impact study of the Coast-to-Coast Trail, a paved trail of about 250 miles planned from St. Petersburg to Titusville.",
+  "paragraphs": [
+   "When complete, the Coast-to-Coast Trail will be a continuous paved multi-use trail across Florida from the Gulf of Mexico to the Atlantic Ocean. It will run about 250 miles and link communities between St. Petersburg and Titusville. The corridor includes the Fred Marquis Pinellas Trail and the West Orange Trail, two of the state's most popular trails.",
+   "The Council has worked on planning for the trail with transportation partners across the state. It also prepared the Coast to Coast Trail Economic Impact Study, which is in the Council's document library. On November 13, 2020, the Council attended the ribbon cutting for the final Pasco County segment, a 2.4-mile link between the Pinellas Trail and the Starkey Boulevard Trail."
+  ],
+  "deliverables": [
+   "Coast to Coast Trail Economic Impact Study"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Read the Study",
+    "href": "https://tbrpc.org/document/coast-to-coast-trail-economic-impact-study/"
+   },
+   {
+    "text": "Florida's Coast-to-Coast Trail",
+    "href": "https://tbrpc.org/c2c-trail/"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/document/coast-to-coast-trail-economic-impact-study/",
+   "https://tbrpc.org/c2c-trail/",
+   "https://tbrpc.org/tbrpc-attends-final-pasco-county-installment-of-coast-to-coast-trail-ribbon-cutting-ceremony/"
+  ],
+  "unverified": [
+   "build.py gives the year as 2024. The study's document library entry is dated May 15, 2017.",
+   "No tbrpc.org page states the study's findings on spending or jobs, and the PDF on SharePoint could not be opened from this environment. The build.py blurb ('Spending and jobs supported by the cross-state trail') is plausible but not confirmed.",
+   "tbrpc.org does not name partner agencies for the study."
+  ]
+ },
+ "visualizing-downtown-clearwater": {
+  "title": "Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality",
+  "slug": "visualizing-downtown-clearwater",
+  "program": "civictech",
+  "kind": "3D · AR",
+  "year": "2026",
+  "status": "Completed",
+  "counties": [
+   "Pinellas"
+  ],
+  "summary": "A flythrough video and three augmented reality experiences that show downtown Clearwater projects at true scale while construction is underway.",
+  "paragraphs": [
+   "The Council produced a flythrough video and three augmented reality experiences in partnership with Clearwater Economic Development to show the downtown waterfront redevelopment while construction is underway. The video places 3D models of the Ballad Hotel, 150 S. Osceola Ave., and the Osceola Avenue Parking Garage into a photorealistic, georeferenced model of the city built in Unreal Engine. Each building sits at its true location and scale next to the redesigned Coachman Park.",
+   "Each of the three projects has its own augmented reality experience. Visitors scan the QR code on signage at a construction site to see the building at full scale in its future location. People outside Clearwater can use inCitu or scan the QR codes on the project images to place a scaled model on a table or desk. No app download is needed. Local governments interested in augmented reality for their own projects can contact the Civic Technology program."
+  ],
+  "deliverables": [
+   "3D flythrough video of downtown Clearwater",
+   "Augmented reality experiences for three projects under construction",
+   "Georeferenced 3D city model built in Unreal Engine"
+  ],
+  "partners": [
+   "Clearwater Economic Development"
+  ],
+  "links": [
+   {
+    "text": "Watch the Flythrough Video",
+    "href": "https://www.youtube.com/watch?v=DHM3YMz9Tx8"
+   },
+   {
+    "text": "View the AR Experiences on inCitu",
+    "href": "https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&lat=27.9645&zoom=16"
+   },
+   {
+    "text": "Clearwater Economic Development",
+    "href": "https://www.myclearwater.com/My-Government/0-City-Departments/Economic-Development"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/3d-visualization-and-augmented-reality-for-downtown-clearwater/",
+   "https://tbrpc.org/about/services/civic-technology/"
+  ],
+  "unverified": [
+   "Deduplicated: build.py PROGRAMS lists this project as 'Visualizing Downtown Clearwater.' The PROJECTS_DATA title is kept.",
+   "The YouTube, inCitu, and myclearwater.com links are copied from tbrpc.org. Those hosts are blocked from this environment, and the web search budget was used up.",
+   "tbrpc.org does not say who produced the QR code signage at the construction sites, so it is not listed as a deliverable."
+  ]
+ },
+ "southwest-florida-resiliency-hub": {
+  "title": "Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps",
+  "slug": "southwest-florida-resiliency-hub",
+  "program": "civictech",
+  "kind": "StoryMap",
+  "year": "2026",
+  "status": "Completed",
+  "counties": [
+   "Southwest Florida"
+  ],
+  "summary": "A StoryMap and the Resilient Futures web application, built for the Southwest Florida Regional Planning Council's public resiliency hub.",
+  "paragraphs": [
+   "The Council helped the Southwest Florida Regional Planning Council build the Southwest Florida Resiliency Hub, a public site for that region's resilience data, maps, tools, and collaborative efforts. The work supports the Southwest Florida council's 2024 Regional Resilience Entity grant from the Florida Department of Environmental Protection's Resilient Florida Program. The Council built a custom ArcGIS StoryMap that organizes this resilience work for local governments, partners, and residents.",
+   "The Council also designed and built Resilient Futures, a custom web application inside the hub. It shows what nature-based and green stormwater adaptations could look like at four study sites: Moore Haven, LaBelle, Fort Myers, and Naples. Each site page shows the flood risk, a proposed adaptation strategy, and before-and-after sliders. Markers explain each intervention, from living shorelines to bioswales. Each page cites the local plans its strategies draw from."
+  ],
+  "deliverables": [
+   "Custom ArcGIS StoryMap for the Southwest Florida Resiliency Hub",
+   "Resilient Futures web application with four study sites",
+   "Interactive before-and-after sliders and intervention markers"
+  ],
+  "partners": [
+   "Southwest Florida Regional Planning Council"
+  ],
+  "links": [
+   {
+    "text": "View the Resiliency Hub",
+    "href": "https://resiliency-swfrpc.hub.arcgis.com/"
+   },
+   {
+    "text": "Resilient Futures",
+    "href": "https://resiliency-swfrpc.hub.arcgis.com/pages/resilient-futures"
+   },
+   {
+    "text": "Southwest Florida Regional Planning Council",
+    "href": "https://www.swfrpc.org/"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/visualizing-resilient-futures-for-southwest-florida/",
+   "https://tbrpc.org/about/services/civic-technology/"
+  ],
+  "unverified": [
+   "Deduplicated: build.py PROGRAMS lists this project as 'Southwest Florida Resiliency Hub.' The PROJECTS_DATA title is kept.",
+   "The project is outside the Council's counties. PROJECTS_DATA tags it 'Regional,' which the projects page shows as 'Region-wide.' 'Southwest Florida' is used here, and the county filter has no matching option.",
+   "The Resilient Florida grant went to the Southwest Florida Regional Planning Council, not to TBRPC, so FDEP is named in the text but not listed as a partner.",
+   "tbrpc.org describes the hub's Risk Assessment, Resilience Collaborative, and Project Progress Tracker pages as part of the StoryMap work but does not say the Council built each one. They are not listed as deliverables.",
+   "The arcgis.com and swfrpc.org links are copied from tbrpc.org. Those hosts are blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "clearwater-us-19-corridor-animations": {
+  "title": "Clearwater US 19 Corridor Animations",
+  "slug": "clearwater-us-19-corridor-animations",
+  "program": "civictech",
+  "kind": "Animation",
+  "year": "2023",
+  "status": "Completed",
+  "counties": [
+   "Pinellas"
+  ],
+  "summary": "Illustrations and 3D animation showing the mixed-use redevelopment possible at four large commercial sites on Clearwater's US 19 corridor.",
+  "paragraphs": [
+   "The Council worked with City of Clearwater Economic Development staff on the US 19 Corridor Development Opportunities project. The team produced digital illustrations, 3D animation, and a webpage that show the type of mixed-use redevelopment possible on four large commercial properties. The sites sit at the corridor's major intersections with Gulf to Bay Boulevard, Drew Street, and Countryside Boulevard.",
+   "The city has positioned the seven-mile corridor as a place for people to work, live, and shop, with a single corridor-wide zoning district meant to increase employment. US 19 is a limited access highway and the primary commercial corridor for central and northern Pinellas County. The corridor has three subdistricts. Its development code allows commercial, multifamily, light manufacturing, retail, healthcare, and many other uses."
+  ],
+  "deliverables": [
+   "Conceptual 3D animations of four redevelopment sites",
+   "Digital illustrations of redevelopment scenarios",
+   "Project webpage for the City of Clearwater"
+  ],
+  "partners": [
+   "City of Clearwater Economic Development"
+  ],
+  "links": [
+   {
+    "text": "US 19 Corridor Development Opportunities",
+    "href": "https://www.myclearwater.com/My-Government/City-Departments/Economic-Development/US-19-Corridor-Development-Opportunities"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/clearwater-us19/",
+   "https://tbrpc.org/us19-development/",
+   "https://tbrpc.org/about/services/civic-technology/"
+  ],
+  "unverified": [
+   "The title on tbrpc.org is 'Clearwater US 19 Conceptual Animations and Video Production.'",
+   "build.py gives the year as 2025. tbrpc.org posts about the project are dated February and May 2023.",
+   "The myclearwater.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.",
+   "A separate project, 'Visualizing Development Strategies for Highway U.S. 19 in Pasco County,' appears on tbrpc.org but not in build.py."
+  ]
+ },
+ "new-port-richey-master-plan-visioning": {
+  "title": "New Port Richey Conceptual Master Plan and Main Street Visioning",
+  "slug": "new-port-richey-master-plan-visioning",
+  "program": "civictech",
+  "kind": "Concept",
+  "year": "2021",
+  "status": "Completed",
+  "counties": [
+   "Pasco"
+  ],
+  "summary": "Two 3D design studies for downtown New Port Richey that apply resilient urban design to storm surge and inland flooding.",
+  "paragraphs": [
+   "On February 18, 2020, Council staff presented a conceptual vision for Main Street in downtown New Port Richey to the New Port Richey City Council. The 3D model applies urban design concepts that make the area more resilient to storm surge and inland flooding. Bay News 9 also featured the concept.",
+   "The Council then prepared a Conceptual Master Plan for the Downtown Rivergate-Palm District, funded through the federal CARES Act. Staff presented it to the City Council on March 2, 2021. Its 3D model applies the same resilient design approach and adds concepts for resilient and sustainable economic development."
+  ],
+  "deliverables": [
+   "Main Street resilient design concept and 3D model (2020)",
+   "Rivergate-Palm District Conceptual Master Plan and 3D model (2021)",
+   "Presentations to the New Port Richey City Council"
+  ],
+  "partners": [
+   "City of New Port Richey"
+  ],
+  "links": [
+   {
+    "text": "Read the Rivergate-Palm District Conceptual Master Plan",
+    "href": "https://tbrpc.org/document/rivergate-palm-district-conceptual-master-plan/"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/newportrichey-conceptual/",
+   "https://tbrpc.org/tbrpc-presents-a-conceptual-master-plan-for-the-rivergate-palm-district-in-downtown-new-port-richey/",
+   "https://tbrpc.org/visioning-exercise-newportrichey/",
+   "https://tbrpc.org/a-visioning-exercise-in-resilient-design-main-street-new-port-richey/",
+   "https://tbrpc.org/document/rivergate-palm-district-conceptual-master-plan/"
+  ],
+  "unverified": [
+   "build.py puts two projects under one title: 'A Visioning Exercise in Resilient Design: Main Street, New Port Richey' (2020) and 'Conceptual Master Planning in Downtown New Port Richey' (Rivergate-Palm District, 2021).",
+   "build.py gives the year as 2025. tbrpc.org dates the work to 2020 and 2021.",
+   "tbrpc.org does not say whether the City of New Port Richey was the formal client. It says the work was presented to the City Council and that the master plan was funded through the CARES Act.",
+   "tbrpc.org attributes the CARES Act funding to the U.S. Department of Treasury."
+  ]
+ },
+ "largo-medical-arts-district-plan": {
+  "title": "Largo Medical Arts District Strategic Plan",
+  "slug": "largo-medical-arts-district-plan",
+  "program": "civictech",
+  "kind": "Plan",
+  "year": "2022",
+  "status": "Completed",
+  "counties": [
+   "Pinellas"
+  ],
+  "summary": "A strategic plan for the City of Largo's Medical Arts District that updates past analysis and adds design concepts and implementation guidance.",
+  "paragraphs": [
+   "The City of Largo has an opportunity to support the growth of health care services in its Medical Arts District, where an industry cluster formed on its own. A 2015 conceptual master plan set a community-supported vision for the district. More planning was needed to build the community support and investment required to carry out that plan.",
+   "With federal CARES Act funding, the city contracted with the Council to prepare a strategic plan that builds on its earlier work in the Medical Arts District and the West Bay Drive Community Redevelopment District. The plan updates the 2015 analysis of existing conditions. It adds case studies of medical districts across the country, redevelopment design concepts, economic development considerations, and implementation guidelines for city staff."
+  ],
+  "deliverables": [
+   "Strategic plan for the Medical Arts District",
+   "Updated existing conditions analysis",
+   "Case studies of medical districts",
+   "Redevelopment design concepts",
+   "Implementation guidelines for city staff"
+  ],
+  "partners": [
+   "City of Largo"
+  ],
+  "links": [
+   {
+    "text": "Read the Plan",
+    "href": "https://tbrpc.org/document/largo-health-and-wellness-campus-strategic-plan/"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Economic Development",
+    "href": "program-economy.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/largo-strategic-plan/",
+   "https://tbrpc.org/document/largo-health-and-wellness-campus-strategic-plan/",
+   "https://tbrpc.org/about/services/economic-development/"
+  ],
+  "unverified": [
+   "build.py gives the year as 2024. The plan's document library entry, titled 'Largo Health and Wellness Campus Strategic Plan,' is dated May 22, 2022, and links to the same file as the Medical Arts District post. That date may be when the file was uploaded rather than when the plan was completed. The plan used CARES Act funds from 2020.",
+   "tbrpc.org lists this project under both Civic Technology and Economic Development."
+  ]
+ },
+ "3d-sea-level-rise-models": {
+  "title": "3D Sea Level Rise Models",
+  "slug": "3d-sea-level-rise-models",
+  "program": "civictech",
+  "kind": "3D",
+  "year": "2020",
+  "status": "Completed",
+  "counties": [
+   "Hillsborough",
+   "Pinellas",
+   "Pasco"
+  ],
+  "summary": "3D models of severe storm surge, sea level rise, and extreme rainfall flooding in downtown St. Petersburg and downtown Tampa.",
+  "paragraphs": [
+   "In support of Resilient Tampa Bay, the Council's Visualization and 3D Design program modeled two scenarios. The first is the most severe flooding from a Category 3 hurricane with high sea level rise in 2045. The second is a storm that drops nine inches of rain in one day. In these scenarios, streets in downtown St. Petersburg and downtown Tampa could temporarily look like rivers.",
+   "Hundreds of miles of roads across Hillsborough, Pinellas, and Pasco counties would also be vulnerable to flooding. Resilient Tampa Bay was a regional transportation vulnerability analysis funded by a 2019 Federal Highway Administration pilot grant. The grant went to the Tri-County Transportation Management Area, the Florida Department of Transportation, and the Council. The Council released the models in July 2020."
+  ],
+  "deliverables": [
+   "3D flood model of downtown St. Petersburg",
+   "3D flood model of downtown Tampa"
+  ],
+  "partners": [
+   "Tri-County Transportation Management Area (Hillsborough, Pinellas, and Pasco MPOs)",
+   "Florida Department of Transportation",
+   "Federal Highway Administration"
+  ],
+  "links": [
+   {
+    "text": "Resilient Tampa Bay Transportation",
+    "href": "https://tbrpc.org/resilient-tampa-bay-transportation/"
+   },
+   {
+    "text": "Resilient Tampa Bay: Transportation Pilot Program Project",
+    "href": "https://tbrpc.org/document/resilient-tampa-bay-transportation-pilot-program-project/"
+   },
+   {
+    "text": "Civic Technology",
+    "href": "program-civictech.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/3d-slr-2020/",
+   "https://tbrpc.org/tbrpc-creates-3d-model-of-storm-surge-and-sea-level-rise-in-tampa-bay/",
+   "https://tbrpc.org/resilient-tampa-bay-transportation/",
+   "https://tbrpc.org/document/resilient-tampa-bay-transportation-pilot-program-project/"
+  ],
+  "unverified": [
+   "The title on tbrpc.org is '3D Models of Storm Surge and Sea Level Rise in Tampa Bay.'",
+   "The partners listed are the recipients and funder of the 2019 FHWA grant for Resilient Tampa Bay. tbrpc.org does not say what role each played in the 3D modeling itself.",
+   "PROJECTS_DATA lists 'Sea Level Rise Street View' (Resiliency Planning, 2027) with similar scope. It is not documented on tbrpc.org and may overlap with this project."
+  ]
+ },
+ "about-tbrpc-storymap": {
+  "title": "About the TBRPC",
+  "slug": "about-tbrpc-storymap",
+  "program": "maps",
+  "kind": "StoryMap",
+  "year": "2023",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "An ArcGIS StoryMap that introduces the Council, its history, and the work it does for the Tampa Bay region.",
+  "paragraphs": [
+   "The StoryMap explains what the Tampa Bay Regional Planning Council is and the kind of work it does for the region. Since 1962 the Council has convened local governments and gubernatorial appointees to coordinate planning for the region's future. It was the first of Florida's ten regional planning councils.",
+   "The Council posted the StoryMap on its website in September 2023. The Council's About page links to it under TBRPC History. The GIS program lists it among its recent projects. For current information on members, leadership, and services, see the About section of this site."
+  ],
+  "deliverables": [
+   "About the TBRPC StoryMap"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "View the StoryMap",
+    "href": "https://storymaps.arcgis.com/stories/19e1497060cb43b08e2ff669f338bf76"
+   },
+   {
+    "text": "Who We Are",
+    "href": "about.html"
+   },
+   {
+    "text": "Maps and Data",
+    "href": "program-maps.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/about-tbrpc-storymap/",
+   "https://tbrpc.org/about/",
+   "https://tbrpc.org/about/services/geographic-information-systems/"
+  ],
+  "unverified": [
+   "build.py gives the year as 2025. tbrpc.org posted the StoryMap on September 15, 2023.",
+   "The StoryMap itself could not be opened from this environment. The description is based on the tbrpc.org post and the About page.",
+   "The storymaps.arcgis.com link is copied from the iframe on the tbrpc.org post. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "tbric": {
+  "title": "TBRIC: Tampa Bay Regional Information Center",
+  "slug": "tbric",
+  "program": "maps",
+  "kind": "Tool",
+  "year": "2023",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "GIS flood inundation data and a mapping tool that help local governments complete vulnerability assessments under Florida law.",
+  "paragraphs": [
+   "TBRIC, the Tampa Bay Regional Inundation Coordination project, was funded by a 2023 grant from the Florida Department of Environmental Protection's Resilient Florida Program. It created GIS datasets that help local governments conduct vulnerability assessments and meet the requirements of Section 380.093, Florida Statutes. It also produced a geoprocessing tool that lets users map flood hazard vulnerabilities as new guidance and data become available.",
+   "The tool generates flood inundation data for the seven-county area of the Tampa Bay Regional Resiliency Coalition. The project also set out best practices and methods to make assessments more consistent among local governments. A companion StoryMap explains how to use the datasets and the flood tools. The Council and Halff Associates received a 2024 Esri Special Achievement in GIS Award for the project."
+  ],
+  "deliverables": [
+   "Regional flood inundation GIS datasets",
+   "Geoprocessing tool for mapping flood hazard vulnerabilities",
+   "TBRIC StoryMap with best practices and tool guidance"
+  ],
+  "partners": [
+   "Halff Associates",
+   "Florida Department of Environmental Protection, Resilient Florida Program"
+  ],
+  "links": [
+   {
+    "text": "View the TBRIC StoryMap",
+    "href": "https://storymaps.arcgis.com/stories/59db63731418476db12a752acbc1bb1c"
+   },
+   {
+    "text": "Tampa Bay Regional Resiliency Coalition",
+    "href": "committee-coalition.html"
+   },
+   {
+    "text": "Resiliency Planning",
+    "href": "program-resiliency.html"
+   },
+   {
+    "text": "Maps and Data",
+    "href": "program-maps.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tbric/",
+   "https://tbrpc.org/tbric-storymap/",
+   "https://tbrpc.org/tbrpc-and-halff-won-award-for-tbric-project/",
+   "https://tbrpc.org/about/services/geographic-information-systems/"
+  ],
+  "unverified": [
+   "TITLE ERROR in build.py: on tbrpc.org, TBRIC stands for 'Tampa Bay Regional Inundation Coordination,' not 'Tampa Bay Regional Information Center.' This content describes the actual TBRIC project. Retitle it 'Tampa Bay Regional Inundation Coordination (TBRIC)' and replace the card blurb 'The data hub behind Live Data.' The Regional Information Center is a separate initiative, already covered by information-center.html.",
+   "build.py gives the year as 2026. tbrpc.org dates the project and StoryMap to August 2023 and the Esri award to July 15, 2024.",
+   "tbrpc.org spells the award 'ESRI Special Achievement Award in GIS.' 'Esri' is the company's own spelling.",
+   "The Tampa Bay Regional Resiliency Coalition defines the project's seven-county area but is not named as a partner on tbrpc.org, so it is linked rather than listed.",
+   "tbrpc.org names Ashley Mott as GIS Manager for this project. The GIS program page now lists her as GIS Director.",
+   "The storymaps.arcgis.com link is copied from the tbrpc.org TBRIC page. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "tree-canopy-change-detection": {
+  "title": "Tree Canopy Change Detection",
+  "slug": "tree-canopy-change-detection",
+  "program": "maps",
+  "kind": "Analysis",
+  "year": "2026",
+  "status": "Completed",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "The canopy data behind the 2026 regional tree canopy study, drawn from national mapping tools, published research, and local experts.",
+  "paragraphs": [
+   "Tampa Bay's Regional Canopy: Current Management and Opportunities for Growth was released in October 2026. It is a companion study by the Clean Air Tampa Bay team that supports the forestry goals of the Comprehensive Climate Action Plan. The study reviews how the region's tree canopy is managed today and the benefits and challenges of urban forestry.",
+   "To evaluate the current state of the canopy, the study combines peer-reviewed research, interviews with local experts, and data from two national tools: the USDA Forest Service's iTree Landscape mapping tool and the American Forests Tree Equity tool. Local governments and organizations can use the results as a guidebook for current and future tree management goals."
+  ],
+  "deliverables": [
+   "Tampa Bay's Regional Tree Canopy: Current Management Practices and Opportunities for Growth (full report)",
+   "Executive summary"
+  ],
+  "partners": [
+   "Clean Air Tampa Bay"
+  ],
+  "links": [
+   {
+    "text": "Read the Full Report",
+    "href": "https://tbrpc.org/document/tampa-bays-regional-tree-canopy-current-management-practices-and-opportunities-for-growth/"
+   },
+   {
+    "text": "Tampa Bay Regional Tree Canopy Study",
+    "href": "resource.html"
+   },
+   {
+    "text": "Clean Air Tampa Bay",
+    "href": "https://www.cleanairtb.org/"
+   },
+   {
+    "text": "Environmental Planning",
+    "href": "program-environment.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/tampa-bays-regional-canopy-current-management-and-opportunities-for-growth/",
+   "https://tbrpc.org/document/tampa-bays-regional-tree-canopy-current-management-practices-and-opportunities-for-growth/"
+  ],
+  "unverified": [
+   "No tbrpc.org source describes a satellite change detection analysis or a separate GIS canopy project. The build.py blurb ('Satellite analysis behind the regional canopy study') and news headline 'Tree Canopy Study Maps Where the Region Is Losing Shade' are not confirmed. This content describes the data sources of the Tampa Bay Regional Tree Canopy Study (PROJECTS_DATA, Environmental Planning). Confirm with GIS staff or merge into that project page.",
+   "build.py search results cite '29%, down 2 points since 2016' for urban core canopy, plus a news story. Neither appears on tbrpc.org.",
+   "The cleanairtb.org link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ },
+ "regional-geohub-refresh": {
+  "title": "Regional GeoHub Refresh",
+  "slug": "regional-geohub-refresh",
+  "program": "maps",
+  "kind": "Data",
+  "year": "2026",
+  "status": "Ongoing",
+  "counties": [
+   "Regional"
+  ],
+  "summary": "The Council's ArcGIS GeoHub for exploring and downloading its GIS data and finding maps, planning resources, and apps.",
+  "paragraphs": [
+   "The TBRPC GeoHub is the Council's ArcGIS Hub site for exploring and downloading its GIS data and for finding maps, planning resources, and apps. The Council adds new StoryMaps, data, and GIS tools to the GeoHub over time. The Council's GIS program page links to the GeoHub and lists recent GIS projects, including TBRIC and the Decline of Seagrasses in Tampa Bay StoryMap.",
+   "The GIS team supports the Council's programs through GIS analysis, application development, data visualization, and cartography. GIS staff also provide technical assistance to member governments. The Tampa Bay Regional GIS Data and Technology Group meets quarterly to discuss geospatial technology, geospatial data, and technical assistance opportunities with regional, state, and federal agencies."
+  ],
+  "deliverables": [
+   "Public GIS data downloads",
+   "Maps, StoryMaps, and apps for planning"
+  ],
+  "partners": [],
+  "links": [
+   {
+    "text": "Visit the GeoHub",
+    "href": "https://opendata-tbrpc.hub.arcgis.com/"
+   },
+   {
+    "text": "Maps and Apps",
+    "href": "tools.html"
+   },
+   {
+    "text": "Maps and Data",
+    "href": "program-maps.html"
+   },
+   {
+    "text": "Request Technical Assistance",
+    "href": "request-assistance.html"
+   }
+  ],
+  "sources": [
+   "https://tbrpc.org/arcgis-geohub/",
+   "https://tbrpc.org/about/services/geographic-information-systems/"
+  ],
+  "unverified": [
+   "tbrpc.org does not describe the scope of a 2026 'refresh.' The PROJECTS_DATA blurb ('Updated authoritative layers for all six counties') and the build.py news item 'GeoHub Adds 2025 Parcel and Flood Layers' are not confirmed. The content describes the GeoHub in general.",
+   "The tbrpc.org GeoHub post is dated May 6, 2023, but that may be a site migration date. The launch year is not stated.",
+   "The opendata-tbrpc.hub.arcgis.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up."
+  ]
+ }
+}

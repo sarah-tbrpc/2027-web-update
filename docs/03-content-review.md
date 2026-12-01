@@ -326,3 +326,260 @@ Generated from the fact-checked drafts. Each item could not be confirmed on tbrp
 - The FWC Reporter app name and the 800-636-0511 number come from the live page. They were not confirmed against FWC’s current pages in this pass.
 - The live Red Tide hub does not name a staff contact, so the aside covers fish kill reporting rather than a Council contact.
 
+
+# Project Pages
+
+## Resilience Roadmap
+
+- Duplicate title: PROGRAMS['resiliency'] lists 'Resilience Roadmap and Roadmap to Adaptation'. Kept the PROJECTS_DATA title. On the live site these are two separate items (Resilience Roadmap, posted September 14, 2026; Roadmap to Adaptation, posted December 10, 2025).
+- The news headline in build.py, 'Resilience Roadmap Launches With 140 Mapped Projects', gives a project count that does not appear on the live site.
+- The build.py blurb 'Every adaptation project in the region, mapped and tracked' goes further than the live description, which calls it an inventory of resiliency-related projects.
+- The live page says only that the dashboard 'offers the ability to add projects'. It does not say who may add them.
+- The live Roadmap to Adaptation page cites 'F.S. 380.93'. The hazard mitigation page cites section 380.093, which is the version used here.
+- Roadmap to Adaptation funding amount, start date, and participating governments are not stated.
+- The live page lists 'clear water' as a topic. It is rendered here as 'water quality'.
+
+## 2025 Hernando County Vulnerability Assessment
+
+- PROGRAMS['resiliency'] combines this with Citrus as '2025 Hernando and Citrus County Vulnerability Assessments'. Split here into the two PROJECTS_DATA titles.
+- The City of Brooksville's role is inferred from the report title. The live page names only Hernando County as the applicant.
+- The live page cites 'F.S. 380.93'. Section 380.093 is used here, matching the hazard mitigation page.
+- Grant amount, start date, and the number of assets assessed are not stated.
+
+## 2025 Citrus County Vulnerability Assessment
+
+- PROGRAMS['resiliency'] combines this with Hernando as '2025 Hernando and Citrus County Vulnerability Assessments'. Split here into the two PROJECTS_DATA titles.
+- The live page cites 'F.S. 380.93'. Section 380.093 is used here.
+- The open house page lists its goals. Actual turnout and input are not reported, so the paragraph describes what the event asked of participants.
+- Grant amount and the exact report title are not stated on the live page.
+
+## REACH: Resilient Shorelines Resource Hub
+
+- Title conflict: on the live site, REACH is a different initiative, the Resilience and Energy Assessment of Communities and Housing. It was funded by a $500,000 JPMorgan Chase Foundation award made January 7, 2020. It covers housing and flood risk, not shorelines. Recommend renaming this project 'Resilient Shorelines Resource Hub'.
+- Duplicate title: PROGRAMS['environment'] lists the same project as 'REACH: Resilient Shorelines'. Neither title is in PROJECTS_DATA, so the resiliency title is kept.
+- build.py gives year 2025. The live hub page was published February 15, 2024. The model ordinance webinar was October 25, 2022. Year set to 2024.
+- The live hub page (tbrpc.org/shorelines/) is listed in sources only. The link list points to the prototype hub page so the same title is not linked twice.
+- The live 'How green or gray should your shoreline be?' content sits in a popup and was not reviewed.
+
+## Resilient Ready Tampa Bay
+
+- build.py lists kind 'Tool', year 2025, and the blurb 'Flood and heat exposure by neighborhood.' The live site describes a design-based technical assistance project completed in 2022, not a neighborhood exposure tool. Year and kind are corrected here.
+- The design team lead and cost estimates appear only in a reposted 83 Degrees Media article and are not used.
+- The live pages name the program as both 'Resilient Florida Coastlines Program' and 'Resilient Florida Program'.
+- The live press release spells the site 'Pass-a-Grill'. The standard spelling 'Pass-a-Grille' is used here.
+
+## Taking Stock: Heat Impacts on the Regional Economy Through 2060
+
+- build.py gives year 2024. The live post is dated November 6, 2021. The document library entry is dated November 1, 2021. Year set to 2021.
+- The build.py title shortens the live title, 'Taking Stock: Climate-Driven Heat Impacts on the Tampa Bay Regional Economy Through 2060'.
+- build.py says the report was prepared with the economic development program. The live site names the Council as author but does not say which staff or program prepared it.
+- Specific findings (dollar or percentage impacts) are not on the live page.
+
+## Peril of Flood Workshops and Safe Shelter
+
+- build.py gives year 2023. The Peril of Flood grant was in 2018. Safe Shelter results were posted in November 2022. Year set to 2022.
+- The build.py blurb 'Helping governments meet state comprehensive plan requirements' describes the Peril of Flood work only.
+- Workshop dates are not stated.
+- Who prepared the Peril of Flood checklist is not stated. The live page title is 'Peril of Flood Checklist and Workshops', so the checklist is described only as available on the page.
+
+## Sea Level Rise Street View
+
+- No page for Sea Level Rise Street View exists on tbrpc.org. The county, year, status, and the 2040, 2070, and 2100 horizons come only from build.py PROJECTS_DATA.
+- It may be related to '3D Sea Level Rise Models' (2020) in PROGRAMS['civictech']. Not confirmed as the same project.
+
+## Project Phoenix 2.0 Hurricane Simulation
+
+- Duplicate title: PROGRAMS['emergency'] lists 'Project Phoenix 2.0'. Kept the PROJECTS_DATA title 'Project Phoenix 2.0 Hurricane Simulation'.
+- build.py and the current project.html describe a Category 4 landfall, an April 2026 regional exercise with 41 findings, a storm modeled on Ian and Helene, HMEP funding, a 2025 to 2027 timeline, and named partners. None of this appears on the live site, which describes a Category 5 storm and county tabletop sessions. The project.html narrative should be replaced.
+- Version 2.0 (The Recovery) dates to 2020 on the live site. The 2026 sessions are a new round of training, not necessarily a new version.
+- The Disaster Preparedness and Recovery page also cites 'Hurricanes Idalia and Milton in 2024'. Idalia made landfall in 2023, so that line is not used.
+- Partners and funding for the 2026 sessions are not named. Sessions were held at county emergency operations centers and other local venues.
+- tbrpc.org/phoenix/ redirects to phoenix.tbrpc.org, which could not be loaded from this environment. The link uses the confirmed tbrpc.org page instead.
+
+## Regional Evacuation Study for Tampa Bay
+
+- build.py gives year 2025. The live site says the study was released August 26, 2010. Year set to 2010. If a newer regional evacuation study exists, it is not on tbrpc.org. A web search to check for one could not be run (search limit reached).
+- The Florida Division of Emergency Management portal link is taken from tbrpc.org and could not be loaded from this environment.
+- The build.py blurb 'Clearance times, zones, and shelter demand' mentions zones. The live page does not.
+
+## Tampa Bay Catastrophic Plan
+
+- build.py gives year 2024. The live site dates the plan to 2009. Year set to 2009.
+- Any later revisions of the plan are not stated on the live site.
+
+## Annual Disaster Planning Guides
+
+- Print quantities and pick-up locations for 2026 are not stated. Earlier coverage (2019) mentions 16-page guides at post offices, libraries, and government buildings, which may no longer apply.
+- Participating counties change by year. Only the 2026 list is used here.
+- The live page lists the three counties as participating counties, not as named partners.
+
+## 2025 Hazardous Materials Emergency Plan
+
+- The emergency program news headline in build.py, 'New Hazardous Materials Plan Covers 800 Facilities', gives a facility count that does not appear on the live site.
+- The plan itself (hosted on SharePoint) was not reviewed, so its contents are not described.
+- build.py says the Council administers the HMEP grant for the region. The live site describes the HMEP program and posts HMEP meeting materials but does not state who administers the grant.
+
+## Local Mitigation Strategy Updates
+
+- The live LMS page names Cara Woods Serra as project manager. She is now listed as Planning Director and Deputy Executive Director, so no contact is given here.
+- State approval status of the 2025 Citrus County update after July 2025 is not stated.
+- Other counties served by LMS updates are not named on the live site.
+
+## Debby, Helene, Milton Post-Hurricanes Session
+
+- The session was held in 2024. The year 2025 in build.py matches the final report date (February 2025).
+- The live posts also call the emergency management hub the Emergency Management Regional Information Center (EMRIC). It is hosted on Notion. Its relation to the prototype's Disaster Recovery Hub is not confirmed.
+
+## Tampa Bay Regional Tree Canopy Study
+
+- The prototype resource.html lists partners 'Six county governments, University of South Florida', a length of 84 pages, and a 29 percent urban-core canopy indicator. None of these appear on the live site.
+- The search page in build.py describes it as 'the first region-wide assessment of tree canopy across the six counties'. The live site does not say this.
+- The live title is 'Tampa Bay's Regional Tree Canopy: Current Management Practices and Opportunities for Growth'. The build.py title is kept.
+
+## Decline of Seagrasses
+
+- build.py gives year 2025. The StoryMap was released in August 2023. Year set to 2023.
+- Also listed in PROGRAMS['maps'] under the same title.
+- The live StoryMap page says it is being updated. The embedded map is not currently shown.
+- The data source behind the 12 percent figure is not named on the live page.
+
+## Red Tide Resource Hub
+
+- The hub's agencies (FWC, FDEP, NOAA, Mote Marine Laboratory, Tampa Bay Estuary Program, and UF IFAS/Florida Sea Grant) are listed on the live page as related agencies, not as partners. The partners field is left empty.
+- The Economic Ripple Effects of Florida Red Tide document library entry is dated April 20, 2018. The report's own publication date is not stated. The hub's older direct PDF link (tbrpc.org/wp-content/uploads/2019/01/...) returns 404.
+- The fish kill link (http://MyFWC.com/fishkill) and phone number are taken from tbrpc.org. They could not be checked against the FWC site from this environment.
+- The live hub page (tbrpc.org/redtide/) is listed in sources only. The link list points to the prototype hub page so the same title is not linked twice.
+- Citrus County is not listed among the hub's county resources.
+
+## 2023 Economic Valuation of Tampa Bay
+
+- The press release rounds the ecosystem values to $52.3 million, $714.5 million, and $924.4 million. The report page figures are used here.
+- The Tampa Bay Estuary Program dashboard is linked from tbrpc.org but could not be loaded from this environment.
+
+## Stormwater Stewardship Month
+
+- The first campaign year is not stated. The project page was published in March 2025.
+- Specific participating local governments are not named, apart from those listed as related agencies on the campaign page.
+
+## Tampa Bay Coastal Master Plan
+
+- The grant funder and amount are not stated on tbrpc.org. A web search to check could not be run (search limit reached).
+- The year field (2026) reflects current activity. The project page was posted in December 2024 and the kickoff was May 30, 2025.
+- The kickoff event page describes the workshop's purpose. Its results are not reported.
+- coastaltampabay.org is linked from tbrpc.org but could not be loaded from this environment.
+- The live nav lists the plan under both Environmental Planning and Resiliency Planning.
+
+## Clean Air Tampa Bay Climate Action Plan
+
+- PROJECTS_DATA marks this completed in 2025. The environment program news in build.py says 'Clean Air Tampa Bay Climate Action Plan Adopted' (2025-09-15). The live site shows the plan open for comment until April 23, 2026. The final status report was still in progress in 2026. No adoption date was found. Status set to In Progress.
+- The program page says the metropolitan area was 'awarded $1 million'. The November 2023 press release says 'nearly $1 million'. The press release wording is used.
+- The program's own website is linked from tbrpc.org as http://www.cleanairtb.org/ and could not be loaded from this environment. The link uses the tbrpc.org form.
+
+## Economic Analysis of Multi-Use Trails in Hillsborough County
+
+- The build.py project card says the Award of Merit came from the Florida Planning and Zoning Association. tbrpc.org says the Hillsborough County City-County Planning Commission presented it at its 44th Annual Planning and Design Awards on October 29, 2026. Fix the card blurb.
+- tbrpc.org names Sarah Vitale, AICP, Director of Civic Technology, as the contact for this study. build.py lists Sarah Haslinger as the economy program contact.
+- The planhillsborough.org link is copied from the tbrpc.org award post. That host is blocked from this environment, and the web search budget was used up, so the link has not been checked independently.
+
+## Data Center Resource Hub
+
+- The build.py project card says 'NADO Impact Award winner.' The 2026 NADO Impact Award on tbrpc.org (November 23, 2026) was for Project Phoenix, not the Data Center Resource Hub. build.py also lists a Tampa Bay Times item (November 24, 2026) about a national award for data center guidance, and the news page lead (around line 1059) says the NADO award recognizes the hub. None of these appear on tbrpc.org. Remove all three.
+- The live hub names Cara Woods Serra, AICP, Planning Director/Deputy Executive Director (cara@tbrpc.org), as the staff contact. build.py lists Sarah Haslinger for the economy program.
+- tbrpc.org lists the hub under 'Activities' on the Civic Technology page and under Resources in the main menu. build.py files it under Economic Development.
+- The press release says the Council serves seven counties, including Sarasota. Other tbrpc.org pages say six counties. This page does not use the figure.
+- The Data Center Debrief document entry is titled 'Data Center White Paper TBRPC, 2026,' but its URL slug ends in 2022. The link is used as published.
+- The live hub embeds a second StoryMap (storymaps.arcgis.com/stories/819812e7df264de08d0f2df803faa374) that may be the regional inventory. Not confirmed.
+- The storymaps.arcgis.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
+
+## Economic Impact of the Florida Aquarium
+
+- The full title on tbrpc.org is 'Economic Impact and Tourism Analysis of The Florida Aquarium's Business Activities.'
+- build.py gives the year as 2025. tbrpc.org published the report on October 8, 2024, and it covers 2023.
+- tbrpc.org does not say whether The Florida Aquarium commissioned the study. It is listed as a partner because the study is about its activities.
+- The flaquarium.org link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
+
+## Industrial Land Strategies for Hernando and Pasco Counties
+
+- build.py puts two separate studies under one title: An Industrial Land Strategy for Hernando County (July 2024) and An Industrial Land Strategy for Pasco County (March 2022). Consider two project pages.
+- The 2022 NADO post names the 'Pasco County Industrial Land-use Study' and links it to tbrpc.org/eap/, which now returns 404. It is assumed to be this study.
+
+## Comprehensive Economic Development Strategy
+
+- build.py describes a '2026 update' and lists a news item, '2026 CEDS Update Adopted' (January 15, 2026). tbrpc.org has no adoption notice. build.py's documents card says the CEDS is 'updated every five years,' while the EDD page says it is updated each year. The status is set to 'Ongoing' because the strategy is maintained continuously. Confirm whether a formal update is in progress.
+- The CEDS document library entry was posted January 1, 2026. The page does not show the edition year.
+- The EDD page says the Council updates the CEDS each year. A 2021 tbrpc.org post says the district 'has routinely updated its CEDS every three years.' Confirm current practice.
+- build.py's Economic Prosperity Advisory Committee may be the same body as the CEDS Committee on tbrpc.org. Confirm.
+- The event pages give the dates without a year. 2026 is inferred from their posting dates, August 25 and October 2, 2026.
+
+## Coast to Coast Trail Economic Impact
+
+- build.py gives the year as 2024. The study's document library entry is dated May 15, 2017.
+- No tbrpc.org page states the study's findings on spending or jobs, and the PDF on SharePoint could not be opened from this environment. The build.py blurb ('Spending and jobs supported by the cross-state trail') is plausible but not confirmed.
+- tbrpc.org does not name partner agencies for the study.
+
+## Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality
+
+- Deduplicated: build.py PROGRAMS lists this project as 'Visualizing Downtown Clearwater.' The PROJECTS_DATA title is kept.
+- The YouTube, inCitu, and myclearwater.com links are copied from tbrpc.org. Those hosts are blocked from this environment, and the web search budget was used up.
+- tbrpc.org does not say who produced the QR code signage at the construction sites, so it is not listed as a deliverable.
+
+## Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps
+
+- Deduplicated: build.py PROGRAMS lists this project as 'Southwest Florida Resiliency Hub.' The PROJECTS_DATA title is kept.
+- The project is outside the Council's counties. PROJECTS_DATA tags it 'Regional,' which the projects page shows as 'Region-wide.' 'Southwest Florida' is used here, and the county filter has no matching option.
+- The Resilient Florida grant went to the Southwest Florida Regional Planning Council, not to TBRPC, so FDEP is named in the text but not listed as a partner.
+- tbrpc.org describes the hub's Risk Assessment, Resilience Collaborative, and Project Progress Tracker pages as part of the StoryMap work but does not say the Council built each one. They are not listed as deliverables.
+- The arcgis.com and swfrpc.org links are copied from tbrpc.org. Those hosts are blocked from this environment, and the web search budget was used up.
+
+## Clearwater US 19 Corridor Animations
+
+- The title on tbrpc.org is 'Clearwater US 19 Conceptual Animations and Video Production.'
+- build.py gives the year as 2025. tbrpc.org posts about the project are dated February and May 2023.
+- The myclearwater.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
+- A separate project, 'Visualizing Development Strategies for Highway U.S. 19 in Pasco County,' appears on tbrpc.org but not in build.py.
+
+## New Port Richey Conceptual Master Plan and Main Street Visioning
+
+- build.py puts two projects under one title: 'A Visioning Exercise in Resilient Design: Main Street, New Port Richey' (2020) and 'Conceptual Master Planning in Downtown New Port Richey' (Rivergate-Palm District, 2021).
+- build.py gives the year as 2025. tbrpc.org dates the work to 2020 and 2021.
+- tbrpc.org does not say whether the City of New Port Richey was the formal client. It says the work was presented to the City Council and that the master plan was funded through the CARES Act.
+- tbrpc.org attributes the CARES Act funding to the U.S. Department of Treasury.
+
+## Largo Medical Arts District Strategic Plan
+
+- build.py gives the year as 2024. The plan's document library entry, titled 'Largo Health and Wellness Campus Strategic Plan,' is dated May 22, 2022, and links to the same file as the Medical Arts District post. That date may be when the file was uploaded rather than when the plan was completed. The plan used CARES Act funds from 2020.
+- tbrpc.org lists this project under both Civic Technology and Economic Development.
+
+## 3D Sea Level Rise Models
+
+- The title on tbrpc.org is '3D Models of Storm Surge and Sea Level Rise in Tampa Bay.'
+- The partners listed are the recipients and funder of the 2019 FHWA grant for Resilient Tampa Bay. tbrpc.org does not say what role each played in the 3D modeling itself.
+- PROJECTS_DATA lists 'Sea Level Rise Street View' (Resiliency Planning, 2027) with similar scope. It is not documented on tbrpc.org and may overlap with this project.
+
+## About the TBRPC
+
+- build.py gives the year as 2025. tbrpc.org posted the StoryMap on September 15, 2023.
+- The StoryMap itself could not be opened from this environment. The description is based on the tbrpc.org post and the About page.
+- The storymaps.arcgis.com link is copied from the iframe on the tbrpc.org post. That host is blocked from this environment, and the web search budget was used up.
+
+## TBRIC: Tampa Bay Regional Information Center
+
+- TITLE ERROR in build.py: on tbrpc.org, TBRIC stands for 'Tampa Bay Regional Inundation Coordination,' not 'Tampa Bay Regional Information Center.' This content describes the actual TBRIC project. Retitle it 'Tampa Bay Regional Inundation Coordination (TBRIC)' and replace the card blurb 'The data hub behind Live Data.' The Regional Information Center is a separate initiative, already covered by information-center.html.
+- build.py gives the year as 2026. tbrpc.org dates the project and StoryMap to August 2023 and the Esri award to July 15, 2024.
+- tbrpc.org spells the award 'ESRI Special Achievement Award in GIS.' 'Esri' is the company's own spelling.
+- The Tampa Bay Regional Resiliency Coalition defines the project's seven-county area but is not named as a partner on tbrpc.org, so it is linked rather than listed.
+- tbrpc.org names Ashley Mott as GIS Manager for this project. The GIS program page now lists her as GIS Director.
+- The storymaps.arcgis.com link is copied from the tbrpc.org TBRIC page. That host is blocked from this environment, and the web search budget was used up.
+
+## Tree Canopy Change Detection
+
+- No tbrpc.org source describes a satellite change detection analysis or a separate GIS canopy project. The build.py blurb ('Satellite analysis behind the regional canopy study') and news headline 'Tree Canopy Study Maps Where the Region Is Losing Shade' are not confirmed. This content describes the data sources of the Tampa Bay Regional Tree Canopy Study (PROJECTS_DATA, Environmental Planning). Confirm with GIS staff or merge into that project page.
+- build.py search results cite '29%, down 2 points since 2016' for urban core canopy, plus a news story. Neither appears on tbrpc.org.
+- The cleanairtb.org link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
+
+## Regional GeoHub Refresh
+
+- tbrpc.org does not describe the scope of a 2026 'refresh.' The PROJECTS_DATA blurb ('Updated authoritative layers for all six counties') and the build.py news item 'GeoHub Adds 2025 Parcel and Flood Layers' are not confirmed. The content describes the GeoHub in general.
+- The tbrpc.org GeoHub post is dated May 6, 2023, but that may be a site migration date. The launch year is not stated.
+- The opendata-tbrpc.hub.arcgis.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
+
