@@ -19,7 +19,7 @@ CSS = r'''
   a{color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   :focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
-  h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.01em}
+  h1{font-family:var(--serif);font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:900;color:#fff;letter-spacing:-.01em}
   h2{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:900;color:var(--night);letter-spacing:-.005em}
   h3{font-size:1.2rem;font-weight:700;line-height:1.25}
   p{margin:0 0 1em}
@@ -499,7 +499,7 @@ HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
     <div class="wrap wide">
-      <h1 id="hero-h" style="max-width:13em">Convening the Tampa&nbsp;Bay Region Since 1962</h1>
+      <h1 id="hero-h" style="max-width:12.5em;font-size:clamp(2.6rem,6.2vw,5.4rem)">Convening the Tampa&nbsp;Bay Region Since 1962</h1>
       <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the natural environment.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="events.html">Upcoming Meetings</a></div>
     </div>
