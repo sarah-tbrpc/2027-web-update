@@ -16,7 +16,7 @@ CSS = r'''
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper)}
   img{max-width:100%;height:auto;display:block}
-  a{color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  a{color:var(--teal);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
   :focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
   h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
   h1{font-family:var(--serif);font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:900;color:#fff;letter-spacing:-.01em}
@@ -171,7 +171,8 @@ CSS = r'''
   .page-hero .wrap{position:relative;z-index:2;padding-top:5rem;padding-bottom:2.5rem;width:100%}
   .page-hero h1{font-size:clamp(2.2rem,4.5vw,3.6rem)}
   .page-hero p{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40em;color:#E6EEF0;margin:1rem 0 0}
-  .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:1.25rem}
+  .crumbs{font-size:.9rem;color:#C7D7DC;margin-bottom:1.25rem;line-height:1.5}
+  .page-hero .crumbs{margin-bottom:1.5rem}
   .crumbs .sep{opacity:.55;margin:0 .15rem}
   .crumbs a{color:#fff}
   .ph .crumbs,.eh .crumbs,.oh .crumbs,.lh .crumbs,.ih .crumbs,.ah .crumbs,.gh .crumbs,.mh .crumbs,.art-head .crumbs,.ric-head .crumbs,.vh .crumbs,.ch .crumbs,.tools-head .crumbs{margin-bottom:1.25rem}
