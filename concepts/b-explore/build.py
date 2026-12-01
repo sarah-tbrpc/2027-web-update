@@ -40,7 +40,7 @@ CSS = r'''
   .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   section.band{padding:clamp(3rem,6vw,5.5rem) 0}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
-  .sec-head p{margin:0;color:var(--ink-2);max-width:40em}
+  .sec-head p{margin:.5rem 0 0;color:var(--ink-2);max-width:40em}
   .concept-note{background:#FBEFD3;color:#5A4414;font-size:.9rem}
   .concept-note .wrap{padding:.5rem var(--gutter)}
 
@@ -554,7 +554,7 @@ RIC_CSS = r'''
   a{color:#fff}
   .ric-head{padding-top:3.5rem;padding-bottom:1.5rem}
   .ric-head h1{font-size:clamp(2.2rem,4.5vw,3.4rem)}
-  .ric-head p{color:#C9D9DE;max-width:44em;font-size:1.1rem;margin:.75rem 0 1.5rem}
+  .ric-head p{color:#C9D9DE;max-width:44em;font-size:1.1rem;margin:1rem 0 1.5rem}
   .chips{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
   .chips button{min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 .95rem var(--sans);cursor:pointer}
   .chips button:hover{border-color:#fff}
