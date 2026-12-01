@@ -682,35 +682,29 @@ RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
     <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Tampa Bay’s Regional Information Center</span></h1>
-    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Recordings of past meetings are under <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
+    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, webcams on the region's landmarks, weather, tides, traffic, the economy and disaster recovery. Nothing here is typed in by hand. Meetings and recordings are under <a href="news.html" style="color:#fff">News and Events</a> and <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
-      <li><button type="button" aria-pressed="false" data-filter="recording">Live Meetings</button></li>
-      <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
+            <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
       <li><button type="button" aria-pressed="false" data-filter="cam">Webcams</button></li>
       <li><button type="button" aria-pressed="false" data-filter="hub">Live Hubs</button></li>
     </ul>
-    <article class="stage" aria-label="Featured recording">
-      <img src="img/council.jpg" alt="" width="900" height="594">
+    <article class="stage" aria-label="Featured webcam">
+      <img src="img/hero-skyway.jpg" alt="" width="1800" height="624">
       <div class="t">
-        <span class="kind">Next Live Stream <span class="live" style="font-size:.7rem;background:#E03A2F;border-color:#E03A2F;color:#fff;margin-left:.4rem">Live</span></span>
-        <h2>Council Meeting, December 14, 2026 · 10:00 am</h2>
-        <p>Streams here when the meeting begins. Watch live, submit a comment online, or come to the chambers in Pinellas Park. Past meetings are in <a href="videos.html" style="color:#fff">Videos and Recordings</a>.</p>
-        <a class="btn btn-sun play" href="event.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch Live on Dec 14</a>
-        <a class="btn btn-ghost" href="event.html" style="margin-left:.5rem">Agenda and Materials</a>
+        <span class="kind">Featured Webcam <span class="live" style="font-size:.7rem;background:#E03A2F;border-color:#E03A2F;color:#fff;margin-left:.4rem">Live</span></span>
+        <h2>Sunshine Skyway Bridge</h2>
+        <p>Live from the FDOT camera at the top of the span. In production this tile embeds the operator’s stream and rotates through the region’s landmark cameras: Gulfport, Clearwater Beach, the Riverwalk, Anna Maria.</p>
+        <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Webcams</a>
+        <a class="btn btn-ghost" href="vital-signs.html" style="margin-left:.5rem">Regional Vital Signs</a>
       </div>
     </article>
   </div>
 
   {VITALS}
 
-  {row('live','Meetings, Live and Upcoming','Watch public meetings as they happen. Recordings move to Resources within two business days.',[
-    vcard('Streams Live · Dec 3, 1:00 pm','seagrass.jpg','Tampa Bay Coastal Master Plan Joint Workgroup','Online. Agenda and join link posted.',None,R,False),
-    vcard('Streams Live · Dec 10, 9:00 am','mangrove.jpg','Agency on Bay and Coastal Management','Council chambers and online',None,R,False),
-    vcard('Streams Live · Dec 14, 10:00 am','council.jpg','Council Meeting','Council chambers and online. Public comment at the start.',None,R,False),
-    vcard('Workshop · Dec 15','hurricane-sat.jpg','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Virtual workshop for facilities',None,R,False)])}
-
-  {row('cams','Live Webcams','Cameras across the bay, refreshed every few minutes from their operators.',[
+  {row('cams','Live Webcams','Landmarks across the region, streamed by the cities, counties and agencies that run the cameras.',[
+    vcard('Webcam · Live','safety-harbor.jpg','Gulfport Waterfront','City of Gulfport, Williams Pier',None,'cam',False),
     vcard('Webcam · Live','hero-skyway.jpg','Sunshine Skyway Bridge','FDOT traffic camera, I-275 southbound',None,'cam',False),
     vcard('Webcam · Live','pier.jpg','Anna Maria City Pier','City of Anna Maria',None,'cam',False),
     vcard('Webcam · Live','clearwater.jpg','Clearwater Beach','Pinellas County Tourism',None,'cam',False),
@@ -869,7 +863,7 @@ RIC_SCRIPT = r'''  <script>
 '''
 
 NOTE_B = 'Concept B prototype: 55 linked pages. Content comes from tbrpc.org and the 2025–2029 Initiatives Plan; items marked "to be confirmed" or "illustrative" need staff input.'
-NOTE_RIC = 'Concept B, TBRPC+ Live: the Regional Information Center as a live-data hub, modeled on NASA+. Webcams and feeds shown are the intended sources; values and durations are placeholders.'
+NOTE_RIC = 'Concept B, TBRPC+ Live: the Regional Information Center as a live-data hub, modeled on NASA+. Webcams and feeds shown are the intended sources; values are placeholders.'
 NOTE_GI = 'Concept B, Get Involved page: modeled on nasa.gov/get-involved. Programs named are real; details such as term lengths should be checked before publishing.'
 
 (OUT/'index.html').write_text(page('Concept B: Explore | TBRPC Homepage', NOTE_B, HOME_CSS, HOME))
@@ -2854,15 +2848,15 @@ CAM_CSS = r"""
   .chips button[aria-pressed="true"]{background:#fff;color:var(--night);border-color:#fff}
   .note{background:var(--night-2);border-radius:8px;padding:1.1rem 1.3rem;color:#D5E4E8;font-size:.95rem;margin-top:2.5rem}
 """
-CAMS=[('hero-skyway.jpg','Sunshine Skyway Bridge','FDOT FL511 camera, I-275 southbound approach','bridges','FDOT'),('pier.jpg','Anna Maria City Pier','Looking east over the bay','beaches','City of Anna Maria'),('clearwater.jpg','Clearwater Beach, Pier 60','Sunset celebration camera','beaches','Visit St. Pete Clearwater'),('skyline.jpg','Tampa Riverwalk and Downtown','Curtis Hixon Park','cities','City of Tampa'),('tarpon.jpg','Tampa Bay Watch, Tierra Verde','Marine center dock cam','bay','Tampa Bay Watch'),('mangrove.jpg','Weedon Island Preserve','Mangrove boardwalk','bay','Pinellas County'),('datacenter.jpg','Tampa International Airport','Airfield and terminal','transport','Hillsborough County Aviation Authority'),('safety-harbor.jpg','Safety Harbor Marina','Old Tampa Bay','bay','City of Safety Harbor'),('river.jpg','Hillsborough River at Rowlett Park','USGS gauge camera','rivers','USGS'),('standing-water.jpg','Port Tampa Bay, Berth 200','Cruise terminal','transport','Port Tampa Bay'),('seagrass.jpg','Fort De Soto, Gulf Pier','Beach and pier','beaches','Pinellas County'),('pines.jpg','Weeki Wachee River','Spring head','rivers','Florida State Parks'),('cover-coast.jpg','Courtney Campbell Causeway Trail','Trailhead cam','bridges','TBRPC'),('oaks.jpg','Hernando Beach','Gulf shoreline','beaches','Hernando County'),('heron.jpg','Crystal River, Kings Bay','Manatee viewing','rivers','Crystal River Preserve State Park')]
+CAMS=[('safety-harbor.jpg','Gulfport Waterfront and Williams Pier','Looking out over Boca Ciega Bay','beaches','City of Gulfport'),('hero-skyway.jpg','Sunshine Skyway Bridge','FDOT FL511 camera, I-275 southbound approach','bridges','FDOT'),('pier.jpg','Anna Maria City Pier','Looking east over the bay','beaches','City of Anna Maria'),('clearwater.jpg','Clearwater Beach, Pier 60','Sunset celebration camera','beaches','Visit St. Pete Clearwater'),('skyline.jpg','Tampa Riverwalk and Downtown','Curtis Hixon Park','cities','City of Tampa'),('tarpon.jpg','Tampa Bay Watch, Tierra Verde','Marine center dock cam','bay','Tampa Bay Watch'),('mangrove.jpg','Weedon Island Preserve','Mangrove boardwalk','bay','Pinellas County'),('datacenter.jpg','Tampa International Airport','Airfield and terminal','transport','Hillsborough County Aviation Authority'),('safety-harbor.jpg','Safety Harbor Marina','Old Tampa Bay','bay','City of Safety Harbor'),('river.jpg','Hillsborough River at Rowlett Park','USGS gauge camera','rivers','USGS'),('standing-water.jpg','Port Tampa Bay, Berth 200','Cruise terminal','transport','Port Tampa Bay'),('seagrass.jpg','Fort De Soto, Gulf Pier','Beach and pier','beaches','Pinellas County'),('pines.jpg','Weeki Wachee River','Spring head','rivers','Florida State Parks'),('cover-coast.jpg','Courtney Campbell Causeway Trail','Trailhead cam','bridges','TBRPC'),('oaks.jpg','Hernando Beach','Gulf shoreline','beaches','Hernando County'),('heron.jpg','Crystal River, Kings Bay','Manatee viewing','rivers','Crystal River Preserve State Park')]
 WEBCAMS=f"""
-  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">TBRPC+ Live</a> <span class="sep" aria-hidden="true">/</span> Webcams</p><h1>Live Webcams</h1><p>Live views of the region from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator and refreshes on its own schedule. The Council hosts none of these cameras; it collects them.</p>
+  <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="information-center.html">TBRPC+ Live</a> <span class="sep" aria-hidden="true">/</span> Webcams</p><h1>Live Webcams</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers and the bay, from cameras run by cities, counties, state agencies and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges and Causeways</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Airport and Port</button></li></ul></div>
   <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><span class="badge">Live</span><span class="stamp">Refreshed 12:4{i%6} pm</span></div><div class="body"><h3>{t}</h3><span class="src">{d} · Source: <a href="#">{src}</a></span></div></li>' for i,(img,t,d,f,src) in enumerate(CAMS))}</ul>
   <div class="note"><b style="color:#fff">About these feeds.</b> Still images here stand in for the live streams. In production each tile embeds the operator’s own player or snapshot URL, with the operator credited and linked. Cameras that go offline show their last frame with its timestamp. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
   <script>(function(){{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.cam').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));}}));}})();</script>
 """
-RIC_SUB=[('TBRPC+ Live','information-center.html',False),('Vital Signs','vital-signs.html',False),('Webcams','webcams.html',False),('Live Meetings','information-center.html#live-h',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('DRI Records','dri.html',False)]
+RIC_SUB=[('TBRPC+ Live','information-center.html',False),('Vital Signs','vital-signs.html',False),('Webcams','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
 def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
 (OUT/'webcams.html').write_text(page('Live Webcams | TBRPC+ | TBRPC Concept B','Concept B, Live Webcams page under TBRPC+. Camera list and operators are illustrative; stills stand in for streams.',CAM_CSS,WEBCAMS,'ric',ric_sub('Webcams')))
 

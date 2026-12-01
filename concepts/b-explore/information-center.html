@@ -284,7 +284,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="concept-note"><div class="wrap">Concept B, TBRPC+ Live: the Regional Information Center as a live-data hub, modeled on NASA+. Webcams and feeds shown are the intended sources; values and durations are placeholders.</div></div>
+<div class="concept-note"><div class="wrap">Concept B, TBRPC+ Live: the Regional Information Center as a live-data hub, modeled on NASA+. Webcams and feeds shown are the intended sources; values are placeholders.</div></div>
 <header class="site">
   <div class="wrap wide bar">
     <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img src="logo-horizontal-white.png" alt="" width="720" height="126"></a>
@@ -390,22 +390,21 @@
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">/</span> Regional Information Center</p>
     <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Tampa Bay’s Regional Information Center</span></h1>
-    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Recordings of past meetings are under <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
+    <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, webcams on the region's landmarks, weather, tides, traffic, the economy and disaster recovery. Nothing here is typed in by hand. Meetings and recordings are under <a href="news.html" style="color:#fff">News and Events</a> and <a href="videos.html" style="color:#fff">Resources</a>. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
-      <li><button type="button" aria-pressed="false" data-filter="recording">Live Meetings</button></li>
-      <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
+            <li><button type="button" aria-pressed="false" data-filter="map">Live Data and Maps</button></li>
       <li><button type="button" aria-pressed="false" data-filter="cam">Webcams</button></li>
       <li><button type="button" aria-pressed="false" data-filter="hub">Live Hubs</button></li>
     </ul>
-    <article class="stage" aria-label="Featured recording">
-      <img src="img/council.jpg" alt="" width="900" height="594">
+    <article class="stage" aria-label="Featured webcam">
+      <img src="img/hero-skyway.jpg" alt="" width="1800" height="624">
       <div class="t">
-        <span class="kind">Next Live Stream <span class="live" style="font-size:.7rem;background:#E03A2F;border-color:#E03A2F;color:#fff;margin-left:.4rem">Live</span></span>
-        <h2>Council Meeting, December 14, 2026 · 10:00 am</h2>
-        <p>Streams here when the meeting begins. Watch live, submit a comment online, or come to the chambers in Pinellas Park. Past meetings are in <a href="videos.html" style="color:#fff">Videos and Recordings</a>.</p>
-        <a class="btn btn-sun play" href="event.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>Watch Live on Dec 14</a>
-        <a class="btn btn-ghost" href="event.html" style="margin-left:.5rem">Agenda and Materials</a>
+        <span class="kind">Featured Webcam <span class="live" style="font-size:.7rem;background:#E03A2F;border-color:#E03A2F;color:#fff;margin-left:.4rem">Live</span></span>
+        <h2>Sunshine Skyway Bridge</h2>
+        <p>Live from the FDOT camera at the top of the span. In production this tile embeds the operator’s stream and rotates through the region’s landmark cameras: Gulfport, Clearwater Beach, the Riverwalk, Anna Maria.</p>
+        <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Webcams</a>
+        <a class="btn btn-ghost" href="vital-signs.html" style="margin-left:.5rem">Regional Vital Signs</a>
       </div>
     </article>
   </div>
@@ -425,19 +424,11 @@
   </section>
 
 
-  <section class="row" aria-labelledby="live-h" data-row>
-      <div class="wrap">
-        <div class="sec-head"><div><h2 id="live-h">Meetings, Live and Upcoming</h2><p>Watch public meetings as they happen. Recordings move to Resources within two business days.</p></div>
-          <div class="scroll-nav" data-scroll-for="live"><button type="button" data-dir="-1" aria-label="Scroll Meetings, Live and Upcoming left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll Meetings, Live and Upcoming right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <ul class="scroller" id="live" data-scroller tabindex="0" aria-label="Meetings, Live and Upcoming, scrollable"><li class="vcard" data-type="recording"><div class="thumb"><img src="img/seagrass.jpg" alt="" width="700" height="438"></div><span class="kind">Streams Live · Dec 3, 1:00 pm</span><h3><a href="#">Tampa Bay Coastal Master Plan Joint Workgroup</a></h3><span class="meta">Online. Agenda and join link posted.</span></li><li class="vcard" data-type="recording"><div class="thumb"><img src="img/mangrove.jpg" alt="" width="700" height="438"></div><span class="kind">Streams Live · Dec 10, 9:00 am</span><h3><a href="#">Agency on Bay and Coastal Management</a></h3><span class="meta">Council chambers and online</span></li><li class="vcard" data-type="recording"><div class="thumb"><img src="img/council.jpg" alt="" width="700" height="438"></div><span class="kind">Streams Live · Dec 14, 10:00 am</span><h3><a href="#">Council Meeting</a></h3><span class="meta">Council chambers and online. Public comment at the start.</span></li><li class="vcard" data-type="recording"><div class="thumb"><img src="img/hurricane-sat.jpg" alt="" width="700" height="438"></div><span class="kind">Workshop · Dec 15</span><h3><a href="#">LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance</a></h3><span class="meta">Virtual workshop for facilities</span></li></ul>
-      </div>
-    </section>
-
   <section class="row" aria-labelledby="cams-h" data-row>
       <div class="wrap">
-        <div class="sec-head"><div><h2 id="cams-h">Live Webcams</h2><p>Cameras across the bay, refreshed every few minutes from their operators.</p></div>
+        <div class="sec-head"><div><h2 id="cams-h">Live Webcams</h2><p>Landmarks across the region, streamed by the cities, counties and agencies that run the cameras.</p></div>
           <div class="scroll-nav" data-scroll-for="cams"><button type="button" data-dir="-1" aria-label="Scroll Live Webcams left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll Live Webcams right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <ul class="scroller" id="cams" data-scroller tabindex="0" aria-label="Live Webcams, scrollable"><li class="vcard" data-type="cam"><div class="thumb"><img src="img/hero-skyway.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Sunshine Skyway Bridge</a></h3><span class="meta">FDOT traffic camera, I-275 southbound</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/pier.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Anna Maria City Pier</a></h3><span class="meta">City of Anna Maria</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/clearwater.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Clearwater Beach</a></h3><span class="meta">Pinellas County Tourism</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/skyline.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Downtown Tampa Riverwalk</a></h3><span class="meta">City of Tampa</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/tarpon.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Tampa Bay Watch, Tierra Verde</a></h3><span class="meta">Tampa Bay Watch</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/mangrove.jpg" alt="" width="700" height="438"></div><span class="kind">All Cameras</span><h3><a href="#">Browse 24 Regional Webcams</a></h3><span class="meta">Beaches, bridges, ports, bay</span></li></ul>
+        <ul class="scroller" id="cams" data-scroller tabindex="0" aria-label="Live Webcams, scrollable"><li class="vcard" data-type="cam"><div class="thumb"><img src="img/safety-harbor.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Gulfport Waterfront</a></h3><span class="meta">City of Gulfport, Williams Pier</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/hero-skyway.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Sunshine Skyway Bridge</a></h3><span class="meta">FDOT traffic camera, I-275 southbound</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/pier.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Anna Maria City Pier</a></h3><span class="meta">City of Anna Maria</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/clearwater.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Clearwater Beach</a></h3><span class="meta">Pinellas County Tourism</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/skyline.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Downtown Tampa Riverwalk</a></h3><span class="meta">City of Tampa</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/tarpon.jpg" alt="" width="700" height="438"></div><span class="kind">Webcam · Live</span><h3><a href="#">Tampa Bay Watch, Tierra Verde</a></h3><span class="meta">Tampa Bay Watch</span></li><li class="vcard" data-type="cam"><div class="thumb"><img src="img/mangrove.jpg" alt="" width="700" height="438"></div><span class="kind">All Cameras</span><h3><a href="#">Browse 24 Regional Webcams</a></h3><span class="meta">Beaches, bridges, ports, bay</span></li></ul>
       </div>
     </section>
 
