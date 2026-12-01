@@ -28,6 +28,7 @@ CSS = r'''
   .skip{position:absolute;left:var(--gutter);top:-100px;background:var(--sun);color:var(--ink);padding:.75rem 1rem;z-index:200;font-weight:700;text-decoration:none}
   .skip:focus{top:12px}
   .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.65rem 1.3rem;font:700 1rem/1.2 var(--sans);text-decoration:none;border-radius:999px;border:2px solid transparent;cursor:pointer}
+  .btn svg{width:16px;height:16px;flex:none}
   .btn-sun{background:var(--sun);color:var(--ink)}
   .btn-sun:hover{background:#F0B651;color:var(--ink)}
   .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
@@ -45,10 +46,10 @@ CSS = r'''
 
   /* ---------- Header ---------- */
   header.site{background:var(--night);color:#fff;position:sticky;top:0;z-index:50}
-  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;min-height:84px}
+  .bar{display:flex;align-items:center;gap:1.25rem;min-height:84px}
   .bar-left{display:flex;align-items:center;gap:.75rem}
-  .bar-right{display:flex;align-items:center;justify-content:flex-end;gap:.25rem}
-  .logo{display:flex;align-items:center;justify-self:center}
+  .bar-right{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;margin-left:auto}
+  .logo{display:flex;align-items:center;flex:none}
   .logo img{width:min(250px,44vw)}
   .explore{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font:700 1rem/1 var(--sans);cursor:pointer}
   .explore:hover,.explore[aria-expanded="true"]{background:#fff;color:var(--night);border-color:#fff}
@@ -59,7 +60,8 @@ CSS = r'''
   .search{display:flex;align-items:center;background:var(--night-2);border-radius:999px;padding:0 .25rem 0 1rem;min-height:48px;border:1px solid rgba(255,255,255,.18)}
   .search input{background:transparent;border:0;color:#fff;font:500 1rem var(--sans);width:180px;min-width:0}
   .search input::placeholder{color:#B9CDD3}
-  .search input:focus{outline:none}
+  .search input:focus,.search input:focus-visible{outline:none;box-shadow:none}
+  .search button:focus-visible{box-shadow:none}
   .search:focus-within{box-shadow:var(--focus)}
   .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
   .search button:hover{background:rgba(255,255,255,.12)}
@@ -76,10 +78,11 @@ CSS = r'''
   .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .drop .arrow svg{width:12px;height:12px}
   .drop ul{list-style:none;margin:0;padding:0}
-  .drop li a{display:block;color:#fff;font-weight:500;padding:.45rem 0;text-decoration:none}
-  .drop li a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+  .top-links .drop li a{display:block;color:#fff;font-weight:500;padding:.45rem 0;text-decoration:none;border-radius:0;white-space:normal}
+  .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
+  .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1100px){.search input{width:120px}}
-  @media (max-width:900px){.bar{grid-template-columns:auto 1fr auto}.bar-left{order:0}.logo{order:1}.top-links{display:none}.search{order:2;padding:0;background:transparent;border:0;justify-self:end}.search input{display:none}}
+  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(200px,46vw)}.top-links{display:none}.search{padding:0;background:transparent;border:0;margin-left:auto}.search input{display:none}.explore{padding:0 .8rem}}
 
   .dd{position:relative}
   .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
@@ -183,11 +186,11 @@ SECTIONS = [
   [('clearwater.jpg','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','September 29, 2026'),('cover-hub.jpg','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','September 29, 2026')]),
  ('maps','Maps and Data',['GeoHub: Regional GIS Data','Open Data Portal','Regional Information Center','Vulnerability Assessment Maps'],
   [('map.jpg','Tool','Explore the Regional GeoHub','Open data'),('cover-ready.jpg','Tool','Resilient Ready Tampa Bay','Interactive map')]),
- ('council','Council and Committees',['Events and Meeting Calendar','Agendas and Meeting Materials','Meeting Recordings','Council Members and Leadership','How the Council Is Organized','Agency on Bay and Coastal Management','Regional Resiliency Coalition','Local Emergency Planning Committee','Stormwater Education and Training Committee','Courtney Campbell Scenic Highway'],
+ ('council','Council and Committees',['Events and Meeting Calendar','How to Attend a Meeting','Agendas and Meeting Materials','Meeting Recordings','Council Members and Leadership','How the Council Is Organized','Agency on Bay and Coastal Management','Regional Resiliency Coalition','Local Emergency Planning Committee','Stormwater Education and Training Committee','Courtney Campbell Scenic Highway'],
   [('council.jpg','Meeting','Council Meeting: Monday, December 14 at 10:00 am','Agenda posted December 7'),('img9079.jpg','Award','TBRPC Honored With 2026 Impact Award From NADO','November 23, 2026')]),
- ('resources','Resources',['Regional Information Center','Document Library','Meeting Materials Library','Hurricane Resource Hub','Disaster Recovery Hub','Red Tide Resource Hub','Resilient Shorelines Resource Hub','Data Center Resource Hub','Bay Soundings'],
+ ('resources','Resources',['Regional Information Center','Regional Vital Signs','Developments of Regional Impact (DRI)','Document Library','Meeting Materials Library','Hurricane Resource Hub','Disaster Recovery Hub','Red Tide Resource Hub','Resilient Shorelines Resource Hub','Data Center Resource Hub','Bay Soundings'],
   [('cover-baysoundings.jpg','Magazine','Bay Soundings: News From the Tampa Bay Estuary','Quarterly'),('cover-initiatives.jpg','Plan','TBRPC Initiatives Plan 2025–2029','April 17, 2025')]),
- ('about','About TBRPC',['Who We Are','Organization and Leadership','Staff Directory','Projects','Get Involved','Careers','Requests for Proposals','Reserve the Council Chambers','Accessibility Statement','Contact'],
+ ('about','About TBRPC',['Who We Are','What Guides Us','Our Members','Membership Benefits','Leadership','Organization','Staff Directory','Projects','Get Involved','Careers','Reserve the Council Chambers','Contact'],
   [('plant-park.jpg','About','Who We Are and What We Do for the Region','Since 1962'),('summit-collage.jpg','Event','Future of the Region Awards: Nominations Open in January','Annual')]),
 ]
 
@@ -198,7 +201,7 @@ def subnav(items):
 def feat_item(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
 
-LINKMAP={'Events and Meeting Calendar':'events.html','Meeting Recordings':'information-center.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
+LINKMAP={'Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Request Technical Assistance':'services.html','Regional Vital Signs':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'information-center.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
     fl = ''.join(feat_item(*f) for f in feats)
@@ -217,6 +220,7 @@ def header(current='', subnav_items=None):
     sub = subnav(subnav_items) if subnav_items else ''
     return f'''<header class="site">
   <div class="wrap wide bar">
+    <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img src="logo-horizontal-white.png" alt="" width="720" height="126"></a>
     <div class="bar-left">
       <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" onsubmit="event.preventDefault()">
@@ -225,10 +229,9 @@ def header(current='', subnav_items=None):
         <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </form>
     </div>
-    <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img src="logo-horizontal-white.png" alt="" width="720" height="126"></a>
     <nav class="top-links bar-right" aria-label="Quick links">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-news"{cur('news')}>News and Events {SVG_CHEV}</button>
-      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="#">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="information-center.html">Meeting Recordings</a></li><li><a href="#">Regional Resiliency Summit</a></li><li><a href="#">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#">Subscribe to Email Updates</a></li></ul></div></div>
+      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="#">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="information-center.html">Meeting Recordings</a></li><li><a href="#">Regional Resiliency Summit</a></li><li><a href="#">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#">Subscribe to Email Updates</a></li></ul></div></div>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Planning Tools {SVG_CHEV}</button>
       <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Planning Tools <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="tools.html">Maps and Apps</a></li><li><a href="tools.html">3D and Augmented Reality</a></li><li><a href="tools.html">StoryMaps</a></li><li><a href="tools.html">Dashboards and Data</a></li><li><a href="tools.html">Videos</a></li><li><a href="tools.html">Photo Library</a></li></ul></div></div>
       <a href="information-center.html"{cur('ric')}>Information Center</a>
@@ -303,9 +306,9 @@ def footer(page_editor='Sarah Vitale', official='Executive Director', updated='D
         <a class="join" href="get-involved.html">Join Us <span class="arrow">{SVG_ARROW}</span></a>
       </div>
       <nav class="f-tree" aria-label="Site">
-        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Planning Tools</a></li><li><a href="information-center.html">Information Center</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Planning Tools</a></li><li><a href="information-center.html">Information Center</a></li><li><a href="vital-signs.html">Regional Vital Signs</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
         <ul><li><a href="#">Resiliency Planning</a></li><li><a href="#">Emergency Management</a></li><li><a href="#">Environmental Planning</a></li><li><a href="#">Economic Development</a></li><li><a href="#">Civic Technology</a></li><li><a href="#">Maps and Data</a></li></ul>
-        <ul><li><a href="#">Council and Committees</a></li><li><a href="organization.html">Organization</a></li><li><a href="#">Staff Directory</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#">About TBRPC</a></li><li><a href="#" lang="es">TBRPC en Español</a></li></ul>
+        <ul><li><a href="#">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#" lang="es">TBRPC en Español</a></li></ul>
       </nav>
       <div class="f-follow">
         <h2>Follow TBRPC</h2>
@@ -462,8 +465,8 @@ HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
     <div class="wrap wide">
-      <h1 id="hero-h">One Region.<br>Six Counties.<br>A Plan for What Comes Next.</h1>
-      <p>The Tampa Bay Regional Planning Council brings local governments together to prepare for storms and sea level rise, grow the economy, protect the bay, and plan the region's future as one.</p>
+      <h1 id="hero-h">Planning for the Future<br>of Tampa Bay</h1>
+      <p>The Tampa Bay Regional Planning Council brings six counties and their cities together to prepare for storms and sea level rise, grow the economy, protect the bay, and plan the region's future as one.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="#meet-h">Upcoming Meetings</a></div>
     </div>
     <span class="credit">Sunshine Skyway Bridge</span>
@@ -635,7 +638,7 @@ def tile(label, value, unit, delta_dir, delta_text, points, src):
 VITALS = f"""
   <section class="vitals" aria-labelledby="vit-h">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="vit-h">Regional Vital Signs</h2><p>Five numbers that describe where the region stands. Illustrative values for this prototype; final indicators and sources to be chosen with staff.</p></div><a href="#">All Indicators</a></div>
+      <div class="sec-head"><div><h2 id="vit-h">Regional Vital Signs</h2><p>Five numbers that describe where the region stands. Illustrative values for this prototype; final indicators and sources to be chosen with staff.</p></div><a href="vital-signs.html">All Indicators</a></div>
       <ul class="tiles">
         {tile('Regional population','3.9','M','up','+1.2% vs 2025',[3.42,3.47,3.51,3.56,3.60,3.65,3.70,3.74,3.78,3.82,3.86,3.90],'Sample: U.S. Census estimates')}
         {tile('Sea level trend, St. Petersburg','+3.0','mm/yr','up','Rising; +9 in since 1947',[2.3,2.4,2.4,2.5,2.6,2.6,2.7,2.8,2.8,2.9,2.9,3.0],'Sample: NOAA tide gauge')}
@@ -807,7 +810,7 @@ GI = f'''
     <div class="wrap">
       <div class="sec-head"><h2 id="ways-h">Ways to Get Involved</h2></div>
       <ul class="ways">
-        {way('council.jpg','Attend a Council Meeting','Council meets the second Monday of the month in Pinellas Park and online. No registration needed.')}
+        {way('council.jpg','Attend a Council Meeting','Council meets the second Monday of the month in Pinellas Park and online. No registration needed.','attend.html')}
         {way('img9079.jpg','Speak During Public Comment','Three minutes at the start of every Council meeting, in person or online. Sign up before the meeting begins.')}
         {way('resiliency.jpg','Join a Committee or Work Group','Coalition work groups and the stormwater, bay and emergency planning committees have seats for partners and residents.')}
         {way('hero-skyway.jpg','Bring Your Government Into the Coalition','Cities and counties join the Regional Resiliency Coalition by resolution. Membership is free.')}
@@ -837,7 +840,7 @@ GI = f'''
         <h2 id="serve-h">Serve on the Council</h2>
         <p style="margin-top:1rem">The Council's members are elected officials appointed by the member counties and cities, plus citizen members appointed by the Governor of Florida. Gubernatorial appointees serve three-year terms and represent the public at large.</p>
         <p>If you live in the region and want to serve, apply through the Governor's Office of Appointments. If you are an elected official, your county or city appoints its representatives.</p>
-        <div class="cta"><a class="btn btn-sun" href="#">Apply for a Gubernatorial Appointment</a><a class="btn btn-ghost" href="#">Meet the Current Members</a></div>
+        <div class="cta"><a class="btn btn-sun" href="#">Apply for a Gubernatorial Appointment</a><a class="btn btn-ghost" href="leadership.html">Meet the Current Members</a></div>
       </div>
       <img src="img/council.jpg" alt="Council members standing together in the Council chambers" width="900" height="594">
     </div>
@@ -1092,7 +1095,7 @@ TOOLS = f"""
 
 NOTE_NEWS = 'Concept B, News and Events page: the nasa.gov/news pattern with a section sub-navigation under the header. Stories are from the live site; filters are illustrative.'
 NOTE_TOOLS = 'Concept B, Planning Tools and Visualizations: a planning-flavored take on nasa.gov/multimedia. Some projects shown are illustrative, not yet published.'
-NEWS_SUB = [('News Releases','news.html',True),('Council Newsletter','#',False),('Events Calendar','events.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','#',False),('Future of the Region Awards','#',False),('Media Resources','#',False),('Subscribe','#',False)]
+NEWS_SUB = [('News Releases','news.html',True),('In the News','in-the-news.html',False),('Council Newsletter','#',False),('Events Calendar','events.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','#',False),('Future of the Region Awards','#',False),('Media Resources','#',False),('Subscribe','#',False)]
 TOOLS_SUB = [('Maps and Apps','tools.html',True),('3D and Augmented Reality','#',False),('StoryMaps','#',False),('Dashboards and Data','#',False),('Videos','#',False),('Photo Library','#',False)]
 (OUT/'news.html').write_text(page('News and Events | TBRPC Concept B', NOTE_NEWS, NEWS_CSS, NEWS, 'news', NEWS_SUB))
 (OUT/'tools.html').write_text(page('Planning Tools and Visualizations | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
@@ -1182,7 +1185,7 @@ PROJECTS = f"""
   <section class="band" aria-label="Request help" style="padding-top:3rem">
     <div class="wrap" style="display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem">
       <p style="margin:0;max-width:46em;color:var(--ink-2)">Member governments can contract directly with the Council for planning support without a procurement process. Tell us what you need.</p>
-      <a class="btn btn-dark" href="#">Request Technical Assistance</a>
+      <a class="btn btn-dark" href="services.html">Request Technical Assistance</a>
     </div>
   </section>
 """
@@ -1369,7 +1372,7 @@ ORG = f"""
         <h2>The Council</h2>
         <p>The governing body: elected officials appointed by each member county and city, plus citizen members appointed by the Governor of Florida. Meets monthly, in public. Approves the budget, work program and regional policy.</p>
         <div class="officers"><div><b>Chair</b><span>Elected annually by the members</span></div><div><b>Vice Chair</b><span>Elected annually by the members</span></div><div><b>Secretary / Treasurer</b><span>Elected annually by the members</span></div></div>
-        <a class="more" href="#">Meet the Council Members</a>
+        <a class="more" href="members.html">Meet the Council Members</a>
       </div>
       <div class="connector" aria-hidden="true"></div>
       <div class="tier two">
@@ -1412,11 +1415,932 @@ NOTE_PROJ = 'Concept B, Projects page: modeled on nasa.gov/missions. Filters and
 NOTE_EV = 'Concept B, Events page: modeled on nasa.gov/events with upcoming and past tabs. Dates are from the live calendar; some past-event details are placeholders.'
 NOTE_ORG = 'Concept B, Organization page: modeled on nasa.gov/organization. Structure and names marked "to be confirmed" need staff review.'
 PROJ_SUB = [('Projects','projects.html',True),('Technical Assistance','#',False),('Reports and Plans','information-center.html',False),('Maps and Apps','tools.html',False),('Request Help','#',False)]
-EV_SUB = [('News Releases','news.html',False),('Council Newsletter','#',False),('Events Calendar','events.html',True),('Meeting Recordings','information-center.html',False),('Resiliency Summit','#',False),('Future of the Region Awards','#',False),('Media Resources','#',False),('Subscribe','#',False)]
-ORG_SUB = [('Who We Are','#',False),('Organization','organization.html',True),('Council Members','#',False),('Staff Directory','#',False),('Get Involved','get-involved.html',False),('Careers','#',False),('Budget and Reports','#',False),('Contact','#',False)]
+EV_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',False),('Events Calendar','events.html',True),('How to Attend','attend.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','#',False),('Future of the Region Awards','#',False),('Media Resources','#',False),('Subscribe','#',False)]
+ORG_SUB = [('Who We Are','about.html',False),('What Guides Us','guides.html',False),('Our Members','members.html',False),('Leadership','leadership.html',False),('Organization','organization.html',True),('Services','services.html',False),('Get Involved','get-involved.html',False),('Contact','#',False)]
 (OUT/'projects.html').write_text(page('Projects | TBRPC Concept B', NOTE_PROJ, PROJ_CSS, PROJECTS+PROJ_SCRIPT, '', PROJ_SUB))
 (OUT/'events.html').write_text(page('Events and Meetings | TBRPC Concept B', NOTE_EV, EV_CSS, EVENTS+EV_SCRIPT, 'news', EV_SUB))
 (OUT/'organization.html').write_text(page('Organization | TBRPC Concept B', NOTE_ORG, ORG_CSS, ORG, '', ORG_SUB))
 print('built projects + events + organization')
 
 
+
+# ============================================================ SHARED ABOUT SUBNAV
+ABOUT_SUB = [('Who We Are','about.html'),('What Guides Us','guides.html'),('Our Members','members.html'),('Membership Benefits','membership.html'),('Leadership','leadership.html'),('Organization','organization.html'),('Services','services.html'),('Meeting Space','meeting-space.html'),('Get Involved','get-involved.html')]
+def about_sub(cur):
+    return [(t,h,t==cur) for t,h in ABOUT_SUB]
+EXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def crumbs(*parts):
+    inner=' › '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
+    return f'<p class="crumbs" style="color:var(--ink-2)">{inner}</p>'
+PAGE_HEAD_CSS = r"""
+  .ph2{padding:3.5rem 0 1.5rem}
+  .ph2 h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
+  .ph2 p{color:var(--ink-2);max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
+"""
+def page_head(title, lede, *crumb):
+    return f'<div class="wrap ph2">{crumbs(("Home","index.html"),*crumb)}<h1>{title}</h1><p>{lede}</p></div>'
+
+# ============================================================ OUR MEMBERS
+MEM_CSS = PAGE_HEAD_CSS + r"""
+  .mh{padding:3.5rem 0 1.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+  .mh h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
+  .mh p{color:var(--ink-2);max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
+  .mh img{border-radius:8px;width:100%}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 0;list-style:none;padding:0}
+  .facts li{border-top:3px solid var(--sun);padding-top:.6rem}
+  .facts b{display:block;font-size:2rem;font-weight:700;color:var(--night);line-height:1.1;letter-spacing:-.02em}
+  .facts span{font-size:.92rem;color:var(--ink-2)}
+  @media (max-width:860px){.mh{grid-template-columns:1fr}}
+  .mtools{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.5rem 0 0}
+  .mtools input{min-height:48px;min-width:280px;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:8px;font:inherit}
+  .jump{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .jump a{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;color:var(--night);text-decoration:none;font-weight:600;font-size:.92rem}
+  .jump a:hover{border-color:var(--night)}
+  .county{border-top:1px solid var(--line);padding:2.5rem 0}
+  .county[hidden]{display:none}
+  .county .head{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-bottom:1.5rem}
+  .county h2{font-size:1.8rem}
+  .county .seat{color:var(--ink-2);margin:.25rem 0 0}
+  .county .head a{font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem}
+  .county .head svg{width:14px;height:14px}
+  .cgrid2{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem}
+  .reps{list-style:none;margin:0;padding:0}
+  .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .reps .av{width:52px;height:52px;border-radius:50%;background:var(--mist);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:1rem}
+  .reps b{display:block;color:var(--night)}
+  .reps span{font-size:.9rem;color:var(--ink-2)}
+  .reps .gov{font-size:.72rem;font-weight:700;color:var(--ink);background:var(--sun);padding:.1rem .45rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+  h3.sub{font-size:.95rem;font-weight:700;color:var(--ink-2);margin:0 0 .6rem}
+  .cities{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem .75rem}
+  .cities a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  .cities a:hover{border-color:var(--teal);color:var(--teal)}
+  .cities svg{width:14px;height:14px;flex:none;color:var(--teal-light)}
+  .cities li[hidden]{display:none}
+  @media (max-width:860px){.cgrid2{grid-template-columns:1fr}}
+  @media (max-width:540px){.cities{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+  .appointees{background:var(--night);color:#fff}
+  .appointees h2{color:#fff}
+  .appointees p{color:#D5E4E8;max-width:46em}
+  .appointees .reps li{border-bottom-color:rgba(255,255,255,.18)}
+  .appointees .reps b{color:#fff}
+  .appointees .reps span{color:#C9D9DE}
+  .appointees .reps .av{background:#1F3A45;color:#fff}
+  .appointees .reps{columns:2;column-gap:3rem}
+  .appointees .reps li{break-inside:avoid}
+  @media (max-width:760px){.appointees .reps{columns:1}}
+  .join-band{padding:3rem 0}
+  .join-band .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem}
+"""
+COUNTIES = [
+ ('citrus','Citrus County','Inverness',[('County Commissioner','Citrus County'),('Citizen Member','appointee')],['Crystal River','Inverness']),
+ ('hernando','Hernando County','Brooksville',[('County Commissioner','Hernando County'),('City Council Member','City of Brooksville')],['Brooksville','Weeki Wachee']),
+ ('hillsborough','Hillsborough County','Tampa',[('County Commissioner','Hillsborough County'),('County Commissioner','Hillsborough County'),('City Council Member','City of Tampa'),('City Commissioner','City of Plant City'),('City Council Member','City of Temple Terrace'),('Citizen Member','appointee')],['Tampa','Plant City','Temple Terrace']),
+ ('manatee','Manatee County','Bradenton',[('County Commissioner','Manatee County'),('City Council Member','City of Bradenton'),('Citizen Member','appointee')],['Anna Maria','Bradenton','Bradenton Beach','Holmes Beach','Longboat Key','Palmetto']),
+ ('pasco','Pasco County','Dade City',[('County Commissioner','Pasco County'),('City Council Member','City of New Port Richey'),('Citizen Member','appointee')],['Dade City','New Port Richey','Port Richey','San Antonio','St. Leo','Zephyrhills']),
+ ('pinellas','Pinellas County','Clearwater',[('County Commissioner','Pinellas County'),('County Commissioner','Pinellas County'),('City Council Member','City of St. Petersburg'),('City Council Member','City of Clearwater'),('City Commissioner','City of Largo'),('City Council Member','City of Pinellas Park'),('Citizen Member','appointee')],['Belleair','Belleair Beach','Belleair Bluffs','Clearwater','Dunedin','Gulfport','Indian Rocks Beach','Kenneth City','Largo','Madeira Beach','Oldsmar','Pinellas Park','Redington Beach','Safety Harbor','Seminole','South Pasadena','St. Pete Beach','St. Petersburg','Tarpon Springs','Treasure Island']),
+]
+def county_block(key, name, seat, reps, cities):
+    ini=''.join(w[0] for w in name.split()[:2])
+    items=[]
+    for title,org in reps:
+        if org=='appointee':
+            items.append(f'<li><span class="av" aria-hidden="true">{ini}</span><div><b>Name to be confirmed<span class="gov">Governor’s appointee</span></b><span>{title}</span></div></li>')
+        else:
+            items.append(f'<li><span class="av" aria-hidden="true">{ini}</span><div><b>Name to be confirmed</b><span>{title}, {org}</span></div></li>')
+    rl=''.join(items)
+    cl=''.join(f'<li data-name="{c.lower()}"><a href="#">{c}{EXT}</a></li>' for c in cities)
+    return (f'<section class="county" id="{key}" data-county aria-labelledby="{key}-h"><div class="wrap">'
+            f'<div class="head"><div><h2 id="{key}-h">{name}</h2><p class="seat">County seat: {seat}</p></div><a href="#">{name} website {EXT}</a></div>'
+            f'<div class="cgrid2"><div><h3 class="sub">Representatives on the Council</h3><ul class="reps">{rl}</ul></div>'
+            f'<div><h3 class="sub">Member cities and towns</h3><ul class="cities">{cl}</ul></div></div></div></section>')
+JUMPS=''.join(f'<li><a href="#{k}">{n.replace(" County","")}</a></li>' for k,n,*_ in COUNTIES)
+APPTS=''.join(f'<li><span class="av" aria-hidden="true">GA</span><div><b>Name to be confirmed</b><span>Citizen member, {c} County · Term ends {y}</span></div></li>' for c,y in [('Hillsborough',2027),('Pinellas',2028),('Pasco',2027),('Manatee',2029),('Hernando',2028),('Citrus',2029)])
+MEMBERS = f"""
+  <div class="wrap mh">
+    <div>
+      {crumbs(("Home","index.html"),("About",None),("Our Members",None))}
+      <h1>Our Members</h1>
+      <p>The Council belongs to its member governments. Six counties and the cities within them appoint elected officials to the Council, and the Governor appoints citizen members to represent the public at large.</p>
+      <ul class="facts"><li><b>6</b><span>Member counties</span></li><li><b>39</b><span>Cities and towns in the region (membership roster to be confirmed)</span></li><li><b>3.9M</b><span>Residents represented (sample figure)</span></li></ul>
+    </div>
+    <img src="img/map.jpg" alt="Map of the Tampa Bay region showing Citrus, Hernando, Pasco, Hillsborough, Pinellas and Manatee counties" width="1200" height="453">
+  </div>
+  <div class="wrap"><div class="mtools"><label class="visually-hidden" for="ms">Find a member government</label><input id="ms" type="search" placeholder="Find a city or county"><ul class="jump" aria-label="Jump to county">{JUMPS}</ul></div></div>
+  <div style="margin-top:1.5rem">{''.join(county_block(*c) for c in COUNTIES)}</div>
+  <section class="band appointees" aria-labelledby="gov-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="gov-h">Gubernatorial Appointees</h2><p>Citizen members appointed by the Governor of Florida to represent the public at large. Terms are three years.</p></div><a href="get-involved.html" style="color:#fff">How to Apply</a></div>
+      <ul class="reps">{APPTS}</ul>
+    </div>
+  </section>
+  <section class="join-band" aria-label="Membership">
+    <div class="wrap">
+      <p style="margin:0;max-width:46em;color:var(--ink-2)">Cities and towns in the six counties can join the Council by resolution of their governing body. Members receive technical assistance at member rates and a seat at the regional table.</p>
+      <a class="btn btn-dark" href="membership.html">Membership Benefits</a>
+    </div>
+  </section>
+"""
+MEM_SCRIPT = r"""<script>
+  const ms=document.getElementById('ms');
+  ms.addEventListener('input',()=>{ const t=ms.value.trim().toLowerCase();
+    document.querySelectorAll('[data-county]').forEach(c=>{ const cname=c.querySelector('h2').textContent.toLowerCase(); let any=false;
+      c.querySelectorAll('.cities li').forEach(li=>{ const ok=!t||li.dataset.name.includes(t)||cname.includes(t); li.hidden=!ok; if(ok) any=true; });
+      c.hidden=!(any||cname.includes(t)||!t); }); });
+</script>"""
+(OUT/'members.html').write_text(page('Our Members | TBRPC Concept B', 'Concept B, Our Members page: modeled on ABAG’s member directory. Representative names and the city membership roster are placeholders to be confirmed with staff.', MEM_CSS, MEMBERS+MEM_SCRIPT, '', about_sub('Our Members')))
+
+# ============================================================ WHAT GUIDES US
+GUIDE_CSS = PAGE_HEAD_CSS + r"""
+  .mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;list-style:none;margin:0;padding:0}
+  .mvv li{background:var(--night);color:#fff;border-radius:8px;padding:1.6rem}
+  .mvv h2{color:#fff;font-size:1.1rem;margin-bottom:.6rem}
+  .mvv p{margin:0;color:#D5E4E8;font-size:1.02rem;line-height:1.55}
+  .mvv li:first-child{background:var(--sun)}
+  .mvv li:first-child h2,.mvv li:first-child p{color:var(--ink)}
+  @media (max-width:860px){.mvv{grid-template-columns:1fr}}
+  .values{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+  .values li{border-top:3px solid var(--sun);padding-top:.75rem}
+  .values b{display:block;color:var(--night);font-size:1.05rem;margin-bottom:.25rem}
+  .values span{color:var(--ink-2);font-size:.95rem}
+  @media (max-width:860px){.values{grid-template-columns:1fr 1fr}}
+  .docs{background:var(--mist)}
+  .doclist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .doc{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+  .doc .cover{aspect-ratio:16/9;background:var(--night)}
+  .doc .cover img{width:100%;height:100%;object-fit:cover}
+  .doc .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+  .doc .kind{color:var(--teal)}
+  .doc h3{font-size:1.05rem}
+  .doc h3 a{color:var(--ink);text-decoration:none}
+  .doc h3 a::after{content:"";position:absolute;inset:0}
+  .doc:hover{border-color:var(--teal)}
+  .doc:hover h3 a{text-decoration:underline}
+  .doc p{margin:0;color:var(--ink-2);font-size:.93rem}
+  .doc .meta{margin-top:auto;padding-top:.6rem;font-size:.85rem;color:var(--ink-2)}
+  @media (max-width:900px){.doclist{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.doclist{grid-template-columns:1fr}}
+  .law{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .law ul{list-style:none;margin:0;padding:0}
+  .law li{border-bottom:1px solid var(--line);padding:.7rem 0}
+  .law li a{display:flex;justify-content:space-between;gap:1rem;color:var(--ink);text-decoration:none;font-weight:500}
+  .law li a:hover{color:var(--teal);text-decoration:underline}
+  .law svg{width:16px;height:16px;flex:none;color:var(--teal)}
+  @media (max-width:760px){.law{grid-template-columns:1fr}}
+"""
+def doc(img, kind, title, text, meta):
+    return f'<li class="doc"><div class="cover"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><p>{text}</p><span class="meta">{meta}</span></div></li>'
+GUIDES = f"""
+  {page_head('What Guides Us',"The Council's work is shaped by Florida law, by the plans its members adopt, and by a small set of commitments about how it operates. This page collects them in one place.",("About",None),("What Guides Us",None))}
+  <section class="band" style="padding-top:0" aria-label="Mission, vision and role"><div class="wrap">
+    <ul class="mvv">
+      <li><h2>Our Mission</h2><p>To serve the citizens of the region by providing a forum to foster communication, coordination and collaboration in identifying and addressing issues and needs regionally.</p></li>
+      <li><h2>Our Vision</h2><p>A Tampa Bay region that plans together, so that its communities are safer, its economy stronger and its bay healthier than any one of them could achieve alone.</p></li>
+      <li><h2>Our Role</h2><p>One of Florida's ten regional planning councils, created under Chapter 186 of the Florida Statutes and governed by the region's local governments since 1962.</p></li>
+    </ul>
+    <p style="margin:1rem 0 0;font-size:.9rem;color:var(--ink-2)">Mission and vision wording to be confirmed against the adopted Initiatives Plan.</p>
+  </div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="val-h"><div class="wrap">
+    <div class="sec-head"><h2 id="val-h">How We Work</h2></div>
+    <ul class="values">
+      <li><b>Regional first</b><span>Problems that cross county lines get solved across county lines.</span></li>
+      <li><b>Member-driven</b><span>Elected officials set the direction. Staff carry it out.</span></li>
+      <li><b>Open by default</b><span>Public meetings, public records, public data.</span></li>
+      <li><b>Evidence over opinion</b><span>Decisions rest on data, maps and analysis the whole region can see.</span></li>
+    </ul>
+  </div></section>
+  <section class="band docs" aria-labelledby="docs-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="docs-h">Guiding Documents</h2><p>The plans and policies the Council has adopted. Each links to the current version in the Information Center.</p></div></div>
+    <ul class="doclist">
+      {doc('cover-initiatives.jpg','Strategic Plan','TBRPC Initiatives Plan 2025–2029','The five-year roadmap: priorities, programs and measures of success.','Adopted April 2025')}
+      {doc('cover-region.jpg','Statutory Plan','Strategic Regional Policy Plan','The long-range plan required of every regional planning council under Chapter 186.','Current edition')}
+      {doc('skyline.jpg','Economic Strategy','Comprehensive Economic Development Strategy','The region’s federally recognized economic plan, updated every five years.','January 2026')}
+      {doc('cover-ready.jpg','Resiliency','Regional Resiliency Action Plan','Shared goals and actions for sea level rise, flooding and heat, adopted by Coalition members.','Second edition')}
+      {doc('phoenix.jpg','Emergency Planning','Hazardous Materials Emergency Plan','The LEPC’s plan for hazardous materials incidents across the region.','July 2025')}
+      {doc('council.jpg','Governance','Bylaws and Interlocal Agreement','How the Council is constituted, who its members are and how it makes decisions.','Amended 2024')}
+      {doc('datacenter.jpg','Budget','Annual Budget and Work Program','What the Council will do this fiscal year and how it is funded.','FY 2026–2027')}
+      {doc('img9079.jpg','Accountability','Annual Report','What the Council accomplished last year, in one document.','2025')}
+      {doc('pines.jpg','Policy','Public Participation and Non-Discrimination Plans','How the public can take part, and the Council’s Title VI and civil rights commitments.','Updated 2026')}
+    </ul>
+  </div></section>
+  <section class="band" aria-labelledby="law-h"><div class="wrap law">
+    <div><h2 id="law-h">The Law Behind the Council</h2><p style="color:var(--ink-2);margin-top:.75rem">Regional planning councils are creatures of state law. These are the statutes that define what the Council must do and how it must do it.</p></div>
+    <ul>
+      <li><a href="#">Chapter 186, Florida Statutes: State and Regional Planning {SVG_ARROW}</a></li>
+      <li><a href="#">Chapter 286, Florida Statutes: Public Meetings (Sunshine Law) {SVG_ARROW}</a></li>
+      <li><a href="#">Chapter 119, Florida Statutes: Public Records {SVG_ARROW}</a></li>
+      <li><a href="#">Chapter 252, Florida Statutes: Emergency Management {SVG_ARROW}</a></li>
+      <li><a href="#">Chapter 380, Florida Statutes: Developments of Regional Impact {SVG_ARROW}</a></li>
+      <li><a href="#">Emergency Planning and Community Right-to-Know Act (EPCRA) {SVG_ARROW}</a></li>
+      <li><a href="#">Public Works and Economic Development Act: Economic Development Districts {SVG_ARROW}</a></li>
+    </ul>
+  </div></section>
+"""
+(OUT/'guides.html').write_text(page('What Guides Us | TBRPC Concept B', 'Concept B, What Guides Us page: modeled on tbep.org/about-tbep/what-guides-us. Mission, vision and document list to be confirmed against adopted versions.', GUIDE_CSS, GUIDES, '', about_sub('What Guides Us')))
+
+# ============================================================ LEADERSHIP
+LEAD_CSS = PAGE_HEAD_CSS + r"""
+  .lfilters{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .lfilters button{min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .95rem var(--sans);cursor:pointer}
+  .lfilters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem}
+  .person{position:relative}
+  .person[hidden]{display:none}
+  .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2.2rem;overflow:hidden}
+  .person .role{display:block;font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;margin-top:.7rem}
+  .person h3{font-size:1.05rem;margin-top:.2rem}
+  .person h3 a{color:var(--ink);text-decoration:none}
+  .person h3 a::after{content:"";position:absolute;inset:0}
+  .person:hover h3 a{text-decoration:underline}
+  .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
+  .officers-band{background:var(--mist);padding:2.5rem 0}
+  .officers-band .person .photo{background:#fff}
+  @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
+"""
+def person(role, name, org, county, kind):
+    return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo"><span aria-hidden="true">?</span></div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
+LEADERS = [('Chair','Name to be confirmed','County Commissioner, Hillsborough County','Hillsborough','elected'),('Vice Chair','Name to be confirmed','City Council Member, City of St. Petersburg','Pinellas','elected'),('Secretary / Treasurer','Name to be confirmed','County Commissioner, Pasco County','Pasco','elected'),('Executive Director','Name to be confirmed','Tampa Bay Regional Planning Council','Staff','staff')]
+MEMBERS_LIST = []
+for key,name,seat,reps,cities in COUNTIES:
+    cn=name.replace(' County','')
+    for title,org in reps:
+        MEMBERS_LIST.append(('Council Member','Name to be confirmed', f'Citizen Member, {name}' if org=='appointee' else f'{title}, {org}', cn, 'appointee' if org=='appointee' else 'elected'))
+MEMBERS_LIST += [('Ex Officio','Name to be confirmed','Southwest Florida Water Management District','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Transportation, District 7','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Environmental Protection','Regional','exofficio')]
+CFILT=''.join(f'<li><button type="button" aria-pressed="false" data-f="county:{c}">{c}</button></li>' for c in ['Citrus','Hernando','Hillsborough','Manatee','Pasco','Pinellas'])
+LEADERSHIP = f"""
+  {page_head('Leadership',"The Council's officers, members and executive leadership. Members are elected officials appointed by their county or city, citizen members appointed by the Governor, and ex officio representatives of state agencies.",("About",None),("Leadership",None))}
+  <section class="officers-band" aria-labelledby="off-h"><div class="wrap">
+    <div class="sec-head"><h2 id="off-h">Officers and Executive Director</h2></div>
+    <ul class="people">{''.join(person(*l) for l in LEADERS)}</ul>
+  </div></section>
+  <section class="band" aria-labelledby="mem-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="mem-h">Council Members</h2><p>Filter by county or by how a member was appointed.</p></div></div>
+    <ul class="lfilters" aria-label="Filter members"><li><button type="button" aria-pressed="true" data-f="all">All</button></li>{CFILT}<li><button type="button" aria-pressed="false" data-f="kind:elected">Elected Officials</button></li><li><button type="button" aria-pressed="false" data-f="kind:appointee">Governor’s Appointees</button></li><li><button type="button" aria-pressed="false" data-f="kind:exofficio">Ex Officio</button></li></ul>
+    <ul class="people" id="mgrid" style="margin-top:1.5rem">{''.join(person(*m) for m in MEMBERS_LIST)}</ul>
+    <p style="margin:2rem 0 0"><a class="btn btn-outline" href="members.html">See Members by County</a> <a class="btn btn-outline" href="organization.html" style="margin-left:.5rem">How the Council Is Organized</a></p>
+  </div></section>
+"""
+LEAD_SCRIPT = r"""<script>
+  const lf=[...document.querySelectorAll('.lfilters button')];
+  lf.forEach(b=>b.addEventListener('click',()=>{ lf.forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const [k,v]=b.dataset.f.split(':'); document.querySelectorAll('#mgrid .person').forEach(p=>{ p.hidden=!(k==='all'||p.dataset[k]===v); }); }));
+</script>"""
+(OUT/'leadership.html').write_text(page('Leadership | TBRPC Concept B', 'Concept B, Leadership page: modeled on tampabay.org/leadership. All names are placeholders; photos to be supplied.', LEAD_CSS, LEADERSHIP+LEAD_SCRIPT, '', about_sub('Leadership')))
+
+# ============================================================ IN THE NEWS
+ITN_CSS = PAGE_HEAD_CSS + r"""
+  .ifilters{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.5rem 0 0}
+  .ifilters select,.ifilters input{min-height:44px;padding:.4rem .9rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .ifilters input{min-width:260px}
+  .year{font-size:1.2rem;font-weight:800;color:var(--night);margin:2.5rem 0 .25rem;padding-bottom:.4rem;border-bottom:2px solid var(--night)}
+  .clips{list-style:none;margin:0;padding:0}
+  .clip{display:grid;grid-template-columns:110px 1fr 200px;gap:1.5rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .clip[hidden]{display:none}
+  .clip time{font-size:.92rem;color:var(--ink-2);padding-top:.15rem}
+  .clip h3{font-size:1.08rem}
+  .clip h3 a{color:var(--ink);text-decoration:none}
+  .clip h3 a:hover{text-decoration:underline}
+  .clip .sum{margin:.25rem 0 0;color:var(--ink-2);font-size:.95rem}
+  .clip .outlet{font-weight:600;color:var(--night);display:flex;align-items:center;gap:.4rem;justify-content:flex-end;text-align:right}
+  .clip .outlet svg{width:14px;height:14px;color:var(--teal-light);flex:none}
+  .clip .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--teal);background:var(--mist);padding:.1rem .45rem;border-radius:3px;margin-top:.4rem}
+  @media (max-width:700px){.clip{grid-template-columns:1fr}.clip .outlet{justify-content:flex-start;text-align:left}}
+  .media-cta{background:var(--mist);padding:2.5rem 0;margin-top:3rem}
+  .media-cta .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+"""
+CLIPS = [
+ ('2026-11-24','Tampa Bay Times','Regional planning council wins national award for data center guidance','Coverage of the NADO Impact Award for the Data Center Resource Hub.','Awards'),
+ ('2026-11-20','WUSF','Registration opens for 2027 Tampa Bay resiliency summit','Interview with Council staff about the summit agenda.','Resiliency'),
+ ('2026-10-14','Bay News 9','Study: Tampa Bay’s tree canopy is shrinking in its fastest-growing suburbs','The regional canopy report, with maps.','Environment'),
+ ('2026-10-13','Tampa Bay Business Journal','What the dengue outbreak taught Tampa Bay emergency managers','Debrief findings and recommendations.','Emergency Management'),
+ ('2026-09-30','St. Pete Catalyst','Clearwater’s downtown plan, now in augmented reality','The 3D flythrough and on-site AR model.','Civic Technology'),
+ ('2026-08-07','Florida Politics','Tampa Bay planners launch hub to help cities weigh data center proposals','Launch of the Data Center Resource Hub.','Economic Development'),
+ ('2026-06-06','Tampa Bay Times','Future of the Region Awards honor 20 projects across six counties','Coverage of the 32nd awards luncheon.','Awards'),
+ ('2026-04-09','WFLA','Hurricane simulation puts Tampa Bay officials through a Category 4 landfall','Project Phoenix 2.0 exercise.','Emergency Management'),
+ ('2026-03-20','WUSF','At resiliency summit, Tampa Bay leaders compare notes after a brutal hurricane season','2026 summit coverage.','Resiliency'),
+ ('2025-12-11','Tampa Bay Times','Hernando County gets its first sea level rise vulnerability assessment','County vulnerability assessment release.','Resiliency'),
+ ('2025-07-11','Bay News 9','New hazardous materials plan covers 800 facilities across Tampa Bay','The LEPC’s updated emergency plan.','Emergency Management'),
+ ('2025-04-18','Tampa Bay Business Journal','Regional planning council sets five-year priorities','Adoption of the Initiatives Plan 2025–2029.','Council'),
+]
+import datetime as _dt
+def clip(d, outlet, title, summary, tag):
+    dt=_dt.date.fromisoformat(d).strftime('%b %d, %Y').replace(' 0',' ')
+    return f'<li class="clip" data-year="{d[:4]}" data-tag="{tag}"><time datetime="{d}">{dt}</time><div><h3><a href="#">{title}</a></h3><p class="sum">{summary}</p><span class="tag">{tag}</span></div><span class="outlet">{outlet} {EXT}</span></li>'
+def year_groups():
+    out=''; cur=None
+    for c in CLIPS:
+        y=c[0][:4]
+        if y!=cur:
+            if cur: out+='</ul>'
+            out+=f'<h2 class="year">{y}</h2><ul class="clips">'; cur=y
+        out+=clip(*c)
+    return out+'</ul>'
+ITN = f"""
+  {page_head('In the News',"Coverage of the Council's work by newspapers, broadcasters and trade press. Links go to the outlet's site. For our own announcements, see <a href='news.html'>News Releases</a>.",("News and Events","news.html"),("In the News",None))}
+  <div class="wrap"><div class="ifilters" style="margin-top:0">
+    <label class="visually-hidden" for="iy">Year</label><select id="iy"><option value="">All years</option><option>2026</option><option>2025</option></select>
+    <label class="visually-hidden" for="it">Topic</label><select id="it"><option value="">All topics</option><option>Awards</option><option>Resiliency</option><option>Environment</option><option>Emergency Management</option><option>Civic Technology</option><option>Economic Development</option><option>Council</option></select>
+    <label class="visually-hidden" for="iq">Search coverage</label><input id="iq" type="search" placeholder="Search headlines or outlets">
+  </div></div>
+  <div class="wrap">{year_groups()}</div>
+  <section class="media-cta" aria-label="Media contact"><div class="wrap">
+    <div><h2 style="font-size:1.4rem">Working on a Story?</h2><p style="margin:.4rem 0 0;color:var(--ink-2)">Our communications team can connect you with staff, data and images.</p></div>
+    <a class="btn btn-dark" href="#">Media Contacts and Resources</a>
+  </div></section>
+"""
+ITN_SCRIPT = r"""<script>
+  const iy=document.getElementById('iy'), it=document.getElementById('it'), iq=document.getElementById('iq');
+  function fi(){ const t=iq.value.trim().toLowerCase(); document.querySelectorAll('.clip').forEach(c=>{ c.hidden=!((!iy.value||c.dataset.year===iy.value)&&(!it.value||c.dataset.tag===it.value)&&(!t||c.textContent.toLowerCase().includes(t))); }); document.querySelectorAll('.year').forEach(h=>{ h.hidden=![...h.nextElementSibling.children].some(c=>!c.hidden); }); }
+  [iy,it,iq].forEach(el=>el.addEventListener('input',fi));
+</script>"""
+ITN_SUB = [('News Releases','news.html',False),('In the News','in-the-news.html',True),('Council Newsletter','#',False),('Events Calendar','events.html',False),('Meeting Recordings','information-center.html',False),('Resiliency Summit','#',False),('Future of the Region Awards','#',False),('Media Resources','#',False),('Subscribe','#',False)]
+(OUT/'in-the-news.html').write_text(page('In the News | TBRPC Concept B', 'Concept B, In the News page: modeled on tbep.org/in-the-news. Headlines, outlets and dates are illustrative placeholders.', ITN_CSS, ITN+ITN_SCRIPT, 'news', ITN_SUB))
+
+# ============================================================ HOW TO ATTEND A MEETING
+ATT_CSS = PAGE_HEAD_CSS + r"""
+  .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4rem;align-items:start}
+  .onpage{position:sticky;top:100px}
+  .onpage h2{font-size:.85rem;font-weight:700;color:var(--ink-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem}
+  .onpage ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .onpage a{display:block;padding:.45rem 0 .45rem 1rem;color:var(--ink);text-decoration:none;font-weight:500;margin-left:-2px;border-left:2px solid transparent}
+  .onpage a:hover,.onpage a[aria-current="true"]{border-left-color:var(--sun);color:var(--night);font-weight:700}
+  .content h2{font-size:1.6rem;margin:0 0 .75rem;scroll-margin-top:110px}
+  .content section{padding:0 0 2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}
+  .content section:last-child{border-bottom:0}
+  .content p,.content li{max-width:62ch}
+  .content ul{padding-left:1.2rem}
+  .content li{margin:.35rem 0}
+  .callout{background:var(--mist);border-left:4px solid var(--sun);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin:1rem 0;max-width:62ch}
+  .callout b{display:block;color:var(--night);margin-bottom:.25rem}
+  .next{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;list-style:none;padding:0}
+  .next li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;max-width:none}
+  .next b{display:block;color:var(--night)}
+  .next span{color:var(--ink-2);font-size:.92rem}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);max-width:none}
+  .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800}
+  .steps b{display:block;color:var(--night)}
+  .rules{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+  .rules li{display:grid;grid-template-columns:28px 1fr;gap:.75rem;align-items:start;max-width:none}
+  .rules svg{width:24px;height:24px;color:var(--teal)}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}.onpage{position:static}.next{grid-template-columns:1fr}}
+"""
+CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
+RULES=[("Speak only when recognized by the Chair, and from the podium or the online queue."),("Address the issue, not the person. Personal attacks, profanity and threats are out of order."),("Signs and props are welcome in the lobby but not in the chambers, so everyone can see."),("Applause and outbursts delay the meeting. The Chair may recess or clear the room if order cannot be kept."),("Meetings are recorded. By speaking, you consent to appearing in the public recording.")]
+ATTEND = f"""
+  {page_head('How to Attend a Meeting',"Every meeting of the Council and its committees is open to the public under Florida's Sunshine Law. Here is where they are, how to join in person or online, how to speak, and what to expect.",("Council and Committees",None),("How to Attend a Meeting",None))}
+  <div class="wrap layout">
+    <nav class="onpage" aria-label="On this page"><h2>On This Page</h2><ul>
+      <li><a href="#when">When and Where</a></li><li><a href="#person">Attend in Person</a></li><li><a href="#online">Attend Online</a></li><li><a href="#comment">Public Comment</a></li><li><a href="#rules">Rules and Decorum</a></li><li><a href="#access">Accessibility and Language</a></li><li><a href="#materials">Agendas, Minutes and Recordings</a></li><li><a href="#records">Public Records</a></li>
+    </ul></nav>
+    <div class="content">
+      <section id="when-s" aria-labelledby="when"><h2 id="when">When and Where</h2>
+        <p>The Council meets on the second Monday of each month at 10:00 am. Committees and coalitions keep their own schedules. All meetings are held at the Council offices and streamed online.</p>
+        <div class="callout"><b>Council Chambers</b>4000 Gateway Centre Blvd., Suite 100, Pinellas Park, Florida 33782. Free parking in front of the building.</div>
+        <ul class="next"><li><b>Dec 10 · 9:00 am</b><span>Agency on Bay and Coastal Management</span></li><li><b>Dec 14 · 10:00 am</b><span>Council Meeting</span></li><li><b>Jan 11 · 10:00 am</b><span>Council Meeting</span></li></ul>
+        <p style="margin-top:1rem"><a href="events.html">Full calendar of meetings</a></p></section>
+      <section id="person-s" aria-labelledby="person"><h2 id="person">Attend in Person</h2>
+        <ol class="steps">
+          <li><div><b>Arrive a few minutes early.</b>Doors open 30 minutes before the meeting. No registration or ID is required.</div></li>
+          <li><div><b>Sign in at the lobby.</b>Sign-in is optional, but it helps us keep attendance records and follow up with you.</div></li>
+          <li><div><b>Pick up an agenda.</b>Printed agendas are at the door. The full packet is online a week ahead.</div></li>
+          <li><div><b>Fill out a speaker card if you want to comment.</b>Hand it to the clerk before the meeting starts.</div></li>
+        </ol></section>
+      <section id="online-s" aria-labelledby="online"><h2 id="online">Attend Online</h2>
+        <p>Meetings stream live and the join link is on each event page. You can watch without registering. To speak during public comment online, register through the link on the event page at least one hour before the meeting so the clerk can call on you.</p>
+        <p>If the stream fails, the meeting continues in person. Recordings are posted in the <a href="information-center.html">Regional Information Center</a> within two business days.</p></section>
+      <section id="comment-s" aria-labelledby="comment"><h2 id="comment">Public Comment</h2>
+        <p>The Council takes public comment near the start of every meeting on any item within its authority, and again before voting on individual agenda items.</p>
+        <ul><li>Each speaker has three minutes. The Chair may adjust the time when many people wish to speak.</li><li>State your name and, if you wish, the city or organization you represent.</li><li>Written comments can be emailed to the clerk until noon the day before the meeting and are entered into the record.</li><li>Comments are directed to the Chair, not to individual members or staff.</li></ul></section>
+      <section id="rules-s" aria-labelledby="rules"><h2 id="rules">Rules and Decorum</h2>
+        <p>Meetings run under the Council's bylaws and Robert's Rules of Order. A few expectations keep them productive for everyone.</p>
+        <ul class="rules">{''.join(f'<li>{CHECK}<span>{r}</span></li>' for r in RULES)}</ul>
+        <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-2)">Rules to be confirmed against the adopted bylaws and public participation plan.</p></section>
+      <section id="access-s" aria-labelledby="access"><h2 id="access">Accessibility and Language</h2>
+        <p>The Council chambers are wheelchair accessible, with accessible parking and restrooms. Assistive listening devices are available at the clerk's desk.</p>
+        <div class="callout"><b>Need an accommodation?</b>Contact the Council at least three business days before the meeting for sign language interpretation, materials in alternative formats or other accommodations under the Americans with Disabilities Act. Call 727-570-5151 or email info@tbrpc.org. Florida Relay: 711.</div>
+        <p>Spanish interpretation is available on request with the same notice. Agendas can be translated through the language selector on this site.</p></section>
+      <section id="materials-s" aria-labelledby="materials"><h2 id="materials">Agendas, Minutes and Recordings</h2>
+        <ul><li><b>Agendas and packets</b> post at least seven days before each meeting in the <a href="#">Meeting Materials Library</a>.</li><li><b>Minutes</b> are approved at the following meeting and posted the same week.</li><li><b>Recordings</b> post within two business days in the <a href="information-center.html">Regional Information Center</a>, with captions.</li></ul></section>
+      <section id="records-s" aria-labelledby="records"><h2 id="records">Public Records</h2>
+        <p>The Council's records are public under Chapter 119, Florida Statutes. Most are online. For anything else, submit a request to the Records Custodian; there is no fee for routine requests, and extensive requests are charged at the statutory rate.</p>
+        <p><a class="btn btn-outline" href="#">Request a Public Record</a></p></section>
+    </div>
+  </div>
+"""
+ATT_SCRIPT = r"""<script>
+  const links=[...document.querySelectorAll('.onpage a')], secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)+'-s'));
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const i=secs.indexOf(e.target); links.forEach((l,j)=>l.toggleAttribute('aria-current',j===i)); } }); },{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(s=>s&&io.observe(s));
+</script>"""
+ATT_SUB = [('Council and Committees','#',False),('How to Attend','attend.html',True),('Events Calendar','events.html',False),('Agendas and Materials','#',False),('Meeting Recordings','information-center.html',False),('Our Members','members.html',False),('Leadership','leadership.html',False)]
+(OUT/'attend.html').write_text(page('How to Attend a Meeting | TBRPC Concept B', 'Concept B, How to Attend a Meeting: modeled on suncoasttpa.org/how-to-attend-a-meeting. Times, notice periods and rules are drafts to be confirmed against the bylaws.', ATT_CSS, ATTEND+ATT_SCRIPT, '', ATT_SUB))
+print('built members + guides + leadership + in-the-news + attend')
+
+# ============================================================ MEETING SPACE
+MS_CSS = PAGE_HEAD_CSS + r"""
+  .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:.75rem;margin-top:1.5rem}
+  .gallery img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+  .gallery img:first-child{grid-row:1/3}
+  @media (max-width:760px){.gallery{grid-template-columns:1fr;grid-template-rows:auto}.gallery img:first-child{grid-row:auto}}
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;list-style:none;margin:2rem 0 0;padding:0}
+  .specs li{border-top:3px solid var(--sun);padding-top:.6rem}
+  .specs b{display:block;font-size:1.6rem;font-weight:700;color:var(--night);line-height:1.1}
+  .specs span{font-size:.92rem;color:var(--ink-2)}
+  @media (max-width:760px){.specs{grid-template-columns:1fr 1fr}}
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .incl ul{list-style:none;margin:0;padding:0}
+  .incl li{display:grid;grid-template-columns:24px 1fr;gap:.6rem;padding:.45rem 0;align-items:start}
+  .incl svg{width:22px;height:22px;color:var(--teal)}
+  @media (max-width:760px){.incl{grid-template-columns:1fr}}
+  .rates{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.97rem}
+  .rates th,.rates td{text-align:left;padding:.7rem .5rem;border-bottom:1px solid var(--line)}
+  .rates th{font-size:.85rem;color:var(--ink-2);font-weight:700}
+  .rates td:last-child,.rates th:last-child{text-align:right}
+  .form-band{background:var(--mist)}
+  .reqform{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;max-width:860px}
+  .reqform .full{grid-column:1/-1}
+  .reqform label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.3rem;color:var(--night)}
+  .reqform input,.reqform select,.reqform textarea{width:100%;min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  .reqform textarea{min-height:120px}
+  .reqform input:focus,.reqform select:focus,.reqform textarea:focus{outline:none;box-shadow:var(--focus)}
+  .reqform fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+  .reqform legend{font-weight:600;margin-bottom:.4rem;color:var(--night)}
+  .chk{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1rem}
+  .chk label{display:flex;gap:.5rem;align-items:center;font-weight:500;margin:0}
+  .chk input{width:20px;height:20px;min-height:0;margin:0}
+  .hint{font-size:.85rem;color:var(--ink-2);margin:.25rem 0 0}
+  .ok{display:none;background:var(--night);color:#fff;padding:1.25rem 1.5rem;border-radius:8px;max-width:860px}
+  .ok[data-show="true"]{display:block}
+  @media (max-width:640px){.reqform{grid-template-columns:1fr}.chk{grid-template-columns:1fr}}
+"""
+INCL=['Seating for up to 75, in theater, classroom, boardroom or banquet layouts','Two 85-inch displays and a projector with HDMI and wireless casting','Hybrid meeting system with ceiling microphones and a room camera, ready for Teams or Zoom','Podium with microphone and a wireless handheld','High-speed Wi-Fi for all attendees','Catering prep area with refrigerator and counter space','Free parking directly in front of the building','Staff on site to set up and troubleshoot']
+MEETING = f"""
+  {page_head('Reserve the Council Chambers','A professional meeting room in Pinellas Park, built for public meetings and hybrid events. Available to member governments, public agencies and nonprofits at low cost, and to other organizations at a standard rate.',("About",None),("Meeting Space",None))}
+  <div class="wrap">
+    <div class="gallery"><img src="img/summit.jpg" alt="The Council chambers set up with round tables for a large meeting" width="1000" height="667"><img src="img/council.jpg" alt="A group photo in the Council chambers" width="900" height="594"><img src="img/img9079.jpg" alt="A staffed information table with displays" width="700" height="462"></div>
+    <ul class="specs"><li><b>75</b><span>Seats, theater style</span></li><li><b>40</b><span>Seats, classroom style</span></li><li><b>24</b><span>Seats, boardroom style</span></li><li><b>1,800</b><span>Square feet (to be confirmed)</span></li></ul>
+  </div>
+  <section class="band" aria-labelledby="incl-h"><div class="wrap incl">
+    <div><h2 id="incl-h">What's Included</h2><p style="color:var(--ink-2);margin-top:.75rem">Everything a public meeting or workshop needs is in the room. Bring your agenda.</p></div>
+    <ul>{''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in INCL)}</ul>
+  </div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="rates-h"><div class="wrap" style="max-width:860px;margin-left:var(--gutter)">
+    <h2 id="rates-h">Rates and Availability</h2>
+    <table class="rates"><thead><tr><th>Who</th><th>Half day (up to 4 hrs)</th><th>Full day</th></tr></thead><tbody>
+      <tr><td>Member governments and Council committees</td><td>No charge</td><td>No charge</td></tr>
+      <tr><td>Public agencies and nonprofits</td><td>$150</td><td>$250</td></tr>
+      <tr><td>Businesses and other organizations</td><td>$300</td><td>$500</td></tr>
+    </tbody></table>
+    <p class="hint">Rates shown are placeholders for the prototype. Available weekdays 8:00 am to 5:00 pm; evenings and weekends by arrangement. Council and committee meetings take priority on their scheduled dates.</p>
+  </div></section>
+  <section class="band form-band" aria-labelledby="form-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="form-h">Request a Reservation</h2><p>Tell us about your meeting and we will confirm availability within two business days. Nothing is booked until you hear from us.</p></div></div>
+    <form class="reqform" id="msform" novalidate>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization" required></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="f-type">Organization type</label><select id="f-type" name="type"><option>Member government</option><option>Public agency</option><option>Nonprofit</option><option>Business or other</option></select></div>
+      <div><label for="f-att">Expected attendance</label><input id="f-att" name="attendance" type="number" min="1" max="75"></div>
+      <div><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date" required></div>
+      <div><label for="f-time">Time</label><select id="f-time" name="time"><option>Morning (8 am to noon)</option><option>Afternoon (1 to 5 pm)</option><option>Full day</option><option>Evening (by arrangement)</option></select></div>
+      <div><label for="f-alt">Alternate date</label><input id="f-alt" name="alt" type="date"></div>
+      <div><label for="f-layout">Room layout</label><select id="f-layout" name="layout"><option>Theater</option><option>Classroom</option><option>Boardroom</option><option>Banquet rounds</option><option>Not sure yet</option></select></div>
+      <fieldset><legend>What will you need?</legend><div class="chk">
+        <label><input type="checkbox" name="need" value="hybrid">Hybrid streaming</label><label><input type="checkbox" name="need" value="display">Displays and projector</label><label><input type="checkbox" name="need" value="podium">Podium and microphones</label><label><input type="checkbox" name="need" value="catering">Catering prep area</label><label><input type="checkbox" name="need" value="recording">Meeting recording</label><label><input type="checkbox" name="need" value="access">Accessibility accommodations</label>
+      </div></fieldset>
+      <div class="full"><label for="f-about">Tell us about the meeting</label><textarea id="f-about" name="about" placeholder="Purpose, agenda, whether it is open to the public, anything else we should know"></textarea></div>
+      <div class="full"><button class="btn btn-dark" type="submit">Send Reservation Request</button><p class="hint">We reply within two business days. By submitting, you agree to the room use guidelines, which we will send with your confirmation.</p></div>
+    </form>
+    <div class="ok" id="msok" role="status" aria-live="polite"><b>Request received.</b> We will check the calendar and email you within two business days. If you need an answer sooner, call 727-570-5151.</div>
+  </div></section>
+"""
+MS_SCRIPT = r"""<script>
+  const f=document.getElementById('msform'); f.addEventListener('submit',e=>{ e.preventDefault(); if(!f.reportValidity()) return; f.hidden=true; document.getElementById('msok').dataset.show='true'; document.getElementById('msok').focus(); });
+</script>"""
+(OUT/'meeting-space.html').write_text(page('Reserve the Council Chambers | TBRPC Concept B', 'Concept B, Meeting Space page: modeled on migcom.com/meeting-space. Capacity, equipment and rates are placeholders; the form is a working prototype that would connect to Gravity Forms.', MS_CSS, MEETING+MS_SCRIPT, '', about_sub('Meeting Space')))
+
+# ============================================================ MEMBERSHIP BENEFITS
+MB_CSS = PAGE_HEAD_CSS + r"""
+  .benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .benefits li{background:var(--mist);border-radius:8px;padding:1.4rem 1.5rem}
+  .benefits .ic{width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--sun);display:grid;place-items:center;margin-bottom:.9rem}
+  .benefits .ic svg{width:22px;height:22px}
+  .benefits h3{font-size:1.1rem;color:var(--night)}
+  .benefits p{margin:.4rem 0 0;color:var(--ink-2);font-size:.95rem}
+  @media (max-width:900px){.benefits{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.benefits{grid-template-columns:1fr}}
+  .dues{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .dues table{width:100%;border-collapse:collapse;font-size:.97rem}
+  .dues th,.dues td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line)}
+  .dues th{font-size:.85rem;color:var(--ink-2)}
+  .dues td:last-child{text-align:right;font-weight:600}
+  @media (max-width:760px){.dues{grid-template-columns:1fr}}
+  .quote{background:var(--night);color:#fff}
+  .quote blockquote{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;line-height:1.4;max-width:30em;letter-spacing:-.01em}
+  .quote cite{display:block;font-style:normal;color:#C9D9DE;margin-top:1rem;font-size:1rem}
+  .steps2{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .steps2 li{counter-increment:s;border-top:3px solid var(--sun);padding-top:.75rem}
+  .steps2 li::before{content:"Step " counter(s);display:block;font-size:.8rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+  .steps2 b{display:block;color:var(--night);font-size:1.05rem;margin:.25rem 0}
+  .steps2 span{color:var(--ink-2);font-size:.95rem}
+  @media (max-width:760px){.steps2{grid-template-columns:1fr}}
+"""
+IC=lambda d: f'<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg></span>'
+BENEFITS=[
+ ('<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>','A Seat at the Regional Table','Your elected representative votes on the regional policy plan, the budget and every position the Council takes with the state and federal government.'),
+ ('<path d="M4 20l5-6 4 3 7-9M15 8h5v5"/>','Technical Assistance at Member Rates','Planning, GIS, economic analysis, grant writing and visualization from Council staff, without a procurement process. Members pay cost; non-members pay market rates.'),
+ ('<path d="M12 3l9 17H3zM12 10v4M12 17v.5"/>','Emergency and Resiliency Planning','Vulnerability assessments, hazard mitigation support, Project Phoenix exercises and a seat in the Regional Resiliency Coalition and the LEPC.'),
+ ('<path d="M5 20V10M12 20V4M19 20v-8M3 20h18"/>','Data, Maps and Vital Signs','Authoritative regional GIS layers, the GeoHub, the Vital Signs indicators and custom data pulls for grant applications and comprehensive plan updates.'),
+ ('<path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 8v4l3 2"/>','Grant Eligibility and Support','The Council is the region’s Economic Development District, which unlocks federal EDA funding, and it administers stormwater education grants and disaster recovery grant coordination.'),
+ ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>','Training, Events and Recognition','Member pricing for the Regional Resiliency Summit, free workshops, and eligibility for the Future of the Region Awards.'),
+ ('<path d="M4 4h16v12H5.2L4 17.2zM8 9h8M8 12h5"/>','Legislative Voice','Council staff track state and federal legislation that affects local governments and coordinate a shared regional position.'),
+ ('<path d="M3 5h18v14H3zM3 10h18M8 5v14"/>','Meeting Space','Use of the Council chambers for public meetings and hybrid events at no charge.'),
+ ('<path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/>','Shared Projects','Pool resources with neighboring governments on studies no single city could fund alone: trails, tree canopy, coastal plans, data center guidance.'),
+]
+MEMBERSHIP = f"""
+  {page_head('Membership Benefits',"Counties in the Tampa Bay region are members by statute. Cities and towns join by choice, by resolution of their governing body. Here is what membership delivers.",("About",None),("Membership Benefits",None))}
+  <section class="band" style="padding-top:1rem" aria-label="Benefits"><div class="wrap">
+    <ul class="benefits">{''.join(f'<li>{IC(d)}<h3>{t}</h3><p>{p}</p></li>' for d,t,p in BENEFITS)}</ul>
+  </div></section>
+  <section class="band quote" aria-label="Member perspective"><div class="wrap">
+    <blockquote>“For a city our size, the Council is our planning department for anything that crosses the county line.”<cite>Placeholder quote. To be replaced with a member official’s own words.</cite></blockquote>
+  </div></section>
+  <section class="band" aria-labelledby="dues-h"><div class="wrap dues">
+    <div><h2 id="dues-h">Dues</h2><p style="color:var(--ink-2);margin-top:.75rem">Dues are set each year by the Council and are based on population, so small towns pay little. Dues fund the Council's core operations; most project work is grant-funded.</p><p class="hint" style="font-size:.9rem;color:var(--ink-2)">Figures below are placeholders for the prototype.</p></div>
+    <table><thead><tr><th>Member</th><th>Basis</th><th>FY 2027</th></tr></thead><tbody>
+      <tr><td>Counties</td><td>Per capita assessment</td><td>$0.30 per resident</td></tr>
+      <tr><td>Cities over 50,000</td><td>Flat</td><td>$5,000</td></tr>
+      <tr><td>Cities 10,000 to 50,000</td><td>Flat</td><td>$2,500</td></tr>
+      <tr><td>Cities and towns under 10,000</td><td>Flat</td><td>$1,000</td></tr>
+    </tbody></table>
+  </div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="join-h"><div class="wrap">
+    <div class="sec-head"><h2 id="join-h">How to Join</h2></div>
+    <ol class="steps2">
+      <li><b>Talk to us.</b><span>The Executive Director will meet with your council or commission to walk through benefits, dues and the appointment process.</span></li>
+      <li><b>Adopt a resolution.</b><span>Your governing body adopts a resolution to join and names its representative and an alternate. We provide a model resolution.</span></li>
+      <li><b>Take your seat.</b><span>Your representative is seated at the next Council meeting and your staff get access to member services the same week.</span></li>
+    </ol>
+    <p style="margin-top:2rem"><a class="btn btn-dark" href="#">Request a Membership Conversation</a> <a class="btn btn-outline" href="members.html" style="margin-left:.5rem">See Current Members</a></p>
+  </div></section>
+"""
+(OUT/'membership.html').write_text(page('Membership Benefits | TBRPC Concept B', 'Concept B, Membership Benefits page: modeled on centralina.org/about/centralina-membership. Dues figures and the quote are placeholders.', MB_CSS, MEMBERSHIP, '', about_sub('Membership Benefits')))
+
+# ============================================================ SERVICES
+SV_CSS = PAGE_HEAD_CSS + r"""
+  .svc-jump{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:1.5rem 0 0;padding:0}
+  .svc-jump a{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;color:var(--night);text-decoration:none;font-weight:600;font-size:.92rem}
+  .svc-jump a:hover{border-color:var(--night)}
+  .svc-cat{padding:2.5rem 0;border-top:1px solid var(--line)}
+  .svc-cat .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:3rem;align-items:start}
+  .svc-cat h2{font-size:1.6rem;scroll-margin-top:110px}
+  .svc-cat .lead{color:var(--ink-2);margin:.5rem 0 1rem}
+  .svc-cat .lead-img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .svc-list li{border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
+  .svc-list b{display:block;color:var(--night);margin-bottom:.25rem}
+  .svc-list span{color:var(--ink-2);font-size:.93rem}
+  .svc-list .tools{display:block;margin-top:.5rem;font-size:.8rem;color:var(--teal);font-weight:600}
+  @media (max-width:860px){.svc-cat .wrap{grid-template-columns:1fr}}
+  @media (max-width:560px){.svc-list{grid-template-columns:1fr}}
+  .how{background:var(--night);color:#fff}
+  .how h2{color:#fff}
+  .how .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .how p{color:#D5E4E8}
+  .how ol{color:#fff;padding-left:1.2rem}
+  .how li{margin:.5rem 0}
+  @media (max-width:760px){.how .wrap{grid-template-columns:1fr}}
+"""
+SERVICES_DATA = [
+ ('planning','Planning and Policy','resiliency.jpg','Long-range and comprehensive planning support for cities and counties, from policy drafting to public workshops.',[
+   ('Comprehensive plan amendments and reviews','Drafting, data support and the state-required regional review of local plan amendments.',''),
+   ('Policy and plan development','Resiliency plans, adaptation plans, waterfront and corridor plans, special area studies.',''),
+   ('Local mitigation strategy updates','Facilitation and documentation for county LMS working groups.',''),
+   ('Community Rating System support','Cycle visit preparation and recertification documentation for NFIP communities.',''),
+   ('Public engagement and facilitation','Workshops, charrettes, surveys and stakeholder coordination, in person and online.',''),
+   ('Developments of Regional Impact records','Historical DRI files and guidance on where to find current state records.','')]),
+ ('analysis','Data, Analysis and Modeling','skyline.jpg','Numbers that stand up in a grant application, a council chamber or a courtroom.',[
+   ('Economic and fiscal impact analysis','Jobs, output and tax revenue for projects, events, trails and policies.','REMI PI+, IMPLAN'),
+   ('Hazard vulnerability assessments','Statewide Resilient Florida standard assessments of critical assets.','ArcGIS, NOAA SLR'),
+   ('Greenhouse gas inventories and forecasts','Community and government operations inventories for climate action plans.','ICLEI ClearPath'),
+   ('Demographic and market studies','Population, housing and employment analysis for plans and grants.','Census API, BLS'),
+   ('Scenario planning and 3D modeling','Alternative futures, build-out and sea level rise scenarios, modeled and visualized.','SketchUp, Unreal Engine'),
+   ('Regional indicators','Custom indicator sets drawn from the Vital Signs data pipeline.','')]),
+ ('gis','GIS and Mapping','map.jpg','Authoritative regional data and the maps that make it useful.',[
+   ('GIS data analysis and mapping','Custom maps and spatial analysis for any planning question.','ArcGIS Pro, ArcGIS Online'),
+   ('Web map and application development','Interactive maps, dashboards and StoryMaps for public use.','ArcGIS Online, StoryMaps'),
+   ('Regional GeoHub','Shared, maintained layers for all six counties, free to member governments.',''),
+   ('Data collection and field mapping','Mobile data capture for inventories, canopy studies and condition surveys.','')]),
+ ('viz','Visualization and Civic Technology','clearwater.jpg','Show the plan before it is built, and the storm before it hits.',[
+   ('3D flythroughs and renderings','Photorealistic models of proposed projects and districts.','Unreal Engine, Twinmotion'),
+   ('Augmented reality','On-site AR so residents see a plan at full scale on the street.',''),
+   ('Project Phoenix hurricane simulation','A scenario exercise built from real storm data for emergency managers.',''),
+   ('Video and animation','Project films, explainers and animated maps for public outreach.','Premiere Pro, After Effects'),
+   ('Graphic design and branding','Reports, plan documents, logos and campaign materials.','InDesign, Illustrator')]),
+ ('em','Emergency Management Support','phoenix.jpg','A whole-community, all-hazards partner to county emergency managers since 1978.',[
+   ('Hazardous materials planning','The LEPC’s plans, EPCRA compliance workshops and facility outreach.',''),
+   ('Disaster recovery grant coordination','Help identifying, applying for and administering post-disaster funding.',''),
+   ('Training and exercises','Tabletop and full-scale exercises, including Project Phoenix.',''),
+   ('Post-disaster debriefs and reports','Structured lessons-learned sessions and the reports that come out of them.','')]),
+ ('grants','Grants, Funding and Coordination','datacenter.jpg','Finding the money and the partners to get regional work done.',[
+   ('Grant research and writing','Federal and state opportunities matched to member priorities, with application support.',''),
+   ('Economic Development District services','CEDS alignment letters and EDA eligibility for member projects.',''),
+   ('Stormwater education funding','Annual grants for public education on water quality.',''),
+   ('Regional coordination and convening','Work groups, coalitions and interlocal agreements facilitated by Council staff.',''),
+   ('Meeting space','The Council chambers for public meetings and hybrid events.','')]),
+]
+def svc_cat(key,title,img,lead,items):
+    lis=''.join(f'<li><b>{n}</b><span>{d}</span>{f"<span class=\"tools\">{t}</span>" if t else ""}</li>' for n,d,t in items)
+    return f'<section class="svc-cat" id="{key}" aria-labelledby="{key}-h"><div class="wrap"><div><h2 id="{key}-h">{title}</h2><p class="lead">{lead}</p><img class="lead-img" src="img/{img}" alt="" width="700" height="438" loading="lazy"></div><ul class="svc-list">{lis}</ul></div></section>'
+SERVICES = f"""
+  {page_head('Services','Everything the Council does for its member governments, partners and the public, on one page. Members can contract directly with the Council for any of these without a procurement process.',("What We Do",None),("Services",None))}
+  <div class="wrap"><ul class="svc-jump" aria-label="Jump to a category">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in SERVICES_DATA)}</ul></div>
+  <div style="margin-top:2rem">{''.join(svc_cat(*c) for c in SERVICES_DATA)}</div>
+  <section class="band how" aria-labelledby="how-h"><div class="wrap">
+    <div><h2 id="how-h">How to Request Help</h2><p style="margin-top:.75rem">Member governments and public agencies can contract directly with the Council. There is no procurement process, and most projects start within a month.</p><ol><li>Tell us what you need, in a sentence or a page.</li><li>We scope it with you and send a cost estimate at member rates.</li><li>Your governing body or manager approves a short work order.</li><li>Council staff join your team until it is done.</li></ol></div>
+    <div><a class="btn btn-sun" href="#" style="font-size:1.05rem">Request Technical Assistance</a><p style="margin-top:1rem;font-size:.95rem">Or call Cara Woods Serra, Planning Director, at 727-570-5151 ext. 28.</p></div>
+  </div></section>
+"""
+SV_SUB = [('All Services','services.html',True),('Resiliency Planning','#',False),('Emergency Management','#',False),('Environmental Planning','#',False),('Economic Development','#',False),('Civic Technology','tools.html',False),('Maps and Data','#',False),('Projects','projects.html',False)]
+(OUT/'services.html').write_text(page('Services | TBRPC Concept B', 'Concept B, Services page: modeled on centralina.org/services. Service list drawn from the live Services page; tools and process details to be confirmed.', SV_CSS, SERVICES, '', SV_SUB))
+print('built meeting-space + membership + services')
+
+# ============================================================ VITAL SIGNS
+VS_CSS = r"""
+  body{background:var(--night);color:#fff}
+  h2{color:#fff}
+  a{color:#fff}
+  .vh{padding:3.5rem 0 1.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+  .vh h1{font-size:clamp(2.4rem,5vw,4rem)}
+  .vh p{color:#C9D9DE;max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
+  .vh .how{background:var(--night-2);border-radius:8px;padding:1.1rem 1.3rem;font-size:.95rem;color:#D5E4E8}
+  .vh .how b{display:block;color:#fff;margin-bottom:.3rem}
+  @media (max-width:860px){.vh{grid-template-columns:1fr}}
+  .areas{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:1.5rem 0 0;padding:0}
+  .areas a{display:inline-block;padding:.5rem 1rem;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}
+  .areas a:hover{border-color:#fff}
+  .area{padding:2.5rem 0 1rem;border-top:1px solid rgba(255,255,255,.12)}
+  .area h2{font-size:1.6rem;scroll-margin-top:110px}
+  .area .sec-head p{color:#B9CDD3}
+  .area .src-note{font-size:.85rem;color:#8EA6AE;margin:.75rem 0 0}
+  .area .src-note a{color:var(--teal-pale)}
+  .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .tile-s{background:var(--night-2);border-radius:8px;padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.2rem;min-height:190px}
+  .tile-s .lbl{font-size:.9rem;color:#C9D9DE}
+  .tile-s .val{font-size:2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:#fff}
+  .tile-s .val small{font-size:.95rem;font-weight:500;color:#C9D9DE;margin-left:.25rem;letter-spacing:0}
+  .tile-s .delta{font-size:.85rem;color:#C9D9DE;display:flex;align-items:center;gap:.35rem}
+  .tile-s .delta svg{width:12px;height:12px}
+  .tile-s svg.spark{width:100%;height:36px;margin-top:auto}
+  .tile-s .src{font-size:.75rem;color:#8EA6AE}
+  .tile-s .src a{color:#A9CBD1}
+  @media (max-width:1000px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:540px){.tiles{grid-template-columns:1fr}}
+  .pipeline{background:var(--night-2);border-radius:12px;padding:2rem;margin-top:3rem}
+  .pipeline ol{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:p}
+  .pipeline li{counter-increment:p;border-top:2px solid var(--sun);padding-top:.6rem;font-size:.95rem;color:#D5E4E8}
+  .pipeline li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:800;font-size:.8rem;margin-right:.5rem}
+  .pipeline li b{color:#fff}
+  @media (max-width:760px){.pipeline ol{grid-template-columns:1fr}}
+  .ceds{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+  .ceds ul{list-style:none;margin:0;padding:0}
+  .ceds li{border-bottom:1px solid rgba(255,255,255,.15);padding:.7rem 0;display:grid;grid-template-columns:1fr auto;gap:1rem;font-size:.97rem}
+  .ceds li span{color:#A9CBD1;font-size:.88rem}
+  .ceds p{color:#C9D9DE}
+  @media (max-width:760px){.ceds{grid-template-columns:1fr}}
+"""
+def tile2(label, value, unit, d, dtext, pts, src, href='#'):
+    return tile(label, value, unit, d, dtext, pts, f'Source: <a href="{href}">{src}</a>')
+AREAS = [
+ ('economy','Economy and Competitiveness','How the region performs against its peers, drawn from the Tampa Bay Partnership’s State of the Region benchmarking and federal sources.',
+  [tile2('Regional GDP','$245','B','up','+3.1% vs 2024',[178,184,190,187,196,205,214,221,228,234,240,245],'BEA via Tampa Bay Partnership State of the Region','https://stateoftheregion.com/wp-content/uploads/2026/02/SOR-Methodology-2026.pdf'),
+   tile2('Median household income','$71.4','K','up','+2.4% vs 2024, below peer median',[55.1,56.3,57.9,59.4,60.2,62.8,65.1,67.3,68.9,69.6,70.2,71.4],'Census ACS via State of the Region','https://stateoftheregion.com/wp-content/uploads/2026/02/SOR-Methodology-2026.pdf'),
+   tile2('Labor force participation','63.1','%','flat','Unchanged vs 2024',[61.0,61.2,61.5,61.9,60.8,61.6,62.2,62.7,62.9,63.0,63.1,63.1],'BLS LAUS via State of the Region','https://stateoftheregion.com/wp-content/uploads/2026/02/SOR-Methodology-2026.pdf'),
+   tile2('Regional jobs','1.9','M','up','+2.1% vs 2025',[1.52,1.55,1.58,1.62,1.57,1.64,1.70,1.75,1.79,1.83,1.86,1.90],'FloridaCommerce LAUS API')],
+  'Peer-region comparisons follow the <a href="https://stateoftheregion.com/wp-content/uploads/2026/02/SOR-Methodology-2026.pdf">State of the Region 2026 methodology</a> published by the Tampa Bay Partnership. Tracks CEDS Goal 1: a competitive, diversified economy.'),
+ ('people','People and Housing','Who lives here and whether they can afford to stay.',
+  [tile2('Regional population','3.9','M','up','+1.2% vs 2025',[3.42,3.47,3.51,3.56,3.60,3.65,3.70,3.74,3.78,3.82,3.86,3.90],'Census Bureau Population Estimates API'),
+   tile2('Cost-burdened renters','54','%','up','+2 pts vs 2022',[47,47,48,48,49,50,51,52,53,53,54,54],'Census ACS 5-year via API'),
+   tile2('Median home price','$385','K','down','−1.8% vs 2025',[230,245,262,278,310,365,405,398,392,390,388,385],'Florida Realtors via State of the Region'),
+   tile2('Residents 65 and older','22.6','%','up','+0.4 pts vs 2025',[19.8,20.1,20.4,20.7,21.0,21.3,21.6,21.8,22.0,22.2,22.4,22.6],'Census ACS 1-year via API')],
+  'Tracks CEDS Goal 3: housing and quality of life that keep talent in the region.'),
+ ('environment','Environment and Water','The health of the bay, the air and the canopy.',
+  [tile2('Tampa Bay seagrass','30.1','K acres','down','−6% vs 2022 survey',[25.1,26.3,28.0,29.6,32.9,40.6,41.7,40.6,39.0,34.3,32.0,30.1],'SWFWMD seagrass mapping'),
+   tile2('Days above 90°F, Tampa','118','days','up','+11 vs 30-year average',[92,97,101,99,104,108,106,112,115,111,116,118],'NWS Tampa Bay via NOAA API'),
+   tile2('Tree canopy, urban core','29','%','down','−2 pts vs 2016',[33,33,32,32,32,31,31,30,30,30,29,29],'TBRPC Regional Tree Canopy Study'),
+   tile2('Ozone exceedance days','3','days','down','−2 vs 2024',[9,8,7,8,6,5,6,4,5,4,5,3],'EPA AirNow API')],
+  'Tracks CEDS Goal 4 and the Regional Resiliency Action Plan’s natural systems goal.'),
+ ('resilience','Resilience and Disaster Recovery','Exposure to storms and sea level rise, and how recovery money is moving after the 2024 season.',
+  [tile2('Sea level trend, St. Petersburg','+3.0','mm/yr','up','Rising; +9 in since 1947',[2.3,2.4,2.4,2.5,2.6,2.6,2.7,2.8,2.8,2.9,2.9,3.0],'NOAA Tides and Currents API'),
+   tile2('FEMA Public Assistance obligated','$1.42','B','up','Debby, Helene and Milton, six counties',[0,0.05,0.18,0.31,0.47,0.62,0.78,0.94,1.08,1.21,1.33,1.42],'OpenFEMA API'),
+   tile2('Households approved for Individual Assistance','212','K','flat','Closed for 2024 declarations',[0,40,95,140,170,188,199,205,209,211,212,212],'OpenFEMA API'),
+   tile2('Properties in the 1% floodplain','418','K','up','+6K after 2025 map updates',[388,390,392,395,398,401,404,407,410,412,415,418],'FEMA NFHL via GeoHub')],
+  'Tracks the Regional Resiliency Action Plan and the CEDS resilience chapter. Recovery figures update as FEMA obligations post.'),
+ ('transport','Transportation and Infrastructure','How people and goods move, and what it costs them.',
+  [tile2('Mean commute time','28.4','min','up','+0.6 min vs 2024',[26.1,26.4,26.8,27.0,24.9,25.8,26.9,27.4,27.7,27.9,28.1,28.4],'Census ACS via API'),
+   tile2('Transit ridership','18.2','M trips','up','+4% vs 2025',[22.1,21.8,21.0,19.4,11.2,13.6,15.0,16.1,16.9,17.4,17.7,18.2],'FTA National Transit Database'),
+   tile2('Traffic fatalities','412','','down','−3% vs 2024',[355,362,370,385,402,431,448,440,429,424,420,412],'FDOT Signal Four Analytics'),
+   tile2('Port Tampa Bay tonnage','35.1','M tons','up','+2% vs 2024',[37.0,36.5,35.2,34.8,32.1,33.0,33.8,34.2,34.6,34.5,34.8,35.1],'Port Tampa Bay annual report')],
+  'Tracks CEDS Goal 2: infrastructure that supports growth.'),
+]
+def area(key,title,desc,tiles,note):
+    return f'<section class="area" id="{key}" aria-labelledby="{key}-h"><div class="wrap"><div class="sec-head"><div><h2 id="{key}-h">{title}</h2><p>{desc}</p></div><a href="#">Explore {title.split(" and ")[0]} Indicators</a></div><ul class="tiles">{"".join(tiles)}</ul><p class="src-note">{note}</p></div></section>'
+VITAL = f"""
+  <div class="wrap vh">
+    <div>
+      <p class="crumbs"><a href="index.html">Home</a> › <a href="information-center.html">Regional Information Center</a> › Vital Signs</p>
+      <h1>Regional Vital Signs</h1>
+      <p>One picture of the Tampa Bay region across the economy, people, environment, resilience and transportation. Every number is pulled automatically from its source, and every tile says where it came from.</p>
+      <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}</ul>
+    </div>
+    <div class="how"><b>Illustrative values</b>The numbers on this prototype are placeholders shaped like the real ones. The indicator set, sources and refresh schedule will be chosen with staff and aligned to the 2026 CEDS update.</div>
+  </div>
+  {''.join(area(*a) for a in AREAS)}
+  <div class="wrap">
+    <div class="pipeline">
+      <h2 style="font-size:1.4rem">How Vital Signs Stays Current Without Anyone Maintaining It</h2>
+      <p style="color:#C9D9DE;margin:.5rem 0 0;max-width:60em">Modeled on the Metropolitan Transportation Commission’s Vital Signs. Staff choose indicators once; the site does the rest.</p>
+      <ol>
+        <li><b>Source APIs.</b> Census, BLS, BEA, NOAA, OpenFEMA, EPA AirNow, FloridaCommerce and partner datasets such as the Tampa Bay Partnership’s State of the Region.</li>
+        <li><b>Scheduled fetch.</b> A WordPress job pulls each indicator on its own cadence (monthly, quarterly, annual) and stores the series with its metadata.</li>
+        <li><b>Metadata on every tile.</b> Source, endpoint, methodology link, last refresh and caveats travel with the number, so citing it is one click.</li>
+        <li><b>Charts render from stored data.</b> If a source is down, the last good value shows with its date. Nothing goes blank and nothing needs hand-editing.</li>
+      </ol>
+    </div>
+    <div class="ceds">
+      <div><h2 style="font-size:1.4rem">Tied to the CEDS</h2><p style="margin-top:.5rem">The Comprehensive Economic Development Strategy sets five-year goals and has to report progress to the U.S. Economic Development Administration every year. Vital Signs is that report, live. Each CEDS goal maps to a set of indicators here, so the annual update is a snapshot rather than a research project.</p><p><a href="#">Read the 2026 CEDS</a></p></div>
+      <ul>
+        <li>Goal 1: Competitive, diversified economy<span>Economy and Competitiveness</span></li>
+        <li>Goal 2: Infrastructure that supports growth<span>Transportation and Infrastructure</span></li>
+        <li>Goal 3: Housing and quality of life<span>People and Housing</span></li>
+        <li>Goal 4: Natural resources and resilience<span>Environment; Resilience and Disaster Recovery</span></li>
+        <li>Goal 5: Regional collaboration<span>Projects and partnerships (tracked on the Projects page)</span></li>
+      </ul>
+    </div>
+    <p style="margin:2.5rem 0 3rem"><a class="btn btn-sun" href="#">Download All Indicators (CSV)</a> <a class="btn btn-ghost" href="#" style="margin-left:.5rem">Indicator Methodology</a></p>
+  </div>
+"""
+(OUT/'vital-signs.html').write_text(page('Regional Vital Signs | TBRPC Concept B', 'Concept B, Regional Vital Signs: modeled on vitalsigns.mtc.ca.gov. Values are illustrative placeholders; sources shown are the intended feeds.', VS_CSS, VITAL, 'ric'))
+
+# ============================================================ DRI
+DRI_CSS = PAGE_HEAD_CSS + r"""
+  .dri-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:3rem;align-items:start}
+  .dri-grid h2{font-size:1.5rem;margin:2rem 0 .6rem}
+  .dri-grid h2:first-child{margin-top:0}
+  .dri-grid p,.dri-grid li{max-width:62ch}
+  .dri-grid ul{padding-left:1.2rem}
+  .aside{background:var(--mist);border-radius:8px;padding:1.4rem 1.5rem;position:sticky;top:100px}
+  .aside h2{font-size:1.1rem;margin:0 0 .5rem;color:var(--night)}
+  .aside p{font-size:.95rem;color:var(--ink-2)}
+  .aside .btn{width:100%;justify-content:center;margin-top:.5rem}
+  .aside hr{border:0;border-top:1px solid var(--line);margin:1.25rem 0}
+  @media (max-width:860px){.dri-grid{grid-template-columns:1fr}.aside{position:static}}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .timeline li{padding:.4rem 0 .4rem 1.25rem;position:relative;max-width:62ch}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:.95rem;width:12px;height:12px;border-radius:50%;background:var(--sun)}
+  .timeline b{color:var(--night);margin-right:.4rem}
+  .archive{background:var(--mist)}
+  .atools{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+  .atools input,.atools select{min-height:46px;padding:.4rem .9rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .atools input{min-width:260px}
+  .atable{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;font-size:.95rem}
+  .atable th,.atable td{text-align:left;padding:.75rem .9rem;border-bottom:1px solid var(--line)}
+  .atable th{font-size:.82rem;color:var(--ink-2);background:#F7FAFB}
+  .atable tr[hidden]{display:none}
+  .atable a{font-weight:600}
+"""
+DRIS=[('Tampa Palms','Hillsborough','1979','Built out','Mixed-use community, New Tampa'),('Westchase','Hillsborough','1986','Built out','Residential and commercial, northwest Hillsborough'),('Carillon','Pinellas','1983','Built out','Office park, St. Petersburg Gateway'),('Lakewood Ranch','Manatee','1994','Active','Master-planned community, east Manatee'),('Wiregrass Ranch','Pasco','2005','Active','Mixed-use, Wesley Chapel'),('Connerton','Pasco','2000','Active','New town, Land O’ Lakes'),('Harbor Bluffs','Pinellas','1988','Essentially built out','Residential, Largo'),('Sunlake','Pasco','2004','Active','Residential, central Pasco')]
+DRI = f"""
+  {page_head('Developments of Regional Impact','Large developments that affect more than one county were reviewed by the Council under Florida’s DRI program from 1973 until the Legislature retired the process. The Council still holds the records and is the first call for many questions about them.',("Resources",None),("Developments of Regional Impact",None))}
+  <div class="wrap dri-grid">
+    <div>
+      <h2>What a DRI Is</h2>
+      <p>A Development of Regional Impact is a development that, because of its character, size or location, would have a substantial effect on the health, safety or welfare of residents of more than one county. Florida defined them in Chapter 380 of the Florida Statutes in 1972. Shopping centers, office parks, large residential communities, airports and ports all qualified once they crossed size thresholds.</p>
+      <h2>The Council's Role, Then and Now</h2>
+      <ul class="timeline">
+        <li><b>1972</b>The Environmental Land and Water Management Act creates the DRI program and gives regional planning councils the job of reviewing them.</li>
+        <li><b>1973 to 2015</b>The Council reviews every DRI proposed in the region, writes the regional impact assessment, and monitors development orders and annual reports.</li>
+        <li><b>2015</b>The Legislature stops requiring DRI review for new developments. Existing DRIs continue under their approved development orders.</li>
+        <li><b>2018</b>Remaining state DRI review duties move to the Department of Economic Opportunity, now FloridaCommerce.</li>
+        <li><b>Today</b>The Council maintains the archive of regional reports, development orders and monitoring records for DRIs in the six counties, and answers questions from local governments, attorneys, developers and residents.</li>
+      </ul>
+      <p style="font-size:.9rem;color:var(--ink-2)">Dates to be confirmed against the Council's records and current statute.</p>
+      <h2>What You Can Still Get From Us</h2>
+      <ul>
+        <li>Regional impact assessments and Council recommendations for DRIs reviewed between 1973 and 2015.</li>
+        <li>Copies of development orders, amendments and notices of proposed change the Council received.</li>
+        <li>Annual and biennial monitoring reports filed with the Council.</li>
+        <li>Maps of DRI boundaries, available in the GeoHub.</li>
+        <li>Help figuring out whether a property is inside a DRI and which local government holds the current development order.</li>
+      </ul>
+    </div>
+    <aside class="aside">
+      <h2>Look Up a DRI</h2>
+      <p>FloridaCommerce keeps the statewide database of DRIs, development orders and notices of proposed change.</p>
+      <a class="btn btn-dark" href="https://flcom.my.salesforce-sites.com/drinew">Search the State DRI Database {EXT}</a>
+      <hr>
+      <h2>Request Council Records</h2>
+      <p>Tell us the DRI name or address and what you need. Most archive requests are filled within five business days.</p>
+      <a class="btn btn-outline" href="#">Request DRI Records</a>
+    </aside>
+  </div>
+  <section class="band archive" aria-labelledby="arch-h" style="margin-top:3rem"><div class="wrap">
+    <div class="sec-head"><div><h2 id="arch-h">DRIs in the Tampa Bay Region</h2><p>The Council's archive, searchable by name and county. Example entries shown; the full list has several hundred.</p></div></div>
+    <div class="atools"><label class="visually-hidden" for="dq">Search DRIs</label><input id="dq" type="search" placeholder="Search by name"><label class="visually-hidden" for="dc">County</label><select id="dc"><option value="">All counties</option><option>Citrus</option><option>Hernando</option><option>Hillsborough</option><option>Manatee</option><option>Pasco</option><option>Pinellas</option></select></div>
+    <table class="atable"><thead><tr><th>DRI</th><th>County</th><th>First approved</th><th>Status</th><th>Description</th></tr></thead><tbody>
+      {''.join(f'<tr data-county="{c}"><td><a href="#">{n}</a></td><td>{c}</td><td>{y}</td><td>{st}</td><td>{d}</td></tr>' for n,c,y,st,d in DRIS)}
+    </tbody></table>
+    <p style="font-size:.85rem;color:var(--ink-2);margin:.75rem 0 0">Example entries drawn from well-known DRIs; details to be verified against the archive before publishing.</p>
+  </div></section>
+"""
+DRI_SCRIPT = r"""<script>
+  const dq=document.getElementById('dq'), dc=document.getElementById('dc');
+  function fd(){ const t=dq.value.trim().toLowerCase(); document.querySelectorAll('.atable tbody tr').forEach(r=>{ r.hidden=!((!dc.value||r.dataset.county===dc.value)&&(!t||r.textContent.toLowerCase().includes(t))); }); }
+  [dq,dc].forEach(el=>el.addEventListener('input',fd));
+</script>"""
+DRI_SUB = [('Regional Information Center','information-center.html',False),('Vital Signs','vital-signs.html',False),('Document Library','#',False),('Meeting Materials','#',False),('Maps and GIS Data','#',False),('DRI Records','dri.html',True),('Resource Hubs','#',False)]
+(OUT/'dri.html').write_text(page('Developments of Regional Impact | TBRPC Concept B', 'Concept B, DRI page: answers the common DRI question and links to FloridaCommerce’s lookup. History dates and example DRIs to be verified.', DRI_CSS, DRI+DRI_SCRIPT, '', DRI_SUB))
+
+# ============================================================ ABOUT (WHO WE ARE)
+AB_CSS = PAGE_HEAD_CSS + r"""
+  .intro-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+  .intro-grid img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .intro-grid p{font-size:1.1rem;color:var(--ink-2);max-width:40em}
+  @media (max-width:860px){.intro-grid{grid-template-columns:1fr}}
+  .nums{background:var(--night);color:#fff}
+  .nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem}
+  .nums b{display:block;font-size:2.4rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .nums span{display:block;color:#C9D9DE;margin-top:.4rem;font-size:.95rem}
+  .nums li{border-top:3px solid var(--sun);padding-top:.75rem}
+  @media (max-width:900px){.nums ul{grid-template-columns:repeat(2,1fr)}}
+  .works{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:0;padding:0}
+  .works li{padding:1.25rem 1.25rem 1.25rem 0;border-top:3px solid var(--sun);position:relative}
+  .works li+li{padding-left:1.25rem}
+  .works li+li::before{content:"";position:absolute;left:-8px;top:-3px;width:14px;height:14px;background:var(--sun);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .works b{display:block;color:var(--night);font-size:1.1rem;margin-bottom:.3rem}
+  .works p{margin:0;color:var(--ink-2);font-size:.95rem}
+  .works a{display:inline-block;margin-top:.5rem;font-weight:600}
+  @media (max-width:860px){.works{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.works{grid-template-columns:1fr}}
+  .hist{background:var(--mist)}
+  .hist .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+  .hist .timeline li{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .hist .timeline b{color:var(--night);font-size:1.2rem;font-weight:800}
+  .hist .timeline span{color:var(--ink-2)}
+  @media (max-width:760px){.hist .timeline{grid-template-columns:1fr}}
+  .fund{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .seg{display:flex;height:28px;border-radius:4px;overflow:hidden;gap:2px;margin:1rem 0 .5rem}
+  .seg span{display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;min-width:0}
+  .seg-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1rem;font-size:.92rem}
+  .seg-key li{display:flex;align-items:center;gap:.5rem}
+  .seg-key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+  @media (max-width:760px){.fund{grid-template-columns:1fr}}
+  .explore-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .explore-more a{display:block;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);min-height:110px}
+  .explore-more a:hover{border-color:var(--teal)}
+  .explore-more b{display:block;color:var(--night);margin-bottom:.25rem}
+  .explore-more span{font-size:.92rem;color:var(--ink-2)}
+  @media (max-width:860px){.explore-more{grid-template-columns:1fr 1fr}}
+"""
+HIST=[('1962','The counties and cities of Tampa Bay create the Council, one of the first regional planning agencies in Florida.'),('1972','Florida’s Environmental Land and Water Management Act assigns regional planning councils the review of Developments of Regional Impact.'),('1978','The regional emergency management program begins; the Council later becomes home to the Local Emergency Planning Committee.'),('1985','The Agency on Bay Management forms to coordinate protection of Tampa Bay. (Year to be confirmed.)'),('1993','The first Future of the Region Awards recognize projects that make the region better.'),('2018','The Tampa Bay Regional Resiliency Coalition forms; the first Regional Resiliency Leadership Summit follows. (Years to be confirmed.)'),('2024','Hurricanes Debby, Helene and Milton test the region; the Council coordinates recovery debriefs and grant support.'),('2025','The Council adopts its Initiatives Plan 2025–2029.')]
+ABOUT = f"""
+  {page_head('Who We Are','The Tampa Bay Regional Planning Council is a public agency created by, governed by and working for the counties and cities of the Tampa Bay region. It exists so the region can plan as one.',("About",None),("Who We Are",None))}
+  <section class="band" style="padding-top:1rem" aria-label="Introduction"><div class="wrap intro-grid">
+    <div><p>Storms, the economy, the bay and growth do not stop at county lines, so the region needs a place where its governments plan together. Since 1962 that place has been the Council. Elected officials from six counties and their cities direct its work; a staff of planners, emergency managers, economists, GIS analysts and designers carries it out.</p><p>The Council is one of Florida’s ten regional planning councils under Chapter 186, Florida Statutes, the federally designated Economic Development District for the region, and the home of the Tampa Bay Regional Resiliency Coalition, the Agency on Bay and Coastal Management and the Local Emergency Planning Committee.</p><p><a class="btn btn-dark" href="guides.html">What Guides Us</a></p></div>
+    <img src="img/council.jpg" alt="Council members and staff in the Council chambers" width="900" height="594">
+  </div></section>
+  <section class="band nums" aria-label="By the numbers"><div class="wrap">
+    <ul><li><b>6</b><span>Member counties</span></li><li><b>1962</b><span>Year founded</span></li><li><b>3.9M</b><span>Residents in the region (sample)</span></li><li><b>17</b><span>Staff</span></li><li><b>257</b><span>Projects, reports and resources published online</span></li></ul>
+  </div></section>
+  <section class="band" aria-labelledby="works-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="works-h">How the Council Works</h2><p>Four steps from a member’s vote to a finished project.</p></div></div>
+    <ul class="works">
+      <li><b>Members govern</b><p>Counties and cities appoint elected officials; the Governor appoints citizen members. Together they are the Council.</p><a href="members.html">Our Members</a></li>
+      <li><b>The Council decides</b><p>Monthly public meetings set the work program, adopt plans and take regional positions. Committees do the detailed work.</p><a href="attend.html">Attend a Meeting</a></li>
+      <li><b>Staff deliver</b><p>The Executive Director leads six program areas that carry out the work program and serve member requests.</p><a href="organization.html">Organization</a></li>
+      <li><b>The region benefits</b><p>Plans, data, funding and projects that no single government could produce alone, shared with everyone.</p><a href="projects.html">Projects</a></li>
+    </ul>
+  </div></section>
+  <section class="band hist" aria-labelledby="hist-h"><div class="wrap">
+    <div class="sec-head"><h2 id="hist-h">Our History</h2></div>
+    <ul class="timeline">{''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y,t in HIST)}</ul>
+  </div></section>
+  <section class="band" aria-labelledby="fund-h"><div class="wrap fund">
+    <div><h2 id="fund-h">How We Are Funded</h2><p style="color:var(--ink-2);margin-top:.75rem">Member dues cover the Council’s core operations. Most of its project work is paid for by federal and state grants and by contracts with member governments and partners, so the region gets far more planning than dues alone would buy.</p><p style="font-size:.9rem;color:var(--ink-2)">Shares shown are illustrative; see the adopted budget for actual figures.</p><p><a href="#">Annual Budget and Work Program</a></p></div>
+    <div><div class="seg" role="img" aria-label="Illustrative funding shares: federal and state grants 58 percent, contracts 24 percent, member dues 15 percent, other 3 percent"><span style="flex:58;background:#185568">58%</span><span style="flex:24;background:#5C9DA5">24%</span><span style="flex:15;background:#E3A538;color:#15262C">15%</span><span style="flex:3;background:#9FB6BD"></span></div><ul class="seg-key"><li><i style="background:#185568"></i>Federal and state grants</li><li><i style="background:#5C9DA5"></i>Member and partner contracts</li><li><i style="background:#E3A538"></i>Member dues</li><li><i style="background:#9FB6BD"></i>Other (3%)</li></ul></div>
+  </div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="more-h"><div class="wrap">
+    <div class="sec-head"><h2 id="more-h">Learn More</h2></div>
+    <ul class="explore-more">
+      <li><a href="leadership.html"><b>Leadership</b><span>Officers, members and the Executive Director.</span></a></li>
+      <li><a href="membership.html"><b>Membership Benefits</b><span>What member governments receive.</span></a></li>
+      <li><a href="services.html"><b>Services</b><span>Everything the Council can do for you.</span></a></li>
+      <li><a href="get-involved.html"><b>Get Involved</b><span>Meetings, committees, awards and careers.</span></a></li>
+    </ul>
+  </div></section>
+"""
+ABOUT_SUB2 = [(t,h,t=='Who We Are') for t,h in ABOUT_SUB]
+ABOUT_SUB2[0]=('Who We Are','about.html',True)
+(OUT/'about.html').write_text(page('Who We Are | TBRPC Concept B', 'Concept B, About page: modeled on naco.org/page/about-naco and leadership-governance. Numbers, history dates and funding shares are placeholders to confirm.', AB_CSS, ABOUT, '', ABOUT_SUB2))
+print('built vital-signs + dri + about')
