@@ -604,7 +604,7 @@ RIC_CSS = r'''
   .play{display:inline-flex;align-items:center;gap:.6rem}
   .play .disc{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--sun);display:inline-grid;place-items:center}
   .play .disc svg{width:12px;height:12px;margin-left:2px}
-  .live{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:.15rem .5rem;border-radius:3px;background:#D8402B;color:#fff;vertical-align:middle;margin-left:.5rem}
+  .ric-head .live,.stage .live{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:.15rem .5rem;border-radius:3px;background:#D8402B;color:#fff;vertical-align:middle;margin-left:.5rem}
   .live.soon{background:transparent;border:1.5px solid var(--sun);color:var(--sun)}
   .row{padding-top:2.25rem;padding-bottom:.5rem}
   .row .sec-head{margin-bottom:1rem;align-items:center}
