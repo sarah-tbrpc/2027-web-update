@@ -81,7 +81,7 @@
   .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .drop .arrow svg{width:12px;height:12px}
   .drop ul{list-style:none;margin:0;padding:0}
-  .top-links .drop li a{display:block;color:#fff;font-weight:500;padding:.45rem 0;text-decoration:none;border-radius:0;white-space:normal}
+  .top-links .drop li a{display:block;color:#fff;font-weight:500;padding-top:.45rem;padding-bottom:.45rem;text-decoration:none;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
@@ -93,6 +93,7 @@
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .top-links a.plus-link:hover{background:none}
   .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
@@ -125,7 +126,7 @@
   .p-title .arrow svg{width:13px;height:13px}
   .p-links{list-style:none;margin:0;padding:0;max-width:520px}
   .p-links li{border-bottom:1px solid rgba(255,255,255,.2)}
-  .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding:.7rem 0}
+  .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding-top:.7rem;padding-bottom:.7rem}
   .p-links a svg{width:16px;height:16px;flex:none;opacity:.8}
   .p-links a:hover{color:var(--sun)}
   .p-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
@@ -153,12 +154,12 @@
     .mega .wrap{display:block;padding-top:.5rem;padding-bottom:1.5rem}
     .sections{border-right:0}
     .sections li{border-top:1px solid rgba(255,255,255,.12)}
-    .sections button,.sections a{padding:.9rem 0;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+    .sections button,.sections a{padding-top:.9rem;padding-bottom:.9rem;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
     .sections button::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-right:.5rem}
     .sections button[aria-selected="true"]{text-decoration:none;font-weight:500;color:#fff}
     .mega[data-drill="true"] .sections{display:none}
     .mega:not([data-drill="true"]) .panels{display:none}
-    .back{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;color:var(--teal-pale);font:600 1rem var(--sans);padding:.9rem 0;cursor:pointer}
+    .back{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;color:var(--teal-pale);font:600 1rem var(--sans);padding-top:.9rem;padding-bottom:.9rem;cursor:pointer}
     .back::before{content:"";width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
     .panel-grid{grid-template-columns:1fr;gap:1.5rem}
     .p-links{max-width:none}
@@ -199,14 +200,14 @@
   .f-id .join .arrow svg{width:11px;height:11px}
   .f-tree{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:.5rem}
   footer ul{list-style:none;margin:0;padding:0}
-  .f-tree li{padding:.35rem 0}
+  .f-tree li{padding-top:.35rem;padding-bottom:.35rem}
   .f-tree a{font-weight:500}
   .f-follow h2{font-size:1rem;font-weight:700;color:#C7D7DC;margin:.5rem 0 .75rem}
   .socials{display:flex;gap:.6rem;margin-bottom:1rem}
   .socials a{width:40px;height:40px;border-radius:50%;background:#1F3A45;display:inline-grid;place-items:center;color:#fff}
   .socials a:hover{background:var(--sun);color:var(--ink)}
   .socials svg{width:18px;height:18px}
-  .f-follow li{padding:.3rem 0}
+  .f-follow li{padding-top:.3rem;padding-bottom:.3rem}
   .f-follow li a{font-weight:500}
   .f-bottom{border-top:1px solid #1F3A45;margin-top:2.5rem;padding-top:1.25rem}
   .f-links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
@@ -236,7 +237,7 @@
   .jump{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
   .jump a{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;color:var(--night);text-decoration:none;font-weight:600;font-size:.92rem}
   .jump a:hover{border-color:var(--night)}
-  .county{border-top:1px solid var(--line);padding:2.5rem 0}
+  .county{border-top:1px solid var(--line);padding-top:2.5rem;padding-bottom:2.5rem}
   .county[hidden]{display:none}
   .county .head{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-bottom:1.5rem}
   .county h2{font-size:1.8rem}
@@ -245,7 +246,7 @@
   .county .head svg{width:14px;height:14px}
   .cgrid2{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem}
   .reps{list-style:none;margin:0;padding:0}
-  .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
   .reps .av{width:52px;height:52px;border-radius:50%;background:var(--mist);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:1rem}
   .reps b{display:block;color:var(--night)}
   .reps span{font-size:.9rem;color:var(--ink-2)}
@@ -268,7 +269,7 @@
   .appointees .reps{columns:2;column-gap:3rem}
   .appointees .reps li{break-inside:avoid}
   @media (max-width:760px){.appointees .reps{columns:1}}
-  .join-band{padding:3rem 0}
+  .join-band{padding-top:3rem;padding-bottom:3rem}
   .join-band .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem}
 </style>
 </head>

@@ -78,7 +78,7 @@ CSS = r'''
   .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .drop .arrow svg{width:12px;height:12px}
   .drop ul{list-style:none;margin:0;padding:0}
-  .top-links .drop li a{display:block;color:#fff;font-weight:500;padding:.45rem 0;text-decoration:none;border-radius:0;white-space:normal}
+  .top-links .drop li a{display:block;color:#fff;font-weight:500;padding-top:.45rem;padding-bottom:.45rem;text-decoration:none;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
@@ -90,6 +90,7 @@ CSS = r'''
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
+  .top-links a.plus-link:hover{background:none}
   .plus-link[aria-current="page"]{text-decoration:none!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
@@ -122,7 +123,7 @@ CSS = r'''
   .p-title .arrow svg{width:13px;height:13px}
   .p-links{list-style:none;margin:0;padding:0;max-width:520px}
   .p-links li{border-bottom:1px solid rgba(255,255,255,.2)}
-  .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding:.7rem 0}
+  .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding-top:.7rem;padding-bottom:.7rem}
   .p-links a svg{width:16px;height:16px;flex:none;opacity:.8}
   .p-links a:hover{color:var(--sun)}
   .p-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
@@ -150,12 +151,12 @@ CSS = r'''
     .mega .wrap{display:block;padding-top:.5rem;padding-bottom:1.5rem}
     .sections{border-right:0}
     .sections li{border-top:1px solid rgba(255,255,255,.12)}
-    .sections button,.sections a{padding:.9rem 0;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+    .sections button,.sections a{padding-top:.9rem;padding-bottom:.9rem;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
     .sections button::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-right:.5rem}
     .sections button[aria-selected="true"]{text-decoration:none;font-weight:500;color:#fff}
     .mega[data-drill="true"] .sections{display:none}
     .mega:not([data-drill="true"]) .panels{display:none}
-    .back{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;color:var(--teal-pale);font:600 1rem var(--sans);padding:.9rem 0;cursor:pointer}
+    .back{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;color:var(--teal-pale);font:600 1rem var(--sans);padding-top:.9rem;padding-bottom:.9rem;cursor:pointer}
     .back::before{content:"";width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
     .panel-grid{grid-template-columns:1fr;gap:1.5rem}
     .p-links{max-width:none}
@@ -301,14 +302,14 @@ FOOTER_CSS = r"""
   .f-id .join .arrow svg{width:11px;height:11px}
   .f-tree{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:.5rem}
   footer ul{list-style:none;margin:0;padding:0}
-  .f-tree li{padding:.35rem 0}
+  .f-tree li{padding-top:.35rem;padding-bottom:.35rem}
   .f-tree a{font-weight:500}
   .f-follow h2{font-size:1rem;font-weight:700;color:#C7D7DC;margin:.5rem 0 .75rem}
   .socials{display:flex;gap:.6rem;margin-bottom:1rem}
   .socials a{width:40px;height:40px;border-radius:50%;background:#1F3A45;display:inline-grid;place-items:center;color:#fff}
   .socials a:hover{background:var(--sun);color:var(--ink)}
   .socials svg{width:18px;height:18px}
-  .f-follow li{padding:.3rem 0}
+  .f-follow li{padding-top:.3rem;padding-bottom:.3rem}
   .f-follow li a{font-weight:500}
   .f-bottom{border-top:1px solid #1F3A45;margin-top:2.5rem;padding-top:1.25rem}
   .f-links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
@@ -475,7 +476,7 @@ HOME_CSS = r'''
   .lead-story h3 a::after{content:"";position:absolute;inset:0}
   .lead-story:has(a:focus-visible){box-shadow:var(--focus)}
   .news-list{list-style:none;margin:0;padding:0}
-  .news-list li{border-top:1px solid var(--line);padding:.95rem 0}
+  .news-list li{border-top:1px solid var(--line);padding-top:.95rem;padding-bottom:.95rem}
   .news-list li:last-child{border-bottom:1px solid var(--line)}
   .news-list time{font-size:.9rem;color:var(--ink-2)}
   .news-list h3{font-size:1.05rem;margin-top:.2rem}
@@ -487,7 +488,7 @@ HOME_CSS = r'''
   .region .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
   .region p{color:#D5E4E8}
   .region ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.5rem;font-weight:600}
-  .region li{border-bottom:1px solid rgba(255,255,255,.18);padding:.4rem 0}
+  .region li{border-bottom:1px solid rgba(255,255,255,.18);padding-top:.4rem;padding-bottom:.4rem}
   .region img{border-radius:var(--radius);width:100%}
   .region a.btn{margin-top:1.5rem}
   @media (max-width:860px){.region .wrap{grid-template-columns:1fr}}
@@ -770,7 +771,7 @@ GI_CSS = r'''
   .aud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 4rem}
   .aud h3{font-size:1.35rem;font-weight:800;color:var(--night);padding-bottom:.6rem;border-bottom:3px solid var(--sun);display:inline-block;margin-bottom:.75rem}
   .aud ul{list-style:none;margin:0;padding:0}
-  .aud li{border-bottom:1px solid var(--line);padding:.6rem 0}
+  .aud li{border-bottom:1px solid var(--line);padding-top:.6rem;padding-bottom:.6rem}
   .aud li a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);text-decoration:none;font-weight:500}
   .aud li a:hover{color:var(--teal);text-decoration:underline}
   .aud li svg{width:16px;height:16px;flex:none;color:var(--teal)}
@@ -782,7 +783,7 @@ GI_CSS = r'''
   .serve img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover}
   .serve .cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem}
   @media (max-width:860px){.serve .wrap{grid-template-columns:1fr}}
-  .sub{padding:3rem 0}
+  .sub{padding-top:3rem;padding-bottom:3rem}
   .sub .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
   .sub form{display:flex;gap:.5rem;flex-wrap:wrap}
   .sub input{min-height:48px;min-width:260px;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;font:inherit}
@@ -890,7 +891,7 @@ NEWS_CSS = r"""
   .lead-big p{color:var(--ink-2);margin:.5rem 0 0}
   .kind.dark{color:var(--teal)}
   .side{list-style:none;margin:0;padding:0}
-  .side li{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);position:relative}
+  .side li{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding-top:1rem;padding-bottom:1rem;border-top:1px solid var(--line);position:relative}
   .side li:last-child{border-bottom:1px solid var(--line)}
   .side img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
   .side h3{font-size:1rem;margin-top:.2rem}
@@ -1213,7 +1214,7 @@ EV_CSS = r"""
   .ev-filters button{min-height:40px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
   .ev-filters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
   .month{font-size:1.1rem;font-weight:800;color:var(--night);margin:2rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto 180px;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto 180px;gap:1.5rem;align-items:center;padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);position:relative}
   .evrow[hidden]{display:none}
   .evrow .ethumb{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--night)}
   .evrow .ethumb img{width:100%;height:100%;object-fit:cover}
@@ -1462,7 +1463,7 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .jump{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
   .jump a{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;color:var(--night);text-decoration:none;font-weight:600;font-size:.92rem}
   .jump a:hover{border-color:var(--night)}
-  .county{border-top:1px solid var(--line);padding:2.5rem 0}
+  .county{border-top:1px solid var(--line);padding-top:2.5rem;padding-bottom:2.5rem}
   .county[hidden]{display:none}
   .county .head{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-bottom:1.5rem}
   .county h2{font-size:1.8rem}
@@ -1471,7 +1472,7 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .county .head svg{width:14px;height:14px}
   .cgrid2{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem}
   .reps{list-style:none;margin:0;padding:0}
-  .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
   .reps .av{width:52px;height:52px;border-radius:50%;background:var(--mist);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:1rem}
   .reps b{display:block;color:var(--night)}
   .reps span{font-size:.9rem;color:var(--ink-2)}
@@ -1494,7 +1495,7 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .appointees .reps{columns:2;column-gap:3rem}
   .appointees .reps li{break-inside:avoid}
   @media (max-width:760px){.appointees .reps{columns:1}}
-  .join-band{padding:3rem 0}
+  .join-band{padding-top:3rem;padding-bottom:3rem}
   .join-band .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem}
 """
 COUNTIES = [
@@ -1587,7 +1588,7 @@ GUIDE_CSS = PAGE_HEAD_CSS + r"""
   @media (max-width:540px){.doclist{grid-template-columns:1fr}}
   .law{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
   .law ul{list-style:none;margin:0;padding:0}
-  .law li{border-bottom:1px solid var(--line);padding:.7rem 0}
+  .law li{border-bottom:1px solid var(--line);padding-top:.7rem;padding-bottom:.7rem}
   .law li a{display:flex;justify-content:space-between;gap:1rem;color:var(--ink);text-decoration:none;font-weight:500}
   .law li a:hover{color:var(--teal);text-decoration:underline}
   .law svg{width:16px;height:16px;flex:none;color:var(--teal)}
@@ -1658,7 +1659,7 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
   .person h3 a::after{content:"";position:absolute;inset:0}
   .person:hover h3 a{text-decoration:underline}
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
-  .officers-band{background:var(--mist);padding:2.5rem 0}
+  .officers-band{background:var(--mist);padding-top:2.5rem;padding-bottom:2.5rem}
   .officers-band .person .photo{background:#fff}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
@@ -1699,7 +1700,7 @@ ITN_CSS = PAGE_HEAD_CSS + r"""
   .ifilters input{min-width:260px}
   .year{font-size:1.2rem;font-weight:800;color:var(--night);margin:2.5rem 0 .25rem;padding-bottom:.4rem;border-bottom:2px solid var(--night)}
   .clips{list-style:none;margin:0;padding:0}
-  .clip{display:grid;grid-template-columns:110px 1fr 200px;gap:1.5rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .clip{display:grid;grid-template-columns:110px 1fr 200px;gap:1.5rem;align-items:start;padding-top:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
   .clip[hidden]{display:none}
   .clip time{font-size:.92rem;color:var(--ink-2);padding-top:.15rem}
   .clip h3{font-size:1.08rem}
@@ -1710,7 +1711,7 @@ ITN_CSS = PAGE_HEAD_CSS + r"""
   .clip .outlet svg{width:14px;height:14px;color:var(--teal-light);flex:none}
   .clip .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--teal);background:var(--mist);padding:.1rem .45rem;border-radius:3px;margin-top:.4rem}
   @media (max-width:700px){.clip{grid-template-columns:1fr}.clip .outlet{justify-content:flex-start;text-align:left}}
-  .media-cta{background:var(--mist);padding:2.5rem 0;margin-top:3rem}
+  .media-cta{background:var(--mist);padding-top:2.5rem;padding-bottom:2.5rem;margin-top:3rem}
   .media-cta .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
 """
 CLIPS = [
@@ -1782,7 +1783,7 @@ ATT_CSS = PAGE_HEAD_CSS + r"""
   .next b{display:block;color:var(--night)}
   .next span{color:var(--ink-2);font-size:.92rem}
   .steps{list-style:none;counter-reset:s;padding:0;margin:0}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);max-width:none}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding-top:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--line);max-width:none}
   .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800}
   .steps b{display:block;color:var(--night)}
   .rules{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
@@ -1855,7 +1856,7 @@ MS_CSS = PAGE_HEAD_CSS + r"""
   @media (max-width:760px){.specs{grid-template-columns:1fr 1fr}}
   .incl{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
   .incl ul{list-style:none;margin:0;padding:0}
-  .incl li{display:grid;grid-template-columns:24px 1fr;gap:.6rem;padding:.45rem 0;align-items:start}
+  .incl li{display:grid;grid-template-columns:24px 1fr;gap:.6rem;padding-top:.45rem;padding-bottom:.45rem;align-items:start}
   .incl svg{width:22px;height:22px;color:var(--teal)}
   @media (max-width:760px){.incl{grid-template-columns:1fr}}
   .rates{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.97rem}
@@ -1998,7 +1999,7 @@ SV_CSS = PAGE_HEAD_CSS + r"""
   .svc-jump{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:1.5rem 0 0;padding:0}
   .svc-jump a{display:inline-block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:999px;color:var(--night);text-decoration:none;font-weight:600;font-size:.92rem}
   .svc-jump a:hover{border-color:var(--night)}
-  .svc-cat{padding:2.5rem 0;border-top:1px solid var(--line)}
+  .svc-cat{padding-top:2.5rem;padding-bottom:2.5rem;border-top:1px solid var(--line)}
   .svc-cat .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:3rem;align-items:start}
   .svc-cat h2{font-size:1.6rem;scroll-margin-top:110px}
   .svc-cat .lead{color:var(--ink-2);margin:.5rem 0 1rem}
@@ -2111,7 +2112,7 @@ VS_CSS = r"""
   @media (max-width:760px){.pipeline ol{grid-template-columns:1fr}}
   .ceds{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
   .ceds ul{list-style:none;margin:0;padding:0}
-  .ceds li{border-bottom:1px solid rgba(255,255,255,.15);padding:.7rem 0;display:grid;grid-template-columns:1fr auto;gap:1rem;font-size:.97rem}
+  .ceds li{border-bottom:1px solid rgba(255,255,255,.15);padding-top:.7rem;padding-bottom:.7rem;display:grid;grid-template-columns:1fr auto;gap:1rem;font-size:.97rem}
   .ceds li span{color:#A9CBD1;font-size:.88rem}
   .ceds p{color:#C9D9DE}
   @media (max-width:760px){.ceds{grid-template-columns:1fr}}
@@ -2291,7 +2292,7 @@ AB_CSS = PAGE_HEAD_CSS + r"""
   @media (max-width:540px){.works{grid-template-columns:1fr}}
   .hist{background:var(--mist)}
   .hist .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
-  .hist .timeline li{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .hist .timeline li{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
   .hist .timeline b{color:var(--night);font-size:1.2rem;font-weight:800}
   .hist .timeline span{color:var(--ink-2)}
   @media (max-width:760px){.hist .timeline{grid-template-columns:1fr}}
@@ -2431,7 +2432,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .person .org{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
   @media (max-width:900px){.people{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
-  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .evrow{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);position:relative}
   .evrow .d{text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .4rem;line-height:1.1}
   .evrow .d b{display:block;font-size:1.6rem;font-weight:800}
   .evrow .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -2447,7 +2448,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .evrow .acts a:hover{border-color:var(--teal)}
   @media (max-width:700px){.evrow{grid-template-columns:70px 1fr}.evrow .acts{grid-column:2;justify-content:flex-start}}
   .steps{list-style:none;counter-reset:s;padding:0;margin:0}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);max-width:none}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding-top:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--line);max-width:none}
   .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800}
   .steps b{display:block;color:var(--night)}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0;list-style:none;padding:0}
@@ -2529,7 +2530,7 @@ PROG_CSS = GEN_CSS + r"""
   @media (max-width:860px){.subs{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.subs{grid-template-columns:1fr}}
   .news-list{list-style:none;margin:0;padding:0}
-  .news-list li{border-top:1px solid var(--line);padding:.9rem 0}
+  .news-list li{border-top:1px solid var(--line);padding-top:.9rem;padding-bottom:.9rem}
   .news-list li:last-child{border-bottom:1px solid var(--line)}
   .news-list time{font-size:.9rem;color:var(--ink-2)}
   .news-list h3{font-size:1.05rem;margin-top:.2rem}
@@ -2660,13 +2661,13 @@ print('built 6 committee pages')
 
 # ============================================================ SINGLE TEMPLATES
 SINGLE_CSS = GEN_CSS + r"""
-  .art-head{padding:3rem 0 1.5rem;max-width:860px}
+  .art-head{padding-top:3rem;padding-bottom:1.5rem;max-width:860px}
   .art-head h1{color:var(--night);font-size:clamp(2rem,4vw,3.2rem)}
   .art-head .meta{color:var(--ink-2);margin:.75rem 0 0;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
   .art-img{border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover}
   .art-img-wrap{max-width:1100px}
   .art-img-wrap figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.5rem}
-  .art-body{max-width:68ch;padding:2rem 0}
+  .art-body{max-width:68ch;padding-top:2rem;padding-bottom:2rem}
   .art-body p{font-size:1.1rem;line-height:1.7}
   .art-body blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:4px solid var(--sun);font-size:1.2rem;color:var(--night)}
   .share{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--ink-2)}
@@ -2678,7 +2679,7 @@ SINGLE_CSS = GEN_CSS + r"""
   .player button{position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--sun);border:0;display:grid;place-items:center;cursor:pointer}
   .player button svg{width:32px;height:32px;margin-left:4px}
   .chapters{list-style:none;margin:0;padding:0}
-  .chapters li{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .chapters li{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
   .chapters a{font-weight:600;color:var(--teal);text-decoration:none;font-variant-numeric:tabular-nums}
   .chapters a:hover{text-decoration:underline}
   .transcript{border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin-top:1.5rem}
@@ -2689,7 +2690,7 @@ SINGLE_CSS = GEN_CSS + r"""
   .ev-info b{display:block;color:var(--night);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
   @media (max-width:700px){.ev-info{grid-template-columns:1fr}}
   .agenda{list-style:none;margin:0;padding:0}
-  .agenda li{display:grid;grid-template-columns:50px 1fr auto;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .agenda li{display:grid;grid-template-columns:50px 1fr auto;gap:1rem;padding-top:.7rem;padding-bottom:.7rem;border-bottom:1px solid var(--line);align-items:start}
   .agenda .n{font-weight:800;color:var(--night)}
   .agenda a{font-size:.9rem;font-weight:600}
 """
@@ -2710,7 +2711,7 @@ ARTICLE = f"""
       <div style="margin-top:1.5rem">{tagset(['Awards','Data Centers'],'Economic Development','','Data Center Resource Hub')}</div>
       <div style="margin-top:1.5rem">{SHARE}</div>
     </div>
-    <aside class="side-box"><h2>Media Contact</h2><p>Maria Robles<br>Public Information Officer<br>727-570-5151 ext. 11</p><a class="btn btn-outline" href="media.html">Media Resources</a><hr><h2>Related</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Launches New Data Center Hub to Support Local Governments</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">Award of Merit for the Economic Analysis of Multi-Use Trails</a></li><li style="padding:.4rem 0"><a href="in-the-news.html">In the News: Tampa Bay Times coverage</a></li></ul></aside>
+    <aside class="side-box"><h2>Media Contact</h2><p>Maria Robles<br>Public Information Officer<br>727-570-5151 ext. 11</p><a class="btn btn-outline" href="media.html">Media Resources</a><hr><h2>Related</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Launches New Data Center Hub to Support Local Governments</a></li><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="article.html">Award of Merit for the Economic Analysis of Multi-Use Trails</a></li><li style="padding:.4rem 0"><a href="in-the-news.html">In the News: Tampa Bay Times coverage</a></li></ul></aside>
   </div>
 """
 (OUT/'article.html').write_text(page('TBRPC Honored With 2026 Impact Award | TBRPC Concept B','Concept B, single news article template. Body text is illustrative, written from the headline on the live site.',SINGLE_CSS,ARTICLE,'news',NEWS_SUB))
@@ -2830,7 +2831,7 @@ print('built staff + careers + rfps + contact')
 # ============================================================ WEBCAMS
 CAM_CSS = r"""
   body{background:var(--night);color:#fff} h2{color:#fff} a{color:#fff}
-  .ch{padding:3.5rem 0 1.5rem}
+  .ch{padding-top:3.5rem;padding-bottom:1.5rem}
   .ch h1{font-size:clamp(2.2rem,4.5vw,3.6rem)}
   .ch p{color:#C9D9DE;max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
   .cam-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
@@ -2919,7 +2920,7 @@ DOCS_PAGE=f"""
     <table class="tbl"><thead><tr><th style="width:38%">Document</th><th>Type</th><th>Year</th><th>Tags</th><th>Download</th></tr></thead><tbody>{''.join(f'<tr data-t="{t}" data-p="{p}" data-y="{y}" data-tags="{"|".join(tp+[p,c,pj])}"><td><a href="resource.html">{n}</a></td><td>{t}</td><td>{y}</td><td>{tagset(tp,p,c,pj)}</td><td><a href="#">PDF</a> · <a href="#">HTML</a></td></tr>' for n,t,p,y,_,tp,c,pj in DOCS)}</tbody></table>
     <p class="hint">Entries are illustrative. Every PDF published after April 2026 meets WCAG 2.1 AA; older documents are being remediated in order of use and can be requested in an accessible format at any time.</p>
   </div>
-  <section class="band" aria-labelledby="fin-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="fin-h" style="margin-top:0">Budgets and Financial Reports</h2><p>The Council adopts its budget each September and publishes audited financial statements each spring.</p><table class="tbl"><thead><tr><th>Fiscal year</th><th>Adopted budget</th><th>Audited statements</th></tr></thead><tbody><tr><td>FY 2026–2027</td><td><a href="#">PDF</a></td><td>Spring 2027</td></tr><tr><td>FY 2025–2026</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr><tr><td>FY 2024–2025</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr></tbody></table></div><div class="prose"><h2 style="margin-top:0">Meeting Materials</h2><p>Agendas, packets and minutes for the Council and every committee, by body and date.</p><ul style="list-style:none;padding:0"><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-council.html">Tampa Bay Regional Planning Council</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-abcm.html">Agency on Bay and Coastal Management</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-coalition.html">Regional Resiliency Coalition</a></li><li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><a href="committee-lepc.html">Local Emergency Planning Committee</a></li><li style="padding:.5rem 0"><a href="committee-stormwater.html">Stormwater Education and Training Committee</a></li></ul></div></div></section>
+  <section class="band" aria-labelledby="fin-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="fin-h" style="margin-top:0">Budgets and Financial Reports</h2><p>The Council adopts its budget each September and publishes audited financial statements each spring.</p><table class="tbl"><thead><tr><th>Fiscal year</th><th>Adopted budget</th><th>Audited statements</th></tr></thead><tbody><tr><td>FY 2026–2027</td><td><a href="#">PDF</a></td><td>Spring 2027</td></tr><tr><td>FY 2025–2026</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr><tr><td>FY 2024–2025</td><td><a href="#">PDF</a></td><td><a href="#">PDF</a></td></tr></tbody></table></div><div class="prose"><h2 style="margin-top:0">Meeting Materials</h2><p>Agendas, packets and minutes for the Council and every committee, by body and date.</p><ul style="list-style:none;padding:0"><li style="padding-top:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)"><a href="committee-council.html">Tampa Bay Regional Planning Council</a></li><li style="padding-top:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)"><a href="committee-abcm.html">Agency on Bay and Coastal Management</a></li><li style="padding-top:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)"><a href="committee-coalition.html">Regional Resiliency Coalition</a></li><li style="padding-top:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)"><a href="committee-lepc.html">Local Emergency Planning Committee</a></li><li style="padding:.5rem 0"><a href="committee-stormwater.html">Stormwater Education and Training Committee</a></li></ul></div></div></section>
   <script>(function(){{const q=document.getElementById('dq'),t=document.getElementById('dt'),p=document.getElementById('dp'),y=document.getElementById('dy');let tag='';function f(){{const s=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.tbl tbody tr[data-t]').forEach(r=>{{const ok=(!t.value||r.dataset.t===t.value)&&(!p.value||r.dataset.p===p.value)&&(!y.value||r.dataset.y===y.value)&&(!tag||r.dataset.tags.split('|').includes(tag))&&(!s||r.textContent.toLowerCase().includes(s));r.hidden=!ok;if(ok)n++;}});document.getElementById('dcount').textContent=n;document.getElementById('activetag').hidden=!tag;document.getElementById('activetagname').textContent=tag;}}[q,t,p,y].forEach(e=>e.addEventListener('input',f));document.querySelectorAll('.tbl .tag.t-topic').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();tag=a.dataset.tag;f();window.scrollTo({{top:document.querySelector('.ftools').offsetTop-120,behavior:'smooth'}});}}));document.getElementById('cleartag').addEventListener('click',e=>{{e.preventDefault();tag='';f();}});}})();</script>
 """
 (OUT/'documents.html').write_text(page('Plans, Documents and Reports | TBRPC Concept B','Concept B, document library under Resources with shared topic, program, committee and project tags. Entries are illustrative.',GEN_CSS,DOCS_PAGE,'tools',[(t,h,t=='Plans, Documents and Reports') for t,h,_ in TOOLS_SUB]))
@@ -2943,7 +2944,7 @@ MEDIA=f"""
       <h2>Photo Library</h2><p>Regional photography free for editorial and member-government use with credit to “Tampa Bay Regional Planning Council.”</p>
       <ul class="cards3" style="margin-top:1rem">{card3('hero-skyway.jpg','Photo','Sunshine Skyway Bridge','Aerial, 6000 x 4000','Download','#')}{card3('plant-park.jpg','Photo','Plant Park, Tampa','8000 x 5333','Download','#')}{card3('council.jpg','Photo','Council Members, 2026','Group photo in the chambers','Download','#')}</ul><p><a href="#">Browse all 140 photos</a></p>
     </div>
-    <aside class="side-box"><h2>Downloads</h2><a class="btn btn-outline" href="brand.html">Logos and Brand Center</a><a class="btn btn-outline" href="#">Fact Sheet (PDF)</a><a class="btn btn-outline" href="#">Leadership Headshots</a><hr><h2>Recent Releases</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Honored With 2026 Impact Award</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="article.html">Registration Opens for 2027 Summit</a></li><li style="padding:.4rem 0"><a href="news.html">All news releases</a></li></ul></aside>
+    <aside class="side-box"><h2>Downloads</h2><a class="btn btn-outline" href="brand.html">Logos and Brand Center</a><a class="btn btn-outline" href="#">Fact Sheet (PDF)</a><a class="btn btn-outline" href="#">Leadership Headshots</a><hr><h2>Recent Releases</h2><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="article.html">TBRPC Honored With 2026 Impact Award</a></li><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="article.html">Registration Opens for 2027 Summit</a></li><li style="padding:.4rem 0"><a href="news.html">All news releases</a></li></ul></aside>
   </div>
 """
 (OUT/'media.html').write_text(page('Media Resources | TBRPC Concept B','Concept B, Media Resources page modeled on nasa.gov/news/media-contacts.',GEN_CSS,MEDIA,'news',[(t,h,t=='Media Resources') for t,h,_ in NEWS_SUB]))
@@ -3060,7 +3061,7 @@ SUB = f"""
 PRF = f"""
   {page_head('Request a Public Record','The Council’s records are public under Chapter 119, Florida Statutes. Most are already online. For anything else, tell us what you need.',("Public Records",None))}
   <div class="wrap two-col"><div><form class="form" id="prf" novalidate><div><label for="p-name">Your name (optional under Florida law)</label><input id="p-name" autocomplete="name"></div><div><label for="p-email">Email or phone for delivery</label><input id="p-email" required></div><div class="full"><label for="p-desc">Describe the records</label><textarea id="p-desc" placeholder="Dates, meeting or project names, document types. The more specific, the faster." required></textarea></div><div><label for="p-fmt">Preferred format</label><select id="p-fmt"><option>Electronic (PDF or original format)</option><option>Accessible format (specify below)</option><option>Paper copies</option><option>Inspect in person</option></select></div><div><label for="p-date">Needed by (optional)</label><input id="p-date" type="date"></div><div class="full"><button class="btn btn-dark" type="submit">Submit Request</button><p class="hint">Routine requests are filled within five business days at no charge. Extensive requests may incur a fee at the statutory rate; we will estimate it before starting.</p></div></form>{form_ok('prf','prok','<b>Request received.</b> The Records Custodian will acknowledge within one business day.')}</div>
-  <aside class="side-box"><h2>Already Online</h2><p>Before you ask, check these. Most requests are answered here.</p><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="documents.html">Plans, documents and reports</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="committee-council.html">Agendas and minutes</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="information-center.html">Meeting recordings</a></li><li style="padding:.4rem 0;border-bottom:1px solid var(--line)"><a href="dri.html">DRI records</a></li><li style="padding:.4rem 0"><a href="rfps.html">Procurement</a></li></ul><hr><h2>Records Custodian</h2><p>Clerk to the Council<br>4000 Gateway Centre Blvd., Suite 100<br>Pinellas Park, FL 33782<br>727-570-5151 · info@tbrpc.org</p></aside></div>
+  <aside class="side-box"><h2>Already Online</h2><p>Before you ask, check these. Most requests are answered here.</p><ul style="list-style:none;padding:0;margin:0;font-size:.95rem"><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="documents.html">Plans, documents and reports</a></li><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="committee-council.html">Agendas and minutes</a></li><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="information-center.html">Meeting recordings</a></li><li style="padding-top:.4rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)"><a href="dri.html">DRI records</a></li><li style="padding:.4rem 0"><a href="rfps.html">Procurement</a></li></ul><hr><h2>Records Custodian</h2><p>Clerk to the Council<br>4000 Gateway Centre Blvd., Suite 100<br>Pinellas Park, FL 33782<br>727-570-5151 · info@tbrpc.org</p></aside></div>
 """
 (OUT/'public-records.html').write_text(page('Request a Public Record | TBRPC Concept B','Concept B, public records request form.',GEN_CSS,PRF,''))
 
