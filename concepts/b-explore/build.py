@@ -82,9 +82,11 @@ CSS = r'''
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
-  @media (max-width:1120px){.top-links{display:none}}
-  @media (max-width:1120px){.bar-left{margin-left:auto}}
-  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(200px,46vw)}.top-links{display:none}.bar-left{margin-left:auto;gap:.4rem}.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}}
+  @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
+  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links .dd{display:none}.plus-link{padding:.75rem .4rem!important;font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
+  @media (max-width:560px){.plus-link{display:none!important}.bar-right{margin-left:auto}}
+  .m-only{display:none}
+  @media (max-width:900px){.m-only{display:block}}
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
@@ -107,6 +109,7 @@ CSS = r'''
   .sections button[aria-selected="true"],.sections button:hover,.sections a:hover{color:var(--sun)}
   .sections button[aria-selected="true"]{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .sections .lang{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.18)}
+  .sections .m-only a{font-weight:700}
   .panel{display:none}
   .panel[data-active="true"]{display:block}
   .back{display:none}
@@ -250,6 +253,9 @@ def header(current='', subnav_items=None):
       <ul class="sections" role="tablist" aria-label="Sections" aria-orientation="vertical">
         <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0">Home</button></li>
         {tabs}
+        <li class="m-only"><a href="news.html">News and Events</a></li>
+        <li class="m-only"><a href="tools.html">Multimedia</a></li>
+        <li class="m-only"><a href="information-center.html">TBRPC+ Live</a></li>
         <li class="lang"><a href="#" lang="es">Español</a></li>
       </ul>
       <div class="panels">
@@ -473,8 +479,8 @@ HOME = f'''
   <section class="hero" aria-labelledby="hero-h">
     <img src="img/hero-skyway.jpg" alt="" width="1800" height="624" fetchpriority="high">
     <div class="wrap wide">
-      <h1 id="hero-h">Convening the Tampa Bay Region<br>Since 1962</h1>
-      <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the bay.</p>
+      <h1 id="hero-h" style="max-width:13em">Convening the Tampa&nbsp;Bay Region Since 1962</h1>
+      <p>The Tampa Bay Regional Planning Council brings the region's governments together to expand opportunity and improve quality of life in every community, from storms and sea level rise to the economy and the natural environment.</p>
       <div class="cta"><a class="btn btn-sun" href="#topics">Explore Our Work</a><a class="btn btn-ghost" href="events.html">Upcoming Meetings</a></div>
     </div>
     <span class="credit">Sunshine Skyway Bridge</span>
@@ -660,7 +666,7 @@ VITALS = f"""
 RIC = f'''
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> › Regional Information Center</p>
-    <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Regional Information Center</span></h1>
+    <h1>TBRPC+ <span class="live" style="vertical-align:middle;font-size:.9rem;background:#E03A2F;border-color:#E03A2F;color:#fff">Live</span><br><span style="font-size:.55em;font-weight:700;color:#C9D9DE">Tampa Bay’s Regional Information Center</span></h1>
     <p>Live data about the Tampa Bay region, in one place: vital signs pulled from source APIs, meetings as they stream, webcams, weather, tides, traffic and the economy. Nothing here is typed in by hand. Established as the centralized hub for data and regional insights under the 2025–2029 Initiatives Plan.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>

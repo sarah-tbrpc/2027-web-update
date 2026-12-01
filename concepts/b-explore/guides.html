@@ -85,9 +85,11 @@
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
-  @media (max-width:1120px){.top-links{display:none}}
-  @media (max-width:1120px){.bar-left{margin-left:auto}}
-  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(200px,46vw)}.top-links{display:none}.bar-left{margin-left:auto;gap:.4rem}.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}}
+  @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
+  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links .dd{display:none}.plus-link{padding:.75rem .4rem!important;font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
+  @media (max-width:560px){.plus-link{display:none!important}.bar-right{margin-left:auto}}
+  .m-only{display:none}
+  @media (max-width:900px){.m-only{display:block}}
 
   .dd{position:relative}
   .plus-link{font-weight:800!important;display:inline-flex;align-items:center;gap:.45rem}
@@ -110,6 +112,7 @@
   .sections button[aria-selected="true"],.sections button:hover,.sections a:hover{color:var(--sun)}
   .sections button[aria-selected="true"]{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .sections .lang{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.18)}
+  .sections .m-only a{font-weight:700}
   .panel{display:none}
   .panel[data-active="true"]{display:block}
   .back{display:none}
@@ -279,6 +282,9 @@
       <ul class="sections" role="tablist" aria-label="Sections" aria-orientation="vertical">
         <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0">Home</button></li>
         <li role="presentation"><button type="button" role="tab" id="t-resiliency" aria-controls="p-resiliency" aria-selected="false" tabindex="-1">Resiliency Planning</button></li><li role="presentation"><button type="button" role="tab" id="t-emergency" aria-controls="p-emergency" aria-selected="false" tabindex="-1">Emergency Management</button></li><li role="presentation"><button type="button" role="tab" id="t-environment" aria-controls="p-environment" aria-selected="false" tabindex="-1">Environmental Planning</button></li><li role="presentation"><button type="button" role="tab" id="t-economy" aria-controls="p-economy" aria-selected="false" tabindex="-1">Economic Development</button></li><li role="presentation"><button type="button" role="tab" id="t-civictech" aria-controls="p-civictech" aria-selected="false" tabindex="-1">Civic Technology</button></li><li role="presentation"><button type="button" role="tab" id="t-maps" aria-controls="p-maps" aria-selected="false" tabindex="-1">Maps and Data</button></li><li role="presentation"><button type="button" role="tab" id="t-council" aria-controls="p-council" aria-selected="false" tabindex="-1">Council and Committees</button></li><li role="presentation"><button type="button" role="tab" id="t-resources" aria-controls="p-resources" aria-selected="false" tabindex="-1">Resources</button></li><li role="presentation"><button type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">About TBRPC</button></li>
+        <li class="m-only"><a href="news.html">News and Events</a></li>
+        <li class="m-only"><a href="tools.html">Multimedia</a></li>
+        <li class="m-only"><a href="information-center.html">TBRPC+ Live</a></li>
         <li class="lang"><a href="#" lang="es">Español</a></li>
       </ul>
       <div class="panels">
