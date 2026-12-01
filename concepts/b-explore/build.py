@@ -83,8 +83,8 @@ CSS = r'''
   .top-links .drop .drop-title:hover{background:none}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.5rem}}
   @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
-  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links .dd{display:none}.plus-link{padding:.75rem .4rem!important;font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
-  @media (max-width:560px){.plus-link{display:none!important}.bar-right{margin-left:auto}}
+  @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links a,.top-links button{padding:.75rem .45rem;font-size:.92rem}.plus-link{padding:.75rem .4rem!important;font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
+  @media (max-width:640px){.top-links{display:none}.bar-left{margin-left:auto}}
   .m-only{display:none}
   @media (max-width:900px){.m-only{display:block}}
 
