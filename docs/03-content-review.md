@@ -595,3 +595,29 @@ Built from Alison Prater's feedback, her five example CEDS sites, and the ARPC d
 - CEDS Committee membership, chair, and how to join are not published. "Join the CEDS Committee" currently goes to the contact form.
 - The goal names on the page are short labels written for the web; the goal text follows the 2022 CEDS. The "How we track it" indicators are suggestions to confirm against the 2022 CEDS evaluation framework (Table 16).
 - Economic Impact of the District uses sample values. It is modeled on the ARPC dashboard Greg (EDA) praised: return per $1 of member dues, revenue, projects, and dollars by funding source and county, plus CEDS consistency letters. Real values would come from Council grant and contract records.
+
+
+# Governance, Careers, Attend and Membership Review (December 2026)
+
+A review checked the new Governance, Careers and Membership pages and the On This Page layout against tbrpc.org and the research files. These items were corrected or marked as placeholders, and they need staff input:
+
+- **Council schedule.** The pages now say the Council meets on the second Monday of February, April, June, August, October and December at 10:00 a.m., as the tbrpc.org calendar shows. The next meeting after December 14, 2026 is shown as February 8, 2027. Staff to confirm.
+- **Maria Robles' title.** It now reads "Manager of Administration/Public Information" (with "and Board Liaison" where it applies) everywhere, matching tbrpc.org.
+- **Executive Budget Committee.** It is now described as preparing the annual budget and its amendments, as tbrpc.org says. Who adopts the budget, and whether audits are annual, are not stated on tbrpc.org, so the Governance page no longer claims either.
+- **Council powers and legal basis.** "Adopts the budget and work program, approves plans and agreements, hires the Executive Director" and the interlocal agreement were removed or marked. Confirm against the bylaws.
+- **Ex officio members.** The text now says "state and regional agencies", as tbrpc.org does.
+- **Economic Prosperity Advisory Committee.** It is now described as a committee the Council is establishing.
+- **Title VI.** The Governance page no longer calls the civil rights page a Title VI policy, because tbrpc.org does not mention Title VI.
+- **Attend.** "All meetings are held at the Council offices" now reads "most", because several committee and work group meetings are online only. The accommodation notice period, Florida Relay 711, recording posting times and captions are marked "to be confirmed".
+- **Careers.** Training, certification support, fellowships and internships, and the hiring scam and process statements are marked illustrative. tbrpc.org shows only an Open Interest Application.
+- **Membership.**
+  - "Members by statute" was removed.
+  - "Eligibility for funding" now reads "help qualifying for funding", because the EDD covers every municipality in the six counties.
+  - The Coalition seat, member Summit registration and the Summit row in the cost table were replaced.
+  - The Project Phoenix audience was corrected to emergency management agencies and small businesses.
+  - The Local Mitigation Strategy help now matches the projects file: technical assistance to county working groups, including the 2025 Citrus County update.
+  - The joining steps are marked illustrative.
+  - The Dues section was removed at Sarah's request.
+  - The $8 : $1 return figure and the other return numbers are still illustrative.
+- **Recordings.** The example Council recording was moved from November 9 to October 12, 2026, and the September 14 card to August 10, 2026, so they fall on Council meeting months. The "budget adoption" blurb now reads "budget update".
+- **Organization page.** Removed at Sarah's request. Its links now go to Governance or Leadership.
