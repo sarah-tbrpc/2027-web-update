@@ -840,14 +840,16 @@
     const c=u.querySelector('[aria-current="page"]'); if(c&&u.scrollWidth>u.clientWidth){ const l=c.parentElement; if(l.offsetLeft+l.offsetWidth>u.clientWidth-24) u.scrollLeft=l.offsetLeft-(u.clientWidth-l.offsetWidth)/2; }
     u.addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f(); })();
   // Overflowing strips (section strip, program tabs): drag with the mouse, scroll with the wheel, or use the arrow buttons.
-  (function(){ document.querySelectorAll('.subnav ul, .ptabs ul, .row .scroller').forEach(u=>{
+  (function(){ document.querySelectorAll('.subnav ul, .ptabs ul, .scroller').forEach(u=>{
     let box=u.parentElement;
-    if(u.matches('.scroller')){ box=document.createElement('div'); u.before(box); box.appendChild(u); box.className='row-strip'; const nav=u.closest('.row').querySelector('.scroll-nav'); if(nav) nav.remove(); }
+    if(u.matches('.scroller')){ box=document.createElement('div'); u.before(box); box.appendChild(u); box.className='row-strip'; const nav=document.querySelector('[data-scroll-for="'+u.id+'"]')||(u.closest('.row')&&u.closest('.row').querySelector('.scroll-nav')); if(nav) nav.remove(); }
     box.classList.add('scroll-strip');
     const mk=(dir,label)=>{ const b=document.createElement('button'); b.type='button'; b.className='strip-arrow '+dir; b.setAttribute('aria-label',label); b.tabIndex=-1;
       b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M8.25 1.5L3.75 6l4.5 4.5':'M3.75 1.5L8.25 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
       b.addEventListener('click',()=>u.scrollBy({left:(dir==='prev'?-1:1)*u.clientWidth*.7,behavior:'smooth'})); box.appendChild(b); return b; };
     const prev=mk('prev','Scroll left'), next=mk('next','Scroll right');
+    const place=()=>{ if(!box.classList.contains('row-strip')) return; const im=u.querySelector('li img, li .thumb, li .mimg'); if(!im) return; const t=im.getBoundingClientRect().top-box.getBoundingClientRect().top+im.getBoundingClientRect().height/2; prev.style.top=next.style.top=t+'px'; };
+    addEventListener('resize',place); addEventListener('load',place); setTimeout(place,50);
     const upd=()=>{ const max=u.scrollWidth-u.clientWidth; prev.hidden=u.scrollLeft<=2; next.hidden=max<=2||u.scrollLeft>=max-2;
       const L=prev.hidden?'#000 0,#000 0':'transparent 0,transparent 48px,#000 104px', R=next.hidden?'#000 100%':'#000 calc(100% - 104px),transparent calc(100% - 48px),transparent 100%';
       const m='linear-gradient(90deg,'+L+','+R+')'; u.style.webkitMaskImage=m; u.style.maskImage=m; };
