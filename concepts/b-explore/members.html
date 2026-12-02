@@ -763,7 +763,7 @@
     const c=u.querySelector('[aria-current="page"]'); if(c&&u.scrollWidth>u.clientWidth){ const l=c.parentElement; if(l.offsetLeft+l.offsetWidth>u.clientWidth-24) u.scrollLeft=l.offsetLeft-(u.clientWidth-l.offsetWidth)/2; }
     u.addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f(); })();
   // Overflowing strips (section strip, program tabs): drag with the mouse, scroll with the wheel, or use the arrow buttons.
-  (function(){ document.querySelectorAll('.subnav ul, .ptabs ul, .scroller').forEach(u=>{
+  window.initStrips=function(root){ (root||document).querySelectorAll('.subnav ul, .ptabs ul, .scroller').forEach(u=>{ if(u.dataset.strip) return; u.dataset.strip='1';
     let box=u.parentElement;
     if(u.matches('.scroller')){ box=document.createElement('div'); u.before(box); box.appendChild(u); box.className='row-strip'; const nav=document.querySelector('[data-scroll-for="'+u.id+'"]')||(u.closest('.row')&&u.closest('.row').querySelector('.scroll-nav')); if(nav) nav.remove(); }
     box.classList.add('scroll-strip');
@@ -787,7 +787,34 @@
     addEventListener('pointerup',()=>{ if(!down) return; down=false; setTimeout(()=>u.classList.remove('dragging')); });
     u.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
     u.addEventListener('dragstart',e=>e.preventDefault());
-  }); })();
+  }); }; initStrips();
+  // Program tabs: swap only the page content and keep the tab row where it is on screen.
+  (function(){
+    const KEY='tabY';
+    function tabY(){ const t=document.querySelector('.ptabs'); return t?t.getBoundingClientRect().top:null; }
+    function settle(y){ const t=document.querySelector('.ptabs'); if(!t||y==null) return; window.scrollBy(0,t.getBoundingClientRect().top-y); }
+    // after a full page load (fallback), put the tab row back where it was
+    const saved=sessionStorage.getItem(KEY); if(saved!==null){ sessionStorage.removeItem(KEY); if('scrollRestoration' in history) history.scrollRestoration='manual';
+      const y=+saved; settle(y); addEventListener('load',()=>settle(y)); }
+    async function go(url,push){
+      const y=tabY();
+      try{
+        if(!/^https?:$/.test(location.protocol)) throw 0;
+        const r=await fetch(url); if(!r.ok) throw 0;
+        const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+        const nm=doc.querySelector('main'), om=document.querySelector('main'); if(!nm||!om) throw 0;
+        om.replaceWith(nm); document.title=doc.title;
+        const ns=doc.querySelector('.subnav'), os=document.querySelector('.subnav'); if(ns&&os){ os.replaceWith(ns); }
+        nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent=o.textContent; o.replaceWith(s); });
+        if(push) history.pushState({tab:1},'',url);
+        window.initStrips&&initStrips(document); settle(y);
+        const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+      }catch(e){ sessionStorage.setItem(KEY,String(y)); location.href=url; }
+    }
+    document.addEventListener('click',e=>{ const a=e.target.closest('.ptabs a'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+      if(a.getAttribute('aria-current')==='page'){ e.preventDefault(); return; } e.preventDefault(); go(a.href,true); });
+    addEventListener('popstate',()=>{ if(document.querySelector('.ptabs')) go(location.href,false); });
+  })();
   // Explore menu: section tabs at left, panel at right. Hover, focus, click or arrow keys change the panel.
   const ex=document.querySelector('.explore'), mega=document.getElementById('mega');
   const tabs=[...mega.querySelectorAll('[role="tab"]')];
