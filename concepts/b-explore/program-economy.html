@@ -394,7 +394,7 @@
   .ok{display:none;background:var(--night);color:#fff;padding:1.25rem 1.5rem;border-radius:8px;max-width:860px}
   .ok[data-show="true"]{display:block}
   @media (max-width:640px){.form{grid-template-columns:1fr}.chk{grid-template-columns:1fr}}
-  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem}
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1.25rem}
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2rem;overflow:hidden}

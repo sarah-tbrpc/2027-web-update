@@ -281,8 +281,12 @@ CSS = r'''
 EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#A3561A','#fff','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
 import re as _re
 def staff_photo(name):
-    slug = _re.sub(r'[^a-z]+', '-', name.split(',')[0].lower()).strip('-')
-    return f'img/staff/{slug}.jpg' if (OUT/'img'/'staff'/f'{slug}.jpg').exists() else None
+    import unicodedata as _ud
+    base = _ud.normalize('NFKD', name.split(',')[0]).encode('ascii', 'ignore').decode().lower()
+    slug = _re.sub(r'[^a-z]+', '-', base).strip('-')
+    for d in ('staff', 'council'):
+        if (OUT/'img'/d/f'{slug}.jpg').exists(): return f'img/{d}/{slug}.jpg'
+    return None
 def ev_style(title, typ=''):
     for k,bg,fg,img in EV_STYLE:
         if k.lower() in (title+' '+typ).lower(): return bg,fg,img
@@ -2298,7 +2302,7 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
   .lfilters{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
   .lfilters button{min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .95rem var(--sans);cursor:pointer}
   .lfilters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
-  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem}
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1.25rem}
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2.2rem;overflow:hidden}
@@ -2315,14 +2319,28 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
 """
 def person(role, name, org, county, kind):
-    return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo">{(f'<img src="{staff_photo(name)}" alt="" width="480" height="480" loading="lazy">' if staff_photo(name) else '<span aria-hidden="true">?</span>')}</div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
-LEADERS = [('Chair','Name to be confirmed','County Commissioner, Hillsborough County','Hillsborough','elected'),('Vice Chair','Name to be confirmed','City Council Member, City of St. Petersburg','Pinellas','elected'),('Secretary / Treasurer','Name to be confirmed','County Commissioner, Pasco County','Pasco','elected'),('Executive Director','Wren Krahl, CP-PHR','Tampa Bay Regional Planning Council','Staff','staff')]
-MEMBERS_LIST = []
-for key,name,seat,reps,cities in COUNTIES:
-    cn=name.replace(' County','')
-    for title,org in reps:
-        MEMBERS_LIST.append(('Council Member','Name to be confirmed', f'Citizen Member, {name}' if org=='appointee' else f'{title}, {org}', cn, 'appointee' if org=='appointee' else 'elected'))
-MEMBERS_LIST += [('Council Member','Name to be confirmed','Gubernatorial Appointee','Regional','appointee')]*3 + [('Ex Officio','Name to be confirmed','Southwest Florida Water Management District','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Transportation, District 7','Regional','exofficio'),('Ex Officio','Name to be confirmed','Florida Department of Environmental Protection','Regional','exofficio')]
+    return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo">{(f'<img src="{staff_photo(name)}" alt="" width="480" height="480" loading="lazy">' if staff_photo(name) else f'<span aria-hidden="true">{"".join(w[0] for w in name.replace("\u201c","").split()[:2]) if name != "Vacant" else "\u2014"}</span>')}</div><span class="role">{role}</span><h3>{name}</h3><span class="org">{org}</span></li>'
+LEADERS = [('Chair','Ren\u00e9 Flowers','Commissioner, Pinellas County','Pinellas','elected'),
+ ('Vice Chair','Rebecca Bays','Commissioner, Citrus County','Citrus','elected'),
+ ('Secretary / Treasurer','Lisa Gonzalez Moore','Councilwoman, City of Bradenton','Manatee','elected'),
+ ('Immediate Past Chair','Maureen \u201cMoe\u201d Freaney','Mayor, City of Dunedin','Pinellas','elected'),
+ ('Executive Director','Wren Krahl, CP-PHR','Leads the Council staff','Staff','staff')]
+# 2026 roster from tbrpc.org/about/council-leadership (officers also listed so county filters are complete)
+_ROSTER = [('Peter Altman','Councilman','City of New Port Richey','Pasco'),('Ryan Amsler','Commissioner','Hernando County','Hernando'),('Thomas Barnhorn','Councilor','City of Seminole','Pinellas'),
+ ('Rebecca Bays','Commissioner','Citrus County','Citrus'),('Scott Black','Mayor','City of Dade City','Pasco'),('Sandra Bradbury','Mayor','City of Pinellas Park','Pinellas'),
+ ('Anne-Marie Brooks','Mayor','City of Madeira Beach','Pinellas'),('Woody Brown','Mayor','City of Largo','Pinellas'),('Vacant','Seat open','City of Tampa','Hillsborough'),
+ ('Al Causey','Commissioner','City of St. Pete Beach','Pinellas'),('Harry Cohen','Commissioner','Hillsborough County','Hillsborough'),('Jacob Cremer','Gubernatorial Appointee','Hillsborough County','Hillsborough'),
+ ('Arden Dickey','Commissioner','City of Treasure Island','Pinellas'),('Alison Fernandez','Council Member','City of Temple Terrace','Hillsborough'),('Ren\u00e9 Flowers','Commissioner','Pinellas County','Pinellas'),
+ ('Maureen \u201cMoe\u201d Freaney','Mayor','City of Dunedin','Pinellas'),('Brandi Gabbard','Councilwoman','City of St. Petersburg','Pinellas'),('Lisa Gonzalez Moore','Councilwoman','City of Bradenton','Manatee'),
+ ('John Eric Hoover','Mayor','City of Port Richey','Pasco'),('Jason Jones','Vice Mayor','City of Plant City','Hillsborough'),('John Koulianos','Mayor','City of Tarpon Springs','Pinellas'),
+ ('Jack Mariano','Commissioner','Pasco County','Pasco'),('Joe Meek','Mayor','City of Crystal River','Citrus'),('Frank Rygiel','Gubernatorial Appointee','Pasco County','Pasco'),
+ ('Steven Sandbergen','Commissioner','City of Dunedin','Pinellas'),('Tal Siddique','Commissioner','Manatee County','Manatee'),('Andy Steingold','Commissioner','City of Safety Harbor','Pinellas'),
+ ('Valerie Tatarzewski','Council Member','City of Oldsmar','Pinellas'),('Lina Teixeira','Councilwoman','City of Clearwater','Pinellas'),('Lynda Thompson','Commissioner','City of South Pasadena','Pinellas'),
+ ('Barbara Sheen Todd','Gubernatorial Appointee','Pinellas County','Pinellas'),('Jennifer Webb','Councilmember','City of Gulfport','Pinellas'),('Brian Williams','Commissioner','City of Palmetto','Manatee')]
+MEMBERS_LIST = [(t, n, g, c, 'appointee' if 'Gubernatorial' in t else 'elected') for n, t, g, c in _ROSTER]
+MEMBERS_LIST += [('Ex Officio','Kelly Boatwright','Florida Department of Environmental Protection','Regional','exofficio'),
+ ('Ex Officio','Waddah Farah','Florida Department of Transportation','Regional','exofficio'),
+ ('Ex Officio','Vacant','Southwest Florida Water Management District','Regional','exofficio')]
 CFILT=''.join(f'<li><button type="button" aria-pressed="false" data-f="county:{c}">{c}</button></li>' for c in ['Citrus','Hernando','Hillsborough','Manatee','Pasco','Pinellas'])
 LEADERSHIP = f"""
   {page_head('Leadership',"The Council's officers, members, and executive leadership. Members are elected officials appointed by their county or city, citizen members appointed by the Governor, and ex officio representatives of state agencies.",("About",None),("Leadership",None))}
@@ -2341,7 +2359,7 @@ LEAD_SCRIPT = r"""<script>
   const lf=[...document.querySelectorAll('.lfilters button')];
   lf.forEach(b=>b.addEventListener('click',()=>{ lf.forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const [k,v]=b.dataset.f.split(':'); document.querySelectorAll('#mgrid .person').forEach(p=>{ p.hidden=!(k==='all'||p.dataset[k]===v); }); }));
 </script>"""
-(OUT/'leadership.html').write_text(page('Leadership | TBRPC Concept B', 'Concept B, Leadership page: modeled on tampabay.org/leadership. All names are placeholders; photos to be supplied.', LEAD_CSS, LEADERSHIP+LEAD_SCRIPT, '', about_sub('Leadership')))
+(OUT/'leadership.html').write_text(page('Leadership | TBRPC Concept B', 'Concept B, Leadership page: 2026 officers and Council members from tbrpc.org/about/council-leadership.', LEAD_CSS, LEADERSHIP+LEAD_SCRIPT, '', about_sub('Leadership')))
 
 # ============================================================ IN THE NEWS
 ITN_CSS = PAGE_HEAD_CSS + r"""
@@ -3106,7 +3124,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .ok{display:none;background:var(--night);color:#fff;padding:1.25rem 1.5rem;border-radius:8px;max-width:860px}
   .ok[data-show="true"]{display:block}
   @media (max-width:640px){.form{grid-template-columns:1fr}.chk{grid-template-columns:1fr}}
-  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem}
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1.25rem}
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2rem;overflow:hidden}
@@ -3165,7 +3183,7 @@ def person_card(role, name, org, program=''):
     ini=''.join(w[0] for w in name.split()[:2])
     ph=staff_photo(name)
     pic=f'<img src="{ph}" alt="" width="480" height="480" loading="lazy">' if ph else f'<span aria-hidden="true">{ini}</span>'
-    return f'<li class="person" data-program="{program}"><div class="photo">{pic}</div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
+    return f'<li class="person" data-program="{program}"><div class="photo">{pic}</div><span class="role">{role}</span><h3>{name}</h3><span class="org">{org}</span></li>'
 
 def card3(img, kind, title, text, meta='', href='#'):
     return f'<li><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><p>{text}</p>{f"<span class=\"meta\">{meta}</span>" if meta else ""}</div></li>'
