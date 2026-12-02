@@ -122,6 +122,10 @@ CSS = r'''
   .strip-arrow[hidden]{display:none}
   .strip-arrow.prev{left:8px}.strip-arrow.next{right:8px}
   .ptabs .strip-arrow{top:calc(50% - 2px)}
+  .row-strip .scroller{scroll-snap-type:x proximity}
+  .row-strip .strip-arrow{top:calc(.25rem + min(300px,78vw)*9/32);width:44px;height:44px;border-color:rgba(255,255,255,.5)}
+  .row-strip .strip-arrow svg{width:14px;height:14px}
+  .row-strip .strip-arrow.prev{left:-12px}.row-strip .strip-arrow.next{right:-12px}
   @media (hover:none){.strip-arrow{display:none}}
   .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:safe center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
   .subnav a{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:.9rem .8rem;white-space:nowrap;border-bottom:3px solid transparent}
@@ -292,7 +296,7 @@ SECTIONS = [
   [('tarpon.jpg','Meeting','Agency on Bay and Coastal Management: Thursday, December 10','9:00 a.m., Council Chambers and Online (Zoom)'),('summit.jpg','Coalition','Regional Resiliency Coalition Quarterly Meeting','January 22, 2027')]),
  ('resources','Multimedia',['Regional Information Center','Regional Indicators','Live Cameras','Developments of Regional Impact (DRI)','Document Library','Meeting Materials Library','Hurricane Resource Hub','Disaster Recovery Hub','Red Tide Resource Hub','Resilient Shorelines Resource Hub','Data Center Resource Hub','Bay Soundings'],
   [('cover-baysoundings.jpg','Magazine','Bay Soundings: News From the Tampa Bay Estuary','Quarterly'),('cover-initiatives.jpg','Plan','TBRPC Initiatives Plan 2025–2029','April 17, 2025')]),
- ('about','About TBRPC',['Who We Are','What Guides Us','Our Members','Membership Benefits','Leadership','Organization','Staff Directory','Projects','Get Involved','Careers','Reserve the Council Chambers','Contact'],
+ ('about','About',['Who We Are','What Guides Us','Our Members','Membership Benefits','Leadership','Organization','Staff Directory','Projects','Get Involved','Careers','Reserve the Council Chambers','Contact'],
   [('plant-park.jpg','About','Who We Are and What We Do for the Region','Since 1962'),('summit-collage.jpg','Event','Future of the Region Awards: Nominations Open in January','Annual')]),
 ]
 
@@ -550,8 +554,10 @@ SCRIPT = r'''<script>
     const c=u.querySelector('[aria-current="page"]'); if(c&&u.scrollWidth>u.clientWidth){ const l=c.parentElement; if(l.offsetLeft+l.offsetWidth>u.clientWidth-24) u.scrollLeft=l.offsetLeft-(u.clientWidth-l.offsetWidth)/2; }
     u.addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f(); })();
   // Overflowing strips (section strip, program tabs): drag with the mouse, scroll with the wheel, or use the arrow buttons.
-  (function(){ document.querySelectorAll('.subnav ul, .ptabs ul').forEach(u=>{
-    const box=u.parentElement; box.classList.add('scroll-strip');
+  (function(){ document.querySelectorAll('.subnav ul, .ptabs ul, .row .scroller').forEach(u=>{
+    let box=u.parentElement;
+    if(u.matches('.scroller')){ box=document.createElement('div'); u.before(box); box.appendChild(u); box.className='row-strip'; const nav=u.closest('.row').querySelector('.scroll-nav'); if(nav) nav.remove(); }
+    box.classList.add('scroll-strip');
     const mk=(dir,label)=>{ const b=document.createElement('button'); b.type='button'; b.className='strip-arrow '+dir; b.setAttribute('aria-label',label); b.tabIndex=-1;
       b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M8 1L3 6l5 5':'M4 1l5 5-5 5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
       b.addEventListener('click',()=>u.scrollBy({left:(dir==='prev'?-1:1)*u.clientWidth*.7,behavior:'smooth'})); box.appendChild(b); return b; };
