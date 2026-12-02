@@ -2727,47 +2727,146 @@ MS_SCRIPT = r"""<script>
 
 # ============================================================ MEMBERSHIP BENEFITS
 MB_CSS = PAGE_HEAD_CSS + r"""
-  .benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-  .benefits li{background:var(--mist);border-radius:8px;padding:1.4rem 1.5rem}
-  .benefits .ic{width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--sun);display:grid;place-items:center;margin-bottom:.9rem}
-  .benefits .ic svg{width:22px;height:22px}
-  .benefits h3{font-size:1.1rem;color:var(--night)}
-  .benefits p{margin:.4rem 0 0;color:var(--ink-2);font-size:.95rem}
-  @media (max-width:900px){.benefits{grid-template-columns:1fr 1fr}}
-  @media (max-width:540px){.benefits{grid-template-columns:1fr}}
+  .mb-roi{background:var(--night);color:#fff;padding:3.5rem 0}
+  .mb-roi .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:3.5rem;align-items:center}
+  .mb-big{font-family:var(--serif);font-weight:900;font-size:clamp(3.5rem,8vw,6.5rem);line-height:1;color:var(--sun);letter-spacing:-.02em}
+  .mb-big-cap{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.45;color:#fff;margin:.9rem 0 0;max-width:24em}
+  .mb-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem}
+  .mb-stats li{border-top:2px solid rgba(255,255,255,.25);padding-top:.8rem}
+  .mb-stats b{display:block;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
+  .mb-stats span{color:#C9D9DE;font-size:.95rem}
+  .mb-roi .mb-note{grid-column:1/-1;font-size:.85rem;color:#A9C0C7;margin:0}
+  .mb-unlock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:3.5rem;align-items:start}
+  .mb-unlock h2{margin:0 0 .75rem}
+  .mb-unlock>div>p{color:var(--ink-2);font-size:1.05rem;line-height:1.6}
+  .mb-checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2rem}
+  .mb-checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.75rem;align-items:start;line-height:1.5}
+  .mb-checks svg{width:24px;height:24px;color:var(--teal);margin-top:.1rem}
+  .mb-checks b{color:var(--night)}
+  .mb-value{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:3.5rem;align-items:start}
+  .mb-value h2{margin:0 0 .75rem}
+  .mb-value>div>p{color:var(--ink-2);font-size:1.05rem;line-height:1.6}
+  .mb-tbl{width:100%;border-collapse:collapse;font-size:.97rem;background:#fff}
+  .mb-tbl th,.mb-tbl td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .mb-tbl th{font-size:.82rem;color:var(--ink-2);background:#F7FAFB}
+  .mb-tbl td:nth-child(2),.mb-tbl td:nth-child(3),.mb-tbl th:nth-child(2),.mb-tbl th:nth-child(3){text-align:right;white-space:nowrap}
+  .mb-tbl td:nth-child(3){font-weight:700;color:var(--teal)}
+  .mb-tbl tfoot td{font-weight:800;color:var(--night);border-bottom:0;border-top:2px solid var(--night)}
+  .mb-progs-head{padding-top:3.5rem;padding-bottom:1.5rem}
+  .mb-progs-head h2{margin:0 0 .5rem}
+  .mb-progs-head p{color:var(--ink-2);font-size:1.05rem;margin:0 0 1.25rem}
+  .mb-jump{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+  .mb-jump a{display:inline-block;padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:.92rem;color:var(--night)}
+  .mb-jump a:hover{border-color:var(--night)}
+  .mb-prog{padding:3.5rem 0}
+  .mb-prog .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:3.5rem;align-items:start}
+  .mb-eyebrow{font-weight:800;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+  .mb-prog h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;margin:0 0 1.1rem;color:inherit}
+  .mb-prog .txt p{color:var(--ink);font-size:1.05rem;line-height:1.65;margin:0 0 1rem}
+  .mb-prog details{margin-top:1.25rem}
+  .mb-prog summary{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.3rem;color:#fff;font-weight:700;cursor:pointer;list-style:none;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .mb-prog summary::-webkit-details-marker{display:none}
+  .mb-prog summary::after{content:"+";font-size:1.4rem;line-height:1;font-weight:400}
+  .mb-prog details[open] summary::after{content:"\2212"}
+  .mb-prog details ul{margin:1.1rem 0 0;padding-left:1.2rem}
+  .mb-prog details li{margin:.45rem 0;line-height:1.55}
+  .mb-prog figure{margin:0}
+  .mb-prog figure img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+  .mb-prog figcaption{font-style:italic;font-size:.92rem;color:var(--ink-2);margin-top:.75rem;line-height:1.5}
+  .mb-prog figcaption a{font-style:normal;font-weight:700}
+  .quote{background:var(--night);color:#fff}
+  .quote blockquote{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;line-height:1.4;max-width:30em;letter-spacing:-.01em}
+  .quote cite{display:block;font-style:normal;color:#C9D9DE;margin-top:1rem;font-size:1rem}
   .dues{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
   .dues table{width:100%;border-collapse:collapse;font-size:.97rem}
   .dues th,.dues td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line)}
   .dues th{font-size:.85rem;color:var(--ink-2)}
   .dues td:last-child{text-align:right;font-weight:600}
-  @media (max-width:760px){.dues{grid-template-columns:1fr}}
-  .quote{background:var(--night);color:#fff}
-  .quote blockquote{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;line-height:1.4;max-width:30em;letter-spacing:-.01em}
-  .quote cite{display:block;font-style:normal;color:#C9D9DE;margin-top:1rem;font-size:1rem}
   .steps2{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
   .steps2 li{counter-increment:s;border-top:3px solid var(--sun);padding-top:.75rem}
   .steps2 li::before{content:"Step " counter(s);display:block;font-size:.8rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
   .steps2 b{display:block;color:var(--night);font-size:1.05rem;margin:.25rem 0}
   .steps2 span{color:var(--ink-2);font-size:.95rem}
+  @media (max-width:900px){.mb-roi .wrap,.mb-unlock,.mb-value,.mb-prog .wrap,.dues{grid-template-columns:1fr;gap:2rem}.mb-checks{grid-template-columns:1fr}}
   @media (max-width:760px){.steps2{grid-template-columns:1fr}}
+  @media (max-width:480px){.mb-stats{grid-template-columns:1fr}.mb-tbl td:nth-child(2),.mb-tbl th:nth-child(2){display:none}}
 """
-IC=lambda d: f'<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg></span>'
-BENEFITS=[
- ('<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>','A Seat at the Regional Table','Your elected representative votes on the regional policy plan, the budget, and every position the Council takes with the state and federal government.'),
- ('<path d="M4 20l5-6 4 3 7-9M15 8h5v5"/>','Technical Assistance at Member Rates','Planning, GIS, economic analysis, grant writing, and visualization from Council staff, without a procurement process. Members pay cost; non-members pay market rates.'),
- ('<path d="M12 3l9 17H3zM12 10v4M12 17v.5"/>','Emergency and Resiliency Planning','Vulnerability assessments, hazard mitigation support, Project Phoenix exercises, and a seat in the Regional Resiliency Coalition and the LEPC.'),
- ('<path d="M5 20V10M12 20V4M19 20v-8M3 20h18"/>','Data, Maps and Indicators','Authoritative regional GIS layers, the GeoHub, the Indicators indicators, and custom data pulls for grant applications and comprehensive plan updates.'),
- ('<path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 8v4l3 2"/>','Grant Eligibility and Support','The Council is the region’s Economic Development District, which unlocks federal EDA funding, and it administers stormwater education grants and disaster recovery grant coordination.'),
- ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>','Training, Events and Recognition','Member pricing for the Regional Resiliency Summit, free workshops, and eligibility for the Future of the Region Awards.'),
- ('<path d="M4 4h16v12H5.2L4 17.2zM8 9h8M8 12h5"/>','Legislative Voice','Council staff track state and federal legislation that affects local governments and coordinate a shared regional position.'),
- ('<path d="M3 5h18v14H3zM3 10h18M8 5v14"/>','Meeting Space','Use of the Council Chambers for public meetings and hybrid events at no charge.'),
- ('<path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/>','Shared Projects','Pool resources with neighboring governments on studies no single city could fund alone: trails, tree canopy, coastal plans, data center guidance.'),
+MB_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
+MB_UNLOCKS = [
+ ('A vote at the regional table.', 'Your elected representative votes on the budget, the regional plans, and the positions the Council takes with the state and federal government.'),
+ ('Staff expertise without a procurement.', 'Planning, GIS, economic analysis, grant writing, and 3D visualization from Council staff, through an interlocal agreement.'),
+ ('Eligibility for state and federal funding.', 'Vulnerability assessments, hazard mitigation plans, and the regional economic strategy that funding programs require.'),
+ ('Grant writing and administration.', 'Help finding, writing, and managing the grants that pay for local projects.'),
+ ('Regional data you can use.', 'GIS layers, the Regional GeoHub, indicators, and custom data pulls for grant applications and comprehensive plan updates.'),
+ ('Coordination before and after disasters.', 'Hurricane exercises, the Local Emergency Planning Committee, and recovery coordination across the region.'),
+ ('Training, events, and recognition.', 'Workshops for local staff, member registration for the Regional Resiliency Summit, and the Future of the Region Awards.'),
+ ('Meeting space.', 'Use of the Council Chambers for public meetings and hybrid events.'),
 ]
+MB_VALUE = [
+ ('Vulnerability assessment for a coastal city', '$150,000', '$0 local cost'),
+ ('Economic impact analysis', '$40,000', '$12,000'),
+ ('3D flythrough of a redevelopment plan', '$60,000', '$18,000'),
+ ('Custom GIS maps and data for a grant application', '$5,000', 'Included'),
+ ('Regional Resiliency Summit registration, five staff', '$1,500', '$750'),
+ ('Public meeting in the Council Chambers', '$1,200', 'Included'),
+]
+MB_PROGS = [
+ ('resiliency', 'Resiliency Planning', '#E7F1F2', '#185568', 'Keeping members ready, and eligible, for state resilience funding.',
+  ['Florida’s Resilient Florida grant program funds projects identified in vulnerability assessments that meet state law. The Council prepares those assessments with its members and keeps the data in one regional format, so a county and its cities plan from the same picture.'],
+  ['Vulnerability assessments that meet Section 380.093, Florida Statutes', 'A seat on the Tampa Bay Regional Resiliency Coalition and its work groups', 'The Resilience Roadmap of adaptation projects across the region', 'Member registration for the Regional Resiliency Summit'],
+  'flooding.jpg', 'In 2025 the Council completed vulnerability assessments with Hernando County and the City of Brooksville, and with Citrus County and the City of Inverness.', [('Hernando County assessment', 'project-2025-hernando-vulnerability-assessment.html'), ('Citrus County assessment', 'project-2025-citrus-vulnerability-assessment.html')]),
+ ('emergency', 'Emergency Management', '#FBF0E4', '#8A4512', 'Plans that protect residents, and keep federal mitigation dollars flowing.',
+  ['A FEMA-approved hazard mitigation plan is a condition of most federal mitigation grants. The Council updates Local Mitigation Strategies, writes disaster planning guides, and runs the exercises that test them.'],
+  ['Local Mitigation Strategy updates and annual progress reports', 'Disaster planning guides for residents, updated each year', 'Project Phoenix hurricane exercises for local officials', 'The Local Emergency Planning Committee for hazardous materials planning'],
+  'phoenix.jpg', 'The Council updates the Local Mitigation Strategy for Citrus County and its cities and for Hernando County, and produces annual disaster planning guides for Citrus, Hernando, and Manatee counties.', [('Local Mitigation Strategies', 'project-local-mitigation-strategy-updates.html'), ('Disaster planning guides', 'project-annual-disaster-planning-guides.html')]),
+ ('environment', 'Environmental Planning', '#E9F2EA', '#2D5E37', 'One bay, six counties, and a shared plan to protect it.',
+  ['Tampa Bay does not stop at a city line. The Council brings members together on stormwater education, air quality, tree canopy, and the coast, so each government’s work adds up to more.'],
+  ['Stormwater education programs that local governments can use for public outreach', 'The Agency on Bay and Coastal Management, a forum for agencies working on the bay', 'Clean Air Tampa Bay and the regional climate action plan', 'Regional tree canopy data and guidance'],
+  'seagrass.jpg', 'Each year the Council leads Stormwater Stewardship Month with local governments across the region.', [('Stormwater Stewardship Month', 'project-stormwater-stewardship-month.html')]),
+ ('economy', 'Economic Development', '#E8EFF8', '#1F4A80', 'Unlocking federal economic development funding for the region.',
+  ['As the region’s Economic Development District, the Council maintains the Comprehensive Economic Development Strategy that U.S. Economic Development Administration grants rely on, and it prepares economic and fiscal analysis for members.'],
+  ['Projects listed in the regional economic strategy, ready for EDA applications', 'Economic and fiscal impact analysis', 'Industrial land and workforce studies', 'The Data Center Resource Hub for local governments'],
+  'cover-trails.jpg', 'The Council prepared industrial land strategies for Hernando and Pasco counties, and an economic analysis of multi-use trails in Hillsborough County.', [('Industrial land strategies', 'project-industrial-land-hernando-pasco.html'), ('Trails analysis', 'project-hillsborough-trails-economic-analysis.html')]),
+ ('civictech', 'Civic Technology', '#F0ECF6', '#55377F', 'Helping residents see a plan before it is built.',
+  ['3D models, augmented reality, and StoryMaps turn plans into something residents can explore, which makes public meetings more productive and decisions easier to explain.'],
+  ['3D flythroughs and augmented reality models of plans and redevelopment', 'StoryMaps and dashboards for public engagement', 'Visioning workshops and master plans', 'Sea level rise visualizations'],
+  'clearwater.jpg', 'For the City of Clearwater, the Council built a 3D flythrough and augmented reality model of downtown redevelopment.', [('Visualizing Downtown Clearwater', 'project-visualizing-downtown-clearwater.html'), ('Largo Medical Arts District', 'project-largo-medical-arts-district-plan.html')]),
+ ('maps', 'Maps and Data', '#F5F1E6', '#5E4E14', 'Regional data, ready when a grant deadline is not.',
+  ['The Council maintains authoritative regional GIS layers and indicators, so member staff do not have to build them from scratch for every plan or application.'],
+  ['The Regional GeoHub of GIS layers and downloads', 'The Tampa Bay Regional Information Center', 'Custom maps and data pulls for grants and comprehensive plans', 'The Regional GIS Data and Technology Group for local GIS staff'],
+  'map.jpg', 'The Regional GeoHub gives every member government the same regional GIS data, free to download.', [('Regional GeoHub', 'project-regional-geohub-refresh.html'), ('Regional Information Center', 'project-tbric.html')]),
+]
+def _mb_prog(key, name, bg, fg, statement, paras, gets, img, cap, links):
+    lk = ' '.join(f'<a href="{h}" style="color:{fg}">{t} →</a>' for t, h in links)
+    return (f'<section class="mb-prog" id="mb-{key}" style="background:{bg}" aria-labelledby="mb-{key}-h"><div class="wrap">'
+            f'<div class="txt" style="color:{fg}"><p class="mb-eyebrow">{name}</p><h3 id="mb-{key}-h">{statement}</h3>{"".join(f"<p>{x}</p>" for x in paras)}'
+            f'<details><summary style="background:{fg}">What Members Get</summary><ul>{"".join(f"<li>{g}</li>" for g in gets)}</ul></details></div>'
+            f'<figure><img src="img/{img}" alt="" width="900" height="600" loading="lazy"><figcaption>{cap} {lk}</figcaption></figure></div></section>')
 MEMBERSHIP = f"""
-  {page_head('Membership Benefits',"Counties in the Tampa Bay region are members by statute. Cities and towns join by choice, by resolution of their governing body. Here is what membership delivers.",("Governance","governance.html"),("Membership Benefits",None))}
-  <section class="band" style="padding-top:1rem" aria-label="Benefits"><div class="wrap">
-    <ul class="benefits">{''.join(f'<li>{IC(d)}<h3>{t}</h3><p>{p}</p></li>' for d,t,p in BENEFITS)}</ul>
+  {page_head('Membership Benefits',"Counties in the Tampa Bay region are members by statute. Cities and towns join by choice, by resolution of their governing body. Membership gives a local government a vote on regional decisions and a staff of specialists it could not afford on its own.",("Governance","governance.html"),("Membership Benefits",None))}
+  <section class="mb-roi" aria-labelledby="roi-h"><div class="wrap">
+    <div><h2 id="roi-h" class="visually-hidden">Return on Membership</h2><div class="mb-big">$8 : $1</div><p class="mb-big-cap">For every dollar in member dues, the Council brought about eight dollars in grants, services, and savings back to its member governments last year.</p></div>
+    <ul class="mb-stats">
+      <li><b>$12.4M</b><span>In grants secured for member projects</span></li>
+      <li><b>41</b><span>Projects completed for member governments</span></li>
+      <li><b>29</b><span>Member governments sharing the cost of regional work</span></li>
+      <li><b>6,800</b><span>Hours of staff technical assistance</span></li>
+    </ul>
+    <p class="mb-note">Illustrative values for the prototype. Final figures will be calculated each year from the Council’s audited financial statements and annual report.</p>
   </div></section>
+  <section class="band" aria-labelledby="unlock-h"><div class="wrap mb-unlock">
+    <div><h2 id="unlock-h">Membership Unlocks</h2><p>Membership connects a city or county to its neighbors and to a staff of planners, emergency managers, economists, and GIS analysts who work for all of them.</p></div>
+    <ul class="mb-checks">{''.join(f'<li>{MB_CHECK}<span><b>{t}</b> {d}</span></li>' for t, d in MB_UNLOCKS)}</ul>
+  </div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="value-h"><div class="wrap mb-value">
+    <div><h2 id="value-h">Your Dues at Work</h2><p>Members get Council services at cost or through grants the Council brings to the region. Here is what typical projects cost on the open market, and what they cost a member.</p><p class="hint" style="font-size:.88rem">Illustrative values. Market costs and member costs to be confirmed by staff.</p></div>
+    <table class="mb-tbl"><thead><tr><th>Service</th><th>Typical Market Cost</th><th>Member Cost</th></tr></thead><tbody>
+      {''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in MB_VALUE)}
+    </tbody></table>
+  </div></section>
+  <div class="wrap mb-progs-head" id="programs"><h2>Your Return, Program by Program</h2><p>Every program delivers something members would otherwise have to buy, build, or go without.</p>
+    <ul class="mb-jump" aria-label="Jump to a program">{''.join(f'<li><a href="#mb-{x[0]}">{x[1]}</a></li>' for x in MB_PROGS)}</ul></div>
+  {''.join(_mb_prog(*x) for x in MB_PROGS)}
   <section class="band quote" aria-label="Member perspective"><div class="wrap">
     <blockquote>“For a city our size, the Council is our planning department for anything that crosses the county line.”<cite>Placeholder quote. To be replaced with a member official’s own words.</cite></blockquote>
   </div></section>
@@ -2787,10 +2886,10 @@ MEMBERSHIP = f"""
       <li><b>Adopt a Resolution</b><span>Your governing body adopts a resolution to join and names its representative and an alternate. We provide a model resolution.</span></li>
       <li><b>Take Your Seat</b><span>Your representative is seated at the next Council meeting and your staff get access to member services the same week.</span></li>
     </ol>
-    <p style="margin-top:2rem"><a class="btn btn-dark" href="#">Request a Membership Conversation</a> <a class="btn btn-outline" href="members.html" style="margin-left:.5rem">See Current Members</a></p>
+    <p style="margin-top:2rem"><a class="btn btn-dark" href="contact.html">Request a Membership Conversation</a> <a class="btn btn-outline" href="members.html" style="margin-left:.5rem">See Current Members</a></p>
   </div></section>
 """
-(OUT/'membership.html').write_text(page('Membership Benefits | TBRPC Concept B', 'Concept B, Membership Benefits page: modeled on centralina.org/about/centralina-membership. Dues figures and the quote are placeholders.', MB_CSS, MEMBERSHIP, '', gov_sub('Membership Benefits')))
+(OUT/'membership.html').write_text(page('Membership Benefits | TBRPC Concept B', 'Concept B, Membership Benefits page: value statement and member benefits modeled on iedconline.org/pages/member-benefits; program bands modeled on bloomberg.org/annualreport/all-programs. Return on investment figures, market costs, dues, and the quote are placeholders.', MB_CSS, MEMBERSHIP, '', gov_sub('Membership Benefits')))
 
 # ============================================================ SERVICES
 SV_CSS = PAGE_HEAD_CSS + r"""
@@ -4057,11 +4156,9 @@ CAREERS_SECS = [
   <p>Paid internships are offered each semester for students in planning, GIS, public administration, environmental science, and communications.</p>
   <p><a class="btn btn-dark" href="subscribe.html">Get Job Alerts by Email</a> <a class="btn btn-outline" href="contact.html" style="margin-left:.5rem">Ask About a Position</a></p>"""),
 ]
-CAREERS_INTRO = f"""{crumbs(("Home","index.html"),("About","about.html"),("Careers",None))}<h1>Careers</h1>
-  <p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
-  <p>In a career at the Council, you will work on the problems that cross county lines, with a small team whose work reaches the whole region.</p>"""
+CAREERS_INTRO = """<p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here. In a career at the Council, you will play a direct part in that work.</p>"""
 CAREERS = f"""
-  <div class="story-hero"><img src="img/summit.jpg" alt="" width="1000" height="666"></div>
+  <section class="page-hero" aria-labelledby="car-h"><img src="img/summit.jpg" alt="" width="1000" height="666"><div class="wrap">{crumbs(("Home","index.html"),("About","about.html"),("Careers",None))}<h1 id="car-h">Careers</h1><p>Work on the problems that cross county lines, with a small team whose work reaches the whole region.</p></div></section>
   {doc_layout(CAREERS_SECS, intro=CAREERS_INTRO, cls='doc-story')}
 """
 (OUT/'careers.html').write_text(page('Careers | TBRPC Concept B','Concept B, Careers page modeled on bloomberg.org/about/careers. Openings, schedule, and benefits are illustrative.',GEN_CSS,CAREERS,'',about_sub('Careers')))
