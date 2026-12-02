@@ -951,7 +951,6 @@ def page(title, note, body_css, body, current='', subnav_items=None):
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="concept-note"><div class="wrap">{note}</div></div>
 {header(current, subnav_items)}
 <main id="main">
 {body}
@@ -2764,6 +2763,51 @@ AREAS = [
    tile2('Port Tampa Bay tonnage','35.1','M tons','up','+2% vs 2024',[37.0,36.5,35.2,34.8,32.1,33.0,33.8,34.2,34.6,34.5,34.8,35.1],'Port Tampa Bay annual report')],
   'Tracks CEDS Goal 2: infrastructure that supports growth.'),
 ]
+# Table 16, Evaluation Framework for Regional Indicators, 2022 CEDS (p. 29). Goals = CEDS goal numbers it informs.
+CEDS_IND = [
+ ('Population','How many people live in the district.','REMI PI+',[8],'people'),
+ ('Demographics','Age and makeup of the population.','REMI PI+',[5,8],'people'),
+ ('Gross Regional Product','Total value of goods and services the region produces.','REMI PI+',[1],'economy'),
+ ('Trade Balance','Exports minus imports for the regional economy.','REMI PI+ with TBRPC calculations',[2],'economy'),
+ ('Regional Purchase Coefficient','Share of local demand met by businesses in the region.','REMI PI+',[2,3],'economy'),
+ ('Annual Building Permits','New housing units permitted each year.','U.S. Census Bureau Building Permits Survey',[6,8],'people'),
+ ('Employment by Major Industry','Jobs in each major industry.','REMI PI+',[1,5],'economy'),
+ ('Employment by Occupation','Jobs in each occupation group.','REMI PI+',[5],'economy'),
+ ('Average Wage by Occupation Cluster','What each occupation cluster pays.','BLS Occupational Employment and Wage Statistics',[5],'economy'),
+ ('Average Annual Wage by Industry','What each industry pays.','REMI PI+',[1],'economy'),
+ ('Income per Capita','Personal income per resident.','BEA Personal Income by County and Metropolitan Area',[8],'economy'),
+ ('Industry Location Quotients','Which industries are concentrated here compared with the nation.','REMI PI+ with TBRPC calculations',[1,2],'economy'),
+ ('Relative Housing Price','Home prices compared with incomes.','National Association of Realtors, using ACS and FHFA data',[8],'people'),
+ ('Median Housing Rental Cost','Typical rent in the region.','HUD 50th percentile rent estimates',[8],'people'),
+ ('Persons Living in Poverty','Share of residents below the poverty line.','Census Small Area Income and Poverty Estimates (SAIPE)',[3,8],'people'),
+ ('ALICE Households','Households that work but cannot cover basic costs (Asset-Limited, Income-Constrained, Employed).','United For ALICE, Florida partner data',[3,8],'people'),
+]
+def _ceds_ind_cards():
+    names = dict(enumerate(['Diversified Economy','Business Retention and Trade','Small and Disadvantaged Business','Partnerships','Skilled Workforce','Infrastructure and Land Use','Shared Data','Quality of Life','Natural Resources','Agriculture','Continuity and Recovery','Multimodal Transportation','Economic Resilience','Investment and Funding'], 1))
+    out = ''
+    for name, what, src, goals, area in CEDS_IND:
+        gl = ''.join(f'<a class="cgoal" href="program-economy-edd.html#goals-h" title="CEDS Goal {g}: {names[g]}">Goal {g}</a>' for g in goals)
+        out += f'<li><h3>{name}</h3><p>{what}</p><div class="cmeta"><span class="csrc">{src}</span><span class="cgoals">{gl}</span></div><a class="carea" href="#{area}">See in {"Economy" if area=="economy" else "People and Housing"}</a></li>'
+    return out
+CEDS_IND_HTML = f"""
+  <section class="area ceds-ind" id="ceds" aria-labelledby="ceds-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="ceds-h">CEDS Indicators</h2><p>The 16 indicators the Tampa Bay Comprehensive Economic Development Strategy uses to measure the regional economy, coordinated with Florida’s other Economic Development Districts. Each one names its source and the CEDS goals it informs.</p></div><a href="program-economy-edd.html">About the CEDS</a></div>
+    <ul class="cind">{_ceds_ind_cards()}</ul>
+    <p class="hint">Source: Table 16, Evaluation Framework for Regional Indicators, 2022 CEDS (adopted October 10, 2022). Values are refreshed with each CEDS update.</p>
+  </div></section>
+"""
+CEDS_IND_CSS = r"""
+  .cind{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1rem}
+  .cind li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:8px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+  .cind h3{font-size:1.05rem;color:var(--night);margin:0}
+  .cind p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.45}
+  .cmeta{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;margin-top:auto;padding-top:.4rem}
+  .csrc{font-size:.8rem;color:var(--ink-2)}
+  .cgoals{display:flex;gap:.3rem;flex-wrap:wrap}
+  .cgoal{font-size:.75rem;font-weight:700;padding:.1rem .45rem;border-radius:3px;background:#FBEFD3;color:#5A4414;text-decoration:none}
+  .cgoal:hover{background:var(--sun);color:var(--ink)}
+  .carea{font-size:.85rem;font-weight:600}
+"""
 def area(key,title,desc,tiles,note):
     return f'<section class="area" id="{key}" aria-labelledby="{key}-h"><div class="wrap"><div class="sec-head"><div><h2 id="{key}-h">{title}</h2><p>{desc}</p></div><a href="#">Explore {title.split(" and ")[0]} Indicators</a></div><ul class="tiles">{"".join(tiles)}</ul><p class="src-note">{note}</p></div></section>'
 VITAL = f"""
@@ -2772,11 +2816,12 @@ VITAL = f"""
       <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Regional Information Center</a> <span class="sep" aria-hidden="true">›</span> Indicators</p>
       <h1>Regional Indicators</h1>
       <p>One picture of the Tampa Bay region across the economy, people, environment, resilience, and transportation. Every number is pulled automatically from its source and every tile says where it came from.</p>
-      <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}</ul>
+      <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}<li><a href="#ceds">CEDS Indicators</a></li></ul>
     </div>
     <div class="how"><b>Illustrative values</b>The numbers on this prototype are placeholders shaped like the real ones. The indicator set, sources, and refresh schedule will be chosen with staff and aligned to the 2026 CEDS update.</div>
   </div>
   {''.join(area(*a) for a in AREAS)}
+  {CEDS_IND_HTML}
   <div class="wrap">
     <div class="pipeline">
       <h2 style="font-size:1.4rem">How Indicators Stays Current Without Anyone Maintaining It</h2>
@@ -2788,20 +2833,10 @@ VITAL = f"""
         <li><b>Charts render from stored data.</b> If a source is down, the last good value shows with its date. Nothing goes blank and nothing needs hand-editing.</li>
       </ol>
     </div>
-    <div class="ceds">
-      <div><h2 style="font-size:1.4rem">Tied to the CEDS</h2><p style="margin-top:.5rem">The Comprehensive Economic Development Strategy sets five-year goals and has to report progress to the U.S. Economic Development Administration every year. Indicators is that report, live. Each CEDS goal maps to a set of indicators here, so the annual update is a snapshot rather than a research project.</p><p><a href="#">Read the 2026 CEDS</a></p></div>
-      <ul>
-        <li>Goal 1: Competitive, diversified economy<span>Economy and Competitiveness</span></li>
-        <li>Goal 2: Infrastructure that supports growth<span>Transportation and Infrastructure</span></li>
-        <li>Goal 3: Housing and quality of life<span>People and Housing</span></li>
-        <li>Goal 4: Natural resources and resilience<span>Environment; Resilience and Disaster Recovery</span></li>
-        <li>Goal 5: Regional collaboration<span>Projects and partnerships (tracked on the Projects page)</span></li>
-      </ul>
-    </div>
     <p style="margin:2.5rem 0 3rem"><a class="btn btn-sun" href="#">Download All Indicators (CSV)</a> <a class="btn btn-ghost" href="#" style="margin-left:.5rem">Indicator Methodology</a></p>
   </div>
 """
-(OUT/'vital-signs.html').write_text(page('Regional Indicators | TBRPC Concept B', 'Concept B, Regional Indicators: modeled on vitalsigns.mtc.ca.gov. Values are illustrative placeholders; sources shown are the intended feeds.', VS_CSS, VITAL, 'ric'))
+(OUT/'vital-signs.html').write_text(page('Regional Indicators | TBRPC Concept B', 'Concept B, Regional Indicators: modeled on vitalsigns.mtc.ca.gov. Values are illustrative placeholders; sources shown are the intended feeds.', VS_CSS+CEDS_IND_CSS, VITAL, 'ric'))
 
 # ============================================================ DRI
 DRI_CSS = PAGE_HEAD_CSS + r"""
@@ -3290,14 +3325,14 @@ print('built 6 program pages')
 
 # ============================================================ DEVELOPMENT DISTRICT (CEDS) EXTRAS
 CEDS_GOALS = [
- ('Diversified Economy','Support a diversified economy by expanding the quantity and quality of job opportunities.','Recruit faculty to higher education institutions; market the region to relocating firms.','Jobs and wages by industry'),
- ('Business Retention and Trade','Support programs, including international trade, that retain, expand, and attract businesses.','Technical assistance to partners such as CAMLS, the Tampa Bay Export Alliance, the airport, and the port.','Exports and port activity'),
- ('Small and Disadvantaged Business','Improve the capacity of small businesses, disadvantaged businesses, and businesses in distressed and redeveloping communities.','Support USF, HCC, and others with technical help and grant opportunities.','Business formation; ALICE households'),
+ ('Diversified Economy','Support a diversified economy by expanding the quantity and quality of job opportunities.','Recruit faculty to higher education institutions; market the region to relocating firms.','Gross Regional Product; jobs and wages by industry'),
+ ('Business Retention and Trade','Support programs, including international trade, that retain, expand, and attract businesses.','Technical assistance to partners such as CAMLS, the Tampa Bay Export Alliance, the airport, and the port.','Trade balance; location quotients'),
+ ('Small and Disadvantaged Business','Improve the capacity of small businesses, disadvantaged businesses, and businesses in distressed and redeveloping communities.','Support USF, HCC, and others with technical help and grant opportunities.','Poverty; ALICE households'),
  ('Partnerships','Keep improving existing partnerships and create new ones to meet the region’s economic challenges.','Host regional round tables on topics of mutual interest.','Regional round tables held'),
- ('Skilled Workforce','Prepare a skilled workforce through education, training, and attracting and keeping qualified workers.','Help CareerSource and others measure their programs’ workforce impact.','Educational attainment; labor force'),
- ('Infrastructure and Land Use','Keep a superior public infrastructure network with supportive land use rules for target industries and public safety.','Regional land use inventories and transportation impact studies.','Industrial land supply'),
+ ('Skilled Workforce','Prepare a skilled workforce through education, training, and attracting and keeping qualified workers.','Help CareerSource and others measure their programs’ workforce impact.','Employment and wages by occupation'),
+ ('Infrastructure and Land Use','Keep a superior public infrastructure network with supportive land use rules for target industries and public safety.','Regional land use inventories and transportation impact studies.','Annual building permits'),
  ('Shared Data','Support shared collection of data on ready sites and workforce, and a complete regional workforce training ecosystem.','Coordinate data sharing with partners.','Regional Indicators updated'),
- ('Quality of Life','Promote affordable housing, quality education and health care, culture, tourism, and recreation.','Prepare annual data updates of the CEDS.','Housing cost burden; visitor spending'),
+ ('Quality of Life','Promote affordable housing, quality education and health care, culture, tourism, and recreation.','Prepare annual data updates of the CEDS.','Housing price; median rent; income per capita'),
  ('Natural Resources','Promote sustainable use of natural resources, especially water and green building.','Ongoing monitoring programs and studies.','Seagrass acres; water use'),
  ('Agriculture','Maintain and expand agriculture, with an emphasis on locally sourced food and products.','Consider local food sources, including urban agriculture, in land use decisions.','Farm acreage and sales'),
  ('Continuity and Recovery','Educate governments and businesses on continuity and recovery plans and support them after disasters.','Informational programs, data updates, and studies.','Disaster recovery dollars by county'),
@@ -3334,7 +3369,7 @@ def _ceds_timeline():
 def _ceds_goals():
     out = ''
     for i, (name, goal, action, measure) in enumerate(CEDS_GOALS, 1):
-        out += f'<details class="goal"><summary><span class="gn">{i}</span><span>{name}</span></summary><p>{goal}</p><dl><dt>Example action</dt><dd>{action}</dd><dt>How we track it</dt><dd><a href="vital-signs.html#economy">{measure}</a></dd></dl></details>'
+        out += f'<details class="goal"><summary><span class="gn">{i}</span><span>{name}</span></summary><p>{goal}</p><dl><dt>Example action</dt><dd>{action}</dd><dt>How we track it</dt><dd><a href="vital-signs.html#ceds">{measure}</a></dd></dl></details>'
     return out
 def _ceds_docs():
     rows = ''.join(f'<tr><td data-label="Document"><a href="{u}">{t}</a></td><td data-label="Year">{y}</td><td data-label="Type">{k}</td></tr>' for t, y, u, k in CEDS_DOCS)
@@ -3358,7 +3393,7 @@ CEDS_EXTRA = f"""
         <p class="hint">Next meeting to be announced. <a href="subscribe.html">Get meeting notices</a> or see <a href="events.html?tag=economy">all Economic Development meetings</a>.</p></div>
     </aside></div></section>
   <section class="band" style="padding-top:0" aria-labelledby="goals-h"><div class="wrap">
-    <div class="sec-head"><div><h2 id="goals-h">Goals and How We Measure Them</h2><p>The 14 goals of the 2022 CEDS. Each goal links to the regional indicator that tracks it in the Regional Information Center.</p></div><a href="vital-signs.html#economy">All Economy Indicators</a></div>
+    <div class="sec-head"><div><h2 id="goals-h">Goals and How We Measure Them</h2><p>The 14 goals of the 2022 CEDS. Each goal links to the CEDS indicators that track it on the Regional Indicators page.</p></div><a href="vital-signs.html#ceds">All CEDS Indicators</a></div>
     <div class="goals">{_ceds_goals()}</div></div></section>
   <section class="band dark-band" aria-labelledby="imp-h"><div class="wrap">
     <div class="sec-head"><div><h2 id="imp-h">Economic Impact of the District</h2><p>What the district brings to its member governments each year. <span class="sample">Sample values</span> This concept would draw on the Council’s grant and contract records.</p></div></div>
