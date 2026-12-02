@@ -2104,10 +2104,10 @@ def page_head(title, lede, *crumb):
 
 # ============================================================ OUR MEMBERS
 MEM_CSS = PAGE_HEAD_CSS + r"""
-  .mh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+  .mh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1fr;gap:2rem}
   .mh h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
   .mh p{color:var(--ink-2);max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
-  .mh img{border-radius:8px;width:100%}
+  .mh img{border-radius:8px;width:100%;aspect-ratio:4/1;object-fit:cover;object-position:center}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 0;list-style:none;padding:0}
   .facts li{border-top:3px solid var(--sun);padding-top:.6rem}
   .facts b{display:block;font-size:2rem;font-weight:700;color:var(--night);line-height:1.1;letter-spacing:-.02em}
@@ -2757,7 +2757,7 @@ VS_CSS = r"""
   body{background:var(--night);color:#fff}
   h2{color:#fff}
   a{color:#fff}
-  .vh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+  .vh{padding-top:3.5rem;padding-bottom:1.5rem;display:grid;grid-template-columns:1fr;gap:1.5rem}
   .vh h1{font-size:clamp(2.4rem,5vw,4rem)}
   .vh p{color:#C9D9DE;max-width:40em;font-size:1.1rem;margin:.75rem 0 0}
   .vh .how{background:var(--night-2);border-radius:8px;padding:1.1rem 1.3rem;font-size:.95rem;color:#D5E4E8}
