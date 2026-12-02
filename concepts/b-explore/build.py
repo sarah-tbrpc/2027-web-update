@@ -148,6 +148,19 @@ CSS = r'''
   .mission a svg{width:14px;height:14px;color:var(--sun)}
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .mev-wrap{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}
+  .mev-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+  .mev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:.9rem;align-items:center}
+  .mev .d{display:block;text-align:center;border-radius:6px;padding:.35rem .25rem;line-height:1.05}
+  .mev .d span{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .mev .d b{display:block;font-size:1.35rem;font-weight:800}
+  .mev a{color:#fff;font-weight:700;text-decoration:none;line-height:1.3}
+  .mev a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+  .mev div span{display:block;font-size:.82rem;color:#B9CDD3;margin-top:.15rem}
+  .mev-all{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;color:#fff;font-weight:700;text-decoration:none}
+  .mev-all svg{width:14px;height:14px;color:var(--sun)}
+  .mev-all:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+  @media (min-width:1301px){.feat+div .mev-list,.mev-wrap .mev-list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
   .feat article{position:relative}
   .feat img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;width:100%}
   .feat .kind{margin-top:.75rem}
@@ -201,7 +214,7 @@ CSS = r'''
 
 
 # ---- event color and image by body ----
-EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#0E2229','#fff','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg')]
+EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#0E2229','#fff','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
 def ev_style(title, typ=''):
     for k,bg,fg,img in EV_STYLE:
         if k.lower() in (title+' '+typ).lower(): return bg,fg,img
@@ -225,7 +238,7 @@ SECTIONS = [
   [('map.jpg','Tool','Explore the Regional GeoHub','Open data'),('cover-ready.jpg','Tool','Resilient Ready Tampa Bay','Interactive map')]),
  ('services','Services',['All Services','Planning and Policy','Data, Analysis, and Modeling','GIS and Mapping','Visualization and Civic Technology','Emergency Management Support','Grants, Funding, and Coordination','Request Technical Assistance'],
   [('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Technical assistance for Hillsborough TPO'),('clearwater.jpg','Visualization','Downtown Clearwater in 3D and Augmented Reality','For the City of Clearwater')]),
- ('council','The Council',['Tampa Bay Regional Planning Council','Council Members and Leadership','How the Council Is Organized','Events and Meeting Calendar','How to Attend a Meeting','Agendas and Meeting Materials','Meeting Recordings','Our Members'],
+ ('council','Council',['Tampa Bay Regional Planning Council','Council Members and Leadership','How the Council Is Organized','Events and Meeting Calendar','How to Attend a Meeting','Agendas and Meeting Materials','Meeting Recordings','Our Members'],
   [('council.jpg','Meeting','Council Meeting: Monday, December 14 at 10:00 a.m.','Agenda posted December 7'),('img9079.jpg','Award','TBRPC Honored With 2026 Impact Award From NADO','November 23, 2026')]),
  ('committees','Committees and Coalitions',['Agency on Bay and Coastal Management','Tampa Bay Regional Resiliency Coalition','Local Emergency Planning Committee','Stormwater Education and Training Committee','Courtney Campbell Scenic Highway','Executive Budget Committee','Economic Prosperity Advisory Committee'],
   [('tarpon.jpg','Meeting','Agency on Bay and Coastal Management: Thursday, December 10','9:00 a.m., Council Chambers and Online (Zoom)'),('summit.jpg','Coalition','Regional Resiliency Coalition Quarterly Meeting','January 22, 2027')]),
@@ -239,27 +252,62 @@ def subnav(items):
     lis=''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if c else ""}>{t}</a></li>' for t,h,c in items)
     return f'<nav class="subnav" aria-label="Section"><ul>{lis}</ul></nav>'
 
+# Upcoming meetings, tagged by Explore section (the calendar filters on the same tags)
+UPCOMING = [
+ ('2026-12-03','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)',['resiliency','environment','committees']),
+ ('2026-12-10','Agency on Bay and Coastal Management','Thursday, 9:00 a.m. · Council Chambers and Online (Zoom)',['environment','committees']),
+ ('2026-12-10','Nominating Committee','Thursday, 3:00 p.m. · Online (Zoom)',['council']),
+ ('2026-12-14','Council Meeting','Monday, 10:00 a.m. · Council Chambers and Online (Zoom)',['council','about','services','home']),
+ ('2026-12-15','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance','Tuesday, 10:00 a.m. · Online (Zoom)',['emergency','committees']),
+ ('2027-01-11','Council Meeting','Monday, 10:00 a.m. · Council Chambers and Online (Zoom)',['council','about']),
+ ('2027-01-21','Tampa Bay Local Emergency Planning Committee','Thursday, 10:00 a.m. · Council Chambers and Online (Zoom)',['emergency','committees']),
+ ('2027-01-21','Regional Resiliency Coalition Quarterly Meeting','Thursday, 10:00 a.m. · Council Chambers and Online (Zoom)',['resiliency','committees']),
+ ('2027-01-27','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online (Zoom)',['environment','committees']),
+ ('2027-02-05','Economic Prosperity Advisory Committee (inaugural meeting)','Friday, 10:00 a.m. · Council Chambers and Online (Zoom)',['economy','committees']),
+ ('2027-02-12','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)',['civictech','maps']),
+ ('2027-03-18','Regional Resiliency Leadership Summit','Two days · Tampa',['resiliency','home']),
+]
+# Keywords that tag a calendar row with the sections it belongs to
+EV_TAGS = [('Coastal Master Plan',['resiliency','environment','committees']),('Agency on Bay',['environment','committees']),('ABCM',['environment','committees']),
+ ('Nominating',['council']),('Executive Budget',['council']),('Council Meeting',['council','about']),('LEPC',['emergency','committees']),('Emergency Planning',['emergency','committees']),
+ ('Phoenix',['emergency']),('Stormwater',['environment','committees']),('Coalition',['resiliency','committees']),('Summit',['resiliency']),('Economic Prosperity',['economy','committees']),
+ ('CEDS',['economy']),('Geospatial',['civictech','maps']),('GIS',['maps']),('Awards',['council'])]
+def ev_tags(title):
+    return sorted({t for k, ts in EV_TAGS if k.lower() in title.lower() for t in ts})
+SECTION_NAMES = {'home':'Upcoming','about':'Council','council':'Council','services':'Council','committees':'Committee','resiliency':'Resiliency Planning','emergency':'Emergency Management',
+ 'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
+def mega_events(key, n=2):
+    import datetime as _d
+    evs = [e for e in UPCOMING if key in e[3]][:n]
+    if not evs: return ''
+    lis = ''
+    for d, t, w, _ in evs:
+        dt = _d.date.fromisoformat(d); bg, fg, _img = ev_style(t)
+        lis += f'<li class="mev"><span class="d" style="background:{bg};color:{fg}"><span>{dt.strftime("%b")}</span><b>{dt.day}</b></span><div><a href="event.html">{t}</a><span>{w}</span></div></li>'
+    tag = '' if key == 'home' else f'?tag={key}'
+    label = 'Full Calendar' if key == 'home' else f'All {SECTION_NAMES.get(key, "")} Meetings'
+    return f'<div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list">{lis}</ul><a class="mev-all" href="events.html{tag}">{label} {SVG_ARROW}</a></div>'
 def feat_item(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
 
 # Explore order: key sections first, then the six program topics, then the rest
-_ORDER=['about','council','services','resiliency','emergency','environment','economy','civictech','maps','committees','resources']
+_ORDER=['about','council','services','committees','resiliency','emergency','environment','economy','civictech','maps','resources']
 SECTIONS=sorted(SECTIONS,key=lambda x:_ORDER.index(x[0]))
 LINKMAP={'Executive Budget Committee':'committee-council.html','Economic Prosperity Advisory Committee':'program-economy-prosperity-committee.html','Services':'services.html','Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'meeting-materials.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'committee-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Geographic Information Systems':'program-maps.html','GeoHub: Regional GIS Data':'program-maps-geohub.html','Live Cameras':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Planning and Policy':'services.html#planning','Data, Analysis, and Modeling':'services.html#analysis','GIS and Mapping':'services.html#gis','Visualization and Civic Technology':'services.html#viz','Emergency Management Support':'services.html#em','Grants, Funding, and Coordination':'services.html#grants','Request Technical Assistance':'services.html','Regional Indicators':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'videos.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
 TITLE_LINK={'resiliency':'program-resiliency.html','emergency':'program-emergency.html','environment':'program-environment.html','economy':'program-economy.html','civictech':'program-civictech.html','maps':'program-maps.html','services':'services.html','council':'committee-council.html','committees':'committee-abcm.html','resources':'tools.html','about':'about.html'}
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
-    fl = ''.join(feat_item(*f) for f in feats)
+    fl = ''.join(feat_item(*f) for f in feats if f[1] != 'Meeting')
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
             <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul></div>
-            <div><p class="label">Featured</p><ul class="p-feat">{fl}</ul></div>
+            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}{mega_events(key)}</div>
           </div>
         </div>'''
 
 def header(current='', subnav_items=None):
-    tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","committees") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
+    tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","resources") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
     panels = ''.join(panel(k,t,l,f) for k,t,l,f in SECTIONS)
     cur = lambda name: ' aria-current="page"' if current==name else ''
     sub = subnav(subnav_items) if subnav_items else ''
@@ -303,6 +351,7 @@ def header(current='', subnav_items=None):
             <article><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><span class="kind">Report</span><h3><a href="#">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3><span class="meta">October 12, 2026</span></article>
             <article><img src="img/council.jpg" alt="Council members standing together in the Council Chambers" width="900" height="594"><span class="kind">Recording</span><h3><a href="information-center.html">Watch the November Council Meeting</a></h3><span class="meta">1 hr 42 min</span></article>
           </div>
+          {mega_events('home', 3)}
         </div>
         {panels}
       </div>
@@ -498,7 +547,7 @@ LINKFIX = {
  'Strategic Regional Policy Plan':'documents.html','Hazardous Materials Emergency Plan':'documents.html','Bylaws and Interlocal Agreement':'documents.html','After-Action Report':'documents.html','Exercise Package':'documents.html',
  'Request a Public Record':'public-records.html','Request a Record':'public-records.html',
  'Resiliency Planner':'job.html','GIS Analyst':'job.html','Planning Intern, Spring 2027':'job.html','Apply for an Internship':'job.html',
- 'Sunshine Skyway Bridge':'webcams.html','Browse 20 Regional Cameras':'webcams.html','Gulfport Casino and Beach':'webcams.html','Anna Maria City Pier':'webcams.html','Clearwater Beach':'webcams.html','Downtown Tampa Skyline':'webcams.html','Manatee Viewing Center, Apollo Beach':'webcams.html','Homosassa Springs Manatees':'webcams.html',
+ 'Sunshine Skyway Bridge':'webcams.html','Browse All Regional Cameras':'webcams.html','Gulfport Casino and Beach':'webcams.html','Anna Maria City Pier':'webcams.html','Clearwater Beach':'webcams.html','Downtown Tampa Skyline':'webcams.html','Manatee Viewing Center, Apollo Beach':'webcams.html','Homosassa Springs Manatees':'webcams.html',
  'Explore Economy Indicators':'vital-signs.html#economy','Explore People Indicators':'vital-signs.html#people','Explore Environment Indicators':'vital-signs.html#environment','Explore Resilience Indicators':'vital-signs.html#resilience','Explore Transportation Indicators':'vital-signs.html#transportation',
  'Council Meeting':'recording.html','Paying for Resilience':'recording.html','Agency on Bay and Coastal Management':'committee-abcm.html',
 }
@@ -544,6 +593,12 @@ def fix_links(html):
     head, sep, rest = html.partition('<body>')
     rest = re.sub(r'<a\b([^>]*?)href="#"([^>]*)>(.*?)</a>', sub, rest, flags=re.S)
     rest = re.sub(r'<a\b([^>]*?)href="project\.html"([^>]*)>(.*?)</a>', sub_proj, rest, flags=re.S)
+    def ext(m):
+        attrs, inner = m.group(1), m.group(2)
+        if 'target=' in attrs: return m.group(0)
+        hint = '' if ('aria-label=' in attrs or 'new tab' in inner) else '<span class="visually-hidden"> (opens in a new tab)</span>'
+        return f'<a{attrs} target="_blank" rel="noopener">{inner}{hint}</a>'
+    rest = re.sub(r'<a\b([^>]*\bhref="https?://[^"]*"[^>]*)>(.*?)</a>', ext, rest, flags=re.S)
     return head + sep + rest
 _SMALLW = {'a','an','the','and','or','for','of','to','in','on','at','by','as','with','from','into','per','vs'}
 def tcase(t): return ' '.join(w if (i and w.lower() in _SMALLW) else w[:1].upper() + w[1:] for i, w in enumerate(t.split(' ')))
@@ -925,6 +980,13 @@ RIC_CSS = r'''
   .vcard{position:relative;background:transparent;border-radius:8px}
   .vcard .thumb{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--night-2)}
   .vcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .vcard .thumb iframe,.vcard .thumb video,.vcard .thumb .tchart,.vcard .thumb img.live-img,.stage iframe,.stage video{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;object-fit:cover}
+  .vcard .thumb iframe.map{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}
+  .vcard .thumb img.live-img{object-fit:contain;background:#fff}
+  .vcard .thumb .open,.stage .open{position:absolute;inset:0;z-index:3}
+  .vcard .thumb:has(.open):hover{outline:3px solid var(--sun);outline-offset:-3px}
+  .stage>.open{z-index:1}.stage .t{z-index:2}
+  .fstatus{margin:.75rem 0 0;color:#C7D7DC;font-size:.95rem;min-height:1.4em}.fstatus a{color:#fff;font-weight:700}
   .vcard:hover .thumb img{transform:scale(1.04)}
   .vcard .dur{position:absolute;right:.5rem;bottom:.5rem;background:rgba(0,0,0,.75);color:#fff;font-size:.75rem;font-weight:700;padding:.15rem .45rem;border-radius:3px}
   .vcard .pl{position:absolute;left:.6rem;bottom:.6rem;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--night);display:grid;place-items:center}
@@ -962,11 +1024,50 @@ RIC_CSS = r'''
   .req p{margin:0;color:#C9D9DE;max-width:46em}
 '''
 
-def vcard(kind, img, title, meta, dur=None, typ='recording', play=True):
+CAMS=[
+ # (image, title, caption, filter, operator, source page, embed) ; embed: ('iframe', url) | ('yt', id) | ('hls', url) | None
+ ('safety-harbor.jpg','Gulfport Casino and Beach','Boca Ciega Bay, Gulfport Beach, and the historic Casino Ballroom','beaches','The Gabber Newspaper','https://thegabber.com',('iframe','https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_FXEW00001411')),
+ ('skyline.jpg','Downtown Tampa Skyline','Skyline and Hyde Park from the Epicurean Hotel','cities','EarthCam','https://www.earthcam.com/usa/florida/tampa/skyline/',('hls','https://videos-3.earthcam.com/fecnetwork/31181.flv/playlist.m3u8')),
+ ('pier.jpg','Anna Maria City Pier','Looking east over the bay','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/anna-maria-city-pier-live-webcam',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=8e5b631f94c4ba1c2ed1670e3968d108')),
+ ('seagrass.jpg','USF College of Marine Science Waterfront','Bayboro Harbor, St. Petersburg','bay','FOX 13 Tampa Bay','https://www.fox13news.com/st-petersburg-webcam-usf',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=176b1371c833942f3baaa99cb9c30a80')),
+ ('plant-park.jpg','Tampa SkyTower East','Looking east toward downtown along Kennedy Boulevard','cities','FOX 13 Tampa Bay','https://www.fox13news.com/tampa-webcam-skytower-east-view',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=b1f4ba01a3999d77cb210412e735e063')),
+ ('clearwater.jpg','St. Pete Beach, Sirata Beach Resort','Gulf beach at St. Pete Beach','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/st-pete-beach-webcam',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=4a2a875dbed14bd766440541030da0d9')),
+ ('palms-wind.jpg','Hudson Beach','Pasco County\u2019s Gulf shoreline from the Inn on the Gulf','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/hudson-webcam',('iframe','https://media.foxtv.com/wtvt/weather/webcam-pages/pasco-beach.html')),
+ ('river.jpg','Hillsborough River and Riverfront','From the University of Tampa','cities','SkylineWebcams','https://www.skylinewebcams.com/webcam/united-states/florida/tampa/tampa-hillsborough-river.html',('yt','QvNWCIOaB4Y')),
+ ('tarpon.jpg','Manatee Viewing Center, Apollo Beach','Over the gardens and boardwalk, November through April','bay','Tampa Electric','https://www.tampaelectric.com/manatee/',('yt','WGzk8JuvSUI')),
+ ('heron.jpg','Homosassa Springs Manatees','Ellie Schiller Homosassa Springs Wildlife State Park','rivers','Explore.org with Save the Manatee Club','https://explore.org/livecams/manatees',('yt','Fp7l8XASb9Y')),
+ ('oaks.jpg','Crystal River','Live river cam','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','R_L7_r0lXw4')),
+ ('mangrove.jpg','Homosassa River at MacRae\u2019s','Boat ramp on the Homosassa River','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','YGD4JppXDD8')),
+ ('summit-collage.jpg','Bradenton Beach','Gulf beach on Anna Maria Island','beaches','EarthCam','https://www.earthcam.com/usa/florida/annamariaisland/',('hls','https://videos-3.earthcam.com/fecnetwork/14561.flv/playlist.m3u8')),
+ ('cover-coast.jpg','St. Joseph Sound, Dunedin','Toward Honeymoon and Caladesi islands','bay','EarthCam','https://www.earthcam.com/usa/florida/dunedin/stjosephsound/',('hls','https://videos-3.earthcam.com/fecnetwork/31179.flv/playlist.m3u8')),
+ ('pines.jpg','Werner-Boyce Salt Springs, Port Richey','Inlets and bayous of the state park','bay','EarthCam','https://www.earthcam.com/usa/florida/portrichey',('hls','https://videos-3.earthcam.com/fecnetwork/16680.flv/playlist.m3u8')),
+ ('hero-skyway.jpg','Sunshine Skyway Bridge','I-275 at the main span','bridges','FDOT via FL511','https://fl511.com/map/Cctv/3862',None),
+ ('img9079.jpg','Howard Frankland and Gandy Bridges','I-275 and US 92 across Old Tampa Bay','bridges','FDOT via FL511','https://fl511.com',None),
+ ('standing-water.jpg','Anclote River Near Elfers','USGS water camera, operated with Pasco County','rivers','USGS','https://fl.water.usgs.gov/watercam/anclote_river_nr_elfers_time-lapse-video.html',None),
+ ('datacenter.jpg','Port Tampa Bay Cruise Terminal','Ships arriving and departing','transport','Port Tampa Bay','https://www.porttb.com',None),
+ ('cover-reach.jpg','Fort De Soto Historic Fort','Wildlife camera trap at the fort','bay','Eckerd College','https://desotocams.eckerd.edu/historic-fort-camera-8',None),
+]
+# Only feeds that play: EarthCam streams return 403/404 and still-only tiles have no live view (checked Dec 2026).
+CAMS = [c for c in CAMS if c[6] and c[6][0] != 'hls']
+def cam_embed(emb, img, title):
+    still=f'<img src="img/{img}" alt="" width="700" height="438" loading="lazy">'
+    if not emb: return still
+    kind,v=emb
+    src = f'https://www.youtube-nocookie.com/embed/{v}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&loop=1&playlist={v}' if kind=='yt' else v
+    return still+f'<span class="embed" data-kind="{kind}" data-src="{src}" data-title="{title}"></span>'
+def vcard(kind, img, title, meta, dur=None, typ='recording', play=True, live=None):
     pl = f'<span class="pl" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>' if play else ''
     d = f'<span class="dur">{dur}</span>' if dur else ''
+    src_url = EXTFIX.get(title)
+    if live or src_url:
+        lv = f'<span class="embed" data-kind="{live[0]}" data-src="{live[1]}" data-title="{title}"></span>' if live else ''
+        ov = f'<a class="open" href="{src_url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>' if src_url else ''
+        return f'<li class="vcard" data-type="{typ}"><div class="thumb"><img src="img/{img}" alt="" width="700" height="438">{lv}{ov}{pl}{d}</div><span class="kind">{kind}</span><h3><a href="{src_url or "#"}">{title}</a></h3><span class="meta">{meta}</span></li>'
     return f'<li class="vcard" data-type="{typ}"><div class="thumb"><img src="img/{img}" alt="" width="700" height="438">{pl}{d}</div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></li>'
 
+def camcard(c):
+    img, t, d, f, src, u, emb = c
+    return f'<li class="vcard" data-type="cam"><div class="thumb">{cam_embed(emb, img, t)}<a class="open" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">Camera · Live</span><h3><a href="{u}">{t}</a></h3><span class="meta">{src}</span></li>'
 def row(rid, title, desc, cards):
     return f'''<section class="row" aria-labelledby="{rid}-h" data-row>
       <div class="wrap">
@@ -1016,35 +1117,31 @@ RIC = f'''
       <li><button type="button" aria-pressed="false" data-filter="cam">Cameras</button></li>
       <li><button type="button" aria-pressed="false" data-filter="hub">Live Hubs</button></li>
     </ul>
-    <article class="stage" aria-label="Featured webcam">
-      <img src="img/hero-skyway.jpg" alt="" width="1800" height="624">
+    <p class="fstatus" aria-live="polite"></p>
+  </div>
+  {VITALS}
+  <div class="wrap">
+    <article class="stage" data-type="cam" aria-label="Featured camera">
+      {cam_embed(CAMS[0][6],"hero-skyway.jpg",CAMS[0][1])}<a class="open" href="{CAMS[0][5]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
       <div class="t">
         <span class="kind">Featured Camera <span class="live" style="font-size:.7rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.4rem">Live</span></span>
-        <h2>Sunshine Skyway Bridge</h2>
-        <p>Live from the FDOT camera at the top of the span. In production this tile embeds the operator’s stream and rotates through the region’s landmark cameras: Gulfport, Clearwater Beach, the Riverwalk, Anna Maria.</p>
+        <h2>{CAMS[0][1]}</h2>
+        <p>{CAMS[0][2]}. Streamed by {CAMS[0][4]}; select the picture to open the source.</p>
         <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Cameras</a>
               </div>
     </article>
   </div>
 
-  {VITALS}
-
   {row('cams','Live Cameras','Landmarks across the region, streamed by the cities, agencies, and partners that run the cameras.',[
-    vcard('Camera · Live','safety-harbor.jpg','Gulfport Casino and Beach','The Gabber Newspaper',None,'cam',False),
-    vcard('Camera · Live','hero-skyway.jpg','Sunshine Skyway Bridge','FDOT via FL511',None,'cam',False),
-    vcard('Camera · Live','pier.jpg','Anna Maria City Pier','FOX 13',None,'cam',False),
-    vcard('Camera · Live','clearwater.jpg','Clearwater Beach','Hilton Clearwater Beach',None,'cam',False),
-    vcard('Camera · Live','skyline.jpg','Downtown Tampa Skyline','EarthCam, Epicurean Hotel',None,'cam',False),
-    vcard('Camera · Live','tarpon.jpg','Manatee Viewing Center, Apollo Beach','Tampa Electric, November to April',None,'cam',False),
-    vcard('Camera · Live','heron.jpg','Homosassa Springs Manatees','Florida State Parks',None,'cam',False),
-    vcard('All Cameras','mangrove.jpg','Browse 20 Regional Cameras','Beaches, bridges, downtowns, rivers, the bay',None,'cam',False)])}
+    *[camcard(c) for c in CAMS[:7]],
+    vcard('All Cameras','mangrove.jpg','Browse All Regional Cameras','Beaches, bridges, downtowns, rivers, the bay',None,'cam',False)])}
 
   {row('weather','Weather, Tides and Water','Conditions right now, from NOAA and the water management district.',[
-    vcard('NOAA · Live','palms-wind.jpg','Tampa Bay Forecast and Alerts','National Weather Service Tampa Bay API',None,M,False),
-    vcard('NOAA · Live','seagrass.jpg','Tides and Water Levels, St. Petersburg','NOAA Tides and Currents station 8726520',None,M,False),
-    vcard('NHC · Live','hurricane-sat.jpg','Tropical Outlook','National Hurricane Center, updated every 6 hours in season',None,M,False),
+    vcard('NOAA · Live','palms-wind.jpg','Tampa Bay Forecast and Alerts','Live radar, National Weather Service Tampa Bay',None,M,False,('img','https://radar.weather.gov/ridge/standard/KTBW_loop.gif')),
+    vcard('NOAA · Live','seagrass.jpg','Tides and Water Levels, St. Petersburg','Last 24 hours, NOAA station 8726520',None,M,False,('tides','8726520')),
+    vcard('NHC · Live','hurricane-sat.jpg','Tropical Outlook','National Hurricane Center, updated every 6 hours in season',None,M,False,('img','https://www.nhc.noaa.gov/xgtwo/two_atl_7d0.png')),
     vcard('SWFWMD · Live','river.jpg','River Levels and Rainfall','Southwest Florida Water Management District gauges',None,M,False),
-    vcard('EPA · Live','heron.jpg','Air Quality Index','EPA AirNow, by county',None,M,False),
+    vcard('EPA · Live','heron.jpg','Air Quality Index','EPA AirNow, by county',None,M,False,('map','https://gispub.epa.gov/airnow/?xmin=-9300000&xmax=-8950000&ymin=3150000&ymax=3350000')),
     vcard('FWC · Live','tarpon.jpg','Red Tide Status','Florida Fish and Wildlife sampling map',None,M,False)])}
 
   {row('move','Traffic, Transit and Ports','How the region is moving today.',[
@@ -1165,15 +1262,44 @@ GI = f'''
   </section>
 '''
 
-RIC_SCRIPT = r'''  <script>
-    // Type filter chips
-    const chips=[...document.querySelectorAll('.chips button')];
+RIC_SCRIPT = r'''  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
+  <script>
+  (function(){
+    // Type filter: hides every section that does not match, says what is showing, and moves to it
+    const chips=[...document.querySelectorAll('.chips button')], status=document.querySelector('.fstatus');
     chips.forEach(c=>c.addEventListener('click',()=>{
       chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
       const f=c.dataset.filter;
       document.querySelectorAll('.vcard').forEach(v=>{ v.hidden=!(f==='all'||v.dataset.type===f); });
-      document.querySelectorAll('[data-row]').forEach(r=>{ r.dataset.empty=String(![...r.querySelectorAll('.vcard')].some(v=>!v.hidden)); });
+      document.querySelectorAll('[data-row]').forEach(r=>{ r.dataset.empty=String(![...r.querySelectorAll('.vcard')].some(v=>!v.hidden)); r.hidden=r.dataset.empty==='true'; });
+      const st=document.querySelector('.stage'); if(st) st.hidden=!(f==='all'||f==='cam');
+      const n=[...document.querySelectorAll('.vcard')].filter(v=>!v.hidden).length;
+      if(!status) return;
+      status.textContent=f==='all'?'':'Showing '+n+' '+c.textContent.trim()+' · ';
+      if(f!=='all'){ const a=document.createElement('a'); a.href='#'; a.textContent='Show all'; a.addEventListener('click',e=>{e.preventDefault();chips[0].click();}); status.appendChild(a);
+        const first=[...document.querySelectorAll('.stage,[data-row]')].find(x=>!x.hidden); if(first) first.scrollIntoView({behavior:'smooth',block:'start'}); }
     }));
+    // Live previews: cameras, radar and outlook images, the AirNow map, and a NOAA tide chart. The Claude preview blocks these, so it keeps the stills.
+    if(/claude|anthropic|usercontent/i.test(location.hostname)) return;
+    function tides(ph){ const id=ph.dataset.src, host=ph.parentElement;
+      const base='https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station='+id+'&datum=MLLW&time_zone=lst_ldt&units=english&format=json&application=TBRPC';
+      Promise.all([fetch(base+'&product=water_level&range=24').then(r=>r.json()),fetch(base+'&product=predictions&interval=6&begin_date='+new Date(Date.now()-864e5).toISOString().slice(0,10).replace(/-/g,'')+'&range=48').then(r=>r.json())]).then(([o,pr])=>{
+        const obs=(o.data||[]).map(d=>[Date.parse(d.t.replace(' ','T')),+d.v]).filter(d=>!isNaN(d[1])), pre=(pr.predictions||[]).map(d=>[Date.parse(d.t.replace(' ','T')),+d.v]);
+        if(!obs.length) return; const t0=obs[0][0], t1=t0+36*36e5, vs=obs.concat(pre).filter(d=>d[0]>=t0&&d[0]<=t1).map(d=>d[1]), lo=Math.min(...vs)-.3, hi=Math.max(...vs)+.3;
+        const X=t=>((t-t0)/(t1-t0)*700).toFixed(1), Y=v=>(400-(v-lo)/(hi-lo)*330-30).toFixed(1), path=a=>a.filter(d=>d[0]>=t0&&d[0]<=t1).map((d,i)=>(i?'L':'M')+X(d[0])+' '+Y(d[1])).join('');
+        const last=obs[obs.length-1], tm=new Date(last[0]).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+        host.insertAdjacentHTML('beforeend','<svg class="tchart" viewBox="0 0 700 400" role="img" aria-label="Water level '+last[1].toFixed(1)+' feet at '+tm+'"><rect width="700" height="400" fill="#0E2229"/><path d="'+path(pre)+'" fill="none" stroke="#5C9DA5" stroke-width="3" stroke-dasharray="8 8"/><path d="'+path(obs)+'" fill="none" stroke="#E3A538" stroke-width="5"/><circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="9" fill="#E3A538"/><text x="24" y="52" fill="#fff" font-size="40" font-weight="800" font-family="Public Sans,sans-serif">'+last[1].toFixed(1)+' ft</text><text x="24" y="86" fill="#A9CBD1" font-size="22" font-family="Public Sans,sans-serif">'+tm+' · observed (gold), predicted (dashed)</text></svg>');
+      }).catch(()=>{}); }
+    function mount(ph){ if(ph.dataset.done) return; ph.dataset.done='1'; const k=ph.dataset.kind, src=ph.dataset.src, t=ph.dataset.title; let el;
+      if(k==='tides'){ tides(ph); return; }
+      if(k==='img'){ const im=new Image(); im.alt=''; im.className='live-img'; im.onload=()=>ph.parentElement.appendChild(im); im.src=src+(src.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/6e5); return; }
+      if(k==='hls'){ el=document.createElement('video'); el.muted=true; el.playsInline=true; el.autoplay=true; el.loop=true; el.setAttribute('tabindex','-1'); const fail=()=>el.remove(); const tm=setTimeout(fail,10000); el.addEventListener('playing',()=>clearTimeout(tm),{once:true}); el.addEventListener('error',fail);
+        if(el.canPlayType('application/vnd.apple.mpegurl')) el.src=src; else if(window.Hls&&Hls.isSupported()){ const h=new Hls({maxBufferLength:10}); h.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal){ h.destroy(); fail(); } }); h.loadSource(src); h.attachMedia(el); } else fail(); el.play().catch(()=>{}); }
+      else { el=document.createElement('iframe'); el.src=src; el.title=t+(k==='map'?' map':' live camera'); el.allow='autoplay; encrypted-media'; el.setAttribute('tabindex','-1'); el.referrerPolicy='strict-origin-when-cross-origin'; el.loading='lazy'; if(k==='map') el.className='map'; }
+      ph.replaceWith(el); }
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ mount(e.target); io.unobserve(e.target); } }),{rootMargin:'300px'});
+    document.querySelectorAll('.thumb .embed, .stage .embed').forEach(ph=>io.observe(ph));
+  })();
   </script>
 '''
 
@@ -1230,6 +1356,7 @@ NEWS_CSS = r"""
   .events{background:var(--mist)}
   .evlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
   .ev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;gap:1rem;align-items:flex-start;position:relative}
+  .tagnote{margin:.75rem 0 1rem;font-weight:600;color:var(--night)}
   .ev .d{flex:none;text-align:center;background:var(--night);color:#fff;border-radius:6px;padding:.5rem .7rem;min-width:64px;line-height:1.1}
   .ev .d b{display:block;font-size:1.5rem;font-weight:800}
   .ev .d span{font-size:.75rem;font-weight:700;letter-spacing:.04em}
@@ -1565,8 +1692,8 @@ EV_CSS = r"""
 def evrow(mon, day, typ, title, meta, acts, past=False):
     a=''.join(f'<a href="{h}">{t}</a>' for t,h in acts)
     bg,fg,img=ev_style(title,typ)
-    st=f'style="background:{bg};color:{fg}"' if not past else f'style="background:var(--mist);color:var(--night);border-left:5px solid {bg}"'
-    return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type" style="background:{bg}22;color:var(--night)">{typ}</span><h3><a href="event.html">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div><div class="ethumb"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"></div></li>'
+    st=f'style="background:{bg};color:{fg}"'
+    return f'<li class="evrow" data-type="{typ}" data-tags="{' '.join(ev_tags(title))}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type" style="background:{bg}22;color:var(--night)">{typ}</span><h3><a href="event.html">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div><div class="ethumb"><img src="img/{img}" alt="" width="700" height="438" loading="lazy"></div></li>'
 
 EVENTS = f"""
   <div class="wrap eh">
@@ -1633,6 +1760,12 @@ EVENTS = f"""
   </section>
 """
 EV_SCRIPT = r"""<script>
+  // ?tag=<section> from the Explore menu: show only that section's meetings
+  (function(){ const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return;
+    const names={council:'Council',committees:'Committee',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',about:'Council'};
+    document.querySelectorAll('.evrow').forEach(r=>{ if(!(r.dataset.tags||'').split(' ').includes(tag)) r.hidden=true; });
+    const box=document.querySelector('.ev-filters'); if(box){ const p=document.createElement('p'); p.className='tagnote'; p.innerHTML='Showing '+(names[tag]||'tagged')+' meetings · <a href="events.html">Show all meetings</a>'; box.after(p); }
+  })();
   const secTabs=[...document.querySelectorAll('.ev-tabs button')], secs={upcoming:document.getElementById('sec-upcoming'),past:document.getElementById('sec-past')};
   secTabs.forEach(b=>b.addEventListener('click',()=>{ secTabs.forEach(x=>x.setAttribute('aria-selected',String(x===b))); Object.entries(secs).forEach(([k,el])=>el.hidden=k!==b.dataset.sec); }));
   const tf=[...document.querySelectorAll('.ev-filters button')];
@@ -2797,8 +2930,8 @@ def card3(img, kind, title, text, meta='', href='#'):
 def evrow2(mon, day, typ, title, meta, acts, past=False, href='event.html'):
     a=''.join(f'<a href="{h}">{t}</a>' for t,h in acts)
     bg,fg,img=ev_style(title,typ)
-    st=f'style="background:{bg};color:{fg}"' if not past else f'style="background:var(--mist);color:var(--night);border-left:5px solid {bg}"'
-    return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type">{typ}</span><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
+    st=f'style="background:{bg};color:{fg}"'
+    return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type" style="background:{bg}22;color:var(--night)">{typ}</span><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
 
 STAFF = [
  ('Executive Director','Wren Krahl, CP-PHR','Board operations and administration · ext. 22 · wren@tbrpc.org','Administration'),
@@ -3014,27 +3147,27 @@ print(f'built {n_sub} sub-program pages')
 
 # ============================================================ COMMITTEE PAGES
 COMMITTEES = {
- 'council': dict(lede='The governing body of the agency. Members meet monthly in public.', sub='Council', next_date='December 14, 2026 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Council meeting recordings', title='Tampa Bay Regional Planning Council', short='The Council', hero='council.jpg', since='1962', when='Second Monday of each month, 10:00 a.m.', where='Council Chambers, Pinellas Park and online',
+ 'council': dict(evname='Council Meeting', lede='The governing body of the agency. Members meet monthly in public.', sub='Council', next_date='December 14, 2026 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Council meeting recordings', title='Tampa Bay Regional Planning Council', short='The Council', hero='council.jpg', since='1962', when='Second Monday of each month, 10:00 a.m.', where='Council Chambers, Pinellas Park and online',
    purpose="The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees, and three ex officio members meet monthly in public to set the work program, adopt the budget and plans, and take regional positions on issues before the state and federal government.",
    members="Members are appointed by their county or city commission. The Governor appoints three citizen members. Ex officio members represent the Southwest Florida Water Management District, the Florida Department of Transportation, and the Florida Department of Environmental Protection.",
    chair=('Name to be confirmed','Chair'), staff=('Wren Krahl, CP-PHR','Executive Director · ext. 22')),
- 'abcm': dict(lede="The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
+ 'abcm': dict(evname='ABCM Meeting', lede="The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
    purpose="A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources and a voice for their protection, restoration, and wise use. Instituted in 1985 as the first management entity for Tampa Bay.",
    members="An association of representatives from the recreational, industrial, regulatory, academic, and scientific sectors and from local, regional, state, and federal governments. Membership is open to organizations with a stake in the bay.",
    chair=('Name to be confirmed','Chair'), staff=('Alana Todd','Principal Environmental Planner · ext. 40')),
- 'coalition': dict(lede='Local governments and partners planning together for sea level rise and extreme weather.', sub='Resiliency Coalition', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Coalition meeting recordings', title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online (Zoom)',
+ 'coalition': dict(evname='Resiliency Coalition Meeting', lede='Local governments and partners planning together for sea level rise and extreme weather.', sub='Resiliency Coalition', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Coalition meeting recordings', title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online (Zoom)',
    purpose="Convenes local governments to coordinate their efforts and enhance their abilities to prepare, adapt, and mitigate for the effects of sea level rise and extreme weather in their communities and across the region. As of 2025, 7 counties, 26 municipalities, and more than 100 private-sector organizations have joined.",
    members="Counties and municipalities join by resolution; membership is free. Private-sector and institutional partners join as supporting members. Work groups on resilient infrastructure and stormwater, natural systems, social resilience, and the Coastal Master Plan meet between quarterly meetings.",
    chair=('Name to be confirmed','Chair'), staff=('Amy Bidwell','Manager of Resiliency and Emergency Management')),
- 'lepc': dict(lede='Hazardous materials planning and right-to-know compliance for the region.', sub='LEPC', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='LEPC meeting recordings', title='Tampa Bay Local Emergency Planning Committee', short='LEPC', hero='standing-water.jpg', since='1988', when='Quarterly, third Thursday', where='Council Chambers and Online (Zoom)',
+ 'lepc': dict(evname='LEPC Meeting', lede='Hazardous materials planning and right-to-know compliance for the region.', sub='LEPC', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='LEPC meeting recordings', title='Tampa Bay Local Emergency Planning Committee', short='LEPC', hero='standing-water.jpg', since='1988', when='Quarterly, third Thursday', where='Council Chambers and Online (Zoom)',
    purpose="Facilitates regional hazardous materials emergency response and compliance reporting, coordinates multi-jurisdictional full-scale hazmat exercises, and assists facilities to comply with the Florida Accidental Release Prevention and Risk Management Planning Act and the federal Emergency Planning and Community Right-to-Know Act.",
    members="Appointed by the State Emergency Response Commission from emergency management, fire service, law enforcement, health, industry, media, community groups, and facilities that store hazardous materials.",
    chair=('Name to be confirmed','Chair'), staff=('Charity Franks','Hazard Mitigation Planner and LEPC Coordinator · ext. 10')),
- 'stormwater': dict(lede='Best practices, permitting support, and public education on stormwater.', sub='Stormwater', next_date='January 27, 2027 · 10:00 a.m.', next_where='Online (Zoom)', rec='Stormwater committee recordings', title='Stormwater Education and Training Committee', short='Stormwater Committee', hero='river.jpg', since='2000', when='Quarterly', where='Online (Zoom)',
+ 'stormwater': dict(evname='Stormwater Committee Meeting', lede='Best practices, permitting support, and public education on stormwater.', sub='Stormwater', next_date='January 27, 2027 · 10:00 a.m.', next_where='Online (Zoom)', rec='Stormwater committee recordings', title='Stormwater Education and Training Committee', short='Stormwater Committee', hero='river.jpg', since='2000', when='Quarterly', where='Online (Zoom)',
    purpose="An FDOT-funded committee that shares best practices, supports permitting compliance, and advances public awareness of stormwater issues. The Council also administers an annual education grant that funds outreach projects in Pinellas, Hillsborough, and Pasco counties.",
    members="Stormwater and public education staff from local governments, the water management district, FDOT, and nonprofit partners.",
    chair=('Name to be confirmed','Chair'), staff=('Meghan Maraia Blancher','Coastal Ecologist · ext. 24')),
- 'scenic': dict(lede='Stewardship of the Courtney Campbell Scenic Highway between Tampa and Clearwater.', sub='Scenic Highway', next_date='To be announced', next_where='Online and on the causeway', rec='Scenic Highway committee recordings', title='Courtney Campbell Scenic Highway Corridor Advisory Committee', short='Scenic Highway Committee', hero='pier.jpg', since='2005', when='Quarterly', where='Online and on the causeway',
+ 'scenic': dict(evname='Scenic Highway Committee Meeting', lede='Stewardship of the Courtney Campbell Scenic Highway between Tampa and Clearwater.', sub='Scenic Highway', next_date='To be announced', next_where='Online and on the causeway', rec='Scenic Highway committee recordings', title='Courtney Campbell Scenic Highway Corridor Advisory Committee', short='Scenic Highway Committee', hero='pier.jpg', since='2005', when='Quarterly', where='Online and on the causeway',
    purpose="The Council is the Corridor Management Entity for the Courtney Campbell Scenic Highway between Tampa and Clearwater and staffs the advisory committee that stewards the causeway's trail, views, and visitor experience.",
    members="An alliance of volunteers representing local businesses and government agencies along the corridor.",
    chair=('Name to be confirmed','Chair'), staff=('Cara Woods Serra, AICP, CFM','Planning Director · ext. 28')),
@@ -3043,7 +3176,7 @@ COM_SUB_ALL=[('Council','committee-council.html'),('ABCM','committee-abcm.html')
 def com_sub(cur): return [(t,h,t==cur) for t,h in COM_SUB_ALL]
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
-    past=''.join(evrow2(m,dd,'Meeting',f"{d['short']} Meeting",x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')])
+    past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')])
     body=f"""
   <section class="page-hero" aria-labelledby="ch"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Council and Committees","committee-council.html"),(d['short'],None))}<h1 id="ch">{d['title']}</h1><p>{d['lede']}</p></div></section>
   <div class="wrap two-col" style="padding-top:3rem">
@@ -3246,7 +3379,7 @@ def _mmrow(d, name, short):
     dt = _dt.date.fromisoformat(d)
     rec = '<a href="recording.html">Recording</a>' if short in ('Council', 'ABCM', 'Coalition') else '<span class="hint" style="margin:0">Not recorded</span>'
     return (f'<tr data-c="{short}" data-y="{dt.year}"><td data-label="Date"><time datetime="{d}">{dt.strftime("%B %d, %Y").replace(" 0", " ")}</time></td>'
-            f'<td data-label="Meeting"><b>{name}</b></td><td data-label="Agenda"><a href="#">Agenda</a> <span class="hint" style="margin:0">PDF</span></td>'
+            f'<td data-label="Meeting"><b style="border-left:5px solid {ev_style(name)[0]};padding-left:.6rem">{name}</b></td><td data-label="Agenda"><a href="#">Agenda</a> <span class="hint" style="margin:0">PDF</span></td>'
             f'<td data-label="Packet"><a href="#">Packet</a></td><td data-label="Minutes"><a href="#">Minutes</a></td><td data-label="Recording">{rec}</td></tr>')
 MM_OPTS = ''.join(f'<option value="{c}">{n}</option>' for c, n in [('Council','Council'),('ABCM','Agency on Bay and Coastal Management'),('Coalition','Regional Resiliency Coalition'),('LEPC','Local Emergency Planning Committee'),('Stormwater','Stormwater Education and Training'),('Scenic','Scenic Highway Advisory Committee'),('Budget','Executive Budget Committee')])
 MM_CSS = GEN_CSS + r"""
@@ -3343,40 +3476,12 @@ CAM_CSS = r"""
   .chips button[aria-pressed="true"]{background:#fff;color:var(--night);border-color:#fff}
   .note{background:var(--night-2);border-radius:8px;padding:1.1rem 1.3rem;color:#D5E4E8;font-size:.95rem;margin-top:2.5rem}
 """
-CAMS=[
- # (image, title, caption, filter, operator, source page, embed) ; embed: ('iframe', url) | ('yt', id) | ('hls', url) | None
- ('safety-harbor.jpg','Gulfport Casino and Beach','Boca Ciega Bay, Gulfport Beach, and the historic Casino Ballroom','beaches','The Gabber Newspaper','https://thegabber.com',('iframe','https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_FXEW00001411')),
- ('skyline.jpg','Downtown Tampa Skyline','Skyline and Hyde Park from the Epicurean Hotel','cities','EarthCam','https://www.earthcam.com/usa/florida/tampa/skyline/',('hls','https://videos-3.earthcam.com/fecnetwork/31181.flv/playlist.m3u8')),
- ('pier.jpg','Anna Maria City Pier','Looking east over the bay','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/anna-maria-city-pier-live-webcam',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=8e5b631f94c4ba1c2ed1670e3968d108')),
- ('seagrass.jpg','USF College of Marine Science Waterfront','Bayboro Harbor, St. Petersburg','bay','FOX 13 Tampa Bay','https://www.fox13news.com/st-petersburg-webcam-usf',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=176b1371c833942f3baaa99cb9c30a80')),
- ('plant-park.jpg','Tampa SkyTower East','Looking east toward downtown along Kennedy Boulevard','cities','FOX 13 Tampa Bay','https://www.fox13news.com/tampa-webcam-skytower-east-view',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=b1f4ba01a3999d77cb210412e735e063')),
- ('clearwater.jpg','St. Pete Beach, Sirata Beach Resort','Gulf beach at St. Pete Beach','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/st-pete-beach-webcam',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=4a2a875dbed14bd766440541030da0d9')),
- ('palms-wind.jpg','Hudson Beach','Pasco County\u2019s Gulf shoreline from the Inn on the Gulf','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/hudson-webcam',('iframe','https://media.foxtv.com/wtvt/weather/webcam-pages/pasco-beach.html')),
- ('river.jpg','Hillsborough River and Riverfront','From the University of Tampa','cities','SkylineWebcams','https://www.skylinewebcams.com/webcam/united-states/florida/tampa/tampa-hillsborough-river.html',('yt','QvNWCIOaB4Y')),
- ('tarpon.jpg','Manatee Viewing Center, Apollo Beach','Over the gardens and boardwalk, November through April','bay','Tampa Electric','https://www.tampaelectric.com/manatee/',('yt','WGzk8JuvSUI')),
- ('heron.jpg','Homosassa Springs Manatees','Ellie Schiller Homosassa Springs Wildlife State Park','rivers','Explore.org with Save the Manatee Club','https://explore.org/livecams/manatees',('yt','Fp7l8XASb9Y')),
- ('oaks.jpg','Crystal River','Live river cam','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','R_L7_r0lXw4')),
- ('mangrove.jpg','Homosassa River at MacRae\u2019s','Boat ramp on the Homosassa River','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','YGD4JppXDD8')),
- ('summit-collage.jpg','Bradenton Beach','Gulf beach on Anna Maria Island','beaches','EarthCam','https://www.earthcam.com/usa/florida/annamariaisland/',('hls','https://videos-3.earthcam.com/fecnetwork/14561.flv/playlist.m3u8')),
- ('cover-coast.jpg','St. Joseph Sound, Dunedin','Toward Honeymoon and Caladesi islands','bay','EarthCam','https://www.earthcam.com/usa/florida/dunedin/stjosephsound/',('hls','https://videos-3.earthcam.com/fecnetwork/31179.flv/playlist.m3u8')),
- ('pines.jpg','Werner-Boyce Salt Springs, Port Richey','Inlets and bayous of the state park','bay','EarthCam','https://www.earthcam.com/usa/florida/portrichey',('hls','https://videos-3.earthcam.com/fecnetwork/16680.flv/playlist.m3u8')),
- ('hero-skyway.jpg','Sunshine Skyway Bridge','I-275 at the main span','bridges','FDOT via FL511','https://fl511.com/map/Cctv/3862',None),
- ('img9079.jpg','Howard Frankland and Gandy Bridges','I-275 and US 92 across Old Tampa Bay','bridges','FDOT via FL511','https://fl511.com',None),
- ('standing-water.jpg','Anclote River Near Elfers','USGS water camera, operated with Pasco County','rivers','USGS','https://fl.water.usgs.gov/watercam/anclote_river_nr_elfers_time-lapse-video.html',None),
- ('datacenter.jpg','Port Tampa Bay Cruise Terminal','Ships arriving and departing','transport','Port Tampa Bay','https://www.porttb.com',None),
- ('cover-reach.jpg','Fort De Soto Historic Fort','Wildlife camera trap at the fort','bay','Eckerd College','https://desotocams.eckerd.edu/historic-fort-camera-8',None),
-]
-def cam_embed(emb, img, title):
-    still=f'<img src="img/{img}" alt="" width="700" height="438" loading="lazy">'
-    if not emb: return still
-    kind,v=emb
-    src = f'https://www.youtube-nocookie.com/embed/{v}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&loop=1&playlist={v}' if kind=='yt' else v
-    return still+f'<span class="embed" data-kind="{kind}" data-src="{src}" data-title="{title}"></span>'
+
 WEBCAMS=f"""
   <div class="wrap ch"><p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">›</span> Cameras</p><h1>Live Cameras</h1><p>Live views of the region's landmarks: beaches, piers, bridges, downtowns, rivers, and the bay, from cameras run by cities, counties, state agencies, and partners. Each feed pulls directly from its operator. The Council hosts none of these cameras; it collects them in one place.</p>
   <ul class="chips" aria-label="Filter by place"><li><button type="button" aria-pressed="true" data-f="all">All</button></li><li><button type="button" aria-pressed="false" data-f="beaches">Beaches and Piers</button></li><li><button type="button" aria-pressed="false" data-f="bay">The Bay and Wildlife</button></li><li><button type="button" aria-pressed="false" data-f="bridges">Bridges</button></li><li><button type="button" aria-pressed="false" data-f="cities">Downtowns</button></li><li><button type="button" aria-pressed="false" data-f="rivers">Rivers and Springs</button></li><li><button type="button" aria-pressed="false" data-f="transport">Port</button></li></ul></div>
   <div class="wrap"><ul class="cam-grid">{''.join(f'<li class="cam" data-f="{f}"><div class="frame">{cam_embed(emb,img,t)}<a class="open" href="{u}" target="_blank" rel="noopener" aria-label="Open {t} at {src}"></a><span class="badge">LIVE</span><span class="preview-tag" hidden>Preview still · stream plays on the live site</span></div><div class="body"><h3><a href="{u}" target="_blank" rel="noopener">{t} {EXT}</a></h3><span class="src">{d} · Source: <a href="{u}" target="_blank" rel="noopener">{src}</a></span></div></li>' for i,(img,t,d,f,src,u,emb) in enumerate(CAMS))}</ul>
-  <div class="note"><b style="color:#fff">About these feeds.</b> These are the operators\u2019 own public streams, playing muted in each tile and credited; click a tile or its title to open the source site in a new tab. Four cameras (FDOT bridges, USGS, Port Tampa Bay, Fort De Soto) show a still because the operator does not publish an embeddable stream. Note for reviewers: the Claude preview blocks third-party video, so streams play on the real site, not in this preview. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
+  <div class="note"><b style="color:#fff">About these feeds.</b> These are the operators\u2019 own public streams, playing muted in each tile and credited; click a tile or its title to open the source site in a new tab. Note for reviewers: the Claude preview blocks third-party video, so streams play on the real site, not in this preview. Want your camera listed? <a href="contact.html">Tell us</a>.</div></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
   <script>(function(){{const bs=[...document.querySelectorAll('.chips button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.cam').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));}}));
   const PREVIEW=/claude|anthropic|usercontent/i.test(location.hostname);
