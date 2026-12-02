@@ -79,6 +79,16 @@ CSS = r'''
   .top-links svg{width:12px;height:12px}
   .drop{position:absolute;right:0;top:calc(100% + 8px);background:var(--night);color:#fff;border-radius:var(--radius);min-width:320px;width:max-content;max-width:min(440px,92vw);padding:1.5rem 1.75rem 1.5rem;display:none;box-shadow:0 14px 34px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12)}
   .drop[data-open="true"]{display:block}
+  .drop.wide{width:min(920px,calc(100vw - 2*clamp(20px,5vw,96px)));max-width:none;padding:1.75rem 2rem 2rem}
+  .top-links:has(.drop.wide[data-open="true"]),.dd:has(.drop.wide[data-open="true"]){position:static}
+  .drop.wide{right:clamp(20px,5vw,96px);top:calc(100% - 4px)}
+  .drop-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+  .drop.wide .p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important}
+  .top-links .drop .p-feat h3 a,.top-links .drop .mev a{font-weight:700}
+  .top-links .drop .p-feat h3 a,.top-links .drop .mev a,.top-links .drop .mev-all{display:inline;padding:0;border-radius:0;background:none;white-space:normal;font-size:inherit}
+  .top-links .drop .mev a{display:block}
+  .top-links .drop .mev-all{display:inline-flex}
+  @media (max-width:1000px){.drop-grid{grid-template-columns:1fr}.drop.wide{max-height:calc(100vh - 110px);overflow:auto}}
   .drop .drop-title{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
   .drop .drop-title:hover{color:var(--sun)}
   .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
@@ -303,14 +313,14 @@ SECTION_NAMES = {'home':'Upcoming','about':'Council','council':'Council','servic
  'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
 def mega_events(key, n=2):
     import datetime as _d
-    evs = [e for e in UPCOMING if key in e[3]][:n]
+    evs = (UPCOMING[:n] if key == 'news' else [e for e in UPCOMING if key in e[3]][:n])
     if not evs: return ''
     lis = ''
     for d, t, w, _ in evs:
         dt = _d.date.fromisoformat(d); bg, fg, _img = ev_style(t)
         lis += f'<li class="mev"><span class="d" style="background:{bg};color:{fg}"><span>{dt.strftime("%b")}</span><b>{dt.day}</b></span><div><a href="event.html">{t}</a><span>{w}</span></div></li>'
-    tag = '' if key == 'home' else f'?tag={key}'
-    label = 'Full Calendar' if key == 'home' else f'All {SECTION_NAMES.get(key, "")} Meetings'
+    tag = '' if key in ('home', 'news') else f'?tag={key}'
+    label = 'Full Calendar' if key in ('home', 'news') else f'All {SECTION_NAMES.get(key, "")} Meetings'
     return f'<div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list">{lis}</ul><a class="mev-all" href="events.html{tag}">{label} {SVG_ARROW}</a></div>'
 # Staff contact shown under each Explore section's links
 MEGA_CONTACTS = {
@@ -351,6 +361,7 @@ def panel(key, title, links, feats):
           </div>
         </div>'''
 
+NEWS_FEAT = ''.join(feat_item(*f) for f in [('img9079.jpg','Award','TBRPC Honored With 2026 Impact Award From NADO','November 23, 2026'),('oaks.jpg','Report','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth','October 12, 2026')])
 def header(current='', subnav_items=None):
     tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","resources") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
     panels = ''.join(panel(k,t,l,f) for k,t,l,f in SECTIONS)
@@ -369,7 +380,7 @@ def header(current='', subnav_items=None):
     </div>
     <nav class="top-links bar-right" aria-label="Quick links">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-news"{cur('news')}>News and Events {SVG_CHEV}</button>
-      <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="recent.html">Recently Published</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
+      <div class="drop wide" id="drop-news"><div class="drop-grid"><div><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="recent.html">Recently Published</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div><div><p class="label">Featured</p><ul class="p-feat">{NEWS_FEAT}</ul>{mega_events("news", 3)}</div></div></div></div>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Multimedia {SVG_CHEV}</button>
       <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Multimedia <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
       <a class="plus-link" href="information-center.html"{cur('ric')}><span class="live">Live Data</span></a>
@@ -384,7 +395,6 @@ def header(current='', subnav_items=None):
         <li class="m-only"><a href="news.html">News and Events</a></li>
         <li class="m-only"><a href="tools.html">Multimedia</a></li>
         <li class="m-only"><a href="information-center.html">Live Data</a></li>
-        <li class="lang"><a href="#" lang="es">Español</a></li>
       </ul>
       <div class="panels">
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
@@ -465,7 +475,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
       <nav class="f-tree" aria-label="Site">
         <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Multimedia</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
         <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps and Data</a></li></ul>
-        <ul><li><a href="committee-council.html">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="#" lang="es">TBRPC en Español</a></li></ul>
+        <ul><li><a href="committee-council.html">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li></ul>
       </nav>
       <div class="f-follow">
         <h2>Follow TBRPC</h2>
@@ -591,7 +601,6 @@ def _amp(t):
     return t
 # Link text (as written in the source, with "and") -> target, for links still pointing at "#".
 LINKFIX = {
- 'Español':'es.html','TBRPC en Español':'es.html',
  'Registration Is Open for the 2027 Regional Resiliency Summit':'summit.html','2027 Regional Resiliency Summit':'summit.html','Regional Resiliency Leadership Summit':'summit.html','Register':'summit.html','Call for Speakers':'summit.html','Presentations':'summit.html',
  "Tampa Bay's Regional Tree Canopy: Current Management and Opportunities for Growth":'resource.html',"Tampa Bay's Regional Tree Canopy: Current Management and Opportunities":'resource.html','The Regional Tree Canopy':'resource.html','Canopy study presentation':'resource.html','Report':'resource.html',
  'Coalition Work Groups':'committee-coalition.html',
@@ -3804,7 +3813,7 @@ for t,h,*lv in _sm['What We Do']:
         _wwd2 += sorted(((d['title'], 'project.html' if sl == 'project-phoenix' else f'project-{sl}.html', 2) for sl, d in PROJECTS_RES.items()), key=lambda x: x[0])
 _sm['What We Do'] = _wwd2
 _sm['Live Data'] += [('Disaster Recovery Hub','hub-recovery.html'),('Red Tide Resource Hub','hub-redtide.html'),('Resilient Shorelines Resource Hub','hub-reach.html'),('Data Center Resource Hub','hub-datacenter.html')]
-_sm['Utility'] += [('Español','es.html'),('Example Job Posting','job.html'),('Example Solicitation','rfp.html')]
+_sm['Utility'] += [('Example Job Posting','job.html'),('Example Solicitation','rfp.html')]
 SITEMAP_DATA = [(('Multimedia' if g=='Resources' else g), v) for g,v in _sm.items()]
 def _smcol(g,items):
     lis=''.join(f'<li style="padding:.3rem 0{";padding-left:1.1rem;font-size:.93rem" if len(x)>2 else ""}"><a href="{x[1]}">{x[0]}</a></li>' for x in items)
@@ -3981,7 +3990,6 @@ def render_content(d, hero, crumb_parts, current='', subnav=None, note='', hub=F
 _PAGEFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'pages.json'
 CONTENT_PAGES = _json.loads(_PAGEFILE.read_text()) if _PAGEFILE.exists() else {}
 CONTENT_SETUP = {
- 'es': dict(hero='council.jpg', crumbs=(("Inicio","index.html"),("Español",None)), current='', subnav=None, hub=False),
  'civil-rights': dict(hero='council.jpg', crumbs=(("Home","index.html"),("About","about.html"),("Non-Discrimination and Civil Rights",None)), current='', subnav=[(t,h,False) for t,h in ABOUT_SUB], hub=False),
  'budget': dict(hero='council.jpg', crumbs=(("Home","index.html"),("About","about.html"),("Budget and Financial Reports",None)), current='', subnav=[(t,h,False) for t,h in ABOUT_SUB], hub=False),
  'hub-recovery': dict(hero='pines.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Disaster Recovery Hub",None)), current='ric', subnav='ric', hub=True),
@@ -3989,7 +3997,7 @@ CONTENT_SETUP = {
  'hub-reach': dict(hero='cover-reach.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Resilient Shorelines Resource Hub",None)), current='ric', subnav='ric', hub=True),
  'hub-datacenter': dict(hero='datacenter.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Data Center Resource Hub",None)), current='ric', subnav='ric', hub=True),
 }
-_HOLD = {'es':('Español','es','Información sobre el Consejo en español.'),'civil-rights':('Non-Discrimination and Civil Rights','en','The Council’s Title VI and nondiscrimination policy and how to file a complaint.'),
+_HOLD = {'civil-rights':('Non-Discrimination and Civil Rights','en','The Council’s Title VI and nondiscrimination policy and how to file a complaint.'),
  'budget':('Budget and Financial Reports','en','The annual budget, work program, audits, and financial reports.'),'hub-recovery':('Disaster Recovery Hub','en','Grants, guidance, and contacts after a disaster.'),
  'hub-redtide':('Red Tide Resource Hub','en','Conditions, science, and what to do.'),'hub-reach':('Resilient Shorelines Resource Hub','en','Living shoreline guidance and the Model Shoreline Ordinance.'),
  'hub-datacenter':('Data Center Resource Hub','en','Guidance for local governments weighing data center proposals.')}
