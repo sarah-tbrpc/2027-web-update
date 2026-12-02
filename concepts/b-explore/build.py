@@ -541,8 +541,8 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
 
 SCRIPT = r'''<script>
   // Dropdowns: replace each native select with a listbox that always opens below it.
-  (function(){ let n=0;
-    document.querySelectorAll('select:not([multiple])').forEach(sel=>{
+  let ddN=0; window.initDropdowns=function(root){ let n=ddN;
+    (root||document).querySelectorAll('select:not([multiple]):not(.dd-native)').forEach(sel=>{
       const id='dd'+(n++), r=sel.getBoundingClientRect(), pr=sel.parentElement.getBoundingClientRect();
       const wrap=document.createElement('div'); wrap.className='dd-sel';
       if(r.width&&Math.abs(r.width-pr.width)<2) wrap.style.width='100%'; else if(r.width) wrap.style.width=Math.round(r.width)+'px';
@@ -570,8 +570,8 @@ SCRIPT = r'''<script>
       sel.classList.add('dd-native'); sel.tabIndex=-1; sel.setAttribute('aria-hidden','true');
       sel.parentNode.insertBefore(wrap,sel); wrap.append(btn,list,sel);
       sel.addEventListener('change',sync); document.addEventListener('click',e=>{ if(!wrap.contains(e.target)&&!list.hidden) close(false); setTimeout(sync); });
-      sync(); });
-  })();
+      sync(); }); ddN=n; };
+  initDropdowns();
   // Section strip: fade the edge while more items are hidden, and bring the current item into view.
   (function(){ const u=document.querySelector('.subnav ul'); if(!u) return;
     function f(){ const more=u.scrollWidth>u.clientWidth+2; u.classList.toggle('more',more); u.classList.toggle('at-end',!more||u.scrollLeft+u.clientWidth>=u.scrollWidth-4); }
@@ -612,28 +612,40 @@ SCRIPT = r'''<script>
     // after a full page load (fallback), put the tab row back where it was
     const saved=sessionStorage.getItem(KEY); if(saved!==null){ sessionStorage.removeItem(KEY); SEL=sessionStorage.getItem(KEY+'s')||'.ptabs'; if('scrollRestoration' in history) history.scrollRestoration='manual';
       const y=+saved; settle(y); addEventListener('load',()=>settle(y)); }
-    async function go(url,push){
-      const y=tabY();
+    async function go(url,push,mode){
+      const y=mode==='top'?null:tabY();
       try{
         if(!/^https?:$/.test(location.protocol)) throw 0;
         const r=await fetch(url); if(!r.ok) throw 0;
         const doc=new DOMParser().parseFromString(await r.text(),'text/html');
         const nm=doc.querySelector('main'), om=document.querySelector('main'); if(!nm||!om) throw 0;
+        const nst=doc.querySelector('head style'), ost=document.querySelector('head style'); if(nst&&ost) ost.textContent=nst.textContent;
         om.replaceWith(nm); document.title=doc.title;
+        doc.querySelectorAll('.top-links [aria-controls], .top-links a.plus-link').forEach((n,i)=>{ const o=document.querySelectorAll('.top-links [aria-controls], .top-links a.plus-link')[i]; if(!o) return; if(n.hasAttribute('aria-current')) o.setAttribute('aria-current',n.getAttribute('aria-current')); else o.removeAttribute('aria-current'); });
         const ns=doc.querySelector('.subnav'), os=document.querySelector('.subnav');
         if(ns&&os){ const sl=os.querySelector('ul')?os.querySelector('ul').scrollLeft:0; os.replaceWith(ns); const nu=ns.querySelector('ul'); if(nu) nu.scrollLeft=sl; }
         else if(os&&!ns) os.remove(); else if(ns&&!os){ const hd=document.querySelector('header.site'); if(hd) hd.after(ns); }
-        nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         if(push) history.pushState({tab:1},'',url);
-        window.initStrips&&initStrips(document); settle(y);
+        nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
+        window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
+        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
-      }catch(e){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); location.href=url; }
+      }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }
     document.addEventListener('click',e=>{ const a=e.target.closest('.ptabs a, .subnav a'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
       const u=new URL(a.href,location.href); if(u.origin!==location.origin||u.hash) return;
       if(a.getAttribute('aria-current')==='page'){ e.preventDefault(); return; }
       SEL=a.closest('.ptabs')?'.ptabs':'.subnav'; e.preventDefault(); go(a.href,true); });
-    addEventListener('popstate',()=>{ if(document.querySelector('.ptabs, .subnav')){ SEL=document.querySelector('.ptabs')?'.ptabs':'.subnav'; go(location.href,false); } });
+    // Explore menu and header dropdown links: close the menu and load the page in place, starting at the top (or the #section)
+    document.addEventListener('click',e=>{ const a=e.target.closest('#mega a, .top-links .drop a, .logo'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target) return;
+      const u=new URL(a.href,location.href); if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname)) return;
+      if(u.pathname===location.pathname&&u.hash) return;
+      e.preventDefault();
+      const ex=document.querySelector('.explore'); if(ex&&ex.getAttribute('aria-expanded')==='true') ex.click();
+      document.querySelectorAll('.top-links button[aria-expanded="true"]').forEach(b=>b.click());
+      go(u.href,true,'top'); });
+    window.__swapped=true;
+    addEventListener('popstate',()=>{ if(document.querySelector('.ptabs, .subnav')){ SEL=document.querySelector('.ptabs')?'.ptabs':'.subnav'; go(location.href,false); } else go(location.href,false,'top'); });
   })();
   // Explore menu: section tabs at left, panel at right. Hover, focus, click or arrow keys change the panel.
   const ex=document.querySelector('.explore'), mega=document.getElementById('mega');
@@ -1233,7 +1245,6 @@ CAMS=[
  ('clearwater.jpg','St. Pete Beach, Sirata Beach Resort','Gulf beach at St. Pete Beach','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/st-pete-beach-webcam',('iframe','https://api.wetmet.net/widgets/stream/frame.php?uid=4a2a875dbed14bd766440541030da0d9')),
  ('palms-wind.jpg','Hudson Beach','Pasco County\u2019s Gulf shoreline from the Inn on the Gulf','beaches','FOX 13 Tampa Bay','https://www.fox13news.com/hudson-webcam',('iframe','https://media.foxtv.com/wtvt/weather/webcam-pages/pasco-beach.html')),
  ('river.jpg','Hillsborough River and Riverfront','From the University of Tampa','cities','SkylineWebcams','https://www.skylinewebcams.com/webcam/united-states/florida/tampa/tampa-hillsborough-river.html',('yt','QvNWCIOaB4Y')),
- ('tarpon.jpg','Manatee Viewing Center, Apollo Beach','Over the gardens and boardwalk, November through April','bay','Tampa Electric','https://www.tampaelectric.com/manatee/',('yt','WGzk8JuvSUI')),
  ('heron.jpg','Homosassa Springs Manatees','Ellie Schiller Homosassa Springs Wildlife State Park','rivers','Explore.org with Save the Manatee Club','https://explore.org/livecams/manatees',('yt','Fp7l8XASb9Y')),
  ('oaks.jpg','Crystal River','Live river cam','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','R_L7_r0lXw4')),
  ('mangrove.jpg','Homosassa River at MacRae\u2019s','Boat ramp on the Homosassa River','rivers','Discover Crystal River','https://discovercrystalriverfl.com/live-river-cam',('yt','YGD4JppXDD8')),
