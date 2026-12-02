@@ -126,7 +126,8 @@
   .strip-arrow:hover{background:var(--sun);color:var(--ink);border-color:var(--sun)}
   .strip-arrow[hidden]{display:none}
   .strip-arrow.prev{left:8px}.strip-arrow.next{right:8px}
-  .ptabs .strip-arrow{top:calc(50% - 2px)}
+  .ptabs .strip-arrow{top:calc(50% + 1px)}
+  .subnav .strip-arrow{top:calc(50% - 1.75px)}
   .row-strip .scroller{scroll-snap-type:x proximity}
   .row-strip .strip-arrow{top:calc(.25rem + min(300px,78vw)*9/32);width:44px;height:44px;border-color:rgba(255,255,255,.5)}
   .row-strip .strip-arrow svg{width:14px;height:14px}
@@ -825,7 +826,7 @@
     if(u.matches('.scroller')){ box=document.createElement('div'); u.before(box); box.appendChild(u); box.className='row-strip'; const nav=u.closest('.row').querySelector('.scroll-nav'); if(nav) nav.remove(); }
     box.classList.add('scroll-strip');
     const mk=(dir,label)=>{ const b=document.createElement('button'); b.type='button'; b.className='strip-arrow '+dir; b.setAttribute('aria-label',label); b.tabIndex=-1;
-      b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M7.75 1.5L3.25 6l4.5 4.5':'M4.25 1.5L8.75 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M8.25 1.5L3.75 6l4.5 4.5':'M3.75 1.5L8.25 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
       b.addEventListener('click',()=>u.scrollBy({left:(dir==='prev'?-1:1)*u.clientWidth*.7,behavior:'smooth'})); box.appendChild(b); return b; };
     const prev=mk('prev','Scroll left'), next=mk('next','Scroll right');
     const upd=()=>{ const max=u.scrollWidth-u.clientWidth; prev.hidden=u.scrollLeft<=2; next.hidden=max<=2||u.scrollLeft>=max-2;
