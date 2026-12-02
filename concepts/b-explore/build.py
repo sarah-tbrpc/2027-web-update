@@ -3192,7 +3192,11 @@ def person_card(role, name, org, program=''):
     ini=''.join(w[0] for w in name.split()[:2])
     ph=staff_photo(name)
     pic=f'<img src="{ph}" alt="" width="480" height="480" loading="lazy">' if ph else f'<span aria-hidden="true">{ini}</span>'
-    return f'<li class="person" data-program="{program}"><div class="photo">{pic}</div><span class="role">{role}</span><h3>{name}</h3><span class="org">{org}</span></li>'
+    slug=_re.sub(r'[^a-z]+','-',name.split(',')[0].strip().lower()).strip('-')
+    has_bio=bool(globals().get('STAFF_BIOS',{}).get(name.split(',')[0].strip()))
+    nm=f'<button type="button" class="bio-btn" data-bio="bio-{slug}" aria-haspopup="dialog">{name}</button>' if has_bio else name
+    more='<span class="more" aria-hidden="true">Read Bio →</span>' if has_bio else ''
+    return f'<li class="person" data-program="{program}"><div class="photo">{pic}</div><span class="role">{role}</span><h3>{nm}</h3><span class="org">{org}</span>{more}</li>'
 
 def card3(img, kind, title, text, meta='', href='#'):
     return f'<li><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><p>{text}</p>{f"<span class=\"meta\">{meta}</span>" if meta else ""}</div></li>'
@@ -3764,15 +3768,69 @@ RECORDING = f"""
 (OUT/'recording.html').write_text(page('Council Meeting Recording, November 9, 2026 | TBRPC Concept B','Concept B, single recording template. Chapters and transcript are illustrative.',SINGLE_CSS,RECORDING,'tools',[(t,h,t=='Videos') for t,h,_ in TOOLS_SUB]))
 print('built single templates')
 
+
+# Staff bios from the live Staff Directory (content/staff-bios.json)
+import json as _jb
+_BIOFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'staff-bios.json'
+STAFF_BIOS = _jb.loads(_BIOFILE.read_text()) if _BIOFILE.exists() else {}
+def _bio_key(name): return name.split(',')[0].strip()
+# Management group as listed on tbrpc.org/about/staff-directory
+MANAGEMENT = {'Wren Krahl','Cara Woods Serra','Maria Robles','Ashley Mott','Sarah Vitale','Amy Bidwell'}
+def bio_dialogs():
+    out = ''
+    for role, name, org, prog in STAFF:
+        paras = STAFF_BIOS.get(_bio_key(name))
+        if not paras: continue
+        slug = _re.sub(r'[^a-z]+', '-', _bio_key(name).lower()).strip('-')
+        bits = [b.strip() for b in org.split('·')]
+        ext = next((b for b in bits if b.startswith('ext.')), '')
+        email = next((b for b in bits if '@' in b), '')
+        focus = ' · '.join(b for b in bits if b not in (ext, email))
+        ph = staff_photo(name)
+        img = f'<img src="{ph}" alt="" width="480" height="480">' if ph else ''
+        out += (f'<dialog class="bio" id="bio-{slug}" aria-labelledby="bio-{slug}-h"><div class="bio-in">'
+                f'<div class="bio-side">{img}<h2 id="bio-{slug}-h">{name}</h2><p class="bio-role">{role}</p><p class="bio-focus">{focus}</p>'
+                f'<p class="bio-c">727-570-5151 {ext}</p><p class="bio-c">{email}</p></div>'
+                f'<div class="bio-text">{"".join(f"<p>{x}</p>" for x in paras)}</div>'
+                f'<button type="button" class="bio-x" aria-label="Close">×</button></div></dialog>')
+    return out
+BIO_CSS = r"""
+  .person .bio-btn{all:unset;cursor:pointer;color:var(--ink)}
+  .person .bio-btn::after{content:"";position:absolute;inset:0}
+  .person:hover .bio-btn{text-decoration:underline}
+  .person .bio-btn:focus-visible{outline:none}
+  .person:has(.bio-btn:focus-visible){box-shadow:var(--focus);border-radius:8px}
+  .person .more{display:inline-block;margin-top:.35rem;font-size:.85rem;font-weight:700;color:var(--teal)}
+  dialog.bio{border:0;padding:0;border-radius:10px;width:min(980px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  dialog.bio::backdrop{background:rgba(14,34,41,.6)}
+  .bio-in{display:grid;grid-template-columns:300px minmax(0,1fr);position:relative}
+  .bio-side{background:var(--mist);padding:2rem 1.75rem;text-align:left}
+  .bio-side img{width:160px;height:160px;border-radius:50%;object-fit:cover;display:block;margin:0 0 1.1rem}
+  .bio-side h2{font-size:1.5rem;color:var(--night);margin:0}
+  .bio-role{font-weight:700;color:var(--teal);margin:.25rem 0 .75rem}
+  .bio-focus{color:var(--ink-2);font-size:.95rem;margin:0 0 1rem}
+  .bio-c{margin:.2rem 0;font-size:.95rem}
+  .bio-text{padding:2.25rem 2.5rem 2rem;align-self:center}
+  .bio-text p{line-height:1.6;color:var(--ink)}
+  .bio-x{position:absolute;top:.6rem;right:.8rem;border:0;background:none;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink-2);width:44px;height:44px}
+  .bio-x:hover{color:var(--night)}
+  @media (max-width:700px){.bio-in{grid-template-columns:1fr}.bio-side{padding:1.5rem 1.25rem}.bio-side img{width:110px;height:110px}.bio-text{padding:1.25rem 1.25rem 1.5rem}}
+"""
+BIO_SCRIPT = r"""<script>(function(){
+  document.addEventListener('click',e=>{ const b=e.target.closest('.bio-btn'); if(b){ const d=document.getElementById(b.dataset.bio); if(d){ d.showModal(); d.querySelector('.bio-x').focus(); } return; }
+    const x=e.target.closest('.bio-x'); if(x){ x.closest('dialog').close(); return; }
+    if(e.target.matches('dialog.bio')) e.target.close(); });
+})();</script>"""
 # ============================================================ STAFF, CAREERS, RFPS, CONTACT
 STAFF_PAGE = f"""
   {page_head('Staff Directory','Seventeen planners, emergency managers, economists, GIS analysts, designers, administrators, and fellows, from the live directory. Call the main line at 727-570-5151 and use the extension, or email first initial plus last name at tbrpc.org.',("About",None),("Staff Directory",None))}
-  <div class="wrap"><ul class="lfilters" style="display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0" aria-label="Filter by program"><li><button type="button" aria-pressed="true" data-f="all" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-f="{p}" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">{p}</button></li>' for p in ['Administration','Planning','Resiliency','Environment','Economy','Technology','Communications'])}</ul>
-  <ul class="people" id="sgrid">{''.join(person_card(r,n,o,p) for r,n,o,p in sorted(STAFF, key=lambda x: (x[1].split(',')[0].split()[-1].lower(), x[1].lower())))}</ul></div>
+  <div class="wrap"><ul class="lfilters" style="display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0" aria-label="Filter staff"><li><button type="button" aria-pressed="true" data-f="all" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-f="{k}" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">{t}</button></li>' for k,t in [('management','Management'),('staff','Staff &amp; Fellows')])}</ul>
+  {bio_dialogs()}
+  <ul class="people" id="sgrid">{''.join(person_card(r,n,o,'management' if _bio_key(n) in MANAGEMENT else 'staff') for r,n,o,p in sorted(STAFF, key=lambda x: (x[1].split(',')[0].split()[-1].lower(), x[1].lower())))}</ul></div>
   <section class="band" aria-label="Liaisons"><div class="wrap"><div class="callout" style="max-width:none;margin:0"><b>Government Liaison Program</b>Every member government has a named Council staff liaison under the Initiatives Plan. Not sure who yours is? Call 727-570-5151 or <a href="contact.html">send a note</a> and we will connect you the same day.</div></div></section>
   <script>(function(){{const bs=[...document.querySelectorAll('.lfilters button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>{{x.setAttribute('aria-pressed',String(x===b));x.style.background=x===b?'var(--night)':'';x.style.color=x===b?'#fff':'';}});document.querySelectorAll('#sgrid .person').forEach(p=>p.hidden=!(b.dataset.f==='all'||p.dataset.program.split(' ').includes(b.dataset.f)));}}));bs[0].click();}})();</script>
 """
-(OUT/'staff.html').write_text(page('Staff Directory | TBRPC Concept B','Concept B, Staff Directory. Titles and names beyond those on the live site are placeholders.',GEN_CSS,STAFF_PAGE,'',about_sub('Staff Directory') if any(t=='Staff Directory' for t,_ in ABOUT_SUB) else [(t,h,False) for t,h in ABOUT_SUB]))
+(OUT/'staff.html').write_text(page('Staff Directory | TBRPC Concept B','Concept B, Staff Directory. Titles and names beyond those on the live site are placeholders.',GEN_CSS+BIO_CSS,STAFF_PAGE+BIO_SCRIPT,'',about_sub('Staff Directory') if any(t=='Staff Directory' for t,_ in ABOUT_SUB) else [(t,h,False) for t,h in ABOUT_SUB]))
 
 CAREERS = f"""
   {page_head('Careers','Work on the problems that cross county lines. The Council is a small, senior team where a planner can run a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses.',("About",None),("Careers",None))}
