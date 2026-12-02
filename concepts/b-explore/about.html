@@ -437,7 +437,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -747,8 +747,8 @@
     <div class="sec-head"><div><h2 id="works-h">How the Council Works</h2><p>Four steps from a member’s vote to a finished project.</p></div></div>
     <ul class="works">
       <li><b>Members Govern</b><p>Counties and cities appoint elected officials; the Governor appoints citizen members. Together they are the Council.</p><a href="members.html">Our Members</a></li>
-      <li><b>The Council Decides</b><p>Public meetings six times a year set the Council’s direction and take regional positions. Committees do the detailed work.</p><a href="attend.html">Attend a Meeting</a></li>
-      <li><b>Staff Deliver</b><p>The Executive Director leads six program areas that carry out the work program and serve member requests.</p><a href="governance.html">Organization</a></li>
+      <li><b>The Council Decides</b><p>The Council meets in public six times a year and takes regional positions. Committees do the detailed work.</p><a href="attend.html">Attend a Meeting</a></li>
+      <li><b>Staff Deliver</b><p>The Executive Director leads six program areas that carry out the work program and serve member requests.</p><a href="staff.html">Staff Directory</a></li>
       <li><b>The Region Benefits</b><p>Plans, data, funding, and projects that no single government could produce alone, shared with everyone.</p><a href="projects.html">Projects</a></li>
     </ul>
   </div></section>
@@ -895,7 +895,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

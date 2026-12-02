@@ -417,7 +417,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -715,7 +715,7 @@
 <nav class="subnav" aria-label="Section"><ul><li><a href="governance.html">Governance</a></li><li><a href="leadership.html" aria-current="page">Leadership</a></li><li><a href="members.html">Our Members</a></li><li><a href="membership.html">Membership Benefits</a></li><li><a href="committee-council.html">Council Meetings</a></li><li><a href="meeting-materials.html">Agendas & Materials</a></li><li><a href="attend.html">How to Attend</a></li><li><a href="budget.html">Budget</a></li><li><a href="civil-rights.html">Civil Rights</a></li></ul></nav>
 <main id="main">
 
-  <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html" style="color:var(--teal)">Governance</a> <span class="sep" aria-hidden="true">›</span> Leadership</p><h1>Leadership</h1><p>The Council's officers, members, and executive leadership. Members are elected officials appointed by their county or city, citizen members appointed by the Governor, and ex officio representatives of state agencies.</p></div>
+  <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html" style="color:var(--teal)">Governance</a> <span class="sep" aria-hidden="true">›</span> Leadership</p><h1>Leadership</h1><p>The Council's officers, members, and executive leadership. Members are elected officials appointed by their county or city, citizen members appointed by the Governor, and ex officio representatives of state and regional agencies.</p></div>
   <section class="officers-band" aria-labelledby="off-h"><div class="wrap">
     <div class="sec-head"><h2 id="off-h">Officers &amp; Executive Director</h2></div>
     <ul class="people"><li class="person" data-county="Pinellas" data-kind="elected"><div class="photo"><img src="img/council/rene-flowers.jpg" alt="" width="480" height="480" loading="lazy"></div><span class="role">Chair</span><h3>René Flowers</h3><span class="org">Commissioner, Pinellas County</span></li><li class="person" data-county="Citrus" data-kind="elected"><div class="photo"><img src="img/council/rebecca-bays.jpg" alt="" width="480" height="480" loading="lazy"></div><span class="role">Vice Chair</span><h3>Rebecca Bays</h3><span class="org">Commissioner, Citrus County</span></li><li class="person" data-county="Manatee" data-kind="elected"><div class="photo"><img src="img/council/lisa-gonzalez-moore.jpg" alt="" width="480" height="480" loading="lazy"></div><span class="role">Secretary / Treasurer</span><h3>Lisa Gonzalez Moore</h3><span class="org">Councilwoman, City of Bradenton</span></li><li class="person" data-county="Pinellas" data-kind="elected"><div class="photo"><img src="img/council/maureen-moe-freaney.jpg" alt="" width="480" height="480" loading="lazy"></div><span class="role">Immediate Past Chair</span><h3>Maureen “Moe” Freaney</h3><span class="org">Mayor, City of Dunedin</span></li><li class="person" data-county="Staff" data-kind="staff"><div class="photo"><img src="img/staff/wren-krahl.jpg" alt="" width="480" height="480" loading="lazy"></div><span class="role">Executive Director</span><h3>Wren Krahl, CP-PHR</h3><span class="org">Leads the Council staff</span></li></ul>
@@ -855,7 +855,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

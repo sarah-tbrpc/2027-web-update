@@ -434,7 +434,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -761,7 +761,7 @@
       <li class="doc"><div class="cover"><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">Governance</span><h3><a href="documents.html">Bylaws &amp; Interlocal Agreement</a></h3><p>How the Council is constituted, who its members are, and how it makes decisions.</p><span class="meta">Amended 2024</span></div></li>
       <li class="doc"><div class="cover"><img src="img/datacenter.jpg" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">Budget</span><h3><a href="budget.html">Annual Budget &amp; Work Program</a></h3><p>What the Council will do this fiscal year and how it is funded.</p><span class="meta">FY 2026–2027</span></div></li>
       <li class="doc"><div class="cover"><img src="img/img9079.jpg" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">Accountability</span><h3><a href="budget.html">Annual Report</a></h3><p>What the Council accomplished last year, in one document.</p><span class="meta">2025</span></div></li>
-      <li class="doc"><div class="cover"><img src="img/pines.jpg" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">Policy</span><h3><a href="civil-rights.html">Public Participation and Non-Discrimination Plans</a></h3><p>How the public can take part and the Council’s Title VI and civil rights commitments.</p><span class="meta">Updated 2026</span></div></li>
+      <li class="doc"><div class="cover"><img src="img/pines.jpg" alt="" width="700" height="438" loading="lazy"></div><div class="body"><span class="kind">Policy</span><h3><a href="civil-rights.html">Public Participation and Non-Discrimination Plans</a></h3><p>How the public can take part and the Council’s civil rights commitments.</p><span class="meta">Updated 2026</span></div></li>
     </ul>
   </div></section>
   <section class="band" aria-labelledby="law-h"><div class="wrap law">
@@ -902,7 +902,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

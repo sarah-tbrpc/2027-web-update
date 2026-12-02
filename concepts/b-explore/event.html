@@ -538,7 +538,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -843,7 +843,7 @@
       <h2 style="margin-top:0">Agenda</h2>
       <ol class="agenda">
         <li><span class="n">1</span><span>Call to order, roll call, public comment</span><span></span></li>
-        <li><span class="n">2</span><span>Approval of November 9 minutes</span><a href="#">PDF</a></li>
+        <li><span class="n">2</span><span>Approval of October 12 minutes</span><a href="#">PDF</a></li>
         <li><span class="n">3</span><span>Executive Director’s report</span><a href="#">PDF</a></li>
         <li><span class="n">4</span><span>Regional tree canopy study: findings and recommendations</span><a href="#">Presentation</a></li>
         <li><span class="n">5</span><span>Resolution supporting the Tampa Bay Coastal Master Plan</span><a href="#">PDF</a></li>
@@ -852,9 +852,9 @@
         <li><span class="n">8</span><span>Member reports and adjournment</span><span></span></li>
       </ol>
       <p style="margin-top:1rem"><a class="btn btn-dark" href="#">Full Agenda Packet (PDF, 14 MB)</a></p>
-      <h2>Accessibility</h2><p>The chambers are wheelchair accessible. For sign language interpretation or materials in another format, contact the Council three business days ahead at <a href="tel:+17275705151">727-570-5151</a> or <a href="mailto:info@tbrpc.org">info@tbrpc.org</a>. Florida Relay: 711.</p>
+      <h2>Accessibility</h2><p>The chambers are wheelchair accessible. For sign language interpretation or materials in another format, contact the Council as early as you can at <a href="tel:+17275705151">727-570-5151</a> or <a href="mailto:info@tbrpc.org">info@tbrpc.org</a>. Florida Relay: 711.</p>
     </div>
-    <aside class="side-box"><h2>Add to Calendar</h2><a class="btn btn-outline" href="#">Google</a><a class="btn btn-outline" href="#">Outlook / iCal</a><hr><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Clerk</dt><dd>Name to be confirmed<br><a href="tel:+17275705151">727-570-5151</a></dd><dt>Materials</dt><dd>Agenda posted December 7. Minutes and recording within two business days.</dd></dl><hr><p>Missed a meeting?</p><a class="btn btn-dark" href="videos.html">Watch Past Meetings</a></aside>
+    <aside class="side-box"><h2>Add to Calendar</h2><a class="btn btn-outline" href="#">Google</a><a class="btn btn-outline" href="#">Outlook / iCal</a><hr><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Clerk</dt><dd>Name to be confirmed<br><a href="tel:+17275705151">727-570-5151</a></dd><dt>Materials</dt><dd>Agenda posted December 7. Minutes and recording follow the meeting.</dd></dl><hr><p>Missed a meeting?</p><a class="btn btn-dark" href="videos.html">Watch Past Meetings</a></aside>
   </div>
 
 </main>
@@ -982,7 +982,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

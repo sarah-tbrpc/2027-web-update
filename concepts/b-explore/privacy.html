@@ -505,7 +505,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -822,10 +822,12 @@
   // the line a heading must pass moves from 30% of the window to its bottom over the last screen of scrolling,
   // so short sections near the end still become current in turn
   const upd=()=>{ if(!nav.isConnected){ removeEventListener('scroll',upd); return; } if(pin>=0){ set(pin); return; }
-    const h=innerHeight, left=document.documentElement.scrollHeight-h-scrollY, f=Math.max(0,Math.min(1,1-left/h)), line=h*0.3+f*(h*0.7-2);
+    const h=innerHeight, max=document.documentElement.scrollHeight-h, left=max-scrollY, f=Math.max(0,Math.min(1,1-left/Math.max(1,Math.min(h,max)))), line=h*0.3+f*(h*0.7-2);
     let i=0; secs.forEach((s,j)=>{ if(s&&s.getBoundingClientRect().top<=line) i=j; }); set(i); };
   const hs=links.findIndex(a=>a.getAttribute('href')===location.hash); if(hs>=0) pin=hs;
-  addEventListener('scroll',upd,{passive:true}); upd();
+  const sync=()=>{ if(!nav.isConnected) return; pin=links.findIndex(a=>a.getAttribute('href')===location.hash); upd(); };
+  addEventListener('popstate',sync); addEventListener('hashchange',sync);
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); addEventListener('load',upd); upd();
 })();</script>
 
 </main>
@@ -953,7 +955,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

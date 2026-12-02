@@ -505,7 +505,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -800,7 +800,7 @@
     </div>
   </nav>
 </header>
-<nav class="subnav" aria-label="Section"><ul><li><a href="committee-abcm.html">ABCM</a></li><li><a href="committee-coalition.html">Resiliency Coalition</a></li><li><a href="committee-lepc.html" aria-current="page">LEPC</a></li><li><a href="committee-stormwater.html">Stormwater</a></li><li><a href="committee-scenic.html">Scenic Highway</a></li><li><a href="attend.html">How to Attend</a></li><li><a href="meeting-materials.html">Agendas &amp; Materials</a></li><li><a href="videos.html">Meeting Recordings</a></li></ul></nav>
+<nav class="subnav" aria-label="Section"><ul><li><a href="committee-abcm.html">ABCM</a></li><li><a href="committee-coalition.html">Resiliency Coalition</a></li><li><a href="committee-lepc.html" aria-current="page">LEPC</a></li><li><a href="committee-stormwater.html">Stormwater</a></li><li><a href="committee-scenic.html">Scenic Highway</a></li><li><a href="videos.html">Meeting Recordings</a></li></ul></nav>
 <main id="main">
 
   <section class="page-hero" aria-labelledby="ch"><img src="img/standing-water.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html#committees" style="color:var(--teal)">Committees</a> <span class="sep" aria-hidden="true">›</span> LEPC</p><h1 id="ch">Tampa Bay Local Emergency Planning Committee</h1><p>Hazardous materials planning and right-to-know compliance for the region.</p></div></section>
@@ -944,7 +944,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

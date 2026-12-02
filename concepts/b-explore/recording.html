@@ -538,7 +538,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -847,7 +847,7 @@
     </div>
     <aside class="side-box"><h2>This Recording</h2><dl><dt>Body</dt><dd><a href="committee-council.html">Tampa Bay Regional Planning Council</a></dd><dt>Date</dt><dd>October 12, 2026</dd><dt>Materials</dt><dd><a href="#">Agenda packet (PDF)</a><br><a href="#">Approved minutes (PDF)</a><br><a href="resource.html">Canopy study presentation</a></dd><dt>Tags</dt><dd><span class="tags"><a class="tag t-topic" href="documents.html?tag=Tree+Canopy" data-tag="Tree Canopy">Tree Canopy</a><a class="tag t-topic" href="documents.html?tag=Budget" data-tag="Budget">Budget</a><a class="tag t-topic" href="documents.html?tag=Shorelines" data-tag="Shorelines">Shorelines</a><a class="tag t-prog" href="committee-council.html" data-tag="Council">Council</a><a class="tag t-proj" href="project.html" data-tag="Tree Canopy Study">Tree Canopy Study</a></span></dd></dl><hr><a class="btn btn-outline" href="#">Download Audio (MP3)</a><a class="btn btn-outline" href="#">Download Transcript</a><hr><p>Request a copy of an older recording under Florida’s public records law.</p><a class="btn btn-dark" href="public-records.html">Request a Record</a></aside>
   </div>
-  <section class="band" aria-labelledby="more-rec"><div class="wrap"><div class="sec-head"><h2 id="more-rec">More From the Council</h2><a href="videos.html">All Recordings</a></div><ul class="cards3"><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Council</span><h3><a href="recording.html">Council Meeting, October 12, 2026</a></h3><p>Data center guidance, CEDS progress report.</p><span class="meta">1:38:10</span></div></li><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Council</span><h3><a href="recording.html">Council Meeting, August 10, 2026</a></h3><p>Hurricane season briefing and budget update.</p><span class="meta">2:04:22</span></div></li><li><img src="img/summit.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Coalition</span><h3><a href="recording.html">Regional Resiliency Coalition Quarterly Meeting</a></h3><p>October 15, 2026.</p><span class="meta">1:31:04</span></div></li></ul></div></section>
+  <section class="band" aria-labelledby="more-rec"><div class="wrap"><div class="sec-head"><h2 id="more-rec">More From the Council</h2><a href="videos.html">All Recordings</a></div><ul class="cards3"><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Council</span><h3><a href="recording.html">Council Meeting, June 8, 2026</a></h3><p>Data center guidance, CEDS progress report.</p><span class="meta">1:38:10</span></div></li><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Council</span><h3><a href="recording.html">Council Meeting, August 10, 2026</a></h3><p>Hurricane season briefing and budget update.</p><span class="meta">2:04:22</span></div></li><li><img src="img/summit.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Coalition</span><h3><a href="recording.html">Regional Resiliency Coalition Quarterly Meeting</a></h3><p>October 15, 2026.</p><span class="meta">1:31:04</span></div></li></ul></div></section>
 
 </main>
 <footer>
@@ -974,7 +974,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }

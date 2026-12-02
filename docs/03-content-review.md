@@ -621,3 +621,18 @@ A review checked the new Governance, Careers and Membership pages and the On Thi
   - The $8 : $1 return figure and the other return numbers are still illustrative.
 - **Recordings.** The example Council recording was moved from November 9 to October 12, 2026, and the September 14 card to August 10, 2026, so they fall on Council meeting months. The "budget adoption" blurb now reads "budget update".
 - **Organization page.** Removed at Sarah's request. Its links now go to Governance or Leadership.
+
+Follow-up check (same day). These were also corrected:
+
+- **Council meeting dates on other pages.** The events calendar now lists February 8, 2027 instead of January 11. The November 9 Council meeting rows on events, recent and videos are now October 12. The December 14 agenda approves the October 12 minutes.
+- **Budget wording elsewhere.** Membership no longer says members "adopt its budget and work program". documents.html no longer says "adopts its budget each September and publishes audited financial statements each spring".
+- **Interlocal agreement.** No source mentions one, so it was removed from the Governance document list, the Membership page and the "to be confirmed" notes.
+- **Title VI.** The accessibility, documents and guides pages now refer to the non-discrimination policy instead of a "Title VI and Non-Discrimination Plan".
+- **Ex officio members.** Members and Leadership now say "state and regional agencies".
+- **Timeframes.** The unconfirmed "three business days" and "two business days" for accommodation requests, recordings and minutes on attend, event and accessibility were softened.
+
+Still to confirm with staff:
+
+- Florida Relay 711 on the contact, accessibility and event pages.
+- "Captions and transcript available" on the recording and videos pages.
+- The "Facilitated visioning workshop, $8,000 / $4,000" row in the illustrative cost table on Membership.

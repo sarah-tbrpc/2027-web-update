@@ -505,7 +505,7 @@
   .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
   @media (max-width:900px){.doc-story{padding-top:1.5rem}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
-  @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
+  @media (max-width:1299px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;max-width:760px}.doc-body{max-width:760px}}
   @media (max-width:900px){
     .doc{grid-template-columns:minmax(0,1fr);row-gap:1.5rem;padding-top:.5rem}
     .doc-toc,.doc-body,.doc-aside{grid-column:1;max-width:760px}
@@ -806,7 +806,7 @@
   <section class="page-hero" aria-labelledby="ch"><img src="img/council.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html" style="color:var(--teal)">Governance</a> <span class="sep" aria-hidden="true">›</span> Council Meetings</p><h1 id="ch">Tampa Bay Regional Planning Council</h1><p>The governing body of the agency. Members meet in public six times a year.</p></div></section>
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
-      <h2 style="margin-top:0">Purpose</h2><p>The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees, and three ex officio members meet in public six times a year to set the Council’s direction and policy and take regional positions on issues before the state and federal government.</p>
+      <h2 style="margin-top:0">Purpose</h2><p>The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees, and three ex officio members meet in public six times a year and take regional positions on issues before the state and federal government.</p>
       <h2>Membership</h2><p>Members are appointed by their county or city commission. The Governor appoints three citizen members. Ex officio members represent the Southwest Florida Water Management District, the Florida Department of Transportation, and the Florida Department of Environmental Protection.</p>
       <h2>Meetings</h2><p>Second Monday of February, April, June, August, October, and December, 10:00&nbsp;a.m. Council Chambers, Pinellas Park and online. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
       <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0"><li class="evrow" data-type="Meeting"><div class="d" style="background:#185568;color:#fff"><span>Oct</span><b>12</b></div><div><span class="type" style="background:#18556822;color:var(--night)">Meeting</span><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d" style="background:#185568;color:#fff"><span>Aug</span><b>10</b></div><div><span class="type" style="background:#18556822;color:var(--night)">Meeting</span><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow" data-type="Meeting"><div class="d" style="background:#185568;color:#fff"><span>Jun</span><b>8</b></div><div><span class="type" style="background:#18556822;color:var(--night)">Meeting</span><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li></ul>
@@ -944,7 +944,7 @@
         if(push) history.pushState({tab:1},'',url);
         nm.querySelectorAll('script').forEach(o=>{ const s=document.createElement('script'); if(o.src) s.src=o.src; else s.textContent='{\n'+o.textContent+'\n}'; o.replaceWith(s); });
         window.initStrips&&initStrips(document); window.initDropdowns&&initDropdowns(document);
-        if(mode==='top'){ const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else window.scrollTo(0,0); } else settle(y);
+        { const id=new URL(url,location.href).hash.slice(1), t=id&&document.getElementById(id); if(t) t.scrollIntoView(); else if(mode==='top') window.scrollTo(0,0); else settle(y); }
         const h=nm.querySelector('h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
       }catch(e){ if(mode!=='top'){ sessionStorage.setItem(KEY,String(y)); sessionStorage.setItem(KEY+'s',SEL); } location.href=url; }
     }
