@@ -2748,7 +2748,6 @@ MB_VALUE = [
  ('Economic impact analysis', '$40,000', '$12,000'),
  ('3D flythrough of a redevelopment plan', '$60,000', '$18,000'),
  ('Custom GIS maps and data for a grant application', '$5,000', 'Included'),
- ('Facilitated visioning workshop', '$8,000', '$4,000'),
  ('Public meeting in the Council Chambers', '$1,200', 'Included'),
 ]
 MB_PROGS = [

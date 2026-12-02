@@ -635,4 +635,4 @@ Still to confirm with staff:
 
 - Florida Relay 711 on the contact, accessibility and event pages.
 - "Captions and transcript available" on the recording and videos pages.
-- The "Facilitated visioning workshop, $8,000 / $4,000" row in the illustrative cost table on Membership.
+- The "Facilitated visioning workshop" row was removed from the Membership cost table at Sarah's request.
