@@ -838,7 +838,7 @@ def amp_titles(html):
 FIX_CSS = r"""
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
-  .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:250px;padding:0 .25rem .5rem 0}
+  .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
   .doc-toc-h{display:inline-block;font-size:1.15rem;font-weight:700;color:var(--night);margin:0 0 1rem;padding-bottom:.2rem;border-bottom:2px solid var(--night)}
   .doc-toc-btn{display:none}
   .doc-toc ul{list-style:none;margin:0;padding:0}
@@ -2787,7 +2787,21 @@ MB_CSS = PAGE_HEAD_CSS + r"""
   .steps2 li::before{content:"Step " counter(s);display:block;font-size:.8rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
   .steps2 b{display:block;color:var(--night);font-size:1.05rem;margin:.25rem 0}
   .steps2 span{color:var(--ink-2);font-size:.95rem}
-  @media (max-width:900px){.mb-roi .wrap,.mb-unlock,.mb-value,.mb-prog .wrap,.dues{grid-template-columns:1fr;gap:2rem}.mb-checks{grid-template-columns:1fr}}
+  .mb-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  .mb-who>div{background:var(--mist);border-radius:8px;padding:1.5rem 1.6rem}
+  .mb-who h3{font-size:1.2rem;color:var(--night);margin:0 0 .5rem}
+  .mb-who p{margin:0;color:var(--ink);line-height:1.6}
+  .mb-svc{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.1rem 2rem;border-top:1px solid var(--line)}
+  .mb-svc li{padding:.65rem 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--night)}
+  .mb-unlock>div>p.mb-more,.mb-more{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,1.8vw,1.45rem);color:var(--teal);margin:0 0 1rem;line-height:1.4}
+  .mb-connect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  .mb-connect>div{border:1px solid var(--line);border-radius:8px;padding:1.5rem 1.6rem;display:flex;flex-direction:column;gap:.6rem}
+  .mb-connect h2{font-size:1.35rem;margin:0}
+  .mb-connect p{margin:0;color:var(--ink-2);line-height:1.6}
+  .mb-connect .btn{align-self:flex-start;margin-top:.4rem}
+  @media (max-width:900px){.mb-roi .wrap,.mb-unlock,.mb-value,.mb-prog .wrap,.dues{grid-template-columns:1fr;gap:2rem}.mb-checks{grid-template-columns:1fr}.mb-svc{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){.mb-who,.mb-connect{grid-template-columns:1fr}}
+  @media (max-width:480px){.mb-svc{grid-template-columns:1fr}}
   @media (max-width:760px){.steps2{grid-template-columns:1fr}}
   @media (max-width:480px){.mb-stats{grid-template-columns:1fr}.mb-tbl td:nth-child(2),.mb-tbl th:nth-child(2){display:none}}
 """
@@ -2802,6 +2816,9 @@ MB_UNLOCKS = [
  ('Training, events, and recognition.', 'Workshops for local staff, member registration for the Regional Resiliency Summit, and the Future of the Region Awards.'),
  ('Meeting space.', 'Use of the Council Chambers for public meetings and hybrid events.'),
 ]
+MB_SERVICES = ['Comprehensive and strategic planning', 'Meeting facilitation and visioning workshops', 'Community surveys and public engagement',
+ 'Redevelopment and corridor plans', 'Economic and fiscal impact analysis', 'GIS mapping and custom data',
+ '3D models and augmented reality', 'Grant writing and administration', 'Hazard mitigation and vulnerability assessments']
 MB_VALUE = [
  ('Vulnerability assessment for a coastal city', '$150,000', '$0 local cost'),
  ('Economic impact analysis', '$40,000', '$12,000'),
@@ -2854,8 +2871,15 @@ MEMBERSHIP = f"""
     </ul>
     <p class="mb-note">Illustrative values for the prototype. Final figures will be calculated each year from the Council’s audited financial statements and annual report.</p>
   </div></section>
+  <section class="band" aria-labelledby="who-h"><div class="wrap">
+    <div class="sec-head"><h2 id="who-h">Who Benefits From Membership</h2></div>
+    <div class="mb-who">
+      <div><h3>Elected Officials on the Council</h3><p>Members appointed to the Council give their residents a voice in regional decisions: they set the Council’s direction, adopt its budget and work program, and shape the positions the region takes with the state and federal government.</p></div>
+      <div><h3>Local Government Staff</h3><p>Planners, emergency managers, engineers, and managers get training, data, peer networks, and direct help from Council specialists, from grant applications to hazard plans, so they can deliver more for residents.</p></div>
+    </div>
+  </div></section>
   <section class="band" aria-labelledby="unlock-h"><div class="wrap mb-unlock">
-    <div><h2 id="unlock-h">Membership Unlocks</h2><p>Membership connects a city or county to its neighbors and to a staff of planners, emergency managers, economists, and GIS analysts who work for all of them.</p></div>
+    <div><h2 id="unlock-h">Membership Unlocks</h2><p class="mb-more">The more services you use, the more value your membership returns.</p><p>Membership connects a city or county to its neighbors and to a staff of planners, emergency managers, economists, and GIS analysts who work for all of them. Benefits look different for every community, because services are tailored to each one.</p></div>
     <ul class="mb-checks">{''.join(f'<li>{MB_CHECK}<span><b>{t}</b> {d}</span></li>' for t, d in MB_UNLOCKS)}</ul>
   </div></section>
   <section class="band" style="padding-top:0" aria-labelledby="value-h"><div class="wrap mb-value">
@@ -2863,12 +2887,20 @@ MEMBERSHIP = f"""
     <table class="mb-tbl"><thead><tr><th>Service</th><th>Typical Market Cost</th><th>Member Cost</th></tr></thead><tbody>
       {''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in MB_VALUE)}
     </tbody></table>
-  </div></section>
+  </div>
+  <div class="wrap" style="margin-top:3rem"><h3 style="font-size:1.25rem;color:var(--night);margin:0">Services at Member Rates</h3>
+    <ul class="mb-svc">{''.join(f'<li>{x}</li>' for x in MB_SERVICES)}</ul>
+    <p style="margin:1.25rem 0 0"><a href="services.html">See all services →</a></p></div>
+  </section>
   <div class="wrap mb-progs-head" id="programs"><h2>Your Return, Program by Program</h2><p>Every program delivers something members would otherwise have to buy, build, or go without.</p>
     <ul class="mb-jump" aria-label="Jump to a program">{''.join(f'<li><a href="#mb-{x[0]}">{x[1]}</a></li>' for x in MB_PROGS)}</ul></div>
   {''.join(_mb_prog(*x) for x in MB_PROGS)}
   <section class="band quote" aria-label="Member perspective"><div class="wrap">
     <blockquote>“For a city our size, the Council is our planning department for anything that crosses the county line.”<cite>Placeholder quote. To be replaced with a member official’s own words.</cite></blockquote>
+  </div></section>
+  <section class="band" aria-label="Connect with the Council"><div class="wrap mb-connect">
+    <div><h2>Connect With Your Board Liaison</h2><p>One point of contact for member governments. Maria Robles, the Council’s Public Information Officer and board liaison, can answer questions, take service requests, and connect your staff with the right specialist.</p><p>727-570-5151 ext. 11 · maria@tbrpc.org</p><a class="btn btn-dark" href="contact.html">Make a Request</a></div>
+    <div><h2>Stay Informed</h2><p>Get legislative updates, grant opportunities, events, regional data, and new services in your inbox, and follow the Council on social media.</p><a class="btn btn-outline" href="subscribe.html">Subscribe to Updates</a></div>
   </div></section>
   <section class="band" aria-labelledby="dues-h"><div class="wrap dues">
     <div><h2 id="dues-h">Dues</h2><p style="color:var(--ink-2);margin-top:.75rem">Dues are set each year by the Council and are based on population, so small towns pay little. Dues fund the Council's core operations; most project work is grant-funded.</p><p class="hint" style="font-size:.9rem;color:var(--ink-2)">Figures below are placeholders for the prototype.</p></div>
@@ -2889,7 +2921,7 @@ MEMBERSHIP = f"""
     <p style="margin-top:2rem"><a class="btn btn-dark" href="contact.html">Request a Membership Conversation</a> <a class="btn btn-outline" href="members.html" style="margin-left:.5rem">See Current Members</a></p>
   </div></section>
 """
-(OUT/'membership.html').write_text(page('Membership Benefits | TBRPC Concept B', 'Concept B, Membership Benefits page: value statement and member benefits modeled on iedconline.org/pages/member-benefits; program bands modeled on bloomberg.org/annualreport/all-programs. Return on investment figures, market costs, dues, and the quote are placeholders.', MB_CSS, MEMBERSHIP, '', gov_sub('Membership Benefits')))
+(OUT/'membership.html').write_text(page('Membership Benefits | TBRPC Concept B', 'Concept B, Membership Benefits page: value statement and member benefits modeled on iedconline.org/pages/member-benefits and Centralina’s membership flyer; program bands modeled on bloomberg.org/annualreport/all-programs. Return on investment figures, market costs, dues, and the quote are placeholders.', MB_CSS, MEMBERSHIP, '', gov_sub('Membership Benefits')))
 
 # ============================================================ SERVICES
 SV_CSS = PAGE_HEAD_CSS + r"""
