@@ -406,7 +406,7 @@ def panel(key, title, links, feats):
 
 NEWS_FEAT = ''.join(feat_item(*f) for f in [('img9079.jpg','Award','TBRPC Honored With 2026 Impact Award From NADO','November 23, 2026'),('oaks.jpg','Report','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth','October 12, 2026')])
 def header(current='', subnav_items=None):
-    tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","news") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
+    tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","news") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1" data-href="{TITLE_LINK.get(k,'#')}">{t}</button></li>' for k,t,*_ in SECTIONS)
     panels = ''.join(panel(k,t,l,f) for k,t,l,f in SECTIONS)
     cur = lambda name: ' aria-current="page"' if current==name else ''
     sub = subnav(subnav_items) if subnav_items else ''
@@ -433,7 +433,7 @@ def header(current='', subnav_items=None):
   <nav class="mega" id="mega" aria-label="Explore">
     <div class="wrap wide">
       <ul class="sections" role="tablist" aria-label="Sections" aria-orientation="vertical">
-        <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0">Home</button></li>
+        <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0" data-href="index.html">Home</button></li>
         {tabs}
       </ul>
       <div class="panels">
@@ -645,6 +645,7 @@ SCRIPT = r'''<script>
       document.querySelectorAll('.top-links button[aria-expanded="true"]').forEach(b=>b.click());
       go(u.href,true,'top'); });
     window.__swapped=true;
+    window.swapTo=function(href){ const ex=document.querySelector('.explore'); if(ex&&ex.getAttribute('aria-expanded')==='true') ex.click(); go(new URL(href,location.href).href,true,'top'); };
     addEventListener('popstate',()=>{ if(document.querySelector('.ptabs, .subnav')){ SEL=document.querySelector('.ptabs')?'.ptabs':'.subnav'; go(location.href,false); } else go(location.href,false,'top'); });
   })();
   // Explore menu: section tabs at left, panel at right. Hover, focus, click or arrow keys change the panel.
@@ -657,7 +658,7 @@ SCRIPT = r'''<script>
   }
   let hoverTimer;
   tabs.forEach((t,i)=>{
-    t.addEventListener('click',()=>{ select(t); if(mobile()){ mega.dataset.drill='true'; mega.querySelector('.panel[data-active="true"] .back').focus(); } });
+    t.addEventListener('click',()=>{ select(t); if(mobile()){ mega.dataset.drill='true'; mega.querySelector('.panel[data-active="true"] .back').focus(); } else if(t.dataset.href&&t.dataset.href!=='#'){ window.swapTo?swapTo(t.dataset.href):(location.href=t.dataset.href); } });
     t.addEventListener('focus',()=>{ if(!mobile()) select(t); });
     t.addEventListener('mouseenter',()=>{ if(mobile()) return; clearTimeout(hoverTimer); hoverTimer=setTimeout(()=>select(t),120); });
     t.addEventListener('mouseleave',()=>clearTimeout(hoverTimer));
