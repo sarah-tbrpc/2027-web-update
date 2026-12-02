@@ -1330,17 +1330,6 @@ RIC = f'''
     <p class="fstatus" aria-live="polite"></p>
   </div>
   {VITALS}
-  <div class="wrap">
-    <article class="stage" data-type="cam" aria-label="Featured camera">
-      {cam_embed(CAMS[0][6],"hero-skyway.jpg",CAMS[0][1])}<a class="open" href="{CAMS[0][5]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-      <div class="t">
-        <span class="kind">Featured Camera <span class="live" style="font-size:.7rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.4rem">Live</span></span>
-        <h2>{CAMS[0][1]}</h2>
-        <p>{CAMS[0][2]}. Streamed by {CAMS[0][4]}; select the picture to open the source.</p>
-        <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Cameras</a>
-              </div>
-    </article>
-  </div>
 
   {row('cams','Live Cameras','Landmarks across the region, streamed by the cities, agencies, and partners that run the cameras.',[
     *[camcard(c) for c in CAMS[:7]],
@@ -1482,7 +1471,6 @@ RIC_SCRIPT = r'''  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.
       const f=c.dataset.filter;
       document.querySelectorAll('.vcard').forEach(v=>{ v.hidden=!(f==='all'||v.dataset.type===f); });
       document.querySelectorAll('[data-row]').forEach(r=>{ r.dataset.empty=String(![...r.querySelectorAll('.vcard')].some(v=>!v.hidden)); r.hidden=r.dataset.empty==='true'; });
-      const st=document.querySelector('.stage'); if(st) st.hidden=!(f==='all'||f==='cam');
       const n=[...document.querySelectorAll('.vcard')].filter(v=>!v.hidden).length;
       if(!status) return;
       status.textContent=f==='all'?'':'Showing '+n+' '+c.textContent.trim()+' · ';

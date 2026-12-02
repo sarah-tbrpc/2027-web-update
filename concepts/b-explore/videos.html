@@ -753,7 +753,6 @@
       const f=c.dataset.filter;
       document.querySelectorAll('.vcard').forEach(v=>{ v.hidden=!(f==='all'||v.dataset.type===f); });
       document.querySelectorAll('[data-row]').forEach(r=>{ r.dataset.empty=String(![...r.querySelectorAll('.vcard')].some(v=>!v.hidden)); r.hidden=r.dataset.empty==='true'; });
-      const st=document.querySelector('.stage'); if(st) st.hidden=!(f==='all'||f==='cam');
       const n=[...document.querySelectorAll('.vcard')].filter(v=>!v.hidden).length;
       if(!status) return;
       status.textContent=f==='all'?'':'Showing '+n+' '+c.textContent.trim()+' · ';

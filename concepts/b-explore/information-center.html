@@ -704,17 +704,6 @@
     </div>
   </section>
 
-  <div class="wrap">
-    <article class="stage" data-type="cam" aria-label="Featured camera">
-      <img src="img/hero-skyway.jpg" alt="" width="700" height="438" loading="lazy"><span class="embed" data-kind="iframe" data-src="https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_FXEW00001411" data-title="Gulfport Casino and Beach"></span><a class="open" href="https://thegabber.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-      <div class="t">
-        <span class="kind">Featured Camera <span class="live" style="font-size:.7rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.4rem">Live</span></span>
-        <h2>Gulfport Casino &amp; Beach</h2>
-        <p>Boca Ciega Bay, Gulfport Beach, and the historic Casino Ballroom. Streamed by The Gabber Newspaper; select the picture to open the source.</p>
-        <a class="btn btn-sun play" href="webcams.html"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>All Live Cameras</a>
-              </div>
-    </article>
-  </div>
 
   <section class="row" aria-labelledby="cams-h" data-row>
       <div class="wrap">
@@ -772,7 +761,6 @@
       const f=c.dataset.filter;
       document.querySelectorAll('.vcard').forEach(v=>{ v.hidden=!(f==='all'||v.dataset.type===f); });
       document.querySelectorAll('[data-row]').forEach(r=>{ r.dataset.empty=String(![...r.querySelectorAll('.vcard')].some(v=>!v.hidden)); r.hidden=r.dataset.empty==='true'; });
-      const st=document.querySelector('.stage'); if(st) st.hidden=!(f==='all'||f==='cam');
       const n=[...document.querySelectorAll('.vcard')].filter(v=>!v.hidden).length;
       if(!status) return;
       status.textContent=f==='all'?'':'Showing '+n+' '+c.textContent.trim()+' · ';
