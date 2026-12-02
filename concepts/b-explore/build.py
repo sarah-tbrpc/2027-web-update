@@ -842,6 +842,7 @@ FIX_CSS = r"""
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
   .doc-toc-h{display:inline-block;font-size:1.15rem;font-weight:700;color:var(--night);margin:0 0 1rem;padding-bottom:.2rem;border-bottom:2px solid var(--night)}
   .doc-toc-btn{display:none}
+  .page-hero+.doc,.page-hero+.doc-story,div[lang]>.page-hero+.doc{padding-top:3rem}
   .doc-toc ul{list-style:none;margin:0;padding:0}
   .doc-toc li{margin:0}
   .doc-toc a{position:relative;display:block;padding:.45rem 0 .45rem 1.1rem;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.4}
@@ -4078,7 +4079,6 @@ BIO_SCRIPT = r"""<script>(function(){
 # ============================================================ GOVERNANCE
 GOV_SECS = [
  ('how', 'How the Council Governs', f"""
-  <img class="doc-photo" src="img/council.jpg" alt="" width="900" height="594">
   <p>The Tampa Bay Regional Planning Council is governed by a board of local elected officials from its member counties and cities, joined by citizen members appointed by the Governor and non-voting ex officio members from state agencies. The Council was created in 1962 and operates under Chapter 186, Florida Statutes, and an interlocal agreement among its members.</p>
   <p>The Council meets monthly in public. It adopts the budget and work program, sets policy, approves plans and agreements, and hires the Executive Director, who leads the staff.</p>
   <ul class="doc-grid"><li><b>6</b>Member counties</li><li><b>23</b>Member municipalities</li><li><b>3</b>Gubernatorial appointees</li><li><b>3</b>Ex officio members</li></ul>"""),
@@ -4123,7 +4123,7 @@ GOV_SECS = [
 ]
 GOV_ASIDE = """<h2>Board Liaison</h2><p>Maria Robles<br>Public Information Officer and Board Liaison<br>727-570-5151 ext. 11<br>maria@tbrpc.org</p><a class="btn btn-dark" href="attend.html">Attend a Meeting</a><ul><li><a href="leadership.html">Council Members</a></li><li><a href="events.html?tag=council">Upcoming Meetings</a></li></ul>"""
 GOVERNANCE = f"""
-  {page_head('Governance','How the Council is governed: its members and officers, its committees, the documents that guide it, and how to take part in its meetings.',("Governance",None))}
+  <section class="page-hero" aria-labelledby="gov-h"><img src="img/council.jpg" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Governance",None))}<h1 id="gov-h">Governance</h1><p>How the Council is governed: its members and officers, its committees, the documents that guide it, and how to take part in its meetings.</p></div></section>
   {doc_layout(GOV_SECS, GOV_ASIDE)}
 """
 (OUT/'governance.html').write_text(page('Governance | TBRPC Concept B','Concept B, Governance overview. Committee names and the document list are to be confirmed against the bylaws.',GEN_CSS,GOVERNANCE,'',gov_sub('Governance')))
