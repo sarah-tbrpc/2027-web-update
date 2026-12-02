@@ -2298,6 +2298,7 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2.2rem;overflow:hidden}
+  .person .photo img{width:100%;height:100%;object-fit:cover}
   .person .role{display:block;font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;margin-top:.7rem}
   .person h3{font-size:1.05rem;margin-top:.2rem}
   .person h3 a{color:var(--ink);text-decoration:none}
@@ -2310,7 +2311,7 @@ LEAD_CSS = PAGE_HEAD_CSS + r"""
   @media (max-width:560px){.people{grid-template-columns:1fr 1fr}}
 """
 def person(role, name, org, county, kind):
-    return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo"><span aria-hidden="true">?</span></div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
+    return f'<li class="person" data-county="{county}" data-kind="{kind}"><div class="photo">{(f'<img src="{staff_photo(name)}" alt="" width="480" height="480" loading="lazy">' if staff_photo(name) else '<span aria-hidden="true">?</span>')}</div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
 LEADERS = [('Chair','Name to be confirmed','County Commissioner, Hillsborough County','Hillsborough','elected'),('Vice Chair','Name to be confirmed','City Council Member, City of St. Petersburg','Pinellas','elected'),('Secretary / Treasurer','Name to be confirmed','County Commissioner, Pasco County','Pasco','elected'),('Executive Director','Wren Krahl, CP-PHR','Tampa Bay Regional Planning Council','Staff','staff')]
 MEMBERS_LIST = []
 for key,name,seat,reps,cities in COUNTIES:
@@ -3105,6 +3106,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2rem;overflow:hidden}
+  .person .photo img{width:100%;height:100%;object-fit:cover}
   .person .role{display:block;font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;margin-top:.7rem}
   .person h3{font-size:1.05rem;margin-top:.2rem}
   .person h3 a{color:var(--ink);text-decoration:none}
@@ -3155,9 +3157,15 @@ def tagset(topics, program, committee, project):
 def form_ok(fid, okid, msg):
     return f"""<script>(function(){{const f=document.getElementById('{fid}');f.addEventListener('submit',e=>{{e.preventDefault();if(!f.reportValidity())return;f.hidden=true;const o=document.getElementById('{okid}');o.dataset.show='true';o.setAttribute('tabindex','-1');o.focus();}});}})();</script><div class="ok" id="{okid}" role="status" aria-live="polite">{msg}</div>"""
 
+import re as _re
+def staff_photo(name):
+    slug = _re.sub(r'[^a-z]+', '-', name.split(',')[0].lower()).strip('-')
+    return f'img/staff/{slug}.jpg' if (OUT/'img'/'staff'/f'{slug}.jpg').exists() else None
 def person_card(role, name, org, program=''):
     ini=''.join(w[0] for w in name.split()[:2])
-    return f'<li class="person" data-program="{program}"><div class="photo"><span aria-hidden="true">{ini}</span></div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
+    ph=staff_photo(name)
+    pic=f'<img src="{ph}" alt="" width="480" height="480" loading="lazy">' if ph else f'<span aria-hidden="true">{ini}</span>'
+    return f'<li class="person" data-program="{program}"><div class="photo">{pic}</div><span class="role">{role}</span><h3><a href="#">{name}</a></h3><span class="org">{org}</span></li>'
 
 def card3(img, kind, title, text, meta='', href='#'):
     return f'<li><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><p>{text}</p>{f"<span class=\"meta\">{meta}</span>" if meta else ""}</div></li>'
@@ -3212,7 +3220,7 @@ PROG_CSS = GEN_CSS + r"""
   .lead-row .prose p:first-child{font-size:1.15rem}
   .contact{background:var(--mist);border-radius:8px;padding:1.3rem 1.4rem}
   .contact .who{display:grid;grid-template-columns:56px 1fr;gap:.9rem;align-items:center}
-  .contact .av{width:56px;height:56px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800}
+  .contact .av{width:56px;height:56px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800;object-fit:cover}
   .contact b{display:block;color:var(--night)}
   .contact span{display:block;font-size:.92rem;color:var(--ink-2)}
   .contact .btn{width:100%;justify-content:center;margin-top:1rem}
@@ -3347,7 +3355,7 @@ def ptabs(key, d, cur_slug=None):
 SUB_CONTACT = {('environment','clean-air'): ('Savanah Battreall','Sustainability Planner','727-570-5151 ext. 31 · savanah@tbrpc.org')}
 def contact_box(d):
     cn, ct, cp = d['contact']; ini = ''.join(w[0] for w in cn.split()[:2])
-    return f'<div class="contact"><div class="who"><span class="av" aria-hidden="true">{ini}</span><div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
+    return f'<div class="contact"><div class="who">{(f'<img class="av" src="{staff_photo(cn)}" alt="" width="56" height="56">' if staff_photo(cn) else f'<span class="av" aria-hidden="true">{ini}</span>')}<div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
 def rel_box(heading, links):
     if not links: return ''
     lis = ''.join(f'<li><a href="{h}">{t}{SVG_ARROW}</a></li>' for t, h in links)
