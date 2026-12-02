@@ -370,6 +370,8 @@
   /* ===== responsive review fixes (shared; loaded after page CSS) ===== */
   /* header between 641 and 820px: compress so nothing scrolls sideways; search stays in Explore */
   html{scroll-padding-top:calc(84px + 1.25rem)}
+  /* page intro paragraphs use the full width of their column */
+  .ph2>p,.ph p,.eh p,.oh p,.mh p,.vh p,.ric-head>p,.ch>p,.lh p,.ih p,.ah p,.gh p,.tools-head p{max-width:none}
   .logo .logo-icon{display:none;width:44px;height:44px}
   @media (min-width:641px) and (max-width:820px){.logo .logo-word{display:none}.logo .logo-icon{display:block}.bar{gap:.35rem}.explore{padding:0 .7rem}.top-links{gap:0}.top-links a,.top-links button,.top-links a.plus-link{padding:.6rem .35rem}}
   @media (max-width:1120px){.search button{width:48px;height:48px}}
