@@ -3343,6 +3343,8 @@ def ptabs(key, d, cur_slug=None):
     lis = ''.join(f'<li><a href="{h}"{CUR if on else ""}>{t}</a></li>' for t, h, on in items)
     js = "<script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script>"
     return f'<nav class="ptabs" aria-label="{d["title"]} sections"><ul>{lis}</ul></nav>{js}'
+# Sub-pages whose contact differs from the program's
+SUB_CONTACT = {('environment','clean-air'): ('Savanah Battreall','Sustainability Planner','727-570-5151 ext. 31 · savanah@tbrpc.org')}
 def contact_box(d):
     cn, ct, cp = d['contact']; ini = ''.join(w[0] for w in cn.split()[:2])
     return f'<div class="contact"><div class="who"><span class="av" aria-hidden="true">{ini}</span><div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
@@ -3547,7 +3549,7 @@ def sub_page(key, d, src_title, slug, tab):
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("What We Do","services.html"),(d['title'],f"program-{key}.html"),(title,None))}<h1 id="ph">{title}</h1><p>{lede}</p>{ptabs(key,d,slug)}</div></section>
   <div class="wrap lead-row">
     <div class="prose">{offer_html}{para(*paras)}{cta_html}</div>
-    <div class="sub-side">{contact_box(d)}{rel_box("Related", rel)}</div>
+    <div class="sub-side">{contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"])))}{rel_box("Related", rel)}</div>
   </div>
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
