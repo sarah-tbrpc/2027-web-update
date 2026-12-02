@@ -852,8 +852,8 @@
       const u=new URL(a.href,location.href); if(u.origin!==location.origin||u.hash) return;
       if(a.getAttribute('aria-current')==='page'){ e.preventDefault(); return; }
       SEL=a.closest('.ptabs')?'.ptabs':'.subnav'; e.preventDefault(); go(a.href,true); });
-    // Explore menu and header dropdown links: close the menu and load the page in place, starting at the top (or the #section)
-    document.addEventListener('click',e=>{ const a=e.target.closest('#mega a, .top-links .drop a, .logo'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target) return;
+    // Explore menu, header dropdown, and footer links: close the menu and load the page in place, starting at the top (or the #section)
+    document.addEventListener('click',e=>{ const a=e.target.closest('#mega a, .top-links .drop a, .logo, footer a'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target||(a.getAttribute('href')||'#').startsWith('#')) return;
       const u=new URL(a.href,location.href); if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname)) return;
       if(u.pathname===location.pathname&&u.hash) return;
       e.preventDefault();
