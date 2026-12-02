@@ -153,6 +153,12 @@ CSS = r'''
   .mission a svg{width:14px;height:14px;color:var(--sun)}
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .p-links+.mev-wrap{border-top:0;margin-top:1.5rem;padding-top:0}
+  .p-links+.mev-wrap .mev-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1rem}
+  .p-links+.mev-wrap .mev{align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.8rem}
+  .p-links+.mev-wrap .mev a{display:block;font-size:.95rem;line-height:1.3}
+  .mev a{display:block}
+  @media (max-width:540px){.p-links+.mev-wrap .mev-list{grid-template-columns:1fr!important}}
   .home-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
   .home-row .feat{grid-template-columns:1fr;gap:1rem}
   .home-row .feat article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 1rem;align-items:start}
@@ -315,8 +321,8 @@ def panel(key, title, links, feats):
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
-            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul></div>
-            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}{mega_events(key)}</div>
+            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul>{mega_events(key)}</div>
+            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}</div>
           </div>
         </div>'''
 
