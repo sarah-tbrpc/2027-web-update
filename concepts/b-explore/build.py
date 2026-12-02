@@ -198,7 +198,11 @@ CSS = r'''
   .home-row .feat .kind{margin-top:0}
   .home-row .feat h3{font-size:.98rem;margin-top:.15rem}
   .home-row .mev-wrap{margin-top:0;padding-top:0;border-top:0}
-  .home-row .mev-list{grid-template-columns:1fr!important}
+  .home-row .mev-list{grid-template-columns:1fr!important;gap:1rem}
+  .home-row .mev{grid-template-columns:128px minmax(0,1fr);gap:0 1rem;align-items:start}
+  .home-row .mev .d{height:80px;display:flex;flex-direction:column;justify-content:center;border-radius:6px}
+  .home-row .mev .d span{font-size:.8rem}.home-row .mev .d b{font-size:1.9rem}
+  .home-row .mev a{font-size:.98rem;margin-top:.15rem}
   @media (max-width:1100px){.home-row{grid-template-columns:1fr}.home-row .mev-wrap{margin-top:.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}}
   .mev-wrap{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}
   .mev-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
@@ -332,7 +336,7 @@ SECTION_NAMES = {'home':'Upcoming','about':'Council','council':'Council','servic
  'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
 def mega_events(key, n=2):
     import datetime as _d
-    evs = (UPCOMING[:3] if key == 'news' else [e for e in UPCOMING if key in e[3]][:n])
+    evs = (UPCOMING[:n] if key in ('news', 'home') else [e for e in UPCOMING if key in e[3]][:n])
     if not evs: return ''
     lis = ''
     for d, t, w, _ in evs:
