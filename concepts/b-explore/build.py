@@ -1951,7 +1951,7 @@ ORG = f"""
 
   <section class="band committees" aria-labelledby="com-h" style="margin-top:3rem">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="com-h">Boards, Committees and Coalitions</h2><p>Standing bodies the Council convenes or staffs. Each has its own members, meeting schedule, and materials.</p></div></div>
+      <div class="sec-head"><div><h2 id="com-h">Boards and Committees</h2><p>Standing bodies the Council convenes or staffs. Each has its own members, meeting schedule, and materials.</p></div></div>
       <ul class="cgrid">
         <li><a href="#"><strong>Agency on Bay and Coastal Management</strong><span>Natural resources committee for Tampa Bay. Monthly.</span></a></li>
         <li><a href="#"><strong>Tampa Bay Regional Resiliency Coalition</strong><span>Local governments working on sea level rise and climate adaptation. Quarterly, plus work groups.</span></a></li>
