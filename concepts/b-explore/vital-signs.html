@@ -422,6 +422,7 @@
   .doc-grid li{background:var(--mist);border-radius:8px;padding:1rem 1.1rem;margin:0;font-size:.98rem;line-height:1.5}
   .doc-grid b{display:block;color:var(--night);margin-bottom:.2rem}
   .doc-note{font-size:.88rem!important;color:var(--ink-2)}
+  .full>.btn+.hint,.full>button+.hint{margin-top:1rem}
   .doc-lead{font-size:clamp(1.3rem,1.9vw,1.55rem)!important;line-height:1.4!important;color:var(--teal);margin:0 0 1.25rem!important}
   .doc-fig{margin:1.75rem 0}
   .doc-fig img{width:100%;height:auto;border-radius:6px;display:block}
@@ -874,7 +875,7 @@
   // Program tabs and section strips: swap only the page content and keep the clicked row where it is on screen.
   (function(){
     const KEY='tabY';
-    let SEL='.ptabs';
+    let SEL='.ptabs', CUR=location.pathname;
     function tabY(){ const t=document.querySelector(SEL); return t?t.getBoundingClientRect().top:null; }
     function settle(y){ const t=document.querySelector(SEL); if(!t||y==null) return; window.scrollBy(0,t.getBoundingClientRect().top-y); }
     // after a full page load (fallback), put the tab row back where it was
@@ -888,7 +889,7 @@
         const doc=new DOMParser().parseFromString(await r.text(),'text/html');
         const nm=doc.querySelector('main'), om=document.querySelector('main'); if(!nm||!om) throw 0;
         const nst=doc.querySelector('head style'), ost=document.querySelector('head style'); if(nst&&ost) ost.textContent=nst.textContent;
-        om.replaceWith(nm); document.title=doc.title;
+        om.replaceWith(nm); document.title=doc.title; CUR=new URL(url,location.href).pathname;
         doc.querySelectorAll('.top-links [aria-controls], .top-links a.plus-link').forEach((n,i)=>{ const o=document.querySelectorAll('.top-links [aria-controls], .top-links a.plus-link')[i]; if(!o) return; if(n.hasAttribute('aria-current')) o.setAttribute('aria-current',n.getAttribute('aria-current')); else o.removeAttribute('aria-current'); });
         const ns=doc.querySelector('.subnav'), os=document.querySelector('.subnav');
         if(ns&&os){ const sl=os.querySelector('ul')?os.querySelector('ul').scrollLeft:0; os.replaceWith(ns); const nu=ns.querySelector('ul'); if(nu) nu.scrollLeft=sl; }
@@ -914,7 +915,8 @@
       go(u.href,true,'top'); });
     window.__swapped=true;
     window.swapTo=function(href){ const ex=document.querySelector('.explore'); if(ex&&ex.getAttribute('aria-expanded')==='true') ex.click(); go(new URL(href,location.href).href,true,'top'); };
-    addEventListener('popstate',()=>{ if(document.querySelector('.ptabs, .subnav')){ SEL=document.querySelector('.ptabs')?'.ptabs':'.subnav'; go(location.href,false); } else go(location.href,false,'top'); });
+    // a jump to a #section on the same page also fires popstate: let the browser scroll, do not reload the page
+    addEventListener('popstate',()=>{ if(location.pathname===CUR) return; if(document.querySelector('.ptabs, .subnav')){ SEL=document.querySelector('.ptabs')?'.ptabs':'.subnav'; go(location.href,false); } else go(location.href,false,'top'); });
   })();
   // Explore menu: section tabs at left, panel at right. Hover, focus, click or arrow keys change the panel.
   const ex=document.querySelector('.explore'), mega=document.getElementById('mega');
