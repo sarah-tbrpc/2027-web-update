@@ -279,6 +279,10 @@ CSS = r'''
 
 # ---- event color and image by body ----
 EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#A3561A','#fff','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
+import re as _re
+def staff_photo(name):
+    slug = _re.sub(r'[^a-z]+', '-', name.split(',')[0].lower()).strip('-')
+    return f'img/staff/{slug}.jpg' if (OUT/'img'/'staff'/f'{slug}.jpg').exists() else None
 def ev_style(title, typ=''):
     for k,bg,fg,img in EV_STYLE:
         if k.lower() in (title+' '+typ).lower(): return bg,fg,img
@@ -3157,10 +3161,6 @@ def tagset(topics, program, committee, project):
 def form_ok(fid, okid, msg):
     return f"""<script>(function(){{const f=document.getElementById('{fid}');f.addEventListener('submit',e=>{{e.preventDefault();if(!f.reportValidity())return;f.hidden=true;const o=document.getElementById('{okid}');o.dataset.show='true';o.setAttribute('tabindex','-1');o.focus();}});}})();</script><div class="ok" id="{okid}" role="status" aria-live="polite">{msg}</div>"""
 
-import re as _re
-def staff_photo(name):
-    slug = _re.sub(r'[^a-z]+', '-', name.split(',')[0].lower()).strip('-')
-    return f'img/staff/{slug}.jpg' if (OUT/'img'/'staff'/f'{slug}.jpg').exists() else None
 def person_card(role, name, org, program=''):
     ini=''.join(w[0] for w in name.split()[:2])
     ph=staff_photo(name)
