@@ -152,13 +152,13 @@ CSS = r'''
   .p-feat h3 a::after{content:"";position:absolute;inset:0}
   .p-feat li:hover h3 a{text-decoration:underline;text-decoration-color:var(--sun)}
   .p-feat .meta{display:block;font-size:.8rem;color:#B9CDD3;margin-top:.35rem}
-  .mission{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,46rem) auto;justify-content:start;gap:clamp(2rem,4vw,4rem);align-items:center}
+  .mission{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,4vw,4rem);align-items:center}
   .mission .m-logo{width:clamp(110px,10vw,150px);height:auto}
   @media (max-width:700px){.mission{grid-template-columns:1fr}.mission .m-logo{display:none}}
   .logo img.logo-word{width:auto;height:58px}
   @media (max-width:900px){.logo img.logo-word{height:48px}}
   @media (max-width:380px){.logo img.logo-word{height:42px;width:auto}}
-  .mission .m-text{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,1.55vw,1.55rem);line-height:1.45;color:#fff;max-width:46em;margin:.25rem 0 1rem}
+  .mission .m-text{font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,1.3vw,1.35rem);line-height:1.45;color:#fff;max-width:56em;margin:.25rem 0 1rem}
   .mission a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:700;text-decoration:none}
   .mission a svg{width:14px;height:14px;color:var(--sun)}
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
