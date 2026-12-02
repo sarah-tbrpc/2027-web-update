@@ -583,3 +583,15 @@ Generated from the fact-checked drafts. Each item could not be confirmed on tbrp
 - The tbrpc.org GeoHub post is dated May 6, 2023, but that may be a site migration date. The launch year is not stated.
 - The opendata-tbrpc.hub.arcgis.com link is copied from tbrpc.org. That host is blocked from this environment, and the web search budget was used up.
 
+
+# Development District (CEDS) Page
+
+Built from Alison Prater's feedback, her five example CEDS sites, and the ARPC dashboard. Facts were checked against tbrpc.org; these need staff input:
+
+- The current CEDS edition and year: the document library links to a SharePoint file that could not be opened. The page calls it "current" without a year.
+- The only edition readable on tbrpc.org is the 2022 Major Update (adopted October 10, 2022, active 2023 to 2027). No earlier editions, dated annual updates, or annual performance reports are posted. The 2022 CEDS mentions a 2017 to 2022 CEDS.
+- Update frequency conflicts: the EDD page says the CEDS is updated every year; a 2021 news post says every three years.
+- Timeline steps marked "To be scheduled" (draft and 30-day public comment, Council adoption and submission to EDA) are standard EDA steps, not published TBRPC dates. Confirm whether the 2026 committee meetings start the next five-year update (due 2027).
+- CEDS Committee membership, chair, and how to join are not published. "Join the CEDS Committee" currently goes to the contact form.
+- The goal names on the page are short labels written for the web; the goal text follows the 2022 CEDS. The "How we track it" indicators are suggestions to confirm against the 2022 CEDS evaluation framework (Table 16).
+- Economic Impact of the District uses sample values. It is modeled on the ARPC dashboard Greg (EDA) praised: return per $1 of member dues, revenue, projects, and dollars by funding source and county, plus CEDS consistency letters. Real values would come from Council grant and contract records.

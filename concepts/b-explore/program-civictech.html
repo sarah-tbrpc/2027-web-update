@@ -476,7 +476,8 @@
     .ptabs.at-end ul{-webkit-mask-image:none;mask-image:none}}
   .help-box{margin:0 0 2rem;padding:1.4rem 1.5rem 1.5rem;background:var(--mist);border-left:5px solid var(--sun);border-radius:0 8px 8px 0;max-width:72ch}
   .help-box h2{font-size:1.35rem;margin:0 0 .75rem;color:var(--night)}
-  .help-box .sub-offer{margin:0;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem 1.5rem}
+  .help-box .sub-offer{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:.6rem 1.5rem}
+  @media (max-width:420px){.help-box{padding:1.1rem 1.1rem 1.2rem}}
   .sub-offer{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}

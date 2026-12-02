@@ -3163,7 +3163,8 @@ PROG_CSS = GEN_CSS + r"""
     .ptabs.at-end ul{-webkit-mask-image:none;mask-image:none}}
   .help-box{margin:0 0 2rem;padding:1.4rem 1.5rem 1.5rem;background:var(--mist);border-left:5px solid var(--sun);border-radius:0 8px 8px 0;max-width:72ch}
   .help-box h2{font-size:1.35rem;margin:0 0 .75rem;color:var(--night)}
-  .help-box .sub-offer{margin:0;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem 1.5rem}
+  .help-box .sub-offer{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:.6rem 1.5rem}
+  @media (max-width:420px){.help-box{padding:1.1rem 1.1rem 1.2rem}}
   .sub-offer{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
@@ -3287,6 +3288,162 @@ def program_page(key,d):
 for k,d in PROGRAMS.items(): program_page(k,d)
 print('built 6 program pages')
 
+# ============================================================ DEVELOPMENT DISTRICT (CEDS) EXTRAS
+CEDS_GOALS = [
+ ('Diversified Economy','Support a diversified economy by expanding the quantity and quality of job opportunities.','Recruit faculty to higher education institutions; market the region to relocating firms.','Jobs and wages by industry'),
+ ('Business Retention and Trade','Support programs, including international trade, that retain, expand, and attract businesses.','Technical assistance to partners such as CAMLS, the Tampa Bay Export Alliance, the airport, and the port.','Exports and port activity'),
+ ('Small and Disadvantaged Business','Improve the capacity of small businesses, disadvantaged businesses, and businesses in distressed and redeveloping communities.','Support USF, HCC, and others with technical help and grant opportunities.','Business formation; ALICE households'),
+ ('Partnerships','Keep improving existing partnerships and create new ones to meet the region’s economic challenges.','Host regional round tables on topics of mutual interest.','Regional round tables held'),
+ ('Skilled Workforce','Prepare a skilled workforce through education, training, and attracting and keeping qualified workers.','Help CareerSource and others measure their programs’ workforce impact.','Educational attainment; labor force'),
+ ('Infrastructure and Land Use','Keep a superior public infrastructure network with supportive land use rules for target industries and public safety.','Regional land use inventories and transportation impact studies.','Industrial land supply'),
+ ('Shared Data','Support shared collection of data on ready sites and workforce, and a complete regional workforce training ecosystem.','Coordinate data sharing with partners.','Regional Indicators updated'),
+ ('Quality of Life','Promote affordable housing, quality education and health care, culture, tourism, and recreation.','Prepare annual data updates of the CEDS.','Housing cost burden; visitor spending'),
+ ('Natural Resources','Promote sustainable use of natural resources, especially water and green building.','Ongoing monitoring programs and studies.','Seagrass acres; water use'),
+ ('Agriculture','Maintain and expand agriculture, with an emphasis on locally sourced food and products.','Consider local food sources, including urban agriculture, in land use decisions.','Farm acreage and sales'),
+ ('Continuity and Recovery','Educate governments and businesses on continuity and recovery plans and support them after disasters.','Informational programs, data updates, and studies.','Disaster recovery dollars by county'),
+ ('Multimodal Transportation','Promote a regional view of transit, highway, seaport, airport, rail, broadband, and trail networks.','Encourage design charrettes and other public input on projects.','Commute times; broadband access'),
+ ('Economic Resilience','Make the economy more resilient to disasters and economic change through business preparedness.','Informational programs, data updates, and studies.','Days above 90°F; flood exposure'),
+ ('Investment and Funding','Encourage investment through public-private partnerships and state and federal funding.','Regular discussions of projects, coalitions, and funding with stakeholders.','EDA and grant dollars to the region'),
+]
+CEDS_TIMELINE = [
+ ('done','February 2021','EDA Planning Grant','EDA awards the Council a three-year planning investment to update the CEDS for the six-county district.',None),
+ ('done','2021 to 2022','Stakeholder Input','Partners and stakeholders help shape the 2022 Major Update and agree on its goals.',None),
+ ('done','August 2022','Data and SWOT Analysis','Staff compile key economic indicators, an evaluation framework of regional indicators, and a SWOT analysis.',None),
+ ('done','October 10, 2022','Council Adoption','The Council adopts the 2022 CEDS, active 2023 to 2027.',('Read the 2022 CEDS','https://tbrpc.org/wp-content/uploads/2023/04/2022-Comprehensive-Economic-Development-Strategy-CEDS-TBRPC.pdf')),
+ ('done','2023 to 2026','Annual Updates','The CEDS is refreshed with current data and stakeholder input each year.',None),
+ ('done','September 14, 2026','CEDS Committee Meeting','First committee meeting of the update cycle.',('Meeting materials','https://tbrpc.org/document/ceds-committee-september-14-2026/')),
+ ('done','November 9, 2026','CEDS Committee: Workforce Constraints','Housing, affordability, and childcare as workforce constraints, with SWOT activities and solution brainstorming.',('Meeting materials','https://tbrpc.org/document/ceds-committee-november-9-2026/')),
+ ('next','To be scheduled','Draft Strategy and Public Comment','The draft is posted for at least 30 days of public comment before adoption.',None),
+ ('later','To be scheduled','Council Adoption and Submission to EDA','The Council adopts the strategy and the district submits it to EDA.',None),
+ ('later','2027','Next Five-Year Update Due','The 2022 CEDS runs through 2027; EDA requires a full update at least every five years.',None),
+]
+CEDS_DOCS = [
+ ('Tampa Bay Comprehensive Economic Development Strategy (current)','Current','https://tbrpc.org/document/ceds-tbrpc/','Strategy'),
+ ('2022 CEDS Major Update, adopted October 10, 2022','2022','https://tbrpc.org/wp-content/uploads/2023/04/2022-Comprehensive-Economic-Development-Strategy-CEDS-TBRPC.pdf','Strategy'),
+ ('CEDS Committee, November 9, 2026: meeting materials','2026','https://tbrpc.org/document/ceds-committee-november-9-2026/','Meeting'),
+ ('CEDS Committee, September 14, 2026: meeting materials','2026','https://tbrpc.org/document/ceds-committee-september-14-2026/','Meeting'),
+ ('Tampa Bay Economic Development District CARES Act Report','2022','https://tbrpc.org/document/tampa-bay-economic-development-district-cares-act-report/','Report'),
+]
+def _ceds_timeline():
+    lab = {'done': 'Done', 'next': 'Next', 'later': 'Upcoming'}
+    out = ''
+    for st, when, name, text, link in CEDS_TIMELINE:
+        a = f'<a href="{link[1]}">{link[0]}</a>' if link else ''
+        out += f'<li class="tl-{st}"><span class="tl-dot" aria-hidden="true"></span><div><span class="tl-when">{when} <b class="tl-st">{lab[st]}</b></span><h3>{name}</h3><p>{text}</p>{a}</div></li>'
+    return f'<ol class="ceds-tl">{out}</ol>'
+def _ceds_goals():
+    out = ''
+    for i, (name, goal, action, measure) in enumerate(CEDS_GOALS, 1):
+        out += f'<details class="goal"><summary><span class="gn">{i}</span><span>{name}</span></summary><p>{goal}</p><dl><dt>Example action</dt><dd>{action}</dd><dt>How we track it</dt><dd><a href="vital-signs.html#economy">{measure}</a></dd></dl></details>'
+    return out
+def _ceds_docs():
+    rows = ''.join(f'<tr><td data-label="Document"><a href="{u}">{t}</a></td><td data-label="Year">{y}</td><td data-label="Type">{k}</td></tr>' for t, y, u, k in CEDS_DOCS)
+    return f'<table class="tbl"><thead><tr><th scope="col">Document</th><th scope="col">Year</th><th scope="col">Type</th></tr></thead><tbody>{rows}</tbody></table>'
+CEDS_PAST = [('Nov','9','CEDS Committee: Workforce Constraints','Monday, November 9, 2026, 10:00 a.m. · Council Chambers and Online (Zoom)','https://tbrpc.org/document/ceds-committee-november-9-2026/'),
+             ('Sep','14','CEDS Committee','Monday, September 14, 2026, 10:00 a.m. · Council Chambers and Online (Zoom)','https://tbrpc.org/document/ceds-committee-september-14-2026/')]
+IMPACT_DATA = {  # sample values for the concept dashboard; real values come from Council grant records
+ 'years': ['2022-23','2023-24','2024-25','2025-26'],
+ 'projects': [18,22,19,24], 'revenue': [2.1,2.6,2.4,3.0], 'dues': [0.42,0.43,0.44,0.45], 'letters': [6,9,7,11],
+ 'sources': [['U.S. EDA',0.9],['FloridaCommerce',0.7],['Local contracts',0.6],['Other federal',0.5],['Foundations',0.3]],
+ 'counties': [['Hillsborough',0.8],['Pinellas',0.7],['Pasco',0.5],['Manatee',0.4],['Hernando',0.3],['Citrus',0.3]],
+}
+CEDS_EXTRA = f"""
+  <section class="band ceds-band" aria-labelledby="tl-h"><div class="wrap ceds-grid">
+    <div><div class="sec-head"><div><h2 id="tl-h">How the CEDS Is Updated</h2><p>The full strategy is rewritten at least every five years and refreshed each year. Here is where the current cycle stands.</p></div></div>{_ceds_timeline()}</div>
+    <aside class="ceds-side">
+      <div class="side-box" style="position:static"><h2>CEDS at a Glance</h2><ul class="glance"><li><b>14</b><span>goals</span></li><li><b>6</b><span>counties</span></li><li><b>2022</b><span>last major update</span></li><li><b>2027</b><span>next full update due</span></li></ul>
+        <a class="btn btn-dark" href="https://tbrpc.org/document/ceds-tbrpc/" style="width:100%;justify-content:center">Read the Current CEDS</a></div>
+      <div class="side-box" style="position:static;margin-top:1.25rem"><h2>CEDS Committee</h2><p style="margin:0 0 .5rem">Meetings are open to the public, in the Council Chambers and online.</p>
+        <ul class="mev-list light">{''.join(f'<li class="mev"><span class="d" style="background:{ev_style("Economic Prosperity")[0]};color:#fff"><span>{m}</span><b>{d}</b></span><div><a href="{u}">{t}</a><span>{w}</span><span><a href="{u}">Meeting materials</a></span></div></li>' for m,d,t,w,u in CEDS_PAST)}</ul>
+        <p class="hint">Next meeting to be announced. <a href="subscribe.html">Get meeting notices</a> or see <a href="events.html?tag=economy">all Economic Development meetings</a>.</p></div>
+    </aside></div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="goals-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="goals-h">Goals and How We Measure Them</h2><p>The 14 goals of the 2022 CEDS. Each goal links to the regional indicator that tracks it in the Regional Information Center.</p></div><a href="vital-signs.html#economy">All Economy Indicators</a></div>
+    <div class="goals">{_ceds_goals()}</div></div></section>
+  <section class="band dark-band" aria-labelledby="imp-h"><div class="wrap">
+    <div class="sec-head"><div><h2 id="imp-h">Economic Impact of the District</h2><p>What the district brings to its member governments each year. <span class="sample">Sample values</span> This concept would draw on the Council’s grant and contract records.</p></div></div>
+    <div class="imp-years" role="group" aria-label="Fiscal year">{''.join(f'<button type="button" data-i="{i}" aria-pressed="{str(i==3).lower()}">{y}</button>' for i,y in enumerate(IMPACT_DATA['years']))}<button type="button" data-i="all" aria-pressed="false">All Years</button></div>
+    <ul class="imp-kpis"><li><b id="k-roi">—</b><span>returned per $1 of member dues</span></li><li><b id="k-rev">—</b><span>grant and contract revenue</span></li><li><b id="k-proj">—</b><span>projects for member governments</span></li><li><b id="k-let">—</b><span>CEDS consistency letters</span></li></ul>
+    <div class="imp-charts"><div><h3>By Funding Source</h3><ul class="bars" id="b-src"></ul></div><div><h3>By County</h3><ul class="bars" id="b-cty"></ul></div></div>
+    <p class="imp-note">Return per $1 = (revenue − member dues) ÷ member dues. Regional projects are split evenly across the six counties so dollars are not counted twice.</p>
+  </div></section>
+  <section class="band" aria-labelledby="docs-h"><div class="wrap ceds-grid">
+    <div><div class="sec-head"><div><h2 id="docs-h">CEDS Documents</h2><p>The current strategy, earlier editions, and committee materials. Older editions are available on request.</p></div></div>{_ceds_docs()}</div>
+    <aside class="ceds-side"><div class="side-box" style="position:static"><h2>Take Part</h2><ul class="cp-links"><li><a href="request-assistance.html">Request a CEDS consistency letter{SVG_ARROW}</a></li><li><a href="contact.html">Suggest a project for the CEDS{SVG_ARROW}</a></li><li><a href="contact.html">Join the CEDS Committee{SVG_ARROW}</a></li><li><a href="subscribe.html">Get CEDS meeting notices{SVG_ARROW}</a></li></ul></div></aside>
+  </div></section>
+  <script>(function(){{ const D={__import__('json').dumps(IMPACT_DATA)}, bs=[...document.querySelectorAll('.imp-years button')];
+    const money=v=>'$'+v.toFixed(1)+'M', sum=a=>a.reduce((x,y)=>x+y,0);
+    function bars(id,rows,scale){{ const max=Math.max(...rows.map(r=>r[1]*scale)); document.getElementById(id).innerHTML=rows.map(r=>'<li><span>'+r[0]+'</span><i style="--w:'+(r[1]*scale/max*100).toFixed(0)+'%"></i><b>'+money(r[1]*scale)+'</b></li>').join(''); }}
+    function show(i){{ const all=i==='all', idx=all?D.years.map((_,j)=>j):[+i];
+      const rev=sum(idx.map(j=>D.revenue[j])), dues=sum(idx.map(j=>D.dues[j]));
+      document.getElementById('k-roi').textContent='$'+Math.round((rev-dues)/dues);
+      document.getElementById('k-rev').textContent=money(rev);
+      document.getElementById('k-proj').textContent=sum(idx.map(j=>D.projects[j]));
+      document.getElementById('k-let').textContent=sum(idx.map(j=>D.letters[j]));
+      const k=rev/sum(D.sources.map(r=>r[1])); bars('b-src',D.sources,k); bars('b-cty',D.counties,k); }}
+    bs.forEach(b=>b.addEventListener('click',()=>{{ bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b))); show(b.dataset.i); }})); show('3'); }})();</script>
+"""
+CEDS_CSS = r"""
+  .ceds-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(2rem,5vw,5rem);align-items:start}
+  .ceds-side .cp-links{list-style:none;margin:.5rem 0 0;padding:0}
+  .ceds-side .cp-links li{border-top:1px solid var(--line)}
+  .ceds-side .cp-links a{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.6rem 0;font-weight:600;text-decoration:none;color:var(--ink)}
+  .ceds-side .cp-links a:hover{color:var(--teal);text-decoration:underline}
+  .ceds-side .cp-links svg{width:14px;height:14px;flex:none;color:var(--teal)}
+  .mev-list.light div>span a{font-weight:600;color:var(--teal);display:inline}
+  .mev-list.light div>a{color:var(--night)!important}
+  @media (max-width:420px){.bars li{grid-template-columns:96px minmax(0,1fr) 52px;gap:.5rem;font-size:.85rem}.imp-kpis{grid-template-columns:1fr 1fr;gap:.6rem}.imp-kpis li{padding:.9rem}}
+  @media (max-width:960px){.ceds-grid{grid-template-columns:minmax(0,1fr)}}
+  .ceds-tl{list-style:none;margin:0;padding:0 0 0 1.75rem;position:relative}
+  .ceds-tl::before{content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
+  .ceds-tl li{position:relative;padding:0 0 1.5rem}
+  .tl-dot{position:absolute;left:-1.75rem;top:.25rem;width:1.15rem;height:1.15rem;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+  .tl-done .tl-dot{background:var(--teal)}
+  .tl-next .tl-dot{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 5px rgba(227,165,56,.25)}
+  .tl-later .tl-dot{border-color:var(--line)}
+  .tl-when{display:block;font-size:.85rem;font-weight:700;color:var(--teal);letter-spacing:.02em}
+  .tl-st{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:.1rem .45rem;border-radius:3px;margin-left:.4rem;background:var(--mist);color:var(--night)}
+  .tl-next .tl-st{background:var(--sun);color:var(--ink)}
+  .ceds-tl h3{font-size:1.1rem;margin:.2rem 0 .25rem;color:var(--night)}
+  .ceds-tl p{margin:0 0 .3rem;color:var(--ink-2);max-width:60ch;line-height:1.5}
+  .ceds-tl a{font-weight:600}
+  .glance{list-style:none;margin:0 0 1.25rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .glance b{display:block;font-size:1.6rem;color:var(--night);line-height:1.1}.glance span{font-size:.85rem;color:var(--ink-2)}
+  .mev-list.light{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+  .mev-list.light .mev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:.8rem;align-items:start}
+  .mev-list.light .d{display:block;text-align:center;border-radius:6px;padding:.35rem .25rem;line-height:1.05}
+  .mev-list.light .d span{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase}.mev-list.light .d b{display:block;font-size:1.35rem;font-weight:800}
+  .mev-list.light div>a{font-weight:700;color:var(--night);text-decoration:none;display:block;line-height:1.3}
+  .mev-list.light div>span{display:block;font-size:.85rem;color:var(--ink-2);margin-top:.15rem}
+  .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.5rem}
+  @media (max-width:860px){.goals{grid-template-columns:1fr}}
+  .goal{border:1px solid var(--line);border-radius:8px;background:#fff}
+  .goal summary{display:flex;gap:.8rem;align-items:center;padding:.85rem 1rem;cursor:pointer;font-weight:700;color:var(--night);list-style:none}
+  .goal summary::-webkit-details-marker{display:none}
+  .goal summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--teal)}
+  .goal[open] summary::after{content:"\2212"}
+  .gn{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-size:.9rem;color:var(--teal)}
+  .goal p,.goal dl{margin:0 1rem .9rem 3.8rem;color:var(--ink-2);line-height:1.5}
+  .goal dt{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-top:.5rem}
+  .goal dd{margin:0}
+  .sample{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--sun);color:var(--ink);padding:.1rem .45rem;border-radius:3px;margin-right:.3rem}
+  .imp-years{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
+  .imp-years button{min-height:42px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 .92rem var(--sans);cursor:pointer}
+  .imp-years button[aria-pressed="true"]{background:#fff;color:var(--night);border-color:#fff}
+  .imp-kpis{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  @media (max-width:860px){.imp-kpis{grid-template-columns:1fr 1fr}}
+  .imp-kpis li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:1.1rem 1.2rem}
+  .imp-kpis b{display:block;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--sun);line-height:1.1}
+  .imp-kpis span{font-size:.92rem;color:#C7D7DC}
+  .imp-charts{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @media (max-width:760px){.imp-charts{grid-template-columns:1fr}}
+  .imp-charts h3{color:#fff;font-size:1.05rem;margin:0 0 .75rem}
+  .bars{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+  .bars li{display:grid;grid-template-columns:130px minmax(0,1fr) 64px;gap:.75rem;align-items:center;color:#DCE7EA;font-size:.92rem}
+  .bars i{display:block;height:14px;border-radius:3px;background:var(--teal-light);width:var(--w)}
+  .bars b{color:#fff;font-weight:700;text-align:right}
+  .imp-note{margin:1.5rem 0 0;font-size:.85rem;color:#A9C2C8}
+"""
 def sub_page(key, d, src_title, slug, tab):
     sub = next((x for x in d['subs'] if x[1] == src_title), None)
     c = SUBCONTENT.get((key, slug), {})
@@ -3306,9 +3463,10 @@ def sub_page(key, d, src_title, slug, tab):
     <div class="prose">{offer_html}{para(*paras)}{cta_html}</div>
     <div class="sub-side">{contact_box(d)}{rel_box("Related", rel)}</div>
   </div>
+  {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
-    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS, body, '', prog_sub(d['title'])))
+    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), body, '', prog_sub(d['title'])))
 n_sub = 0
 for k, d in PROGRAMS.items():
     for src_title, slug, tab in SUB_TABS[k]:
