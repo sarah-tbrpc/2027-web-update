@@ -117,6 +117,7 @@ CSS = r'''
   .sections button[aria-selected="true"],.sections button:hover,.sections a:hover{color:var(--sun)}
   .sections button[aria-selected="true"]{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .sections .lang{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.18)}
+  .sections .grp{margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.18)}
   .sections .m-only a{font-weight:700}
   .panel{display:none}
   .panel[data-active="true"]{display:block}
@@ -241,6 +242,9 @@ def subnav(items):
 def feat_item(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
 
+# Explore order: key sections first, then the six program topics, then the rest
+_ORDER=['about','council','services','resiliency','emergency','environment','economy','civictech','maps','committees','resources']
+SECTIONS=sorted(SECTIONS,key=lambda x:_ORDER.index(x[0]))
 LINKMAP={'Executive Budget Committee':'committee-council.html','Economic Prosperity Advisory Committee':'program-economy-prosperity-committee.html','Services':'services.html','Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'meeting-materials.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'committee-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Geographic Information Systems':'program-maps.html','GeoHub: Regional GIS Data':'program-maps-geohub.html','Live Cameras':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Planning and Policy':'services.html#planning','Data, Analysis, and Modeling':'services.html#analysis','GIS and Mapping':'services.html#gis','Visualization and Civic Technology':'services.html#viz','Emergency Management Support':'services.html#em','Grants, Funding, and Coordination':'services.html#grants','Request Technical Assistance':'services.html','Regional Indicators':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'videos.html','How the Council Is Organized':'organization.html','Organization and Leadership':'organization.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
 TITLE_LINK={'resiliency':'program-resiliency.html','emergency':'program-emergency.html','environment':'program-environment.html','economy':'program-economy.html','civictech':'program-civictech.html','maps':'program-maps.html','services':'services.html','council':'committee-council.html','committees':'committee-abcm.html','resources':'tools.html','about':'about.html'}
 def panel(key, title, links, feats):
@@ -255,7 +259,7 @@ def panel(key, title, links, feats):
         </div>'''
 
 def header(current='', subnav_items=None):
-    tabs = ''.join(f'<li role="presentation"><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
+    tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","committees") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1">{t}</button></li>' for k,t,*_ in SECTIONS)
     panels = ''.join(panel(k,t,l,f) for k,t,l,f in SECTIONS)
     cur = lambda name: ' aria-current="page"' if current==name else ''
     sub = subnav(subnav_items) if subnav_items else ''
