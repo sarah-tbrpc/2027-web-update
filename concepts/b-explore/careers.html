@@ -394,7 +394,7 @@
   .ok{display:none;background:var(--night);color:#fff;padding:1.25rem 1.5rem;border-radius:8px;max-width:860px}
   .ok[data-show="true"]{display:block}
   @media (max-width:640px){.form{grid-template-columns:1fr}.chk{grid-template-columns:1fr}}
-  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1.25rem}
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.5rem 2.25rem}
   .person{position:relative}
   .person[hidden]{display:none}
   .person .photo{aspect-ratio:1;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:2rem;overflow:hidden}
@@ -479,6 +479,27 @@
   .doc-grid li{background:var(--mist);border-radius:8px;padding:1rem 1.1rem;margin:0;font-size:.98rem;line-height:1.5}
   .doc-grid b{display:block;color:var(--night);margin-bottom:.2rem}
   .doc-note{font-size:.88rem!important;color:var(--ink-2)}
+  .doc-lead{font-size:clamp(1.3rem,1.9vw,1.55rem)!important;line-height:1.4!important;color:var(--teal);margin:0 0 1.25rem!important}
+  .doc-fig{margin:1.75rem 0}
+  .doc-fig img{width:100%;height:auto;border-radius:6px;display:block}
+  .doc-fig figcaption{font-size:.85rem;font-style:italic;color:var(--ink-2);margin-top:.6rem;line-height:1.45}
+  .story-hero{height:clamp(220px,34vw,460px);overflow:hidden;background:var(--night)}
+  .story-hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+  main:has(.doc-story){overflow-x:clip}
+  .doc-story{position:relative;z-index:0;padding-top:3rem;padding-bottom:0}
+  .doc-story .doc-intro{padding-bottom:3rem}
+  .doc-story .doc-intro .crumbs{margin-bottom:1rem;color:var(--ink-2)}
+  .doc-story .doc-intro h1{color:var(--night);font-size:clamp(2.2rem,4vw,3.25rem);margin:0 0 1rem}
+  .doc-story .doc-intro p{font-size:1.1rem;line-height:1.65;color:var(--ink);margin:0 0 1rem}
+  .doc-story .doc-sec{position:relative;border:0;margin:0;padding:1.75rem 0}
+  .doc-story .doc-sec:nth-child(1 of .doc-sec){padding-top:3.25rem}
+  .doc-story .doc-sec:nth-last-child(2){padding-bottom:3.25rem}
+  .doc-story .doc-sec::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:#F2F5F6;z-index:-1}
+  .doc-story .doc-sec>h2{font-family:var(--sans);font-size:1.05rem;font-weight:800;letter-spacing:.01em;color:var(--night);margin:0 0 .8rem}
+  .doc-story .doc-sec:last-child{padding:3.5rem 0 4.5rem}
+  .doc-story .doc-sec:last-child::before{background:#fff}
+  .doc-story .doc-sec:last-child>h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);font-weight:900}
+  @media (max-width:900px){.doc-story{padding-top:1.5rem}.doc-story .doc-toc{background:#fff}}
   .doc-photo{width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover;margin:0 0 1.25rem}
   @media (max-width:1180px){.doc{grid-template-columns:220px minmax(0,1fr);column-gap:3rem}.doc-aside{grid-column:2;position:static;max-width:none}.doc-body{max-width:760px}}
   @media (max-width:900px){
@@ -776,66 +797,50 @@
 <nav class="subnav" aria-label="Section"><ul><li><a href="about.html">Who We Are</a></li><li><a href="guides.html">What Guides Us</a></li><li><a href="staff.html">Staff Directory</a></li><li><a href="careers.html" aria-current="page">Careers</a></li><li><a href="rfps.html">Requests for Proposals</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="brand.html">Brand Center</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <main id="main">
 
-  <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Careers</p><h1>Careers</h1><p>Work on the problems that cross county lines, with a small team that serves six counties and their cities.</p></div>
-  <div class="wrap doc"><nav class="doc-toc" aria-label="On this page"><p class="doc-toc-h">On This Page</p><button type="button" class="doc-toc-btn" aria-expanded="false" aria-controls="doc-toc-list">On This Page</button><ul id="doc-toc-list"><li><a href="#difference">Making a Difference Every Day</a></li><li><a href="#workplace">Where You Will Work</a></li><li><a href="#grow">A Job That Grows With You</a></li><li><a href="#benefits">Supporting Health, Wealth &amp; Wellness</a></li><li><a href="#who">Who We Hire</a></li><li><a href="#how">How We Hire</a></li><li><a href="#conduct">Candidate Conduct</a></li><li><a href="#openings">Job Openings</a></li></ul></nav><div class="doc-body"><section class="doc-sec" id="difference" aria-labelledby="difference-h"><h2 id="difference-h">Making a Difference Every Day</h2>
-  <img class="doc-photo" src="img/council.jpg" alt="" width="900" height="594">
+  <div class="story-hero"><img src="img/summit.jpg" alt="" width="1000" height="666"></div>
+  <div class="wrap doc doc-story"><nav class="doc-toc" aria-label="On this page"><p class="doc-toc-h">On This Page</p><button type="button" class="doc-toc-btn" aria-expanded="false" aria-controls="doc-toc-list">On This Page</button><ul id="doc-toc-list"><li><a href="#difference">Making a Difference Every Day</a></li><li><a href="#workplace">Where You Will Work</a></li><li><a href="#grow">A Job That Grows With You</a></li><li><a href="#benefits">Supporting Health, Wealth &amp; Wellness</a></li><li><a href="#who">Who We Hire</a></li><li><a href="#how">How We Hire</a></li><li><a href="#conduct">Expectations on Candidate Conduct</a></li><li><a href="#openings">Job Openings</a></li></ul></nav><div class="doc-body"><div class="doc-intro"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Careers</p><h1>Careers</h1>
+  <p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+  <p>In a career at the Council, you will work on the problems that cross county lines, with a small team whose work reaches the whole region.</p></div><section class="doc-sec" id="difference" aria-labelledby="difference-h"><h2 id="difference-h">Making a Difference Every Day</h2>
+  <p class="doc-lead">At the Council, the work you do shows up in decisions across six counties.</p>
   <p>The Council works on the problems no single city or county can solve alone: hurricanes and sea level rise, the health of the bay, regional jobs and growth, and the data that ties them together. Staff are close to the work and close to the people it serves.</p>
-  <p>A planner here can lead a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses to plan for a storm. The team is small, so the work you do is visible, and it shows up in decisions across six counties.</p>
-  <ul class="doc-grid">
-   <li><b>Resiliency Planning</b>Sea level rise, vulnerability assessments, and the Regional Resiliency Coalition.</li>
-   <li><b>Emergency Management</b>Hurricane exercises, hazard mitigation, and the Local Emergency Planning Committee.</li>
-   <li><b>Environmental Planning</b>Tampa Bay, stormwater education, and clean air.</li>
-   <li><b>Economic Development</b>The regional economic strategy, impact analysis, and EDA partnerships.</li>
-   <li><b>Civic Technology</b>3D models, augmented reality, StoryMaps, and dashboards.</li>
-   <li><b>Maps &amp; Data</b>The Regional GeoHub, indicators, and GIS for member governments.</li>
-  </ul></section><section class="doc-sec" id="workplace" aria-labelledby="workplace-h"><h2 id="workplace-h">Where You Will Work</h2>
-  <p>The Council's office is at Gateway Centre in Pinellas Park, in the middle of the region and a short drive from Tampa, St. Petersburg, and Clearwater. Parking is free.</p>
-  <p>Most roles are eligible for a hybrid schedule once you are settled in. Fieldwork, public meetings, and workshops take staff across all six counties, from Crystal River to Bradenton.</p>
-  <p class="doc-note">Schedule and location details are illustrative and will be confirmed by the Council.</p></section><section class="doc-sec" id="grow" aria-labelledby="grow-h"><h2 id="grow-h">A Job That Grows With You</h2>
-  <p>Staff are encouraged to learn across programs and to take on more as they are ready. Growth here looks like:</p>
+  <p>A planner here can lead a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses to plan for a storm. The team is small, so your work is visible.</p>
+  <figure class="doc-fig"><img src="img/council.jpg" alt="Council members and staff at a meeting of the Tampa Bay Regional Planning Council" width="900" height="594" loading="lazy"><figcaption>Council members and staff at a monthly Council meeting in Pinellas Park.</figcaption></figure></section><section class="doc-sec" id="workplace" aria-labelledby="workplace-h"><h2 id="workplace-h">Where You Will Work</h2>
+  <p class="doc-lead">A home base in the middle of the region, and work that takes you across it.</p>
+  <p>The Council’s office is at Gateway Centre in Pinellas Park, a short drive from Tampa, St. Petersburg, and Clearwater, with free parking. Most roles are eligible for a hybrid schedule once you are settled in.</p>
+  <p>Fieldwork, public meetings, and workshops take staff across all six counties, from Crystal River to Bradenton.</p>
+  <p class="doc-note">Schedule details are illustrative and will be confirmed by the Council.</p></section><section class="doc-sec" id="grow" aria-labelledby="grow-h"><h2 id="grow-h">A Job That Grows With You</h2>
+  <p class="doc-lead">We invest in the people who do the work.</p>
+  <p>Every person on staff is different, so growth here takes different forms: formal training, new responsibility, stretch projects, and work that crosses programs, so a GIS analyst can contribute to a hurricane exercise and a planner can help build a 3D model.</p>
   <ul class="b">
    <li>Support for professional certifications, including AICP, GISP, and CFM, and the continuing education that keeps them current.</li>
    <li>Conferences and training, including the Regional Resiliency Summit the Council hosts each year.</li>
-   <li>Work that crosses programs, so a GIS analyst can contribute to a hurricane exercise and a planner can help build a 3D model.</li>
    <li>Presenting your work to the Council, member governments, and partner agencies.</li>
    <li>Fellowships and paid internships that bring students into real projects, with staff as mentors.</li>
-  </ul></section><section class="doc-sec" id="benefits" aria-labelledby="benefits-h"><h2 id="benefits-h">Supporting Health, Wealth &amp; Wellness</h2>
-  <p>As a public agency, the Council offers full-time staff a benefits package that includes:</p>
-  <ul class="doc-grid">
-   <li><b>Retirement</b>Membership in the Florida Retirement System, with a pension plan or investment plan.</li>
-   <li><b>Health</b>Medical, dental, and vision insurance, with most of the employee premium paid by the Council.</li>
-   <li><b>Time Off</b>Paid holidays, annual leave, and sick leave.</li>
-   <li><b>Learning</b>Tuition and professional certification support.</li>
   </ul>
-  <p class="doc-note">Benefit details are illustrative and will be confirmed with the Council's human resources staff before publication.</p></section><section class="doc-sec" id="who" aria-labelledby="who-h"><h2 id="who-h">Who We Hire</h2>
-  <p>The Council hires planners, emergency managers, economists, GIS analysts, designers and technologists, and the administrative and finance staff who keep a public agency running. What they share is a commitment to public service and to the region.</p>
-  <p>We look for people who explain complicated things plainly, who work well with elected officials and the public, and who are comfortable working on a small team where everyone pitches in.</p>
-  <p>The Tampa Bay Regional Planning Council is an equal opportunity employer. We do not discriminate on the basis of race, color, national origin, sex, religion, age, disability, marital status, veteran status, genetic information, or any other status protected by law. Read the Council's <a href="civil-rights.html">non-discrimination policy</a>.</p></section><section class="doc-sec" id="how" aria-labelledby="how-h"><h2 id="how-h">How We Hire</h2>
-  <ol class="doc-steps">
-   <li><div><b>Apply</b>Submit an application and résumé for the position by its closing date. Each posting lists what to include.</div></li>
-   <li><div><b>Review</b>Staff review every application against the qualifications in the posting.</div></li>
-   <li><div><b>Interview</b>Selected applicants interview with a panel. Some roles include a short work exercise.</div></li>
-   <li><div><b>References &amp; Background</b>Finalists are asked for references and complete a background check.</div></li>
-   <li><div><b>Offer</b>The selected applicant receives a written offer. We let every interviewed applicant know the outcome.</div></li>
-  </ol>
-  <p>If you need an accommodation at any point in the process, call <a href="tel:+17275705151">727-570-5151</a> or use Florida Relay at 711, and we will make arrangements.</p>
-  <p class="doc-note">Steps are illustrative and will follow the Council's adopted personnel policies.</p></section><section class="doc-sec" id="conduct" aria-labelledby="conduct-h"><h2 id="conduct-h">Candidate Conduct</h2>
-  <p>Hiring scams sometimes use the names of public agencies. To protect yourself:</p>
-  <ul class="b">
-   <li>The Council will never ask you to pay a fee, buy equipment, or send money as part of hiring.</li>
-   <li>Messages about a job come from a tbrpc.org email address. We do not interview by text message or chat app.</li>
-   <li>Every open position is listed on this page. If you are unsure whether a message is real, call <a href="tel:+17275705151">727-570-5151</a>.</li>
-  </ul>
-  <p>Under Florida's public records law, applications and résumés submitted to the Council are public records and may be released on request, except for information the law exempts.</p></section><section class="doc-sec" id="openings" aria-labelledby="openings-h"><h2 id="openings-h">Job Openings</h2>
+  <figure class="doc-fig"><img src="img/img9079.jpg" alt="A Council staff member at the Council's exhibit at a national conference" width="700" height="462" loading="lazy"><figcaption>Council staff at the National Association of Development Organizations conference, where the Council received a 2026 Impact Award.</figcaption></figure></section><section class="doc-sec" id="benefits" aria-labelledby="benefits-h"><h2 id="benefits-h">Supporting Health, Wealth &amp; Wellness</h2>
+  <p class="doc-lead">The security of public service, with benefits to match.</p>
+  <p>Full-time staff receive medical, dental, and vision insurance, with most of the employee premium paid by the Council, and membership in the Florida Retirement System, with a choice of a pension plan or an investment plan. Staff also receive paid holidays, annual and sick leave, and support for tuition and professional certifications.</p>
+  <p class="doc-note">Benefit details are illustrative and will be confirmed with the Council’s human resources staff before publication.</p></section><section class="doc-sec" id="who" aria-labelledby="who-h"><h2 id="who-h">Who We Hire</h2>
+  <p class="doc-lead">We hire people from many fields who share a commitment to the region.</p>
+  <p>The Council hires planners, emergency managers, economists, GIS analysts, designers and technologists, and the administrative and finance staff who keep a public agency running. We look for people who explain complicated things plainly, who work well with elected officials and the public, and who are comfortable on a small team where everyone pitches in.</p>
+  <figure class="doc-fig"><img src="img/resiliency.jpg" alt="A staff member taking a water measurement in a coastal marsh" width="900" height="311" loading="lazy"><figcaption>Fieldwork for the Council’s environmental and resiliency programs.</figcaption></figure>
+  <p>The Tampa Bay Regional Planning Council is an equal opportunity employer. We do not discriminate on the basis of race, color, national origin, sex, religion, age, disability, marital status, veteran status, genetic information, or any other status protected by law. Read the Council’s <a href="civil-rights.html">non-discrimination policy</a>.</p></section><section class="doc-sec" id="how" aria-labelledby="how-h"><h2 id="how-h">How We Hire</h2>
+  <p class="doc-lead">A fair, open process from application to offer.</p>
+  <p>Staff review every application against the qualifications in the posting. Selected applicants interview with a panel, and some roles include a short work exercise. Finalists are asked for references and complete a background check, and the selected applicant receives a written offer. We let every interviewed applicant know the outcome.</p>
+  <p>If you need an accommodation at any point, call <a href="tel:+17275705151">727-570-5151</a> or use Florida Relay at 711, and we will make arrangements.</p>
+  <p class="doc-note">The process shown is illustrative and will follow the Council’s adopted personnel policies.</p></section><section class="doc-sec" id="conduct" aria-labelledby="conduct-h"><h2 id="conduct-h">Expectations on Candidate Conduct</h2>
+  <p>Acting with integrity is part of public service, and we look for candidates who share that value. We expect candidates to represent themselves accurately and honestly throughout the process, in applications, work exercises, and interviews. You are welcome to use any resource to prepare, including AI tools, but the work and answers you give should be your own.</p>
+  <p>Hiring scams sometimes use the names of public agencies. The Council will never ask you to pay a fee or send money, messages about a job come from a tbrpc.org email address, and every open position is listed on this page. If you are unsure whether a message is real, call <a href="tel:+17275705151">727-570-5151</a>.</p>
+  <p>Under Florida’s public records law, applications and résumés submitted to the Council are public records, except for information the law exempts.</p></section><section class="doc-sec" id="openings" aria-labelledby="openings-h"><h2 id="openings-h">Job Openings</h2>
+  <p>We look for people who share our commitment to the region. If no current opening fits your experience, sign up for job alerts to hear about new positions first.</p>
   <div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Position</th><th>Program</th><th>Type</th><th>Closes</th></tr></thead><tbody>
    <tr><td><a href="job.html">Resiliency Planner</a></td><td>Resiliency &amp; Emergency Management</td><td>Full time</td><td>January 9, 2027</td></tr>
    <tr><td><a href="job.html">GIS Analyst</a></td><td>Maps &amp; Data</td><td>Full time</td><td>January 16, 2027</td></tr>
    <tr><td><a href="job.html">Planning Intern, Spring 2027</a></td><td>All programs</td><td>Paid internship</td><td>December 19, 2026</td></tr>
   </tbody></table></div>
   <p class="doc-note" style="margin-top:.75rem">Positions shown are illustrative.</p>
-  <h3>Internships &amp; Fellowships</h3>
-  <p>Paid internships each semester for students in planning, GIS, public administration, environmental science, and communications. Interns work on real member projects and present their work at the end of the term.</p>
-  <p><a class="btn btn-dark" href="subscribe.html">Get Job Alerts by Email</a></p></section></div><aside class="doc-aside"><h2>Questions About a Job?</h2><p>Call the Council at <a href="tel:+17275705151">727-570-5151</a> and ask for human resources, or send a message through the contact form.</p><a class="btn btn-dark" href="contact.html">Contact Us</a><ul><li><a href="staff.html">Meet the Staff</a></li><li><a href="guides.html">What Guides Us</a></li><li><a href="#openings">See Job Openings</a></li></ul></aside></div><script>(()=>{
+  <p>Paid internships are offered each semester for students in planning, GIS, public administration, environmental science, and communications.</p>
+  <p><a class="btn btn-dark" href="subscribe.html">Get Job Alerts by Email</a> <a class="btn btn-outline" href="contact.html" style="margin-left:.5rem">Ask About a Position</a></p></section></div></div><script>(()=>{
   const nav=document.querySelector('.doc-toc'); if(!nav) return;
   const links=[...nav.querySelectorAll('ul a')], secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
   const btn=nav.querySelector('.doc-toc-btn'); nav.classList.add('js');
