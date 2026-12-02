@@ -157,6 +157,15 @@
   .mission a svg{width:14px;height:14px;color:var(--sun)}
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .home-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+  .home-row .feat{grid-template-columns:1fr;gap:1rem}
+  .home-row .feat article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 1rem;align-items:start}
+  .home-row .feat article img{grid-row:1/span 3;aspect-ratio:16/10}
+  .home-row .feat .kind{margin-top:0}
+  .home-row .feat h3{font-size:.98rem;margin-top:.15rem}
+  .home-row .mev-wrap{margin-top:0;padding-top:0;border-top:0}
+  .home-row .mev-list{grid-template-columns:1fr!important}
+  @media (max-width:1100px){.home-row{grid-template-columns:1fr}.home-row .mev-wrap{margin-top:.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}}
   .mev-wrap{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14)}
   .mev-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
   .mev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:.9rem;align-items:center}
@@ -528,13 +537,13 @@
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
           <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a href="guides.html">What Guides Us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
-          <p class="label">Featured</p>
+          <div class="home-row"><div><p class="label">Featured</p>
           <div class="feat">
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="summit.html">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
             <article><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><span class="kind">Report</span><h3><a href="resource.html">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3><span class="meta">October 12, 2026</span></article>
             <article><img src="img/council.jpg" alt="Council members standing together in the Council Chambers" width="900" height="594"><span class="kind">Recording</span><h3><a href="information-center.html">Watch the November Council Meeting</a></h3><span class="meta">1 hr 42 min</span></article>
           </div>
-          <div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d" style="background:#185568;color:#fff"><span>Dec</span><b>14</b></span><div><a href="event.html">Council Meeting</a><span>Monday, 10:00&nbsp;a.m. · Council Chambers and Online (Zoom)</span></div></li><li class="mev"><span class="d" style="background:#E3A538;color:#15262C"><span>Mar</span><b>18</b></span><div><a href="event.html">Regional Resiliency Leadership Summit</a><span>Two days · Tampa</span></div></li></ul><a class="mev-all" href="events.html">Full Calendar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div><div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d" style="background:#185568;color:#fff"><span>Dec</span><b>14</b></span><div><a href="event.html">Council Meeting</a><span>Monday, 10:00&nbsp;a.m. · Council Chambers and Online (Zoom)</span></div></li><li class="mev"><span class="d" style="background:#A3561A;color:#fff"><span>Mar</span><b>18</b></span><div><a href="event.html">Regional Resiliency Leadership Summit</a><span>Two days · Tampa</span></div></li></ul><a class="mev-all" href="events.html">Full Calendar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
         </div>
         <div class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about" data-active="false">
           <button type="button" class="back">All Sections</button>
