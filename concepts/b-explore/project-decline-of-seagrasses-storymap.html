@@ -185,9 +185,11 @@
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
   .mev a{display:block}
-  .p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important;gap:.75rem}
-  .p-feat+.mev-wrap .mev{align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.7rem .9rem}
-  .p-feat+.mev-wrap .mev a{font-size:.95rem;line-height:1.3}
+  .p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important;gap:1rem}
+  .p-feat+.mev-wrap .mev{grid-template-columns:64px minmax(0,1fr);gap:0 1rem;align-items:start}
+  .p-feat+.mev-wrap .mev .d{height:64px;display:flex;flex-direction:column;justify-content:center;border-radius:6px}
+  .p-feat+.mev-wrap .mev .d span{font-size:.72rem}.p-feat+.mev-wrap .mev .d b{font-size:1.5rem}
+  .p-feat+.mev-wrap .mev a{font-size:.98rem;line-height:1.3;margin-top:.15rem}
   @media (max-width:540px){.p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important}}
   .mcontact{margin-top:1.75rem}
   .mc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:.9rem;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.9rem 1rem;max-width:520px}
