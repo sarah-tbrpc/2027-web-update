@@ -346,7 +346,7 @@ def panel(key, title, links, feats):
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
-            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul>{mega_contact(key)}</div>
+            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul></div>
             <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}{mega_events(key)}</div>
           </div>
         </div>'''
