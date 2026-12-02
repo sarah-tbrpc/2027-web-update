@@ -3197,9 +3197,9 @@ def evrow2(mon, day, typ, title, meta, acts, past=False, href='event.html'):
 STAFF = [
  ('Executive Director','Wren Krahl, CP-PHR','Board operations and administration · ext. 22 · wren@tbrpc.org','Administration'),
  ('Planning Director and Deputy Executive Director','Cara Woods Serra, AICP, CFM','Program management and Council subcommittees · ext. 28 · cara@tbrpc.org','Planning'),
- ('Public Information Officer','Maria Robles','Board liaison, website and events, graphic design, Spanish translation, public records custodian · ext. 11 · maria@tbrpc.org','Communications'),
+ ('Public Information Officer','Maria Robles','Board liaison, website and events, graphic design, Spanish translation, public records custodian · ext. 11 · maria@tbrpc.org','Communications Administration'),
  ('GIS Director','Ashley Mott, GISP','Geographic information systems · ext. 70 · ashley@tbrpc.org','Technology'),
- ('Director of Civic Technology','Sarah Vitale, AICP','Planning, urban design, decision support technologies · ext. 27 · sarah@tbrpc.org','Technology'),
+ ('Director of Civic Technology','Sarah Vitale, AICP','Planning, urban design, decision support technologies · ext. 27 · sarah@tbrpc.org','Technology Planning Economy'),
  ('Manager of Resiliency and Emergency Management','Amy Bidwell','Resiliency Coalition and emergency management · ext. 34 · amy@tbrpc.org','Resiliency'),
  ('Sustainability Planner','Savanah Battreall','Clean Air Tampa Bay · ext. 31 · savanah@tbrpc.org','Environment'),
  ('GIS Analyst','Allison Bednar','Geographic information systems · ext. 71 · allisonb@tbrpc.org','Technology'),
@@ -3761,7 +3761,7 @@ STAFF_PAGE = f"""
   <div class="wrap"><ul class="lfilters" style="display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0" aria-label="Filter by program"><li><button type="button" aria-pressed="true" data-f="all" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-f="{p}" class="btn btn-outline" style="min-height:42px;padding:.3rem 1rem;font-size:.92rem">{p}</button></li>' for p in ['Administration','Planning','Resiliency','Environment','Economy','Technology','Communications'])}</ul>
   <ul class="people" id="sgrid">{''.join(person_card(r,n,o,p) for r,n,o,p in sorted(STAFF, key=lambda x: (x[1].split(',')[0].split()[-1].lower(), x[1].lower())))}</ul></div>
   <section class="band" aria-label="Liaisons"><div class="wrap"><div class="callout" style="max-width:none;margin:0"><b>Government Liaison Program</b>Every member government has a named Council staff liaison under the Initiatives Plan. Not sure who yours is? Call 727-570-5151 or <a href="contact.html">send a note</a> and we will connect you the same day.</div></div></section>
-  <script>(function(){{const bs=[...document.querySelectorAll('.lfilters button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>{{x.setAttribute('aria-pressed',String(x===b));x.style.background=x===b?'var(--night)':'';x.style.color=x===b?'#fff':'';}});document.querySelectorAll('#sgrid .person').forEach(p=>p.hidden=!(b.dataset.f==='all'||p.dataset.program===b.dataset.f));}}));bs[0].click();}})();</script>
+  <script>(function(){{const bs=[...document.querySelectorAll('.lfilters button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>{{x.setAttribute('aria-pressed',String(x===b));x.style.background=x===b?'var(--night)':'';x.style.color=x===b?'#fff':'';}});document.querySelectorAll('#sgrid .person').forEach(p=>p.hidden=!(b.dataset.f==='all'||p.dataset.program.split(' ').includes(b.dataset.f)));}}));bs[0].click();}})();</script>
 """
 (OUT/'staff.html').write_text(page('Staff Directory | TBRPC Concept B','Concept B, Staff Directory. Titles and names beyond those on the live site are placeholders.',GEN_CSS,STAFF_PAGE,'',about_sub('Staff Directory') if any(t=='Staff Directory' for t,_ in ABOUT_SUB) else [(t,h,False) for t,h in ABOUT_SUB]))
 
