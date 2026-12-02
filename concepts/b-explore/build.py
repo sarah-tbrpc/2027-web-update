@@ -142,7 +142,12 @@ CSS = r'''
   .p-feat h3 a::after{content:"";position:absolute;inset:0}
   .p-feat li:hover h3 a{text-decoration:underline;text-decoration-color:var(--sun)}
   .p-feat .meta{display:block;font-size:.8rem;color:#B9CDD3;margin-top:.35rem}
-  .mission{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14)}
+  .mission{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .mission .m-logo{width:clamp(110px,10vw,150px);height:auto}
+  @media (max-width:700px){.mission{grid-template-columns:1fr}.mission .m-logo{display:none}}
+  .logo img.logo-word{width:auto;height:58px}
+  @media (max-width:900px){.logo img.logo-word{height:48px}}
+  @media (max-width:380px){.logo img.logo-word{height:42px;width:auto}}
   .mission .m-text{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,1.55vw,1.55rem);line-height:1.45;color:#fff;max-width:46em;margin:.25rem 0 1rem}
   .mission a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:700;text-decoration:none}
   .mission a svg{width:14px;height:14px;color:var(--sun)}
@@ -214,7 +219,7 @@ CSS = r'''
 
 
 # ---- event color and image by body ----
-EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#0E2229','#fff','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
+EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#B8880F','#fff','mangrove.jpg'),('ABCM','#B8880F','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#E3A538','#15262C','summit.jpg'),('Awards','#B8880F','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
 def ev_style(title, typ=''):
     for k,bg,fg,img in EV_STYLE:
         if k.lower() in (title+' '+typ).lower(): return bg,fg,img
@@ -313,7 +318,7 @@ def header(current='', subnav_items=None):
     sub = subnav(subnav_items) if subnav_items else ''
     return f'''<header class="site">
   <div class="wrap wide bar">
-    <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="logo-horizontal-white.png" alt="" width="720" height="126"><img class="logo-icon" src="logo-icon.png" alt="" width="44" height="44"></a>
+    <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="logo-stacked-wide-white.png" alt="" width="600" height="206"><img class="logo-icon" src="logo-icon.png" alt="" width="44" height="44"></a>
     <div class="bar-left">
       <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" action="search.html">
@@ -344,7 +349,7 @@ def header(current='', subnav_items=None):
       <div class="panels">
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
-          <div class="mission"><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a href="guides.html">What Guides Us {SVG_ARROW}</a></div>
+          <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
           <p class="label">Featured</p>
           <div class="feat">
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
@@ -368,7 +373,8 @@ FOOTER_CSS = r"""
   .f-top{display:flex;align-items:flex-start;justify-content:space-between}
   .f-id{flex:0 1 32rem}
   .f-follow{flex:none}
-  .f-id img{width:64px;height:64px}
+  .f-id .f-logo{margin:0 0 1.25rem}
+  .f-id .f-logo img{width:min(340px,100%);height:auto;display:block}
   .f-id h2{font-size:1.35rem;font-weight:800;color:#fff;margin:1.5rem 0 .75rem;letter-spacing:-.01em;line-height:1.25}
   .f-id p{max-width:34em;margin:0 0 1rem}
   .f-id .join{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.1rem;margin-top:.5rem}
@@ -411,8 +417,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
   <div class="wrap wide">
     <div class="f-top">
       <div class="f-id">
-        <img src="logo-icon.png" alt="" width="160" height="160">
-        <h2>Tampa Bay Regional Planning Council</h2>
+        <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
         <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow">{SVG_ARROW}</span></a>
@@ -667,7 +672,7 @@ FIX_CSS = r"""
   .logo .logo-icon{display:none;width:44px;height:44px}
   @media (min-width:641px) and (max-width:820px){.logo .logo-word{display:none}.logo .logo-icon{display:block}.bar{gap:.35rem}.explore{padding:0 .7rem}.top-links{gap:0}.top-links a,.top-links button,.top-links a.plus-link{padding:.6rem .35rem}}
   @media (max-width:1120px){.search button{width:48px;height:48px}}
-  @media (max-width:380px){.explore{padding:0 .65rem}.bar{gap:.35rem}.logo img.logo-word{width:36vw}}
+  @media (max-width:380px){.explore{padding:0 .65rem}.bar{gap:.35rem}.logo img.logo-word{height:40px;width:auto}}
   /* section strip: wraps on desktop, scrolls with an edge fade on smaller screens */
   .subnav a{padding:.9rem .65rem;font-size:.92rem}
   @media (max-width:1440px){.subnav ul{gap:0}.subnav a{padding:.9rem .5rem;font-size:.88rem}}
