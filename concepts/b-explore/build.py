@@ -308,7 +308,7 @@ SECTIONS = [
   [('council.jpg','Meeting','Council Meeting: Monday, December 14 at 10:00 a.m.','Agenda posted December 7'),('img9079.jpg','Award','TBRPC Honored With 2026 Impact Award From NADO','November 23, 2026')]),
  ('committees','Committees',['Agency on Bay and Coastal Management','Tampa Bay Regional Resiliency Coalition','Local Emergency Planning Committee','Stormwater Education and Training Committee','Courtney Campbell Scenic Highway','Executive Budget Committee','Economic Prosperity Advisory Committee'],
   [('tarpon.jpg','Meeting','Agency on Bay and Coastal Management: Thursday, December 10','9:00 a.m., Council Chambers and Online (Zoom)'),('summit.jpg','Coalition','Regional Resiliency Coalition Quarterly Meeting','January 22, 2027')]),
- ('resources','Multimedia',['Plans, Documents and Reports','Maps and Apps','3D and Augmented Reality','StoryMaps and Dashboards','Videos and Recordings','Photo Library','Newsletters','Meeting Materials Library','Bay Soundings'],
+ ('resources','Resources',['Plans, Documents and Reports','Maps and Apps','3D and Augmented Reality','StoryMaps and Dashboards','Videos and Recordings','Photo Library','Newsletters','Meeting Materials Library','Bay Soundings'],
   [('cover-baysoundings.jpg','Magazine','Bay Soundings: News From the Tampa Bay Estuary','Quarterly'),('cover-initiatives.jpg','Plan','TBRPC Initiatives Plan 2025–2029','April 17, 2025')]),
  ('ric','Live Data',['Regional Information Center','Regional Indicators','Live Cameras','Weather, Tides and Water','Traffic, Transit and Ports','Hurricane Resource Hub','Disaster Recovery Hub','Red Tide Resource Hub','Resilient Shorelines Resource Hub','Data Center Resource Hub','Developments of Regional Impact (DRI)'],
   [('safety-harbor.jpg','Cameras','Live Cameras Across the Region','Beaches, piers, rivers, and the bay'),('skyline.jpg','Indicators','Regional Indicators for Tampa Bay','Population, jobs, seagrass, and heat')]),
@@ -349,7 +349,7 @@ def post_tags(title):
     return sorted({k for k, ws in POST_TAGS if any(w.lower() in title.lower() for w in ws)})
 def ev_tags(title):
     return sorted({t for k, ts in EV_TAGS if k.lower() in title.lower() for t in ts})
-SECTION_NAMES = {'ric':'Live Data','home':'Upcoming','about':'About','council':'Council','services':'Services','committees':'Committee','news':'News and Events','resources':'Multimedia','resiliency':'Resiliency Planning','emergency':'Emergency Management',
+SECTION_NAMES = {'ric':'Live Data','home':'Upcoming','about':'About','council':'Council','services':'Services','committees':'Committee','news':'News and Events','resources':'Resources','resiliency':'Resiliency Planning','emergency':'Emergency Management',
  'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
 def mega_updates(key):
     if key in ('home', 'news'): return f'<a class="mev-all" href="recent.html">All Recent Updates {SVG_ARROW}</a>'
@@ -424,8 +424,8 @@ def header(current='', subnav_items=None):
     <nav class="top-links bar-right" aria-label="Quick links">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-news"{cur('news')}>News and Events {SVG_CHEV}</button>
       <div class="drop" id="drop-news"><a class="drop-title" href="news.html">News and Events <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="news.html">News Releases</a></li><li><a href="recent.html">Recently Published</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events and Meetings Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html">Regional Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="subscribe.html">Subscribe to Email Updates</a></li></ul></div></div>
-      <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Multimedia {SVG_CHEV}</button>
-      <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Multimedia <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="drop-tools"{cur('tools')}>Resources {SVG_CHEV}</button>
+      <div class="drop" id="drop-tools"><a class="drop-title" href="tools.html">Resources <span class="arrow">{SVG_ARROW}</span></a><ul><li><a href="documents.html">Plans, Documents and Reports</a></li><li><a href="tools.html#maps-h">Maps and Apps</a></li><li><a href="tools.html#ar-h">3D and Augmented Reality</a></li><li><a href="tools.html#story-h">StoryMaps and Dashboards</a></li><li><a href="videos.html">Videos and Recordings</a></li><li><a href="media.html">Photo Library</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></div></div>
       <a class="plus-link" href="information-center.html"{cur('ric')}><span class="live">Live Data</span></a>
     </nav>
 
@@ -513,7 +513,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
         <a class="join" href="get-involved.html">Join Us <span class="arrow">{SVG_ARROW}</span></a>
       </div>
       <nav class="f-tree" aria-label="Site">
-        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Multimedia</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
         <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps and Data</a></li></ul>
         <ul><li><a href="committee-council.html">Council and Committees</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li></ul>
       </nav>
@@ -528,7 +528,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Public Informatio
         <ul><li><a href="media.html">More TBRPC Social Accounts</a></li><li><a href="newsletters.html">TBRPC Newsletters</a></li></ul>
       </div>
       <nav class="f-main" aria-label="Main sections">
-        <ul><li><a href="about.html">About</a></li><li><a href="services.html">What We Do</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Multimedia</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="committee-council.html">Council and Committees</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="contact.html">Contact</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="services.html">What We Do</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="committee-council.html">Council and Committees</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="contact.html">Contact</a></li></ul>
       </nav>
     </div>
     <div class="f-bottom">
@@ -1374,7 +1374,7 @@ RIC = f'''
 
   <section class="req">
     <div class="wrap">
-      <p>Looking for a plan, report, or document? Those live in <a href="documents.html">Plans, Documents and Reports</a> under Multimedia. Older recordings are available on request under Florida's public records law.</p>
+      <p>Looking for a plan, report, or document? Those live in <a href="documents.html">Plans, Documents and Reports</a> under Resources. Older recordings are available on request under Florida's public records law.</p>
       <a class="btn btn-sun" href="#">Request a Record</a>
     </div>
   </section>
@@ -1683,7 +1683,7 @@ def tcard(img, badge, title, text):
 
 TOOLS = f"""
   <div class="wrap tools-head">
-    <h1>Multimedia</h1>
+    <h1>Resources</h1>
     <div class="spot">
       <span class="kind">Latest</span>
       <div class="spot-body"><p>In September 2026 the Council published a 3D flythrough and augmented reality model of downtown Clearwater, so residents could stand on the street and see the redevelopment plan at full scale.</p><img src="img/clearwater.jpg" alt="" width="700" height="438"></div>
@@ -1750,7 +1750,7 @@ NOTE_TOOLS = 'Concept B, Resources: a planning-flavored take on nasa.gov/multime
 NEWS_SUB = [('News Releases','news.html',True),('Recently Published','recent.html',False),('In the News','in-the-news.html',False),('Council Newsletter','newsletters.html',False),('Events Calendar','events.html',False),('Meeting Recordings','videos.html',False),('Resiliency Summit','summit.html',False),('Future of the Region Awards','awards.html',False),('Media Resources','media.html',False),('Subscribe','subscribe.html',False)]
 TOOLS_SUB = [('Plans, Documents and Reports','documents.html',False),('Maps and Apps','tools.html',True),('3D and Augmented Reality','tools.html#ar-h',False),('StoryMaps and Dashboards','tools.html#story-h',False),('Videos','videos.html',False),('Photo Library','media.html',False),('Newsletters','newsletters.html',False)]
 (OUT/'news.html').write_text(page('News and Events | TBRPC Concept B', NOTE_NEWS, NEWS_CSS, NEWS, 'news', NEWS_SUB))
-(OUT/'tools.html').write_text(page('Multimedia | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
+(OUT/'tools.html').write_text(page('Resources | TBRPC Concept B', NOTE_TOOLS, TOOLS_CSS, TOOLS, 'tools', TOOLS_SUB))
 print('built news + tools')
 
 # ============================================================ PROJECTS
@@ -2089,7 +2089,7 @@ print('built projects + events + organization')
 
 # ============================================================ SHARED ABOUT SUBNAV
 EXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-CRUMB_SECTIONS={'About':'about.html','What We Do':'services.html','Council and Committees':'committee-council.html','News and Events':'news.html','Multimedia':'tools.html','Live Data':'information-center.html','Regional Information Center':'information-center.html','Projects':'projects.html'}
+CRUMB_SECTIONS={'About':'about.html','What We Do':'services.html','Council and Committees':'committee-council.html','News and Events':'news.html','Resources':'tools.html','Live Data':'information-center.html','Regional Information Center':'information-center.html','Projects':'projects.html'}
 def crumbs(*parts):
     parts=[(t,h if h or i==len(parts)-1 else CRUMB_SECTIONS.get(t)) for i,(t,h) in enumerate(parts)]
     inner=' <span class="sep" aria-hidden="true">›</span> '.join(f'<a href="{h}" style="color:var(--teal)">{t}</a>' if h else t for t,h in parts)
@@ -3704,7 +3704,7 @@ PROJECT = f"""
 (OUT/'project.html').write_text(page('Project Phoenix 2.0 | TBRPC Concept B','Concept B, single project template. Narrative details are illustrative.',SINGLE_CSS,PROJECT,'',PROJ_SUB))
 
 RECORDING = f"""
-  <div class="wrap art-head" style="max-width:none">{crumbs(("Home","index.html"),("Multimedia","tools.html"),("Videos and Recordings","videos.html"))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, November 9, 2026</h1><div class="meta"><span>1 hr 42 min</span><span>·</span><span>Captions and transcript available</span><span>·</span><a href="event.html">Agenda and materials</a></div></div>
+  <div class="wrap art-head" style="max-width:none">{crumbs(("Home","index.html"),("Resources","tools.html"),("Videos and Recordings","videos.html"))}<span class="kind" style="color:var(--teal)">Council Meeting</span><h1>Council Meeting, November 9, 2026</h1><div class="meta"><span>1 hr 42 min</span><span>·</span><span>Captions and transcript available</span><span>·</span><a href="event.html">Agenda and materials</a></div></div>
   <div class="wrap two-col">
     <div>
       <div class="player"><img src="img/council.jpg" alt="" width="900" height="594"><button type="button" aria-label="Play recording"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button></div>
@@ -3931,7 +3931,7 @@ DOCS=[
  ('Tampa Bay Coastal Master Plan: Phase 1 Findings','Report','Resiliency','2026','seagrass.jpg',['Flooding','Shorelines','Tampa Bay'],'Resiliency Coalition','Coastal Master Plan'),
 ]
 DOCS_PAGE=f"""
-  {page_head('Plans, Documents and Reports','Every adopted plan, study, report, budget, and policy the Council has published, in one searchable library. Current documents are uploaded here as accessible PDFs; the archive is available on request.',("Multimedia","tools.html"),("Plans, Documents and Reports",None))}
+  {page_head('Plans, Documents and Reports','Every adopted plan, study, report, budget, and policy the Council has published, in one searchable library. Current documents are uploaded here as accessible PDFs; the archive is available on request.',("Resources","tools.html"),("Plans, Documents and Reports",None))}
   <div class="wrap">
     <div class="ftools"><label class="visually-hidden" for="dq">Search documents</label><input id="dq" type="search" placeholder="Search titles"><label class="visually-hidden" for="dt">Type</label><select id="dt"><option value="">All types</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[1] for d in DOCS)))}</select><label class="visually-hidden" for="dp">Program</label><select id="dp"><option value="">All programs</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[2] for d in DOCS)))}</select><label class="visually-hidden" for="dy">Year</label><select id="dy"><option value="">All years</option>{''.join(f'<option>{t}</option>' for t in sorted(set(d[3] for d in DOCS),reverse=True))}</select></div>
     <p class="hint" style="margin:0 0 1rem"><span id="dcount">{len(DOCS)}</span> documents</p>
@@ -4024,7 +4024,7 @@ print('built webcams + documents + newsletters + media + brand + accessibility +
 
 # ============================================================ RESOURCE DETAIL
 RES = f"""
-  <div class="wrap art-head">{crumbs(("Home","index.html"),("Multimedia","tools.html"),("Plans, Documents and Reports","documents.html"))}<span class="kind" style="color:var(--teal)">Report · 2026</span><h1>Tampa Bay Regional Tree Canopy Study</h1><div class="meta"><span>Published October 12, 2026</span><span>·</span><span>84 pages</span><span>·</span><span>Accessible PDF and HTML</span></div></div>
+  <div class="wrap art-head">{crumbs(("Home","index.html"),("Resources","tools.html"),("Plans, Documents and Reports","documents.html"))}<span class="kind" style="color:var(--teal)">Report · 2026</span><h1>Tampa Bay Regional Tree Canopy Study</h1><div class="meta"><span>Published October 12, 2026</span><span>·</span><span>84 pages</span><span>·</span><span>Accessible PDF and HTML</span></div></div>
   <div class="wrap two-col">
     <div class="prose"><img class="art-img" src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594" style="margin-bottom:1.5rem"><h2 style="margin-top:0">Summary</h2><p>The first region-wide assessment of tree canopy across the six counties, built from 2024 satellite imagery and county inventories. The study finds canopy cover of 29 percent in the urban core, down two points since 2016, with the steepest losses in fast-growing suburbs of Pasco and Manatee counties. It recommends canopy goals for each member government, a shared planting priority map, and a regional nursery agreement.</p><h2>Contents</h2><ol><li>Methods and data sources</li><li>Canopy cover by county and municipality</li><li>Change since 2016</li><li>Heat, stormwater, and property value benefits</li><li>Management practices in use today</li><li>Opportunities for growth and recommendations</li></ol><p><a class="btn btn-dark" href="#">Download PDF (12 MB)</a> <a class="btn btn-outline" href="#" style="margin-left:.5rem">Read as HTML</a></p>
     <h2>Related</h2><ul class="cards3" style="margin-top:1rem">{card3('council.jpg','Recording','Council Meeting, November 9, 2026','Canopy study findings presented to the Council.','1:42:10','recording.html')}{card3('oaks.jpg','StoryMap','The Regional Tree Canopy','Where the canopy is growing and thinning.','Resources','tools.html')}{card3('vital-signs.html'.replace('vital-signs.html','heron.jpg'),'Indicator','Tree Canopy, Urban Core','29%, down 2 points since 2016.','Regional Information Center','vital-signs.html')}</ul></div>
@@ -4099,7 +4099,7 @@ SITEMAP_DATA = [
  ('What We Do',[('Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html'),('Request Technical Assistance','request-assistance.html')]),
  ('Council and Committees',[('Tampa Bay Regional Planning Council','committee-council.html'),('Agency on Bay and Coastal Management','committee-abcm.html'),('Regional Resiliency Coalition','committee-coalition.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),('How to Attend a Meeting','attend.html'),('Get Involved','get-involved.html')]),
  ('News and Events',[('News Releases','news.html'),('Recently Published','recent.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
- ('Resources',[('Multimedia','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
+ ('Resources',[('Resources','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
  ('Live Data',[('Regional Information Center','information-center.html'),('Regional Indicators','vital-signs.html'),('Live Cameras','webcams.html'),('Hurricane Resource Hub','hub-hurricane.html'),('Developments of Regional Impact','dri.html')]),
  ('Utility',[('Search','search.html'),('Accessibility Statement','accessibility.html'),('Privacy Policy','privacy.html'),('Request a Public Record','public-records.html'),('Example Article','article.html'),('Example Event','event.html'),('Example Project','project.html')]),
 ]
@@ -4121,7 +4121,7 @@ for t,h,*lv in _sm['What We Do']:
 _sm['What We Do'] = _wwd2
 _sm['Live Data'] += [('Disaster Recovery Hub','hub-recovery.html'),('Red Tide Resource Hub','hub-redtide.html'),('Resilient Shorelines Resource Hub','hub-reach.html'),('Data Center Resource Hub','hub-datacenter.html')]
 _sm['Utility'] += [('Example Job Posting','job.html'),('Example Solicitation','rfp.html')]
-SITEMAP_DATA = [(('Multimedia' if g=='Resources' else g), v) for g,v in _sm.items()]
+SITEMAP_DATA = [(('Resources' if g=='Resources' else g), v) for g,v in _sm.items()]
 def _smcol(g,items):
     lis=''.join(f'<li style="padding:.3rem 0{";padding-left:1.1rem;font-size:.93rem" if len(x)>2 else ""}"><a href="{x[1]}">{x[0]}</a></li>' for x in items)
     return f'<div><h2 style="font-size:1.1rem;margin-bottom:.5rem">{g}</h2><ul style="list-style:none;padding:0;margin:0">{lis}</ul></div>'
@@ -4137,7 +4137,7 @@ print('built resource + search + summit + awards + hub + subscribe + public-reco
 VID_CSS = RIC_CSS
 VIDEOS = f"""
   <div class="wrap ric-head">
-    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="tools.html">Multimedia</a> <span class="sep" aria-hidden="true">›</span> Videos and Recordings</p>
+    <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="tools.html">Resources</a> <span class="sep" aria-hidden="true">›</span> Videos and Recordings</p>
     <h1>Videos and Recordings</h1>
     <p>Every public meeting of the Council and its committees, recorded with captions and chapters, plus project films, simulations, and explainers. Live data is on the <a href="information-center.html" style="color:#fff">Regional Information Center</a>.</p>
     <ul class="chips" aria-label="Filter by type">
@@ -4199,7 +4199,7 @@ VIDEOS = f"""
     </div>
   </section>
 """
-(OUT/'videos.html').write_text(page('Videos and Recordings | Multimedia | TBRPC Concept B','Concept B, Videos and Recordings under Multimedia: meeting recordings, project films, and summit sessions. Durations are placeholders.',VID_CSS,VIDEOS+RIC_SCRIPT,'tools',[(t,h,t=='Videos') for t,h,_ in TOOLS_SUB]))
+(OUT/'videos.html').write_text(page('Videos and Recordings | Resources | TBRPC Concept B','Concept B, Videos and Recordings under Resources: meeting recordings, project films, and summit sessions. Durations are placeholders.',VID_CSS,VIDEOS+RIC_SCRIPT,'tools',[(t,h,t=='Videos') for t,h,_ in TOOLS_SUB]))
 print('built videos')
 
 
@@ -4239,7 +4239,7 @@ RECENT = f"""
   {page_head('Recently Published','Everything the Council has posted, newest first: news, recordings, reports, projects, meeting materials, maps, and newsletters. One feed across the whole site.',("News and Events","news.html"),("Recently Published",None))}
   <div class="wrap"><ul class="ifilters" aria-label="Filter by type"><li><button type="button" aria-pressed="true" data-k="all">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-k="{k}">{k}</button></li>' for k in KINDS)}</ul>{_feed()}
   <p style="margin:2rem 0 0"><a class="btn btn-outline" href="#">Load Older Updates</a> <a class="btn btn-outline" href="subscribe.html" style="margin-left:.5rem">Get These by Email</a> <a href="#" style="margin-left:1rem">RSS feed</a></p></div>
-  <script>(function(){{const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return; const names={{about:'About',council:'Council',committees:'Committee',services:'Services',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',resources:'Multimedia',ric:'Live Data',news:'News and Events'}};
+  <script>(function(){{const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return; const names={{about:'About',council:'Council',committees:'Committee',services:'Services',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',resources:'Resources',ric:'Live Data',news:'News and Events'}};
   document.querySelectorAll('[data-tags]').forEach(li=>{{ if(!li.dataset.tags.split(' ').includes(tag)) li.hidden=true; }});
   document.querySelectorAll('.feed').forEach(f=>{{ if(![...f.querySelectorAll('li')].some(l=>!l.hidden)){{ const h=f.previousElementSibling; if(h&&/^H[23]$/.test(h.tagName)) h.hidden=true; f.hidden=true; }} }});
   const box=document.querySelector('.ifilters'); if(box){{ const p=document.createElement('p'); p.className='tagnote'; p.innerHTML='Showing '+(names[tag]||'tagged')+' updates · <a href="recent.html">Show all updates</a>'; box.after(p); }} }})();</script>
