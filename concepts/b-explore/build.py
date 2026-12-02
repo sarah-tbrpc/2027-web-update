@@ -2127,6 +2127,8 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .reps{list-style:none;margin:0;padding:0}
   .reps li{display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
   .reps .av{width:52px;height:52px;border-radius:50%;background:var(--mist);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:1rem}
+  .reps img.av{object-fit:cover}
+  .cities .none{color:var(--ink-2);font-style:italic}
   .reps b{display:block;color:var(--night)}
   .reps span{font-size:.9rem;color:var(--ink-2)}
   .reps .gov{font-size:.72rem;font-weight:700;color:var(--ink);background:var(--sun);padding:.1rem .45rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
@@ -2151,6 +2153,18 @@ MEM_CSS = PAGE_HEAD_CSS + r"""
   .join-band{padding-top:3rem;padding-bottom:3rem}
   .join-band .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:2.5rem}
 """
+# 2026 roster from tbrpc.org/about/council-leadership (officers also listed so county filters are complete)
+_ROSTER = [('Peter Altman','Councilman','City of New Port Richey','Pasco'),('Ryan Amsler','Commissioner','Hernando County','Hernando'),('Thomas Barnhorn','Councilor','City of Seminole','Pinellas'),
+ ('Rebecca Bays','Commissioner','Citrus County','Citrus'),('Scott Black','Mayor','City of Dade City','Pasco'),('Sandra Bradbury','Mayor','City of Pinellas Park','Pinellas'),
+ ('Anne-Marie Brooks','Mayor','City of Madeira Beach','Pinellas'),('Woody Brown','Mayor','City of Largo','Pinellas'),('Vacant','Seat open','City of Tampa','Hillsborough'),
+ ('Al Causey','Commissioner','City of St. Pete Beach','Pinellas'),('Harry Cohen','Commissioner','Hillsborough County','Hillsborough'),('Jacob Cremer','Gubernatorial Appointee','Hillsborough County','Hillsborough'),
+ ('Arden Dickey','Commissioner','City of Treasure Island','Pinellas'),('Alison Fernandez','Council Member','City of Temple Terrace','Hillsborough'),('Ren\u00e9 Flowers','Commissioner','Pinellas County','Pinellas'),
+ ('Maureen \u201cMoe\u201d Freaney','Mayor','City of Dunedin','Pinellas'),('Brandi Gabbard','Councilwoman','City of St. Petersburg','Pinellas'),('Lisa Gonzalez Moore','Councilwoman','City of Bradenton','Manatee'),
+ ('John Eric Hoover','Mayor','City of Port Richey','Pasco'),('Jason Jones','Vice Mayor','City of Plant City','Hillsborough'),('John Koulianos','Mayor','City of Tarpon Springs','Pinellas'),
+ ('Jack Mariano','Commissioner','Pasco County','Pasco'),('Joe Meek','Mayor','City of Crystal River','Citrus'),('Frank Rygiel','Gubernatorial Appointee','Pasco County','Pasco'),
+ ('Steven Sandbergen','Commissioner','City of Dunedin','Pinellas'),('Tal Siddique','Commissioner','Manatee County','Manatee'),('Andy Steingold','Commissioner','City of Safety Harbor','Pinellas'),
+ ('Valerie Tatarzewski','Council Member','City of Oldsmar','Pinellas'),('Lina Teixeira','Councilwoman','City of Clearwater','Pinellas'),('Lynda Thompson','Commissioner','City of South Pasadena','Pinellas'),
+ ('Barbara Sheen Todd','Gubernatorial Appointee','Pinellas County','Pinellas'),('Jennifer Webb','Councilmember','City of Gulfport','Pinellas'),('Brian Williams','Commissioner','City of Palmetto','Manatee')]
 COUNTIES = [
  ('citrus','Citrus County','Inverness',[('County Commissioner','Citrus County')],['Crystal River','Inverness']),
  ('hernando','Hernando County','Brooksville',[('County Commissioner','Hernando County'),('City Council Member','City of Brooksville')],['Brooksville','Weeki Wachee']),
@@ -2159,28 +2173,33 @@ COUNTIES = [
  ('pasco','Pasco County','Dade City',[('County Commissioner','Pasco County'),('City Council Member','City of New Port Richey')],['Dade City','New Port Richey','Port Richey','San Antonio','St. Leo','Zephyrhills']),
  ('pinellas','Pinellas County','Clearwater',[('County Commissioner','Pinellas County'),('County Commissioner','Pinellas County'),('City Council Member','City of St. Petersburg'),('City Council Member','City of Clearwater'),('City Commissioner','City of Largo'),('City Council Member','City of Pinellas Park')],['Belleair','Belleair Beach','Belleair Bluffs','Clearwater','Dunedin','Gulfport','Indian Rocks Beach','Kenneth City','Largo','Madeira Beach','Oldsmar','Pinellas Park','Redington Beach','Safety Harbor','Seminole','South Pasadena','St. Pete Beach','St. Petersburg','Tarpon Springs','Treasure Island']),
 ]
+def _roster_cities(cn):
+    return sorted({g.replace('City of ', '') for n, t, g, c in _ROSTER if c == cn and g.startswith('City of ')})
+def _av(name):
+    ph = staff_photo(name) if name != 'Vacant' else None
+    if ph: return f'<img class="av" src="{ph}" alt="" width="48" height="48">'
+    ini = ''.join(w[0] for w in name.replace('\u201c', '').split()[:2]) if name != 'Vacant' else '\u2014'
+    return f'<span class="av" aria-hidden="true">{ini}</span>'
 def county_block(key, name, seat, reps, cities):
-    ini=''.join(w[0] for w in name.split()[:2])
-    items=[]
-    for title,org in reps:
-        if org=='appointee':
-            items.append(f'<li><span class="av" aria-hidden="true">{ini}</span><div><b>Name to be confirmed<span class="gov">Governor’s appointee</span></b><span>{title}</span></div></li>')
-        else:
-            items.append(f'<li><span class="av" aria-hidden="true">{ini}</span><div><b>Name to be confirmed</b><span>{title}, {org}</span></div></li>')
-    rl=''.join(items)
-    cl=''.join(f'<li data-name="{c.lower()}"><a href="#">{c}{EXT}</a></li>' for c in cities)
+    cn = name.replace(' County', '')
+    members = [(n, t, g) for n, t, g, c in _ROSTER if c == cn and 'Gubernatorial' not in t]
+    members.sort(key=lambda m: (0 if m[2].endswith('County') else 1, m[2], m[0]))
+    rl = ''.join(f'<li>{_av(n)}<div><b>{n}</b><span>{t}, {g}</span></div></li>' if n != 'Vacant' else f'<li>{_av(n)}<div><b>Vacant</b><span>{g}</span></div></li>' for n, t, g in members)
+    cities = _roster_cities(cn)
+    cl = ''.join(f'<li data-name="{c.lower()}"><a href="#">{c}{EXT}</a></li>' for c in cities) if cities else '<li class="none">No member municipalities yet</li>'
     return (f'<section class="county" id="{key}" data-county aria-labelledby="{key}-h"><div class="wrap">'
             f'<div class="head"><div><h2 id="{key}-h">{name}</h2><p class="seat">County seat: {seat}</p></div><a href="#">{name} website {EXT}</a></div>'
             f'<div class="cgrid2"><div><h3 class="sub">Representatives on the Council</h3><ul class="reps">{rl}</ul></div>'
             f'<div><h3 class="sub">Member Cities and Towns</h3><ul class="cities">{cl}</ul></div></div></div></section>')
 JUMPS=''.join(f'<li><a href="#{k}">{n.replace(" County","")}</a></li>' for k,n,*_ in COUNTIES)
-APPTS=''.join(f'<li><span class="av" aria-hidden="true">GA</span><div><b>Name to be confirmed</b><span>Gubernatorial appointee · Term ends {y}</span></div></li>' for y in (2027,2028,2029))
+APPTS=''.join(f'<li>{_av(n)}<div><b>{n}</b><span>Gubernatorial appointee · {g}</span></div></li>' for n, t, g, c in _ROSTER if 'Gubernatorial' in t)
+EXOFF=''.join(f'<li>{_av(n)}<div><b>{n}</b><span>Ex officio · {g}</span></div></li>' for n, g in [('Kelly Boatwright','Florida Department of Environmental Protection'),('Waddah Farah','Florida Department of Transportation'),('Vacant','Southwest Florida Water Management District')])
 MEMBERS = f"""
   <div class="wrap mh">
     <div>
       {crumbs(("Home","index.html"),("About",None),("Our Members",None))}
       <h1>Our Members</h1>
-      <p>The Council belongs to its member governments: six counties and 23 municipalities, whose elected officials sit on the Council, plus three citizen members appointed by the Governor and three ex officio members from state agencies. City list below is illustrative until the roster is confirmed.</p>
+      <p>The Council belongs to its member governments: six counties and 23 municipalities, whose elected officials sit on the Council, plus three citizen members appointed by the Governor and three ex officio members from state agencies. Representatives are from the 2026 Council roster.</p>
       <ul class="facts"><li><b>6</b><span>Member counties</span></li><li><b>23</b><span>Member municipalities</span></li><li><b>3 + 3</b><span>Gubernatorial appointees and ex officio members</span></li></ul>
     </div>
     <img src="img/map.jpg" alt="Map of the Tampa Bay region showing Citrus, Hernando, Pasco, Hillsborough, Pinellas and Manatee counties" width="1200" height="453">
@@ -2191,6 +2210,8 @@ MEMBERS = f"""
     <div class="wrap">
       <div class="sec-head"><div><h2 id="gov-h">Gubernatorial Appointees</h2><p>Three citizen members appointed by the Governor of Florida to represent the public at large.</p></div><a href="get-involved.html" style="color:#fff">How to Apply</a></div>
       <ul class="reps">{APPTS}</ul>
+      <div class="sec-head" style="margin-top:2.5rem"><div><h2 id="exo-h">Ex Officio Members</h2><p>Non-voting members representing state and regional agencies.</p></div></div>
+      <ul class="reps">{EXOFF}</ul>
     </div>
   </section>
   <section class="join-band" aria-label="Membership">
@@ -2325,18 +2346,6 @@ LEADERS = [('Chair','Ren\u00e9 Flowers','Commissioner, Pinellas County','Pinella
  ('Secretary / Treasurer','Lisa Gonzalez Moore','Councilwoman, City of Bradenton','Manatee','elected'),
  ('Immediate Past Chair','Maureen \u201cMoe\u201d Freaney','Mayor, City of Dunedin','Pinellas','elected'),
  ('Executive Director','Wren Krahl, CP-PHR','Leads the Council staff','Staff','staff')]
-# 2026 roster from tbrpc.org/about/council-leadership (officers also listed so county filters are complete)
-_ROSTER = [('Peter Altman','Councilman','City of New Port Richey','Pasco'),('Ryan Amsler','Commissioner','Hernando County','Hernando'),('Thomas Barnhorn','Councilor','City of Seminole','Pinellas'),
- ('Rebecca Bays','Commissioner','Citrus County','Citrus'),('Scott Black','Mayor','City of Dade City','Pasco'),('Sandra Bradbury','Mayor','City of Pinellas Park','Pinellas'),
- ('Anne-Marie Brooks','Mayor','City of Madeira Beach','Pinellas'),('Woody Brown','Mayor','City of Largo','Pinellas'),('Vacant','Seat open','City of Tampa','Hillsborough'),
- ('Al Causey','Commissioner','City of St. Pete Beach','Pinellas'),('Harry Cohen','Commissioner','Hillsborough County','Hillsborough'),('Jacob Cremer','Gubernatorial Appointee','Hillsborough County','Hillsborough'),
- ('Arden Dickey','Commissioner','City of Treasure Island','Pinellas'),('Alison Fernandez','Council Member','City of Temple Terrace','Hillsborough'),('Ren\u00e9 Flowers','Commissioner','Pinellas County','Pinellas'),
- ('Maureen \u201cMoe\u201d Freaney','Mayor','City of Dunedin','Pinellas'),('Brandi Gabbard','Councilwoman','City of St. Petersburg','Pinellas'),('Lisa Gonzalez Moore','Councilwoman','City of Bradenton','Manatee'),
- ('John Eric Hoover','Mayor','City of Port Richey','Pasco'),('Jason Jones','Vice Mayor','City of Plant City','Hillsborough'),('John Koulianos','Mayor','City of Tarpon Springs','Pinellas'),
- ('Jack Mariano','Commissioner','Pasco County','Pasco'),('Joe Meek','Mayor','City of Crystal River','Citrus'),('Frank Rygiel','Gubernatorial Appointee','Pasco County','Pasco'),
- ('Steven Sandbergen','Commissioner','City of Dunedin','Pinellas'),('Tal Siddique','Commissioner','Manatee County','Manatee'),('Andy Steingold','Commissioner','City of Safety Harbor','Pinellas'),
- ('Valerie Tatarzewski','Council Member','City of Oldsmar','Pinellas'),('Lina Teixeira','Councilwoman','City of Clearwater','Pinellas'),('Lynda Thompson','Commissioner','City of South Pasadena','Pinellas'),
- ('Barbara Sheen Todd','Gubernatorial Appointee','Pinellas County','Pinellas'),('Jennifer Webb','Councilmember','City of Gulfport','Pinellas'),('Brian Williams','Commissioner','City of Palmetto','Manatee')]
 MEMBERS_LIST = [(t, n, g, c, 'appointee' if 'Gubernatorial' in t else 'elected') for n, t, g, c in _ROSTER]
 MEMBERS_LIST += [('Ex Officio','Kelly Boatwright','Florida Department of Environmental Protection','Regional','exofficio'),
  ('Ex Officio','Waddah Farah','Florida Department of Transportation','Regional','exofficio'),
