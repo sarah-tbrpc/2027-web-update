@@ -153,12 +153,17 @@ CSS = r'''
   .mission a svg{width:14px;height:14px;color:var(--sun)}
   .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-  .p-links+.mev-wrap{border-top:0;margin-top:1.5rem;padding-top:0}
-  .p-links+.mev-wrap .mev-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1rem}
-  .p-links+.mev-wrap .mev{align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.8rem}
-  .p-links+.mev-wrap .mev a{display:block;font-size:.95rem;line-height:1.3}
   .mev a{display:block}
-  @media (max-width:540px){.p-links+.mev-wrap .mev-list{grid-template-columns:1fr!important}}
+  .p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important;gap:.75rem}
+  .p-feat+.mev-wrap .mev{align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.7rem .9rem}
+  .p-feat+.mev-wrap .mev a{font-size:.95rem;line-height:1.3}
+  @media (max-width:540px){.p-feat+.mev-wrap .mev-list{grid-template-columns:1fr!important}}
+  .mcontact{margin-top:1.75rem}
+  .mc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:.9rem;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.9rem 1rem;max-width:520px}
+  .mc .av{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+  .mc b{display:block;color:#fff}
+  .mc span:not(.av){display:block;font-size:.85rem;color:#B9CDD3;line-height:1.4}
+  .mc a{color:#fff}
   .home-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
   .home-row .feat{grid-template-columns:1fr;gap:1rem}
   .home-row .feat article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 1rem;align-items:start}
@@ -307,6 +312,26 @@ def mega_events(key, n=2):
     tag = '' if key == 'home' else f'?tag={key}'
     label = 'Full Calendar' if key == 'home' else f'All {SECTION_NAMES.get(key, "")} Meetings'
     return f'<div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list">{lis}</ul><a class="mev-all" href="events.html{tag}">{label} {SVG_ARROW}</a></div>'
+# Staff contact shown under each Explore section's links
+MEGA_CONTACTS = {
+ 'about':('Maria Robles','Public Information Officer','11','maria@tbrpc.org'),
+ 'council':('Wren Krahl, CP-PHR','Executive Director','22','wren@tbrpc.org'),
+ 'services':('Cara Woods Serra, AICP, CFM','Planning Director and Deputy Executive Director','28','cara@tbrpc.org'),
+ 'committees':('Maria Robles','Public Information Officer and Board Liaison','11','maria@tbrpc.org'),
+ 'resiliency':('Amy Bidwell','Manager of Resiliency and Emergency Management','34','amy@tbrpc.org'),
+ 'emergency':('Amy Bidwell','Manager of Resiliency and Emergency Management','34','amy@tbrpc.org'),
+ 'environment':('Alana Todd','Principal Environmental Planner','40','alana@tbrpc.org'),
+ 'economy':('Sarah Vitale, AICP','Director of Civic Technology','27','sarah@tbrpc.org'),
+ 'civictech':('Sarah Vitale, AICP','Director of Civic Technology','27','sarah@tbrpc.org'),
+ 'maps':('Ashley Mott, GISP','GIS Director','70','ashley@tbrpc.org'),
+ 'resources':('Maria Robles','Public Information Officer','11','maria@tbrpc.org'),
+}
+def mega_contact(key):
+    c = MEGA_CONTACTS.get(key)
+    if not c: return ''
+    name, role, ext, email = c
+    ini = ''.join(w[0] for w in name.split(',')[0].split()[:2])
+    return f'<div class="mcontact"><p class="label">Contact</p><div class="mc"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span><span>727-570-5151 ext. {ext} · {email}</span></div></div></div>'
 def feat_item(img, kind, title, meta):
     return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
 
@@ -321,8 +346,8 @@ def panel(key, title, links, feats):
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
-            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul>{mega_events(key)}</div>
-            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}</div>
+            <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul>{mega_contact(key)}</div>
+            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}{mega_events(key)}</div>
           </div>
         </div>'''
 
