@@ -3188,7 +3188,25 @@ STAFF = [
 ]
 
 # ============================================================ PROGRAM PAGES
+EMAIL_BAND = """
+  <section class="email-band" aria-labelledby="eb-h"><img src="img/summit.jpg" alt="" width="1000" height="667" loading="lazy">
+    <div class="wrap"><div><p class="eb-kick">Join Our Email List</p><h2 id="eb-h">Stay Up to Date on What\u2019s Happening Across the Tampa Bay Region</h2></div>
+    <div><p>Council news, meeting notices, and program updates in your inbox. Choose the lists you want and unsubscribe any time.</p><a class="btn eb-btn" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Subscribe to Email Updates</a></div></div>
+  </section>
+"""
 PROG_CSS = GEN_CSS + r"""
+  .email-band{position:relative;color:#fff;overflow:hidden;background:var(--night)}
+  .email-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .email-band::after{content:"";position:absolute;inset:0;background:linear-gradient(205deg,rgba(24,85,104,.94) 45%,rgba(14,34,41,.9) 75%,rgba(227,165,56,.85) 100%)}
+  .email-band .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+  .eb-kick{font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);margin:0 0 .5rem}
+  .email-band h2{color:#fff;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2;max-width:22ch}
+  .email-band p{color:#E6EEF0;font-size:1.1rem;margin:0 0 1.25rem;max-width:40ch}
+  .eb-btn{background:#fff;color:var(--night);gap:.6rem;white-space:nowrap}
+  .eb-btn:hover{background:var(--sun);color:var(--ink)}
+  .eb-btn svg{flex:none}
+  @media (max-width:760px){.email-band .wrap{grid-template-columns:1fr;gap:1rem}.eb-btn{white-space:normal}}
+  main>.email-band:last-child,main>.email-band:nth-last-child(2):has(+ script:last-child){margin-bottom:calc(-1*clamp(2.5rem,5vw,4.5rem))}
   .lead-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:4rem;align-items:start;padding-top:3rem}
   .lead-row .prose p:first-child{font-size:1.15rem}
   .contact{background:var(--mist);border-radius:8px;padding:1.3rem 1.4rem}
@@ -3351,7 +3369,7 @@ def program_page(key,d):
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0">{meets}</ul></div>
   </div></section>
 """
-    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS, body, '', prog_sub(d['title'])))
+    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS, body + EMAIL_BAND, '', prog_sub(d['title'])))
 for k,d in PROGRAMS.items(): program_page(k,d)
 print('built 6 program pages')
 
@@ -3533,7 +3551,7 @@ def sub_page(key, d, src_title, slug, tab):
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
-    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), body, '', prog_sub(d['title'])))
+    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), body + EMAIL_BAND, '', prog_sub(d['title'])))
 n_sub = 0
 for k, d in PROGRAMS.items():
     for src_title, slug, tab in SUB_TABS[k]:
