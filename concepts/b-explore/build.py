@@ -204,6 +204,8 @@ CSS = r'''
   .home-row .feat .kind{margin-top:0}
   .home-row .feat h3{font-size:.98rem;margin-top:.15rem}
   .home-row .mev-wrap{margin-top:0;padding-top:0;border-top:0}
+  .p-feat+.mev-all,.feat+.mev-all{margin-top:1rem}
+  .p-feat+.mev-all+.mev-wrap{margin-top:1.5rem}
   .home-row .mev-list{grid-template-columns:1fr!important;gap:1rem}
   .home-row .mev{grid-template-columns:64px minmax(0,1fr);gap:0 1rem;align-items:start;min-height:80px}
   .home-row .mev .d{height:64px;display:flex;flex-direction:column;justify-content:center;border-radius:6px}
@@ -336,10 +338,20 @@ EV_TAGS = [('Coastal Master Plan',['resiliency','environment','committees']),('A
  ('Nominating',['council']),('Executive Budget',['council']),('Council Meeting',['council','about']),('LEPC',['emergency','committees']),('Emergency Planning',['emergency','committees']),
  ('Phoenix',['emergency']),('Stormwater',['environment','committees']),('Coalition',['resiliency','committees']),('Summit',['resiliency']),('Economic Prosperity',['economy','committees']),
  ('CEDS',['economy']),('Geospatial',['civictech','maps']),('GIS',['maps']),('Awards',['council'])]
+POST_TAGS = [('resiliency',['Resilien','Sea Level','Coastal','Vulnerab','Shoreline','Summit','Roadmap','Heat']),('emergency',['Hurricane','Phoenix','Disaster','LEPC','Hazard','Dengue','Evacuat','Emergency','Recovery']),
+ ('environment',['Canopy','Bay','Seagrass','Stormwater','Clean Air','Red Tide','Environment','Tree']),('economy',['Economic','CEDS','Data Center','Trails','NADO','Aquarium','Jobs','Prosperity']),
+ ('civictech',['3D','Augmented','StoryMap','Visualiz','Flythrough','Phoenix','Drone','Hub']),('maps',['GeoHub','GIS','Map','Data','Indicator','Canopy']),
+ ('council',['Council','Award','Leadership','Budget','Initiatives Plan','NADO']),('committees',['Agency on Bay','ABCM','LEPC','Stormwater','Coalition','Committee']),
+ ('about',['TBRPC','Council','Award','Initiatives']),('services',['Analysis','Assessment','Hub','3D','Study']),('news',['']),('resources',['Recording','Video','StoryMap','Report','Map'])]
+def post_tags(title):
+    return sorted({k for k, ws in POST_TAGS if any(w.lower() in title.lower() for w in ws)})
 def ev_tags(title):
     return sorted({t for k, ts in EV_TAGS if k.lower() in title.lower() for t in ts})
-SECTION_NAMES = {'home':'Upcoming','about':'Council','council':'Council','services':'Council','committees':'Committee','resiliency':'Resiliency Planning','emergency':'Emergency Management',
+SECTION_NAMES = {'home':'Upcoming','about':'About','council':'Council','services':'Services','committees':'Committee','news':'News and Events','resources':'Multimedia','resiliency':'Resiliency Planning','emergency':'Emergency Management',
  'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
+def mega_updates(key):
+    if key in ('home', 'news'): return f'<a class="mev-all" href="recent.html">All Recent Updates {SVG_ARROW}</a>'
+    return f'<a class="mev-all" href="recent.html?tag={key}">All {SECTION_NAMES.get(key, "")} Updates {SVG_ARROW}</a>'
 def mega_events(key, n=2):
     import datetime as _d
     evs = (UPCOMING[:n] if key in ('news', 'home') else [e for e in UPCOMING if key in e[3]][:n])
@@ -386,7 +398,7 @@ def panel(key, title, links, feats):
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
             <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul></div>
-            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>' if fl else ''}{mega_events(key)}</div>
+            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>{mega_updates(key)}' if fl else ''}{mega_events(key)}</div>
           </div>
         </div>'''
 
@@ -434,7 +446,7 @@ def header(current='', subnav_items=None):
             <article><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><span class="kind">Report</span><h3><a href="#">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3><span class="meta">October 12, 2026</span></article>
             <article><img src="img/council.jpg" alt="Council members standing together in the Council Chambers" width="900" height="594"><span class="kind">Recording</span><h3><a href="information-center.html">Watch the November Council Meeting</a></h3><span class="meta">1 hr 42 min</span></article>
           </div>
-          </div>{mega_events('home', 3)}</div>
+          {mega_updates('home')}</div>{mega_events('home', 3)}</div>
         </div>
         {panels}
       </div>
@@ -3148,6 +3160,9 @@ PROG_CSS = GEN_CSS + r"""
     .ptabs li{flex:none;scroll-snap-align:start}
     .ptabs a{padding:.7rem .95rem;font-size:.9rem}
     .ptabs.at-end ul{-webkit-mask-image:none;mask-image:none}}
+  .help-box{margin:0 0 2rem;padding:1.4rem 1.5rem 1.5rem;background:var(--mist);border-left:5px solid var(--sun);border-radius:0 8px 8px 0;max-width:72ch}
+  .help-box h2{font-size:1.35rem;margin:0 0 .75rem;color:var(--night)}
+  .help-box .sub-offer{margin:0;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem 1.5rem}
   .sub-offer{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
@@ -3281,13 +3296,13 @@ def sub_page(key, d, src_title, slug, tab):
     cta = c.get('cta') or ({'text': f'Go to {src_title}', 'href': sub[3]} if sub and sub[3] not in ('#', '') and not sub[3].startswith('program-') else None)
     rel = [(x['text'], x['href']) for x in c.get('related_links', [])]
     projs = [x for x in d['projects'] if x[2] in set(c.get('related_projects', []))]
-    offer_html = f'<ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul>' if offer else ''
+    offer_html = f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">How We Can Help</h2><ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul></section>' if offer else ''
     cta_html = '<div class="sub-cta">' + (f'<a class="btn btn-dark" href="{cta["href"]}">{cta["text"]}</a>' if cta else '') + '<a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div>'
     proj_html = f'<section class="band" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Related Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{"".join(card3(i,k2,t,x,m,"project.html") for i,k2,t,x,m in projs)}</ul></div></section>' if projs else '<div style="padding-bottom:4rem"></div>'
     body = f"""
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("What We Do","services.html"),(d['title'],f"program-{key}.html"),(title,None))}<h1 id="ph">{title}</h1><p>{lede}</p>{ptabs(key,d,slug)}</div></section>
   <div class="wrap lead-row">
-    <div class="prose">{para(*paras)}{offer_html}{cta_html}</div>
+    <div class="prose">{offer_html}{para(*paras)}{cta_html}</div>
     <div class="sub-side">{contact_box(d)}{rel_box("Related", rel)}</div>
   </div>
   {proj_html}
@@ -3954,6 +3969,7 @@ print('built videos')
 RECENT_ITEMS=[('2026-11-24','Press Coverage','Regional planning council wins national award for data center guidance','Tampa Bay Times','in-the-news.html','img9079.jpg'),('2026-11-23','News Release','TBRPC Honored With 2026 Impact Award From NADO','','article.html','img9079.jpg'),('2026-11-19','Event','Registration Is Open for the 2027 Regional Resiliency Summit','','summit.html','summit.jpg'),('2026-11-19','News Release','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','','article.html','cover-trails.jpg'),('2026-11-18','Recording','Tampa Bay Local Emergency Planning Committee, November 18','1:05:33','recording.html','standing-water.jpg'),('2026-11-18','Recording','Resilient Infrastructure and Stormwater Work Group','58:20','recording.html','river.jpg'),('2026-11-12','Recording','Agency on Bay and Coastal Management, November 12','2:10:45','recording.html','mangrove.jpg'),('2026-11-09','Recording','Council Meeting, November 9','1:42:10','recording.html','council.jpg'),('2026-11-09','Meeting Materials','Council Meeting Agenda Packet and Minutes','PDF','documents.html','council.jpg'),('2026-11-04','Newsletter','Council Newsletter, October 2026','','newsletters.html','council.jpg'),('2026-10-19','Project','Economic Analysis of Multi-Use Trails in Hillsborough County','','project.html','cover-trails.jpg'),('2026-10-12','Report','Tampa Bay Regional Tree Canopy Study','84 pages','resource.html','oaks.jpg'),('2026-10-12','News Release','Debrief on the Dengue Fever Outbreak','','article.html','hurricane-sat.jpg'),('2026-09-29','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','','project.html','clearwater.jpg'),('2026-09-29','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','','project.html','cover-hub.jpg'),('2026-09-14','Map','Resilience Roadmap','Interactive','tools.html','cover-roadmap.jpg'),('2026-09-03','Resource','Hurricane Preparedness and Recovery Resources','','hub-hurricane.html','flooding.jpg'),('2026-08-06','News Release','TBRPC Launches New Data Center Hub to Support Local Governments','','article.html','datacenter.jpg')]
 RECENT_CSS = PAGE_HEAD_CSS + r"""
   .ifilters{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0}
+  .tagnote{margin:-.5rem 0 1.5rem;font-weight:600;color:var(--night)}
   .ifilters button{min-height:40px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
   .ifilters button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
   .feed{list-style:none;margin:0;padding:0;max-width:960px}
@@ -3978,13 +3994,17 @@ def _feed():
         if d!=cur:
             if cur: out+='</ul>'
             out+=f'<h2 class="day">{dt.strftime("%A, %B %d, %Y").replace(" 0"," ")}</h2><ul class="feed">'; cur=d
-        out+=f'<li data-kind="{k}"><time datetime="{d}">{dt.strftime("%b %d").replace(" 0"," ")}</time><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div><span class="kind">{k}</span><h3><a href="{h}">{t}</a></h3>{f"<span class=\"meta\">{m}</span>" if m else ""}</div></li>'
+        out+=f'<li data-kind="{k}" data-tags="{" ".join(post_tags(t))}"><time datetime="{d}">{dt.strftime("%b %d").replace(" 0"," ")}</time><img src="img/{img}" alt="" width="700" height="438" loading="lazy"><div><span class="kind">{k}</span><h3><a href="{h}">{t}</a></h3>{f"<span class=\"meta\">{m}</span>" if m else ""}</div></li>'
     return out+'</ul>'
 KINDS=sorted(set(k for _,k,*_ in RECENT_ITEMS))
 RECENT = f"""
   {page_head('Recently Published','Everything the Council has posted, newest first: news, recordings, reports, projects, meeting materials, maps, and newsletters. One feed across the whole site.',("News and Events","news.html"),("Recently Published",None))}
   <div class="wrap"><ul class="ifilters" aria-label="Filter by type"><li><button type="button" aria-pressed="true" data-k="all">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-k="{k}">{k}</button></li>' for k in KINDS)}</ul>{_feed()}
   <p style="margin:2rem 0 0"><a class="btn btn-outline" href="#">Load Older Updates</a> <a class="btn btn-outline" href="subscribe.html" style="margin-left:.5rem">Get These by Email</a> <a href="#" style="margin-left:1rem">RSS feed</a></p></div>
+  <script>(function(){{const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return; const names={{about:'About',council:'Council',committees:'Committee',services:'Services',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',resources:'Multimedia'}};
+  document.querySelectorAll('[data-tags]').forEach(li=>{{ if(!li.dataset.tags.split(' ').includes(tag)) li.hidden=true; }});
+  document.querySelectorAll('.feed').forEach(f=>{{ if(![...f.querySelectorAll('li')].some(l=>!l.hidden)){{ const h=f.previousElementSibling; if(h&&/^H[23]$/.test(h.tagName)) h.hidden=true; f.hidden=true; }} }});
+  const box=document.querySelector('.ifilters'); if(box){{ const p=document.createElement('p'); p.className='tagnote'; p.innerHTML='Showing '+(names[tag]||'tagged')+' updates · <a href="recent.html">Show all updates</a>'; box.after(p); }} }})();</script>
   <script>(function(){{const bs=[...document.querySelectorAll('.ifilters button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.k;document.querySelectorAll('.feed li').forEach(li=>li.hidden=!(k==='all'||li.dataset.kind===k));document.querySelectorAll('.day').forEach(h=>{{h.hidden=![...h.nextElementSibling.children].some(li=>!li.hidden);}});}}));}})();</script>
 """
 (OUT/'recent.html').write_text(page('Recently Published | TBRPC Concept B','Concept B, Recently Published: one chronological feed across all content types, modeled on nasa.gov/news/recently-published. Entries are illustrative.',RECENT_CSS,RECENT,'news',[(t,h,t=='Recently Published') for t,h,_ in NEWS_SUB]))
