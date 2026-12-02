@@ -463,6 +463,20 @@
   @media (max-width:760px){.news-hero{min-height:clamp(220px,55vw,360px)}}
   @media (max-width:860px){.side-box dl{columns:2;column-gap:2rem}}
   @media (max-width:540px){.side-box dl{columns:1}}
+
+  /* dropdowns that always open downward */
+  .dd-sel{position:relative;display:inline-block;vertical-align:top;max-width:100%}
+  .dd-btn{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:46px;padding:.4rem .9rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .dd-btn:focus-visible{outline:none;box-shadow:var(--focus)}
+  .dd-btn::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+  .dd-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+  .dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd-list{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;max-height:min(320px,60vh);overflow:auto;z-index:60;list-style:none;margin:0;padding:.3rem 0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px rgba(14,34,41,.18)}
+  .dd-list[hidden]{display:none}
+  .dd-list li{padding:.55rem .9rem;cursor:pointer;color:var(--ink);white-space:nowrap}
+  .dd-list li[aria-selected="true"]{font-weight:700;color:var(--night)}
+  .dd-list li.on,.dd-list li:hover{background:var(--mist)}
+  select.dd-native{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
   /* ===== batch 3 ===== */
   .scroller{list-style:none;padding-left:0}
   @media (max-width:600px){.showcase{display:block;min-height:0}.showcase img{position:static;aspect-ratio:16/10;height:auto}.showcase::after{display:none}.showcase .t{background:var(--night);padding:1.25rem 1.25rem 1.5rem}}
@@ -670,6 +684,38 @@
   </div>
 </footer>
 <script>
+  // Dropdowns: replace each native select with a listbox that always opens below it.
+  (function(){ let n=0;
+    document.querySelectorAll('select:not([multiple])').forEach(sel=>{
+      const id='dd'+(n++), r=sel.getBoundingClientRect(), pr=sel.parentElement.getBoundingClientRect();
+      const wrap=document.createElement('div'); wrap.className='dd-sel';
+      if(r.width&&Math.abs(r.width-pr.width)<2) wrap.style.width='100%'; else if(r.width) wrap.style.width=Math.round(r.width)+'px';
+      const btn=document.createElement('button'); btn.type='button'; btn.className='dd-btn'; btn.id=id+'-b'; btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false');
+      const lab=sel.id&&document.querySelector('label[for="'+sel.id+'"]');
+      const txt=document.createElement('span'); btn.appendChild(txt);
+      const list=document.createElement('ul'); list.className='dd-list'; list.id=id+'-l'; list.setAttribute('role','listbox'); list.tabIndex=-1; list.hidden=true;
+      if(lab){ lab.id=lab.id||id+'-lab'; lab.htmlFor=btn.id; btn.setAttribute('aria-labelledby',lab.id+' '+btn.id); list.setAttribute('aria-labelledby',lab.id); }
+      else if(sel.getAttribute('aria-label')){ btn.setAttribute('aria-label',sel.getAttribute('aria-label')); list.setAttribute('aria-label',sel.getAttribute('aria-label')); }
+      const items=[...sel.options].map((o,i)=>{ const li=document.createElement('li'); li.setAttribute('role','option'); li.id=id+'-o'+i; li.textContent=o.textContent; list.appendChild(li); return li; });
+      let act=0;
+      const sync=()=>{ txt.textContent=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].textContent:''; items.forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel.selectedIndex))); };
+      const hi=i=>{ act=Math.max(0,Math.min(items.length-1,i)); items.forEach((li,j)=>li.classList.toggle('on',j===act)); list.setAttribute('aria-activedescendant',items[act].id); items[act].scrollIntoView({block:'nearest'}); };
+      const open=()=>{ document.querySelectorAll('.dd-list:not([hidden])').forEach(l=>l!==list&&l.dispatchEvent(new Event('ddclose'))); list.hidden=false; btn.setAttribute('aria-expanded','true'); hi(sel.selectedIndex); list.focus(); };
+      const close=(f)=>{ list.hidden=true; btn.setAttribute('aria-expanded','false'); if(f) btn.focus(); };
+      const pick=i=>{ if(sel.selectedIndex!==i){ sel.selectedIndex=i; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); } sync(); close(true); };
+      list.addEventListener('ddclose',()=>close(false));
+      btn.addEventListener('click',()=>list.hidden?open():close(true));
+      btn.addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)){ e.preventDefault(); open(); } });
+      list.addEventListener('keydown',e=>{ const k=e.key;
+        if(k==='ArrowDown'){ e.preventDefault(); hi(act+1); } else if(k==='ArrowUp'){ e.preventDefault(); hi(act-1); }
+        else if(k==='Home'){ e.preventDefault(); hi(0); } else if(k==='End'){ e.preventDefault(); hi(items.length-1); }
+        else if(k==='Enter'||k===' '){ e.preventDefault(); pick(act); } else if(k==='Escape'){ e.preventDefault(); close(true); } else if(k==='Tab'){ close(false); } });
+      items.forEach((li,i)=>{ li.addEventListener('click',()=>pick(i)); li.addEventListener('mousemove',()=>hi(i)); });
+      sel.classList.add('dd-native'); sel.tabIndex=-1; sel.setAttribute('aria-hidden','true');
+      sel.parentNode.insertBefore(wrap,sel); wrap.append(btn,list,sel);
+      sel.addEventListener('change',sync); document.addEventListener('click',e=>{ if(!wrap.contains(e.target)&&!list.hidden) close(false); setTimeout(sync); });
+      sync(); });
+  })();
   // Section strip: fade the edge while more items are hidden, and bring the current item into view.
   (function(){ const u=document.querySelector('.subnav ul'); if(!u) return;
     function f(){ const more=u.scrollWidth>u.clientWidth+2; u.classList.toggle('more',more); u.classList.toggle('at-end',!more||u.scrollLeft+u.clientWidth>=u.scrollWidth-4); }
