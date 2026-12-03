@@ -301,7 +301,7 @@
   "paragraphs": [
    "A StoryMap combines maps, photos, text, and data into a guided report that readers move through at their own pace. The Council has published StoryMaps about the Council and its work, the decline of seagrasses in Tampa Bay, and the Tampa Bay Regional Inundation Project (TBRIC). The TBRIC StoryMap covers best practices for using the project's GIS data and flood tools in vulnerability assessments.",
    "Resource hubs gather guidance, data, and links on a single topic for local governments and residents. The Council's hubs cover data centers, resilient shorelines, red tide, and hurricanes. For the Southwest Florida Regional Planning Council, TBRPC built a custom StoryMap for the Southwest Florida Resiliency Hub and a Resilient Futures web application. The application shows nature-based and green stormwater adaptations at four study sites, with before-and-after sliders.",
-   "The same approach can serve other local needs, including comprehensive plan updates, redevelopment and community redevelopment area (CRA) projects, capital improvement programs, corridor studies, and public engagement. The Council can build a single interactive tool or a full site that brings a community's data, maps, and plans together, from concept through launch."
+   "The same approach can serve other local needs, including comprehensive plan updates, redevelopment and community redevelopment area (CRA) projects, capital improvement programs, corridor studies, and public engagement. The Council can build a single interactive tool or a full site for a community's data, maps, and plans, from concept through launch."
   ],
   "offerings": [
    "Custom ArcGIS StoryMaps",
@@ -440,7 +440,7 @@
   "lede": "The Council's ArcGIS GeoHub is where you explore and download TBRPC GIS data and find maps, planning resources, and apps.",
   "paragraphs": [
    "The GeoHub is the Council's public site for regional GIS data. Built on ArcGIS Hub, it lets you explore and download TBRPC GIS data or browse the maps, planning resources, and apps the Council has published. Staff add new StoryMaps, data, and GIS tools over time, so check it before starting a new analysis or requesting data.",
-   "The data comes from the Council's Geographic Information Systems department, which supports the Council's programs and key initiatives through GIS analysis, application development, data visualization, and cartography. Some data built for regional projects is also provided to local governments. The Tampa Bay Regional Inundation Coordination (TBRIC) project, for example, produced flood datasets and a geoprocessing mapping tool to help local governments conduct vulnerability assessments.",
+   "The data comes from the Council's Geographic Information Systems department, which supports the Council's programs and initiatives through GIS analysis, application development, data visualization, and cartography. Some data built for regional projects is also provided to local governments. The Tampa Bay Regional Inundation Coordination (TBRIC) project, for example, produced flood datasets and a geoprocessing mapping tool to help local governments conduct vulnerability assessments.",
    "GIS staff also provide support and technical assistance to member governments, including custom analysis. If you cannot find the layer you need, want help applying regional data to a local project, or need custom analysis or mapping, contact the GIS Director."
   ],
   "offerings": [
@@ -637,7 +637,7 @@
   "lede": "An online dashboard that inventories resiliency projects across the seven counties of the Tampa Bay Regional Resiliency Coalition.",
   "paragraphs": [
    "The Resilience Roadmap is an inventory of resiliency-related projects within the boundary of the Tampa Bay Regional Resiliency Coalition, which includes Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties. Projects cover topics such as inland flooding, coastal flooding, extreme heat, clean air, clear water, and economic development. The inventory is published as an interactive map dashboard that shows where projects are located and what they address.",
-   "The dashboard also lets users add projects, which helps keep the inventory current. To add a project, use the dashboard. For questions about an existing entry or about how the inventory is maintained, contact the program staff listed on this page.",
+   "The dashboard also lets users add projects, which helps keep the inventory current. For questions about an existing entry or about how the inventory is maintained, contact the program staff listed on this page.",
    "The Council's related Roadmap to Adaptation program, funded by the Florida Department of Environmental Protection, helps local governments turn vulnerability assessments into adaptation plans and projects that align with state requirements and the 2025 FDEP Florida Adaptation Planning Guidebook. It includes targeted GIS technical assistance to strengthen local GIS skills, promote consistency, and improve the quality and accessibility of resiliency data. Workshops were held at the Council's offices in January and June 2026."
   ],
   "offerings": [
@@ -1264,7 +1264,7 @@
   "title": "Hurricane Resource Hub",
   "lede": "Storm tracking, county emergency management links, disaster planning guides, and preparedness checklists for residents and businesses.",
   "paragraphs": [
-   "The Hurricane Resource Hub is the Council's public guide to hurricane season, which runs from June 1 through November 30. It brings together live storm tracking, links to each county's emergency management office, and the latest disaster planning guide for each county, which residents can use to find their evacuation zone. It covers Citrus, Hernando, Hillsborough, Manatee, Pasco, and Pinellas counties.",
+   "The Hurricane Resource Hub is the Council's public guide to hurricane season, which runs from June 1 through November 30. It has live storm tracking, links to each county's emergency management office, and the latest disaster planning guide for each county, which residents can use to find their evacuation zone. It covers Citrus, Hernando, Hillsborough, Manatee, Pasco, and Pinellas counties.",
    "The hub explains the main hurricane hazards: storm surge, inland flooding, high winds, and tornadoes. It answers common questions, including what watches and warnings mean, whether to evacuate or stay, how to keep pets safe, and how to prepare a business. Downloadable checklists cover disaster supply kits, evacuation items for children and pets, and family disaster plans.",
    "For local information, the hub directs residents to their county emergency management office. For statewide and national information it links to the Florida Division of Emergency Management, the National Hurricane Center, and FEMA. After a storm, residents may be without power and other services and should plan to be self-reliant for at least seven days."
   ],
@@ -1306,14 +1306,14 @@
  },
  "emergency/recovery-hub": {
   "title": "Disaster Recovery Hub",
-  "lede": "Recovery guidance, grant information, and contacts in one place for communities after a disaster.",
+  "lede": "Recovery guidance, grant information, and contacts for communities after a disaster.",
   "paragraphs": [
    "After a disaster, the program shifts to recovery: debriefs with local emergency managers, coordination of recovery grants, and the Disaster Recovery Hub. The hub keeps grant information, recovery guidance, and contacts in one place. It supports the work of the Tampa Bay Disaster Recovery Grants Coordinator, Alison Prater, who helps local governments, economic development organizations, and businesses find recovery and resilience resources from multiple agencies.",
    "Other recovery tools include a directory of federal and state program contacts and the federal Recovery Resource Roadmap, an interagency guide to post-disaster funding for state, local, tribal, and territorial governments. Communities can also submit recovery and resiliency project ideas on a Project Summary Sheet. Summaries are shared with federal and state partners for follow-up as funding becomes available.",
    "The Council also convenes the region after major storms. In December 2024 it hosted a session with the University of South Florida on the impacts of and recovery from Hurricanes Debby, Helene, and Milton. It has held recovery listening sessions with state and federal partners. In September 2026 the Council reported that Hernando County, the City of Treasure Island, and Tampa Bay Wave had received U.S. Economic Development Administration FY25 Disaster Supplemental Grants."
   ],
   "offerings": [
-   "Recovery guidance, grant information, and contacts in one place",
+   "Recovery guidance, grant information, and contacts",
    "Directory of federal and state program contacts",
    "Link to the federal Recovery Resource Roadmap",
    "Project Summary Sheets for recovery and resiliency project ideas",
@@ -1417,7 +1417,7 @@
   "title": "Stormwater Outreach and Education Funding",
   "lede": "Annual FDOT funding for projects that teach the public about stormwater runoff in Pinellas, Hillsborough, and Pasco counties.",
   "paragraphs": [
-   "Each year the Council manages a stormwater education funding opportunity provided by the Florida Department of Transportation (FDOT). The funding supports public involvement, education, and outreach that improve the quality of stormwater runoff in the region. Funded projects explain what stormwater is, why managing it matters, and what communities can do to help.",
+   "Each year the Council manages stormwater education funding provided by the Florida Department of Transportation (FDOT). The funding supports public involvement, education, and outreach that improve the quality of stormwater runoff in the region. Funded projects explain what stormwater is, why managing it matters, and what communities can do to help.",
    "Public, private, and nonprofit organizations can apply. Projects must be in the FDOT District 7 counties of Pinellas, Hillsborough, or Pasco. Each project needs its own application. Funds pay for supplies, activities, and educational materials such as brochures, signs, videos, storm drain stenciling, and children's programs. They cannot pay for staff time, mileage, equipment, overhead, or capital improvements.",
    "For FY 2027 the program had $90,000 to award, with a limit of $15,000 per project. Applicants present their proposals to the Council's stormwater committee before awards are made. Application materials, a list of previously funded projects, and stormwater education materials are available to download. Questions go to Meghan Maraia Blancher, Coastal Ecologist, at ext. 24 or meghan@tbrpc.org."
   ],

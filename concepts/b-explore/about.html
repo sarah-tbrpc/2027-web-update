@@ -575,7 +575,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -607,6 +607,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -735,9 +770,9 @@
 <nav class="subnav" aria-label="Section"><ul><li><a href="about.html" aria-current="page">Who We Are</a></li><li><a href="guides.html">What Guides Us</a></li><li><a href="staff.html">Staff Directory</a></li><li><a href="careers.html">Careers</a></li><li><a href="rfps.html">Requests for Proposals</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="brand.html">Brand Center</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <main id="main">
 
-  <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Who We Are</p><h1>Who We Are</h1><p>The Tampa Bay Regional Planning Council is a public agency created by, governed by, and working for the counties and cities of the Tampa Bay region. It exists so the region can plan as one.</p></div>
+  <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Who We Are</p><h1>Who We Are</h1><p>The Tampa Bay Regional Planning Council is a public agency created and governed by the counties and cities of the Tampa Bay region. It coordinates planning across city and county lines.</p></div>
   <section class="band" style="padding-top:1rem" aria-label="Introduction"><div class="wrap intro-grid">
-    <div><p>Storms, the economy, the bay, and growth do not stop at county lines, so the region needs a place where its governments plan together. Since 1962 that place has been the Council. Elected officials from six counties and their cities direct its work; a staff of planners, emergency managers, economists, GIS analysts, and designers carries it out.</p><p>The Council is one of Florida’s ten regional planning councils under Chapter 186, Florida Statutes, the federally designated Economic Development District for the region, and the home of the Tampa Bay Regional Resiliency Coalition, the Agency on Bay and Coastal Management, and the Local Emergency Planning Committee.</p><p><a class="btn btn-dark" href="guides.html">What Guides Us</a></p></div>
+    <div><p>Storms, the economy, the bay, and growth cross county lines. Since 1962 the Council has been where the region’s governments plan for them. Elected officials from six counties and their cities direct its work; a staff of planners, emergency managers, economists, GIS analysts, and designers carries it out.</p><p>The Council is one of Florida’s ten regional planning councils under Chapter 186, Florida Statutes, the federally designated Economic Development District for the region, and the home of the Tampa Bay Regional Resiliency Coalition, the Agency on Bay and Coastal Management, and the Local Emergency Planning Committee.</p><p><a class="btn btn-dark" href="guides.html">What Guides Us</a></p></div>
     <img src="img/council.jpg" alt="Council members and staff in the Council Chambers" width="900" height="594">
   </div></section>
   <section class="band nums" aria-label="By the numbers"><div class="wrap">
@@ -749,15 +784,15 @@
       <li><b>Members Govern</b><p>Counties and cities appoint elected officials; the Governor appoints citizen members. Together they are the Council.</p><a href="members.html">Our Members</a></li>
       <li><b>The Council Decides</b><p>The Council meets in public six times a year and takes regional positions. Committees do the detailed work.</p><a href="attend.html">Attend a Meeting</a></li>
       <li><b>Staff Deliver</b><p>The Executive Director leads six program areas that carry out the work program and serve member requests.</p><a href="staff.html">Staff Directory</a></li>
-      <li><b>The Region Benefits</b><p>Plans, data, funding, and projects that no single government could produce alone, shared with everyone.</p><a href="projects.html">Projects</a></li>
+      <li><b>The Region Benefits</b><p>The resulting plans, data, funding, and projects are shared across the region.</p><a href="projects.html">Projects</a></li>
     </ul>
   </div></section>
   <section class="band hist" aria-labelledby="hist-h"><div class="wrap">
     <div class="sec-head"><h2 id="hist-h">Our History</h2></div>
-    <ul class="timeline"><li><b>1962</b><span>The counties and cities of Tampa Bay create the Council, one of the first regional planning agencies in Florida.</span></li><li><b>1972</b><span>Florida’s Environmental Land and Water Management Act assigns regional planning councils the review of Developments of Regional Impact.</span></li><li><b>1978</b><span>The regional emergency management program begins; the Council later becomes home to the Local Emergency Planning Committee.</span></li><li><b>1985</b><span>The Agency on Bay Management is instituted as the first management entity for Tampa Bay.</span></li><li><b>1993</b><span>The first Future of the Region Awards recognize projects that make the region better.</span></li><li><b>2018</b><span>The Tampa Bay Regional Resiliency Coalition forms; the first Regional Resiliency Leadership Summit follows. (Years to be confirmed.)</span></li><li><b>2024</b><span>Hurricanes Debby, Helene, and Milton test the region; the Council coordinates recovery debriefs and grant support.</span></li><li><b>2025</b><span>The Council adopts its Initiatives Plan 2025–2029.</span></li></ul>
+    <ul class="timeline"><li><b>1962</b><span>The counties and cities of Tampa Bay create the Council, one of the first regional planning agencies in Florida.</span></li><li><b>1972</b><span>Florida’s Environmental Land and Water Management Act assigns regional planning councils the review of Developments of Regional Impact.</span></li><li><b>1978</b><span>The regional emergency management program begins; the Council later becomes home to the Local Emergency Planning Committee.</span></li><li><b>1985</b><span>The Agency on Bay Management is instituted as the first management entity for Tampa Bay.</span></li><li><b>1993</b><span>The first Future of the Region Awards are presented.</span></li><li><b>2018</b><span>The Tampa Bay Regional Resiliency Coalition forms; the first Regional Resiliency Leadership Summit follows. (Years to be confirmed.)</span></li><li><b>2024</b><span>Hurricanes Debby, Helene, and Milton hit the region; the Council coordinates recovery debriefs and grant support.</span></li><li><b>2025</b><span>The Council adopts its Initiatives Plan 2025–2029.</span></li></ul>
   </div></section>
   <section class="band" aria-labelledby="fund-h"><div class="wrap fund">
-    <div><h2 id="fund-h">How We Are Funded</h2><p style="color:var(--ink-2);margin-top:.75rem">Member dues cover the Council’s core operations. Most of its project work is paid for by federal and state grants and by contracts with member governments and partners, so the region gets far more planning than dues alone would buy.</p><p style="font-size:.9rem;color:var(--ink-2)">Shares shown are illustrative; see the adopted budget for actual figures.</p><p><a href="budget.html">Annual Budget &amp; Work Program</a></p></div>
+    <div><h2 id="fund-h">How We Are Funded</h2><p style="color:var(--ink-2);margin-top:.75rem">Member dues cover the Council’s core operations. Most of its project work is paid for by federal and state grants and by contracts with member governments and partners.</p><p style="font-size:.9rem;color:var(--ink-2)">Shares shown are illustrative; see the adopted budget for actual figures.</p><p><a href="budget.html">Annual Budget &amp; Work Program</a></p></div>
     <div><div class="seg" role="img" aria-label="Illustrative funding shares: federal and state grants 58 percent, contracts 24 percent, member dues 15 percent, other 3 percent"><span style="flex:58;background:#185568">58%</span><span style="flex:24;background:#5C9DA5">24%</span><span style="flex:15;background:#E3A538;color:#15262C">15%</span><span style="flex:3;background:#9FB6BD"></span></div><ul class="seg-key"><li><i style="background:#185568"></i>Federal and state grants</li><li><i style="background:#5C9DA5"></i>Member and partner contracts</li><li><i style="background:#E3A538"></i>Member dues</li><li><i style="background:#9FB6BD"></i>Other (3%)</li></ul></div>
   </div></section>
   <section class="band" style="padding-top:0" aria-labelledby="more-h"><div class="wrap">
@@ -765,7 +800,7 @@
     <ul class="explore-more">
       <li><a href="leadership.html"><b>Leadership</b><span>Officers, members, and the Executive Director.</span></a></li>
       <li><a href="membership.html"><b>Membership Benefits</b><span>What member governments receive.</span></a></li>
-      <li><a href="services.html"><b>Services</b><span>Everything the Council can do for you.</span></a></li>
+      <li><a href="services.html"><b>Services</b><span>Planning, analysis, mapping, and grant support.</span></a></li>
       <li><a href="get-involved.html"><b>Get Involved</b><span>Meetings, committees, awards, and careers.</span></a></li>
     </ul>
   </div></section>
@@ -776,7 +811,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>

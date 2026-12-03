@@ -555,7 +555,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -587,6 +587,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -723,7 +758,7 @@
   </div></div>
   <div class="wrap"><h2 class="year">2026</h2><ul class="clips"><li class="clip" data-year="2026" data-tag="Awards"><time datetime="2026-11-24">Nov 24, 2026</time><div><h3><a href="#">Regional planning council wins national award for data center guidance</a></h3><p class="sum">Coverage of the NADO Impact Award for the Data Center Resource Hub.</p><span class="tag">Awards</span></div><span class="outlet">Tampa Bay Times <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Resiliency"><time datetime="2026-11-20">Nov 20, 2026</time><div><h3><a href="#">Registration opens for 2027 Tampa Bay resiliency summit</a></h3><p class="sum">Interview with Council staff about the summit agenda.</p><span class="tag">Resiliency</span></div><span class="outlet">WUSF <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Environment"><time datetime="2026-10-14">Oct 14, 2026</time><div><h3><a href="#">Study: Tampa Bay’s tree canopy is shrinking in its fastest-growing suburbs</a></h3><p class="sum">The regional canopy report, with maps.</p><span class="tag">Environment</span></div><span class="outlet">Bay News 9 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Emergency Management"><time datetime="2026-10-13">Oct 13, 2026</time><div><h3><a href="#">What the dengue outbreak taught Tampa Bay emergency managers</a></h3><p class="sum">Debrief findings and recommendations.</p><span class="tag">Emergency Management</span></div><span class="outlet">Tampa Bay Business Journal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Civic Technology"><time datetime="2026-09-30">Sep 30, 2026</time><div><h3><a href="#">Clearwater’s downtown plan, now in augmented reality</a></h3><p class="sum">The 3D flythrough and on-site AR model.</p><span class="tag">Civic Technology</span></div><span class="outlet">St. Pete Catalyst <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Economic Development"><time datetime="2026-08-07">Aug 7, 2026</time><div><h3><a href="#">Tampa Bay planners launch hub to help cities weigh data center proposals</a></h3><p class="sum">Launch of the Data Center Resource Hub.</p><span class="tag">Economic Development</span></div><span class="outlet">Florida Politics <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Awards"><time datetime="2026-06-06">Jun 6, 2026</time><div><h3><a href="#">Future of the Region Awards honor 20 projects across six counties</a></h3><p class="sum">Coverage of the 32nd awards luncheon.</p><span class="tag">Awards</span></div><span class="outlet">Tampa Bay Times <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Emergency Management"><time datetime="2026-04-09">Apr 9, 2026</time><div><h3><a href="#">Hurricane simulation puts Tampa Bay officials through a Category 4 landfall</a></h3><p class="sum">Project Phoenix 2.0 exercise.</p><span class="tag">Emergency Management</span></div><span class="outlet">WFLA <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2026" data-tag="Resiliency"><time datetime="2026-03-20">Mar 20, 2026</time><div><h3><a href="#">At resiliency summit, Tampa Bay leaders compare notes after a brutal hurricane season</a></h3><p class="sum">2026 summit coverage.</p><span class="tag">Resiliency</span></div><span class="outlet">WUSF <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li></ul><h2 class="year">2025</h2><ul class="clips"><li class="clip" data-year="2025" data-tag="Resiliency"><time datetime="2025-12-11">Dec 11, 2025</time><div><h3><a href="#">Hernando County gets its first sea level rise vulnerability assessment</a></h3><p class="sum">County vulnerability assessment release.</p><span class="tag">Resiliency</span></div><span class="outlet">Tampa Bay Times <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2025" data-tag="Emergency Management"><time datetime="2025-07-11">Jul 11, 2025</time><div><h3><a href="#">New hazardous materials plan covers 800 facilities across Tampa Bay</a></h3><p class="sum">The LEPC’s updated emergency plan.</p><span class="tag">Emergency Management</span></div><span class="outlet">Bay News 9 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li class="clip" data-year="2025" data-tag="Council"><time datetime="2025-04-18">Apr 18, 2025</time><div><h3><a href="#">Regional planning council sets five-year priorities</a></h3><p class="sum">Adoption of the Initiatives Plan 2025–2029.</p><span class="tag">Council</span></div><span class="outlet">Tampa Bay Business Journal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li></ul></div>
   <section class="media-cta" aria-label="Media contact"><div class="wrap">
-    <div><h2 style="font-size:1.4rem">Working on a Story?</h2><p style="margin:.4rem 0 0;color:var(--ink-2)">Our communications team can connect you with staff, data, and images.</p></div>
+    <div><h2 style="font-size:1.4rem">Media Inquiries</h2><p style="margin:.4rem 0 0;color:var(--ink-2)">Our communications team can connect you with staff, data, and images.</p></div>
     <a class="btn btn-dark" href="media.html">Media Contacts &amp; Resources</a>
   </div></section>
 <script>
@@ -737,7 +772,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>

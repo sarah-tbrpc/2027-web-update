@@ -643,7 +643,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -675,6 +675,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -803,18 +838,18 @@
 <nav class="subnav" aria-label="Section"><ul><li><a href="about.html">Who We Are</a></li><li><a href="guides.html">What Guides Us</a></li><li><a href="staff.html">Staff Directory</a></li><li><a href="careers.html" aria-current="page">Careers</a></li><li><a href="rfps.html">Requests for Proposals</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="brand.html">Brand Center</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <main id="main">
 
-  <section class="page-hero" aria-labelledby="car-h"><img src="img/summit.jpg" alt="" width="1000" height="666"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Careers</p><h1 id="car-h">Careers</h1><p>Work on the problems that cross county lines, with a small team whose work reaches the whole region.</p></div></section>
-  <div class="wrap doc doc-story"><nav class="doc-toc" aria-label="On this page"><p class="doc-toc-h">On This Page</p><button type="button" class="doc-toc-btn" aria-expanded="false" aria-controls="doc-toc-list">On This Page</button><ul id="doc-toc-list"><li><a href="#difference">Making a Difference Every Day</a></li><li><a href="#workplace">Where You Will Work</a></li><li><a href="#grow">A Job That Grows With You</a></li><li><a href="#benefits">Supporting Health, Wealth &amp; Wellness</a></li><li><a href="#who">Who We Hire</a></li><li><a href="#how">How We Hire</a></li><li><a href="#conduct">Expectations on Candidate Conduct</a></li><li><a href="#openings">Job Openings</a></li></ul></nav><div class="doc-body"><div class="doc-intro"><p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here. In a career at the Council, you will play a direct part in that work.</p></div><section class="doc-sec" id="difference" aria-labelledby="difference-h"><h2 id="difference-h">Making a Difference Every Day</h2>
-  <p class="doc-lead">At the Council, the work you do shows up in decisions across six counties.</p>
-  <p>The Council works on the problems no single city or county can solve alone: hurricanes and sea level rise, the health of the bay, regional jobs and growth, and the data that ties them together. Staff are close to the work and close to the people it serves.</p>
-  <p>A planner here can lead a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses to plan for a storm. The team is small, so your work is visible.</p>
-  <figure class="doc-fig"><img src="img/council.jpg" alt="Council members and staff at a meeting of the Tampa Bay Regional Planning Council" width="900" height="594" loading="lazy"><figcaption>Council members and staff at a Council meeting in Pinellas Park.</figcaption></figure></section><section class="doc-sec" id="workplace" aria-labelledby="workplace-h"><h2 id="workplace-h">Where You Will Work</h2>
-  <p class="doc-lead">A home base in the middle of the region, and work that takes you across it.</p>
+  <section class="page-hero" aria-labelledby="car-h"><img src="img/summit.jpg" alt="" width="1000" height="666"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="about.html" style="color:var(--teal)">About</a> <span class="sep" aria-hidden="true">›</span> Careers</p><h1 id="car-h">Careers</h1><p>Open positions, benefits, and how hiring works at the Council.</p></div></section>
+  <div class="wrap doc doc-story"><nav class="doc-toc" aria-label="On this page"><p class="doc-toc-h">On This Page</p><button type="button" class="doc-toc-btn" aria-expanded="false" aria-controls="doc-toc-list">On This Page</button><ul id="doc-toc-list"><li><a href="#difference">The Work</a></li><li><a href="#workplace">Office &amp; Schedule</a></li><li><a href="#grow">Training &amp; Growth</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#who">Who We Hire</a></li><li><a href="#how">How We Hire</a></li><li><a href="#conduct">Expectations on Candidate Conduct</a></li><li><a href="#openings">Job Openings</a></li></ul></nav><div class="doc-body"><div class="doc-intro"><p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together for storms and sea level rise, the economy, and the bay.</p></div><section class="doc-sec" id="difference" aria-labelledby="difference-h"><h2 id="difference-h">The Work</h2>
+  <p class="doc-lead">Regional planning for six counties, done by a small staff.</p>
+  <p>The Council works on problems that cross city and county lines: hurricanes and sea level rise, the health of the bay, regional jobs and growth, and the data behind them.</p>
+  <p>A planner here can lead a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses to plan for a storm. The team is small, so each person’s work is visible.</p>
+  <figure class="doc-fig"><img src="img/council.jpg" alt="Council members and staff at a meeting of the Tampa Bay Regional Planning Council" width="900" height="594" loading="lazy"><figcaption>Council members and staff at a Council meeting in Pinellas Park.</figcaption></figure></section><section class="doc-sec" id="workplace" aria-labelledby="workplace-h"><h2 id="workplace-h">Office &amp; Schedule</h2>
+  <p class="doc-lead">An office in Pinellas Park, and fieldwork across six counties.</p>
   <p>The Council’s office is at Gateway Centre in Pinellas Park, a short drive from Tampa, St. Petersburg, and Clearwater, with free parking. Most roles are eligible for a hybrid schedule once you are settled in.</p>
   <p>Fieldwork, public meetings, and workshops take staff across all six counties, from Crystal River to Bradenton.</p>
-  <p class="doc-note">Schedule details are illustrative and will be confirmed by the Council.</p></section><section class="doc-sec" id="grow" aria-labelledby="grow-h"><h2 id="grow-h">A Job That Grows With You</h2>
-  <p class="doc-lead">We invest in the people who do the work.</p>
-  <p>Every person on staff is different, so growth here takes different forms: formal training, new responsibility, stretch projects, and work that crosses programs, so a GIS analyst can contribute to a hurricane exercise and a planner can help build a 3D model.</p>
+  <p class="doc-note">Schedule details are illustrative and will be confirmed by the Council.</p></section><section class="doc-sec" id="grow" aria-labelledby="grow-h"><h2 id="grow-h">Training &amp; Growth</h2>
+  <p class="doc-lead">Training, certifications, and work across programs.</p>
+  <p>Growth takes several forms: formal training, new responsibility, stretch projects, and work that crosses programs. A GIS analyst can contribute to a hurricane exercise and a planner can help build a 3D model.</p>
   <ul class="b">
    <li>Support for professional certifications, including AICP, GISP, and CFM, and the continuing education that keeps them current.</li>
    <li>Conferences and training, including the Regional Resiliency Summit the Council hosts each year.</li>
@@ -822,23 +857,23 @@
    <li>Fellowships and paid internships that bring students into real projects, with staff as mentors.</li>
   </ul>
   <p class="doc-note">Training, certification support, fellowships, and internships are illustrative and will be confirmed by the Council.</p>
-  <figure class="doc-fig"><img src="img/img9079.jpg" alt="A Council staff member at the Council's exhibit at a national conference" width="700" height="462" loading="lazy"><figcaption>Council staff at the National Association of Development Organizations conference, where the Council received a 2026 Impact Award.</figcaption></figure></section><section class="doc-sec" id="benefits" aria-labelledby="benefits-h"><h2 id="benefits-h">Supporting Health, Wealth &amp; Wellness</h2>
-  <p class="doc-lead">The security of public service, with benefits to match.</p>
+  <figure class="doc-fig"><img src="img/img9079.jpg" alt="A Council staff member at the Council's exhibit at a national conference" width="700" height="462" loading="lazy"><figcaption>Council staff at the National Association of Development Organizations conference, where the Council received a 2026 Impact Award.</figcaption></figure></section><section class="doc-sec" id="benefits" aria-labelledby="benefits-h"><h2 id="benefits-h">Benefits</h2>
+  <p class="doc-lead">Insurance, retirement, and paid leave for full-time staff.</p>
   <p>Full-time staff receive medical, dental, and vision insurance, with most of the employee premium paid by the Council, and membership in the Florida Retirement System, with a choice of a pension plan or an investment plan. Staff also receive paid holidays, annual and sick leave, and support for tuition and professional certifications.</p>
   <p class="doc-note">Benefit details are illustrative and will be confirmed with the Council’s human resources staff before publication.</p></section><section class="doc-sec" id="who" aria-labelledby="who-h"><h2 id="who-h">Who We Hire</h2>
-  <p class="doc-lead">We hire people from many fields who share a commitment to the region.</p>
-  <p>The Council hires planners, emergency managers, economists, GIS analysts, designers and technologists, and the administrative and finance staff who keep a public agency running. We look for people who explain complicated things plainly, who work well with elected officials and the public, and who are comfortable on a small team where everyone pitches in.</p>
+  <p class="doc-lead">We hire from many fields.</p>
+  <p>The Council hires planners, emergency managers, economists, GIS analysts, designers and technologists, and the administrative and finance staff who keep a public agency running. We look for people who explain complicated things plainly, who work well with elected officials and the public, and who are comfortable on a small team.</p>
   <figure class="doc-fig"><img src="img/resiliency.jpg" alt="A staff member taking a water measurement in a coastal marsh" width="900" height="311" loading="lazy"><figcaption>Fieldwork for the Council’s environmental and resiliency programs.</figcaption></figure>
   <p>The Tampa Bay Regional Planning Council is an equal opportunity employer. We do not discriminate on the basis of race, color, national origin, sex, religion, age, disability, marital status, veteran status, genetic information, or any other status protected by law. Read the Council’s <a href="civil-rights.html">non-discrimination policy</a>.</p></section><section class="doc-sec" id="how" aria-labelledby="how-h"><h2 id="how-h">How We Hire</h2>
-  <p class="doc-lead">A fair, open process from application to offer.</p>
+  <p class="doc-lead">The steps from application to offer.</p>
   <p>Staff review every application against the qualifications in the posting. Selected applicants interview with a panel, and some roles include a short work exercise. Finalists are asked for references and complete a background check, and the selected applicant receives a written offer. We let every interviewed applicant know the outcome.</p>
   <p>If you need an accommodation at any point, call <a href="tel:+17275705151">727-570-5151</a> or use Florida Relay at 711, and we will make arrangements.</p>
   <p class="doc-note">The process shown is illustrative and will follow the Council’s adopted personnel policies.</p></section><section class="doc-sec" id="conduct" aria-labelledby="conduct-h"><h2 id="conduct-h">Expectations on Candidate Conduct</h2>
-  <p>Acting with integrity is part of public service, and we look for candidates who share that value. We expect candidates to represent themselves accurately and honestly throughout the process, in applications, work exercises, and interviews. You are welcome to use any resource to prepare, including AI tools, but the work and answers you give should be your own.</p>
+  <p>We expect candidates to represent themselves accurately and honestly throughout the process, in applications, work exercises, and interviews. You are welcome to use any resource to prepare, including AI tools, but the work and answers you give should be your own.</p>
   <p>Hiring scams sometimes use the names of public agencies. The Council will never ask you to pay a fee or send money, messages about a job come from a tbrpc.org email address, and every open position is listed on this page. If you are unsure whether a message is real, call <a href="tel:+17275705151">727-570-5151</a>.</p>
   <p>Under Florida’s public records law, applications and résumés submitted to the Council are public records, except for information the law exempts.</p>
   <p class="doc-note">Hiring practices described here will be confirmed with the Council’s human resources staff.</p></section><section class="doc-sec" id="openings" aria-labelledby="openings-h"><h2 id="openings-h">Job Openings</h2>
-  <p>We look for people who share our commitment to the region. If no current opening fits your experience, sign up for job alerts to hear about new positions first.</p>
+  <p>If no current opening fits your experience, sign up for job alerts to hear about new positions first.</p>
   <div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Position</th><th>Program</th><th>Type</th><th>Closes</th></tr></thead><tbody>
    <tr><td><a href="job.html">Resiliency Planner</a></td><td>Resiliency &amp; Emergency Management</td><td>Full time</td><td>January 9, 2027</td></tr>
    <tr><td><a href="job.html">GIS Analyst</a></td><td>Maps &amp; Data</td><td>Full time</td><td>January 16, 2027</td></tr>
@@ -873,7 +908,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>

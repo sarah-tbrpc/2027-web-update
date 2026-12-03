@@ -643,7 +643,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -675,6 +675,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -806,8 +841,8 @@
   <div class="wrap ph2"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">Services</a> <span class="sep" aria-hidden="true">›</span> Request Technical Assistance</p><h1>Request Technical Assistance</h1><p>Member governments and public agencies can contract directly with the Council for planning support without a procurement process. Start here, and a planner will call you within two business days.</p></div>
   <div class="wrap two-col ta-layout"><div><form class="form" id="taf" novalidate><div><label for="t-name">Your name</label><input id="t-name" autocomplete="name" required></div><div><label for="t-title">Title</label><input id="t-title" autocomplete="organization-title"></div><div><label for="t-gov">Government or agency</label><input id="t-gov" autocomplete="organization" required></div><div><label for="t-email">Email</label><input id="t-email" type="email" required></div><div><label for="t-phone">Phone</label><input id="t-phone" type="tel"></div><div><label for="t-when">When do you need it?</label><select id="t-when"><option>Exploring, no deadline</option><option>Within 3 months</option><option>Within 1 month</option><option>Urgent</option></select></div>
   <fieldset><legend>What kind of help?</legend><div class="chk"><label><input type="checkbox">Planning or policy</label><label><input type="checkbox">Economic or fiscal analysis</label><label><input type="checkbox">Vulnerability assessment</label><label><input type="checkbox">GIS or mapping</label><label><input type="checkbox">3D, AR, or visualization</label><label><input type="checkbox">Grant writing</label><label><input type="checkbox">Emergency exercise</label><label><input type="checkbox">Public engagement</label><label><input type="checkbox">Not sure yet</label></div></fieldset>
-  <div class="full"><label for="t-desc">Tell us about the project</label><textarea id="t-desc" placeholder="What decision are you trying to make and what would help you make it?" required></textarea></div><div><label for="t-budget">Budget range (optional)</label><select id="t-budget"><option>Not sure</option><option>Under $10,000</option><option>$10,000 to $50,000</option><option>$50,000 to $150,000</option><option>Over $150,000</option></select></div><div><label for="t-fund">Funding source (optional)</label><input id="t-fund" placeholder="General fund, grant, CDBG-DR..."></div><div class="full"><button class="btn btn-dark" type="submit">Send Request</button><p class="hint">Not a member government? Nonprofits and businesses can also contract with the Council at standard rates. Use the same form.</p></div></form><script>(function(){const f=document.getElementById('taf');f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.hidden=true;const o=document.getElementById('taok');o.dataset.show='true';o.setAttribute('tabindex','-1');o.focus();});})();</script><div class="ok" id="taok" role="status" aria-live="polite"><b>Request received.</b> Cara Woods Serra or a program lead will call within two business days to scope the work.</div></div>
-  <aside class="side-box"><h2>How It Works</h2><ol class="steps" style="font-size:.95rem"><li><div><b>You describe the need.</b>A sentence or a page.</div></li><li><div><b>We scope it together.</b>A short call, then a written estimate at member rates.</div></li><li><div><b>You approve a work order.</b>Your manager or board signs; no RFP.</div></li><li><div><b>We join your team.</b>Most projects start within a month.</div></li></ol><hr><a class="btn btn-outline" href="services.html">All Services</a><a class="btn btn-outline" href="projects.html">Past Projects</a></aside></div>
+  <div class="full"><label for="t-desc">Tell us about the project</label><textarea id="t-desc" placeholder="What decision are you trying to make and what would help you make it?" required></textarea></div><div><label for="t-budget">Budget range (optional)</label><select id="t-budget"><option>Not sure</option><option>Under $10,000</option><option>$10,000 to $50,000</option><option>$50,000 to $150,000</option><option>Over $150,000</option></select></div><div><label for="t-fund">Funding source (optional)</label><input id="t-fund" placeholder="General fund, grant, CDBG-DR..."></div><div class="full"><button class="btn btn-dark" type="submit">Send Request</button><p class="hint">Nonprofits and businesses can also contract with the Council at standard rates using this form.</p></div></form><script>(function(){const f=document.getElementById('taf');f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.hidden=true;const o=document.getElementById('taok');o.dataset.show='true';o.setAttribute('tabindex','-1');o.focus();});})();</script><div class="ok" id="taok" role="status" aria-live="polite"><b>Request received.</b> Cara Woods Serra or a program lead will call within two business days to scope the work.</div></div>
+  <aside class="side-box"><h2>How It Works</h2><ol class="steps" style="font-size:.95rem"><li><div><b>You describe the need.</b>A sentence or a page.</div></li><li><div><b>We scope the work.</b>A short call, then a written estimate at member rates.</div></li><li><div><b>You approve a work order.</b>Your manager or board signs; no RFP.</div></li><li><div><b>Work begins.</b>Most projects start within a month.</div></li></ol><hr><a class="btn btn-outline" href="services.html">All Services</a><a class="btn btn-outline" href="projects.html">Past Projects</a></aside></div>
 
 </main>
 <footer>
@@ -815,7 +850,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>

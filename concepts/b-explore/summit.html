@@ -643,7 +643,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -675,6 +675,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -803,11 +838,11 @@
 <nav class="subnav" aria-label="Section"><ul><li><a href="news.html">News Releases</a></li><li><a href="recent.html">Recently Published</a></li><li><a href="in-the-news.html">In the News</a></li><li><a href="newsletters.html">Council Newsletter</a></li><li><a href="events.html">Events Calendar</a></li><li><a href="videos.html">Meeting Recordings</a></li><li><a href="summit.html" aria-current="page">Resiliency Summit</a></li><li><a href="awards.html">Future of the Region Awards</a></li><li><a href="media.html">Media Resources</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></nav>
 <main id="main">
 
-  <section class="page-hero" aria-labelledby="sh" style="min-height:min(60vh,560px)"><img src="img/summit.jpg" alt="" width="1000" height="667"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="news.html" style="color:var(--teal)">News &amp; Events</a> <span class="sep" aria-hidden="true">›</span> Regional Resiliency Summit</p><h1 id="sh">2027 Regional Resiliency Leadership Summit</h1><p>March 18 and 19, 2027 · Tampa Convention Center. Two days with the people planning Tampa Bay’s response to flooding, heat, and storms.</p><p><a class="btn btn-sun" href="summit.html">Register</a> <a class="btn btn-ghost" href="summit.html" style="margin-left:.5rem">Call for Speakers</a></p></div></section>
+  <section class="page-hero" aria-labelledby="sh" style="min-height:min(60vh,560px)"><img src="img/summit.jpg" alt="" width="1000" height="667"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="news.html" style="color:var(--teal)">News &amp; Events</a> <span class="sep" aria-hidden="true">›</span> Regional Resiliency Summit</p><h1 id="sh">2027 Regional Resiliency Leadership Summit</h1><p>March 18 and 19, 2027 · Tampa Convention Center. Two days of sessions on Tampa Bay’s response to flooding, heat, and storms.</p><p><a class="btn btn-sun" href="summit.html">Register</a> <a class="btn btn-ghost" href="summit.html" style="margin-left:.5rem">Call for Speakers</a></p></div></section>
   <div class="wrap" style="padding-top:2.5rem"><ul class="facts"><li><b>600+</b><span>Attendees in 2026</span></li><li><b>40</b><span>Sessions and workshops</span></li><li><b>7</b><span>Counties represented</span></li><li><b>10th</b><span>Annual summit</span></li></ul></div>
-  <section class="band" aria-labelledby="tr-h"><div class="wrap"><div class="sec-head"><h2 id="tr-h">2027 Tracks</h2></div><ul class="cards3"><li><img src="img/flooding.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">After the Storms</a></h3><p>What 2024 taught the region about evacuation, recovery, and rebuilding.</p><span class="meta">8 sessions</span></div></li><li><img src="img/seagrass.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">The Coastal Master Plan</a></h3><p>Living shorelines, surge barriers, and the unified regional strategy.</p><span class="meta">6 sessions</span></div></li><li><img src="img/heron.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Heat &amp; Health</a></h3><p>Canopy, cooling centers, and extreme heat planning.</p><span class="meta">5 sessions</span></div></li><li><img src="img/datacenter.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="recording.html">Paying for Resilience</a></h3><p>FEMA, Resilient Florida, bonds, and the private sector.</p><span class="meta">7 sessions</span></div></li><li><img src="img/clearwater.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Seeing the Future</a></h3><p>3D, AR, and simulation for public decisions.</p><span class="meta">4 sessions</span></div></li><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Leadership Forum</a></h3><p>Elected officials only: regional priorities for 2027.</p><span class="meta">Invitation</span></div></li></ul></div></section>
+  <section class="band" aria-labelledby="tr-h"><div class="wrap"><div class="sec-head"><h2 id="tr-h">2027 Tracks</h2></div><ul class="cards3"><li><img src="img/flooding.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">After the Storms</a></h3><p>Lessons from 2024 on evacuation, recovery, and rebuilding.</p><span class="meta">8 sessions</span></div></li><li><img src="img/seagrass.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">The Coastal Master Plan</a></h3><p>Living shorelines, surge barriers, and the unified regional strategy.</p><span class="meta">6 sessions</span></div></li><li><img src="img/heron.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Heat &amp; Health</a></h3><p>Canopy, cooling centers, and extreme heat planning.</p><span class="meta">5 sessions</span></div></li><li><img src="img/datacenter.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="recording.html">Paying for Resilience</a></h3><p>FEMA, Resilient Florida, bonds, and the private sector.</p><span class="meta">7 sessions</span></div></li><li><img src="img/clearwater.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Seeing the Future</a></h3><p>3D, AR, and simulation for public decisions.</p><span class="meta">4 sessions</span></div></li><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Track</span><h3><a href="#">Leadership Forum</a></h3><p>Elected officials only: regional priorities for 2027.</p><span class="meta">Invitation</span></div></li></ul></div></section>
   <section class="band dark-band" aria-labelledby="past-h"><div class="wrap"><div class="sec-head"><h2 id="past-h">Past Summits</h2><a href="videos.html">All Session Recordings</a></div><ul class="cards3" style="color:var(--ink)"><li><img src="img/summit.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">2026</span><h3><a href="recording.html">9th Summit, St. Petersburg</a></h3><p>Opening plenary, 38 session recordings, presentations.</p><span class="meta">March 2026</span></div></li><li><img src="img/summit-collage.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">2025</span><h3><a href="recording.html">8th Summit, Tampa</a></h3><p>Recordings and presentations.</p><span class="meta">March 2025</span></div></li><li><img src="img/council.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">2024</span><h3><a href="recording.html">7th Summit, Clearwater</a></h3><p>Recordings and presentations.</p><span class="meta">March 2024</span></div></li></ul></div></section>
-  <section class="band" aria-labelledby="sp-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="sp-h" style="margin-top:0">Sponsor the Summit</h2><p>Sponsors reach every resiliency decision-maker in the region in two days. Packages from $2,500. Member governments attend at member rates.</p><p><a class="btn btn-dark" href="#">Sponsorship Prospectus (PDF)</a></p></div><div class="prose"><h2 style="margin-top:0">Logistics</h2><p>Tampa Convention Center, 333 S. Franklin St. Room block at the Embassy Suites Downtown through February 20. Registration includes meals, materials, and recordings.</p><p>Accommodation requests: <a href="tel:+17275705151">727-570-5151</a> or <a href="mailto:summit@tbrpc.org">summit@tbrpc.org</a> by March 4.</p></div></div></section>
+  <section class="band" aria-labelledby="sp-h"><div class="wrap two-col" style="grid-template-columns:1fr 1fr"><div class="prose"><h2 id="sp-h" style="margin-top:0">Sponsor the Summit</h2><p>Sponsorship packages start at $2,500. Member governments attend at member rates.</p><p><a class="btn btn-dark" href="#">Sponsorship Prospectus (PDF)</a></p></div><div class="prose"><h2 style="margin-top:0">Logistics</h2><p>Tampa Convention Center, 333 S. Franklin St. Room block at the Embassy Suites Downtown through February 20. Registration includes meals, materials, and recordings.</p><p>Accommodation requests: <a href="tel:+17275705151">727-570-5151</a> or <a href="mailto:summit@tbrpc.org">summit@tbrpc.org</a> by March 4.</p></div></div></section>
 
 </main>
 <footer>
@@ -815,7 +850,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>

@@ -603,7 +603,7 @@
   @media (max-width:1000px){.ceds{grid-template-columns:1fr}.pipeline ol{grid-template-columns:1fr 1fr;row-gap:1.5rem}}
   @media (max-width:540px){.pipeline ol{grid-template-columns:1fr}}
   .art-head{max-width:none}.art-head h1{max-width:24ch}.art-head .meta{max-width:72ch}
-  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}}
+  @media (min-width:861px){.two-col:has(>.prose){grid-template-columns:minmax(0,1fr) 340px;column-gap:4rem}.two-col>.prose>*{max-width:72ch}}
   .dri-grid{grid-template-columns:minmax(0,72ch) 360px;justify-content:start;column-gap:clamp(3rem,6vw,8rem)}
   @media (max-width:860px){.dri-grid{grid-template-columns:minmax(0,1fr)}}
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
@@ -635,6 +635,41 @@
   .sitemap-cols{columns:15rem;column-gap:3rem}
   @media (max-width:600px){.art-head .meta>span:nth-child(even){display:none}.art-head .meta{gap:.2rem .9rem}}
   .sitemap-cols>div{margin-bottom:2rem}.sitemap-cols h2{break-after:avoid}.sitemap-cols li{break-inside:avoid}
+
+  /* ===== TEMPLATE SYSTEM: the last word on heading and spacing (see docs/04-page-templates.md) =====
+     Every page uses one of three headings (photo, plain, detail) with the same measurements:
+     breadcrumb 24px above the title, intro 16px below it, controls 32px below the intro,
+     content 48px under a photo heading and 40px under a plain or detail heading,
+     and 96px of space before the footer when the page ends on white. */
+  :root{--t-h1:clamp(2.2rem,4.5vw,3.6rem);--t-h1-detail:clamp(1.9rem,3.6vw,3.2rem);--t-lede:clamp(1.05rem,1.4vw,1.25rem);--t-gap-photo:3rem;--t-gap:2.5rem;--t-ctl:2rem;--t-end:clamp(4rem,7vw,6rem)}
+  /* plain heading (also the base for the listing headings) */
+  .ph2 .crumbs{color:var(--ink-2)}.ph2 h1{color:var(--night)}.ph2 p{color:var(--ink-2);max-width:none}
+  .page-hero h1,.ph2 h1,.ph h1,.eh h1,.mh h1,.ch h1,.vh h1,.ric-head h1{font-size:var(--t-h1)!important}
+  .art-head h1{font-size:var(--t-h1-detail)!important}
+  .ph2,.ph,.eh,.mh,.ch,.vh,.ric-head,.art-head{padding-top:3.5rem!important;padding-bottom:0!important}
+  main .crumbs{margin:0 0 1.5rem!important;font-size:.9rem!important;line-height:1.5!important}
+  .page-hero h1+p,.ph2 h1+p,.ph h1+p,.eh h1+p,.mh h1+p,.ch h1+p,.vh h1+p,.ric-head h1+p{font-size:var(--t-lede)!important;margin:1rem 0 0!important}
+  /* one photo heading height */
+  .page-hero{min-height:min(48vh,440px)!important}
+  /* filters, tabs and figures inside a heading sit the same distance under the intro */
+  .ph>h1+p+*,.eh>h1+p+*,.mh>h1+p+*,.ch>h1+p+*,.vh>h1+p+*,.ric-head>h1+p+*,.mh>div>h1+p+*,.vh>div>h1+p+*{margin-top:var(--t-ctl)!important}
+  .ch>:last-child,.ric-head>:last-child,.ph>:last-child{margin-bottom:0!important}.fstatus:empty{min-height:0;margin:0}
+  /* content starts the same distance under every heading */
+  main>.ph2+*,main>.art-head+*,main>.ric-head+*,main>.ch+*,main>.vh+*,main>.mh+*,main>.ph+*,main>.eh+*{margin-top:0!important;padding-top:var(--t-gap)!important}
+  main>.ph2+*>:first-child:not(.wrap),main>.ph2+*>.wrap:first-child>:first-child{margin-top:0!important}
+  main>.page-hero+*{margin-top:0!important;padding-top:var(--t-gap-photo)!important}
+  /* a colored block keeps its own padding and sits below the heading instead */
+  main>.ph2+.officers-band,main>.ph2+.mb-roi{margin-top:var(--t-gap)!important;padding-top:2.5rem!important}
+  /* the same space before the footer on every page; colored bands run to the footer */
+  main{padding-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)){margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types){padding-bottom:var(--t-end)!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style)){padding-bottom:0!important;margin-bottom:0!important}
+  main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
+  .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
+  .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  /* one heading size inside reading columns */
+  .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 </style>
 </head>
 <body>
@@ -765,8 +800,8 @@
 
   <div class="wrap ric-head">
     <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> Regional Information Center</p>
-    <h1 style="font-size:clamp(2rem,3.6vw,3.2rem);text-wrap:pretty;max-width:none">Tampa Bay’s Regional Information Center&nbsp;<span class="live" style="vertical-align:middle;font-size:.85rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.25rem;white-space:nowrap">Live Data</span></h1>
-    <p>Live data about the Tampa Bay region, in one place: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy, and disaster recovery.</p>
+    <h1 style="text-wrap:pretty;max-width:none">Regional Information Center&nbsp;<span class="live" style="vertical-align:middle;font-size:.85rem;background:#E3A538;border-color:#E3A538;color:#15262C;margin-left:.25rem;white-space:nowrap">Live Data</span></h1>
+    <p>Live data about the Tampa Bay region: indicators pulled from source APIs, cameras on the region's landmarks, weather, tides, traffic, the economy, and disaster recovery.</p>
     <ul class="chips" aria-label="Filter by type">
       <li><button type="button" aria-pressed="true" data-filter="all">All</button></li>
             <li><button type="button" aria-pressed="false" data-filter="ind">Regional Indicators</button></li>
@@ -779,7 +814,7 @@
   
   <section class="vitals" aria-labelledby="vit-h" data-row>
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="vit-h">Regional Indicators</h2><p>Five numbers that describe where the region stands. Illustrative values for this prototype; final indicators and sources to be chosen with staff.</p></div><a href="vital-signs.html">All Indicators</a></div>
+      <div class="sec-head"><div><h2 id="vit-h">Regional Indicators</h2><p>Population, sea level, seagrass, heat, and jobs. Illustrative values for this prototype; final indicators and sources to be chosen with staff.</p></div><a href="vital-signs.html">All Indicators</a></div>
       <ul class="tiles">
         <li class="tile-s vcard" data-type="ind"><span class="lbl">Regional population</span><span class="val">3.9<small>M</small></span><span class="delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>+1.2% vs 2025</span><svg class="spark" viewBox="0 0 200 36" aria-hidden="true" preserveAspectRatio="none"><path d="M4.0 32.0 L21.5 29.1 L38.9 26.8 L56.4 23.8 L73.8 21.5 L91.3 18.6 L108.7 15.7 L126.2 13.3 L143.6 11.0 L161.1 8.7 L178.5 6.3 L196.0 4.0" fill="none" stroke="#5C9DA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="196.0" cy="4.0" r="4" fill="#E3A538"/></svg><span class="src">Sample: U.S. Census estimates</span></li>
         <li class="tile-s vcard" data-type="ind"><span class="lbl">Sea level trend, St. Petersburg</span><span class="val">+3.0<small>mm/yr</small></span><span class="delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rising; +9 in since 1947</span><svg class="spark" viewBox="0 0 200 36" aria-hidden="true" preserveAspectRatio="none"><path d="M4.0 32.0 L21.5 28.0 L38.9 28.0 L56.4 24.0 L73.8 20.0 L91.3 20.0 L108.7 16.0 L126.2 12.0 L143.6 12.0 L161.1 8.0 L178.5 8.0 L196.0 4.0" fill="none" stroke="#5C9DA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="196.0" cy="4.0" r="4" fill="#E3A538"/></svg><span class="src">Sample: NOAA tide gauge</span></li>
@@ -801,7 +836,7 @@
 
   <section class="row" aria-labelledby="weather-h" data-row>
       <div class="wrap">
-        <div class="sec-head"><div><h2 id="weather-h">Weather, Tides &amp; Water</h2><p>Conditions right now, from NOAA and the water management district.</p></div>
+        <div class="sec-head"><div><h2 id="weather-h">Weather, Tides &amp; Water</h2><p>Current conditions from NOAA and the water management district.</p></div>
           <div class="scroll-nav" data-scroll-for="weather"><button type="button" data-dir="-1" aria-label="Scroll Weather, Tides and Water left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll Weather, Tides and Water right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         <ul class="scroller" id="weather" data-scroller tabindex="0" aria-label="Weather, Tides and Water, scrollable"><li class="vcard" data-type="map"><div class="thumb"><img src="img/palms-wind.jpg" alt="" width="700" height="438"><span class="embed" data-kind="img" data-src="https://radar.weather.gov/ridge/standard/KTBW_loop.gif" data-title="Tampa Bay Forecast and Alerts"></span><a class="open" href="https://www.weather.gov/tbw/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">NOAA · Live</span><h3><a href="https://www.weather.gov/tbw/" target="_blank" rel="noopener">Tampa Bay Forecast &amp; Alerts<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">Live radar, National Weather Service Tampa Bay</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/seagrass.jpg" alt="" width="700" height="438"><span class="embed" data-kind="tides" data-src="8726520" data-title="Tides and Water Levels, St. Petersburg"></span><a class="open" href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=8726520" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">NOAA · Live</span><h3><a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=8726520" target="_blank" rel="noopener">Tides &amp; Water Levels, St. Petersburg<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">Last 24 hours, NOAA station 8726520</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/hurricane-sat.jpg" alt="" width="700" height="438"><span class="embed" data-kind="img" data-src="https://www.nhc.noaa.gov/xgtwo/two_atl_7d0.png" data-title="Tropical Outlook"></span><a class="open" href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">NHC · Live</span><h3><a href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc" target="_blank" rel="noopener">Tropical Outlook<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">National Hurricane Center, updated every 6 hours in season</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/river.jpg" alt="" width="700" height="438"><a class="open" href="https://water.noaa.gov/wfo/TBW" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">SWFWMD · Live</span><h3><a href="https://water.noaa.gov/wfo/TBW" target="_blank" rel="noopener">River Levels &amp; Rainfall<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">Southwest Florida Water Management District gauges</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/heron.jpg" alt="" width="700" height="438"><span class="embed" data-kind="map" data-src="https://gispub.epa.gov/airnow/?xmin=-9300000&xmax=-8950000&ymin=3150000&ymax=3350000" data-title="Air Quality Index"></span><a class="open" href="https://www.airnow.gov/?city=Tampa&state=FL&country=USA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">EPA · Live</span><h3><a href="https://www.airnow.gov/?city=Tampa&state=FL&country=USA" target="_blank" rel="noopener">Air Quality Index<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">EPA AirNow, by county</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/tarpon.jpg" alt="" width="700" height="438"><a class="open" href="https://myfwc.com/research/redtide/statewide/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">FWC · Live</span><h3><a href="https://myfwc.com/research/redtide/statewide/" target="_blank" rel="noopener">Red Tide Status<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">Florida Fish and Wildlife sampling map</span></li></ul>
       </div>
@@ -809,7 +844,7 @@
 
   <section class="row" aria-labelledby="move-h" data-row>
       <div class="wrap">
-        <div class="sec-head"><div><h2 id="move-h">Traffic, Transit &amp; Ports</h2><p>How the region is moving today.</p></div>
+        <div class="sec-head"><div><h2 id="move-h">Traffic, Transit &amp; Ports</h2><p>Roads, transit, flights, and ships.</p></div>
           <div class="scroll-nav" data-scroll-for="move"><button type="button" data-dir="-1" aria-label="Scroll Traffic, Transit and Ports left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Scroll Traffic, Transit and Ports right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         <ul class="scroller" id="move" data-scroller tabindex="0" aria-label="Traffic, Transit and Ports, scrollable"><li class="vcard" data-type="map"><div class="thumb"><img src="img/hero-skyway.jpg" alt="" width="700" height="438"><a class="open" href="https://fl511.com/region/Tampa%20Bay" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">FDOT · Live</span><h3><a href="https://fl511.com/region/Tampa%20Bay" target="_blank" rel="noopener">Traffic &amp; Incidents<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">FL511 feed for I-4, I-75, and I-275</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/skyline.jpg" alt="" width="700" height="438"></div><span class="kind">Live</span><h3><a href="#">Transit Vehicles in Motion</a></h3><span class="meta">HART, PSTA &amp; MCAT GTFS-realtime</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/datacenter.jpg" alt="" width="700" height="438"><a class="open" href="https://www.tampaairport.com/flight-status" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">Live</span><h3><a href="https://www.tampaairport.com/flight-status" target="_blank" rel="noopener">Tampa International Airport Flights<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">Arrivals, departures, delays</span></li><li class="vcard" data-type="map"><div class="thumb"><img src="img/pier.jpg" alt="" width="700" height="438"><a class="open" href="https://www.porttb.com/cargo/sailing-schedule/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div><span class="kind">Live</span><h3><a href="https://www.porttb.com/cargo/sailing-schedule/" target="_blank" rel="noopener">Port Tampa Bay Vessels<span class="visually-hidden"> (opens in a new tab)</span></a></h3><span class="meta">AIS ship positions</span></li></ul>
       </div>
@@ -833,7 +868,7 @@
 
   <section class="req">
     <div class="wrap">
-      <p>Looking for a plan, report, or document? Those live in <a href="documents.html">Plans, Documents &amp; Reports</a> under Resources. Older recordings are available on request under Florida's public records law.</p>
+      <p>Plans, reports, and other documents are in <a href="documents.html">Plans, Documents &amp; Reports</a> under Resources. Older recordings are available on request under Florida's public records law.</p>
       <a class="btn btn-sun" href="public-records.html">Request a Record</a>
     </div>
   </section>
@@ -882,7 +917,7 @@
     <div class="f-top">
       <div class="f-id">
         <h2 class="f-logo"><img src="logo-horizontal-white.png" alt="Tampa Bay Regional Planning Council" width="720" height="126"></h2>
-        <p>Since 1962, the Council has been where Tampa Bay's six counties and their cities plan together: for storms and sea level rise, for the economy, for the bay, and for the people who live here.</p>
+        <p>Since 1962, the Council has coordinated planning among Tampa Bay's six counties and their cities on storms and sea level rise, the economy, and the bay.</p>
         <a href="guides.html">About the Council's Mission</a><br>
         <a class="join" href="get-involved.html">Join Us <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
