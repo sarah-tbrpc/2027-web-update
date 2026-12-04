@@ -1,6 +1,6 @@
 {
   "_note": "Footer content for the live site. Every link here was checked against tbrpc.org on December 4, 2026. A link with an empty address is left out.",
-  "logo_url": "",
+  "logo_url": "https://tbrpc.org/wp-content/uploads/2026/12/Asset-3-large-768x134.png",
   "home_url": "/",
   "email": "info@tbrpc.org",
   "phone": "727-570-5151",
@@ -72,6 +72,6 @@
   "bay_soundings": {
     "url": "https://baysoundings.com/",
     "alt": "Bay Soundings, Tampa Bay's Environmental News",
-    "logo_url": ""
+    "logo_url": "https://tbrpc.org/wp-content/uploads/2026/12/Bay-Soundings-logo-no-background-768x186.png"
   }
 }
