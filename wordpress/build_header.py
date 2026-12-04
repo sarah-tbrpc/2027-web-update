@@ -72,6 +72,8 @@ SAMPLE = '<div><p class="label">Updates</p><ul class="p-feat"><li><img src="" al
 
 SAMPLE_HOME = '<div class="home-row"><div><p class="label">Updates</p><div class="feat"><article><img src="" alt="" width="700" height="438"><span class="kind">News</span><h3><a href="#">Title</a></h3><span class="meta">December 1, 2026</span></article><article class="fit-hide"></article></div><a class="mev-all" href="#">All ' + ARROW + '</a></div><div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d"><span>Dec</span><b>14</b></span><div><a href="#">Meeting</a><span>Monday</span></div></li></ul><a class="mev-all" href="#">Full ' + ARROW + '</a></div></div>'
 
+SAMPLE_STRIP = '<nav class="subnav scroll-strip"><ul class="more at-end"><li><a href="#" aria-current="page">Page</a></li></ul><button type="button" class="strip-arrow prev" hidden><svg viewBox="0 0 12 12"></svg></button><button type="button" class="strip-arrow next"><svg viewBox="0 0 12 12"></svg></button></nav>'
+
 def header(embed):
     S = M['sections']; by = {s['key']: s for s in S}
     tabs = f'<li role="presentation"><button type="button" role="tab" id="tbx-t-home" aria-controls="tbx-p-home" aria-selected="true" tabindex="0" data-href="{html.escape(M["home_url"])}">Home</button></li>'
@@ -164,6 +166,8 @@ EXTRA_CSS = '''
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
+/* Section strip under the header */
+#tbx-header .subnav{position:relative}#tbx-header .subnav[hidden]{display:none}
 /* Posts without a featured image show the round mark on teal */
 #tbx-header .p-feat img.tbx-ph{object-fit:contain;background:var(--teal);padding:10px;box-sizing:border-box}
 /* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
@@ -300,6 +304,29 @@ JS = r'''(function(){
   }
   var ft; window.addEventListener('resize',function(){ clearTimeout(ft); ft=setTimeout(fit,100); });
   ex.addEventListener('pointerenter',load); ex.addEventListener('focus',load);
+  /* Section strip: the light bar under the header lists the current section's pages and marks the one you are on */
+  (function(){
+    var sn=R.querySelector('.subnav'); if(!sn||R.classList.contains('tbx-overlay')) return; var ul=sn.querySelector('ul');
+    function norm(u){ try{ var x=new URL(u,location.href); if(x.origin!==location.origin) return null; return (x.pathname.replace(/\/+$/,'')||'/').toLowerCase(); }catch(e){ return null; } }
+    var pv=R.hasAttribute('data-preview'), here=pv?((new URLSearchParams(location.search).get('page')||'/events/').replace(/\/+$/,'')||'/').toLowerCase():norm(location.href);
+    function nn(h){ if(!pv) return norm(h); return /^(https?:)?\/\//.test(h)||h==='#'?null:(h.replace(/\/+$/,'')||'/').toLowerCase(); }
+    var best=null;
+    tabs.forEach(function(t){ var p=panel(t), as=[].slice.call(p.querySelectorAll('.p-links a')); if(!as.length) return;
+      var cand=as.map(function(a){ return {a:a,p:nn(a.getAttribute('href'))}; }); cand.push({a:null,p:nn(t.dataset.href||'#')});
+      cand.forEach(function(c){ if(!c.p||c.p==='/') return; var exact=c.p===here, pre=here.indexOf(c.p+'/')===0; if(!exact&&!pre) return;
+        var score=(exact?1e6:0)+c.p.length+(c.a?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
+    if(!best) return;
+    best.as.forEach(function(a){ var li=el('li'), x=el('a',null,a.textContent.trim()); x.href=a.getAttribute('href'); if(a.target){ x.target=a.target; x.rel='noopener'; } if(a===best.cur) x.setAttribute('aria-current','page'); li.appendChild(x); ul.appendChild(li); });
+    sn.hidden=false; sn.classList.add('scroll-strip');
+    function mk(dir,label){ var b=el('button','strip-arrow '+dir); b.type='button'; b.setAttribute('aria-label',label); b.tabIndex=-1;
+      b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M8.25 1.5L3.75 6l4.5 4.5':'M3.75 1.5L8.25 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      b.addEventListener('click',function(){ ul.scrollBy({left:(dir==='prev'?-1:1)*ul.clientWidth*.7,behavior:'smooth'}); }); sn.appendChild(b); return b; }
+    var prev=mk('prev','Scroll left'), next=mk('next','Scroll right');
+    function upd(){ var max=ul.scrollWidth-ul.clientWidth; prev.hidden=ul.scrollLeft<=2; next.hidden=max<=2||ul.scrollLeft>=max-2;
+      var L=prev.hidden?'#000 0,#000 0':'transparent 0,transparent 48px,#000 104px', Rt=next.hidden?'#000 100%':'#000 calc(100% - 104px),transparent calc(100% - 48px),transparent 100%', m='linear-gradient(90deg,'+L+','+Rt+')'; ul.style.webkitMaskImage=m; ul.style.maskImage=m; }
+    var c=ul.querySelector('[aria-current]'); if(c&&ul.scrollWidth>ul.clientWidth){ var l=c.parentElement; if(l.offsetLeft+l.offsetWidth>ul.clientWidth-24) ul.scrollLeft=l.offsetLeft-(ul.clientWidth-l.offsetWidth)/2; }
+    ul.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(upd);
+  })();
   /* Language: hands the choice to GTranslate when it is on the page; the standalone preview only updates the label */
   var lb=R.querySelector('.tbx-lang>button'), ls=R.querySelector('#tbx-lang-sel'), lo=[].slice.call(R.querySelectorAll('.tbx-lang [data-lang]'));
   function showLang(c){ lo.forEach(function(a){ if(a.dataset.lang===c){ a.setAttribute('aria-current','true'); if(lb){ lb.setAttribute('aria-label','Language: '+a.textContent); lb.querySelector('.tbx-lang-code').textContent=c.slice(0,2).toUpperCase(); } } else a.removeAttribute('aria-current'); }); if(ls) ls.value=c; }
@@ -314,12 +341,12 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 def block(css, overlay, embed):
     cls = ' class="tbx-overlay"' if overlay else ''
-    return f'<!-- TBRPC header {"(homepage, transparent)" if overlay else "(all other pages)"}: generated by wordpress/build_header.py, do not edit by hand -->\n{FONTS}\n<style>\n{css}{EXTRA_CSS}</style>\n<div id="tbx-header"{cls} data-feeds="{html.escape(json.dumps(feed_config(embed), ensure_ascii=False))}">\n{header(embed)}\n</div>\n<script>\n{JS}\n</script>\n'
+    return f'<!-- TBRPC header {"(homepage, transparent)" if overlay else "(all other pages)"}: generated by wordpress/build_header.py, do not edit by hand -->\n{FONTS}\n<style>\n{css}{EXTRA_CSS}</style>\n<div id="tbx-header"{cls}{"" if embed else " data-preview"} data-feeds="{html.escape(json.dumps(feed_config(embed), ensure_ascii=False))}">\n{header(embed)}\n<nav class="subnav" aria-label="Section" hidden><ul></ul></nav>\n</div>\n<script>\n{JS}\n</script>\n'
 
 def main():
     os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
     tmp = os.path.join(HERE, 'dist', '_header.html'); cssf = os.path.join(HERE, 'dist', '_header.css')
-    open(tmp, 'w', encoding='utf-8').write(header(False).replace('<div class="tbx-feed" data-key="about"></div>', SAMPLE, 1).replace('<div class="home-row tbx-home-feed"></div>', SAMPLE_HOME, 1))
+    open(tmp, 'w', encoding='utf-8').write(header(False).replace('<div class="tbx-feed" data-key="about"></div>', SAMPLE, 1).replace('<div class="home-row tbx-home-feed"></div>', SAMPLE_HOME, 1).replace('</header>', SAMPLE_STRIP + '</header>'))
     subprocess.run(['node', os.path.join(HERE, 'purge.js'), 'http://localhost:8765/governance.html', tmp, cssf], check=True)
     css = open(cssf, encoding='utf-8').read(); os.remove(tmp); os.remove(cssf)
     for name, ov in (('header-global.html', False), ('header-home.html', True)):
@@ -328,7 +355,7 @@ def main():
     sp, se = samples()
     json.dump(sp, open(os.path.join(pv, 'sample-posts.json'), 'w', encoding='utf-8'), ensure_ascii=False); json.dump(se, open(os.path.join(pv, 'sample-events.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     shell = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{title}</title><style>body{{margin:0;font-family:system-ui,sans-serif;color:#15262C}}.note{{max-width:760px;margin:3rem auto;padding:0 1.5rem;line-height:1.6}}.hero{{height:78vh;min-height:480px;background:url(../img/plant-park.jpg) center/cover;display:flex;align-items:flex-end}}.hero h1{{color:#fff;font:700 clamp(2rem,5vw,3.5rem)/1.1 Merriweather,serif;margin:0 0 3rem 6vw;max-width:14em;text-shadow:0 2px 20px rgba(0,0,0,.5)}}</style></head><body>{body}</body></html>'
-    note = '<div class="note"><h2>Header preview for the live site</h2><p>This is the new header on its own, using only the pages in the live Primary Menu. The Updates and Upcoming Meetings in the menu are samples here; on the live site they come from its own posts and events. <a href="{other}">{other_label}</a></p>{missing}</div>'
+    note = '<div class="note"><h2>Header preview for the live site</h2><p>This is the new header on its own, using only the pages in the live Primary Menu. The light blue strip shows the pages of whichever section you are in; this preview pretends you are on the Events Calendar (try <a href="?page=/about/council-leadership/">a page in About</a> or <a href="?page=/phoenix/">one in Emergency Management</a>). The Updates and Upcoming Meetings in the menu are samples here; on the live site they come from its own posts and events. <a href="{other}">{other_label}</a></p>{missing}</div>'
     miss = '<p><b>Still need a live address:</b> ' + ', '.join(t(m) for m in MISSING) + '</p>' if MISSING else '<p>Every link has an address.</p>'
     open(os.path.join(pv, 'index.html'), 'w', encoding='utf-8').write(shell.format(title='Header Preview: All Pages', body=block(css, False, False) + note.format(other='home.html', other_label='See the homepage version.', missing=miss)))
     open(os.path.join(pv, 'home.html'), 'w', encoding='utf-8').write(shell.format(title='Header Preview: Homepage', body='<div style="position:relative">' + block(css, True, False) + '<div class="hero"><h1>Homepage Hero Image</h1></div></div>' + note.format(other='index.html', other_label='See the version for all other pages.', missing=miss)))
