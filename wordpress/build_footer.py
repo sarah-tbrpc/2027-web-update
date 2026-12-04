@@ -47,7 +47,7 @@ def markup(embed):
     follow = ''.join(f'<li>{x}</li>' for x in (link(p, embed) for p in F['follow_links']) if x)
     links = ''.join(x for x in (link(p, embed) for p in F['links']) if x)
     join = link(F['join'], embed, 'tbf-join', f'{t(F["join"][0])} <span class="tbf-arrow">{ARROW}</span>') if F.get('join') else ''
-    about = '<span aria-hidden="true">|</span>'.join(x for x in (link(p, embed) for p in F['about_links']) if x)
+    about = '<span class="tbf-row">' + ''.join(x for x in (link(p, embed) for p in F['about_links']) if x) + '</span>'
     year = datetime.date.today().year
     return f'''<footer class="tbf">
   <div class="tbf-wrap">
@@ -92,12 +92,15 @@ CSS = '''#tbx-footer{--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Rob
 #tbx-footer .tbf-id{flex:0 1 44rem;min-width:0}
 #tbx-footer .tbf-logo{display:inline-block;margin:0 0 1.4rem}
 #tbx-footer .tbf-logo img{width:min(360px,100%)}
-#tbx-footer .tbf-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;font-size:1.05rem}
+#tbx-footer .tbf-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;font-size:.95rem}
 #tbx-footer .tbf-contact span{color:#E59641}
-#tbx-footer .tbf-addr{margin-top:.3rem;font-size:1.05rem}
+#tbx-footer .tbf-addr{margin-top:.25rem;font-size:.95rem}
 #tbx-footer .tbf-contact a,#tbx-footer .tbf-addr a{font-weight:500}
-#tbx-footer .tbf-mission{margin-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem}
-#tbx-footer .tbf-mission span{color:#E59641}
+/* Links in a row with dividers between them. A divider that would start a wrapped line falls outside the row and is clipped away. */
+#tbx-footer .tbf-mission{margin:calc(1.35rem - 4px) 0 -4px -4px;padding:4px 0 4px 4px;overflow:hidden}
+#tbx-footer .tbf-row{display:flex;flex-wrap:wrap;margin-left:-1.6rem;row-gap:.45rem}
+#tbx-footer .tbf-row a{position:relative;margin-left:1.6rem;white-space:nowrap}
+#tbx-footer .tbf-row a::before{content:"";position:absolute;left:-.85rem;top:50%;width:1.5px;height:1.05em;margin-top:-.52em;background:#E59641}
 #tbx-footer .tbf-join{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;font-weight:800;font-size:1.15rem}
 #tbx-footer .tbf-join:hover{text-decoration:none}
 #tbx-footer .tbf-arrow{width:24px;height:24px;border-radius:50%;background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;display:inline-grid;place-items:center;transition:transform .18s ease}
@@ -121,7 +124,6 @@ CSS = '''#tbx-footer{--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Rob
 #tbx-footer .tbf-meta b{color:var(--ink);font-weight:600;margin-left:.35rem}
 #tbx-footer .tbf-legal{margin-top:1.2rem;font-size:.82rem;line-height:1.55;color:#5B727B}
 @media (max-width:800px){#tbx-footer .tbf-top{flex-direction:column;gap:2rem}#tbx-footer .tbf-id{flex:none}#tbx-footer .tbf-wrap{padding-top:2.5rem}#tbx-footer .tbf-links{gap:.6rem 1.5rem}#tbx-footer .tbf-meta{flex-direction:column;gap:.3rem}}
-@media (max-width:560px){#tbx-footer .tbf-mission{flex-direction:column;align-items:flex-start;gap:.45rem}#tbx-footer .tbf-mission span{display:none}}
 @media (prefers-reduced-motion:reduce){#tbx-footer .tbf-arrow,#tbx-footer .tbf-socials a{transition:none}#tbx-footer .tbf-join:hover .tbf-arrow,#tbx-footer .tbf-socials a:hover{transform:none}}
 '''
 
