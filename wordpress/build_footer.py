@@ -25,7 +25,7 @@ def link(pair, embed, cls='', inner=None):
 
 ICONS = {
  'Facebook': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z"/></svg>',
- 'Instagram': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ 'Instagram': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="1.15" fill="currentColor" stroke="none"/></svg>',
  'LinkedIn': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5H3.6V21h2.9V8.5zM5 3.5a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM21 13.3c0-3.3-1.8-5-4.3-5-1.9 0-2.8 1-3.3 1.8V8.5H10.5V21h2.9v-6.2c0-1.6.3-3.2 2.3-3.2s2.3 1.9 2.3 3.3V21H21v-7.7z"/></svg>',
  'YouTube': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 00-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 00-2 2A29 29 0 001 12a29 29 0 00.5 4.8 2.8 2.8 0 002 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 002-2A29 29 0 0023 12a29 29 0 00-.5-4.8zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg>',
 }
@@ -96,7 +96,7 @@ CSS = '''#tbx-footer{--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Rob
 #tbx-footer .tbf-socials{display:flex;gap:.6rem;margin:0 0 1.1rem}
 #tbx-footer .tbf-socials a{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;transition:background-color .18s ease,transform .18s ease}
 #tbx-footer .tbf-socials a:hover{background:#E59641;color:#fff;transform:translateY(-2px);text-decoration:none}
-#tbx-footer .tbf-socials svg{width:18px;height:18px;display:block}
+#tbx-footer .tbf-socials svg{width:23px;height:23px;display:block}
 #tbx-footer .tbf-follow li{padding:.3rem 0}
 #tbx-footer .tbf-bottom{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1.35rem}
 #tbx-footer .tbf-links{display:flex;flex-wrap:wrap;gap:.45rem 1.9rem}
