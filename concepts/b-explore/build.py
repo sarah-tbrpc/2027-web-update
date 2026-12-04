@@ -225,6 +225,9 @@ CSS = r'''
   .mev div span{display:block;font-size:.82rem;color:#B9CDD3;margin-top:.15rem}
   .mev-all{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;color:#fff;font-weight:600;font-size:.86rem!important;line-height:1.3;text-decoration:none}
   .mev-all svg{width:12px;height:12px;flex:none;color:var(--sun)}
+  #mega .mev-all,.top-links .drop .mev-all{margin-top:1.25rem!important}
+  #mega .m-text{margin-bottom:0!important}
+  #mega .mev-list>.mev:last-child{min-height:0}
   .mev-all:hover{text-decoration:none;color:var(--sun)}
   @media (min-width:1301px){.feat+div .mev-list,.mev-wrap .mev-list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
   .feat article{position:relative}
