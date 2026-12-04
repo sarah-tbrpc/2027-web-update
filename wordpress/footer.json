@@ -44,10 +44,6 @@
   ],
   "follow_links": [
     [
-      "Bay Soundings Journal",
-      "https://baysoundings.com/"
-    ],
-    [
       "TBRPC Newsletters",
       "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988"
     ],
@@ -72,5 +68,10 @@
   ],
   "page_editor": "Sarah Vitale",
   "official": "Maria Robles",
-  "legal": "Under Florida law, email addresses are public records. If you do not want your email address released in response to a public records request, do not send electronic mail to this entity. Instead, contact this office by calling (727) 570-5151 or in writing to 4000 Gateway Centre Blvd., Suite 100, Pinellas Park, Florida 33782."
+  "legal": "Under Florida law, email addresses are public records. If you do not want your email address released in response to a public records request, do not send electronic mail to this entity. Instead, contact this office by calling (727) 570-5151 or in writing to 4000 Gateway Centre Blvd., Suite 100, Pinellas Park, Florida 33782.",
+  "bay_soundings": {
+    "url": "https://baysoundings.com/",
+    "alt": "Bay Soundings, Tampa Bay's Environmental News",
+    "logo_url": ""
+  }
 }

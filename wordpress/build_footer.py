@@ -36,6 +36,12 @@ def logo(embed):
     if not embed: return '../logo-horizontal-color.png'
     return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(CONCEPT, 'logo-horizontal-color.png'), 'rb').read()).decode()
 
+def bay(embed):
+    B = F.get('bay_soundings')
+    if not B or not B.get('url'): return ''
+    src = html.escape(B['logo_url']) if B.get('logo_url') else ('data:image/png;base64,' + base64.b64encode(open(os.path.join(CONCEPT, 'logo-bay-soundings.png'), 'rb').read()).decode() if embed else '../logo-bay-soundings.png')
+    return f'<a class="tbf-bay" href="{html.escape(B["url"])}" target="_blank" rel="noopener"><img src="{src}" alt="{html.escape(B["alt"])}" width="480" height="116"></a>'
+
 def markup(embed):
     socials = ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener" aria-label="{html.escape(n)}">{ICONS[n]}</a>' for n, u in F['socials'] if u)
     follow = ''.join(f'<li>{x}</li>' for x in (link(p, embed) for p in F['follow_links']) if x)
@@ -56,6 +62,7 @@ def markup(embed):
       <div class="tbf-follow">
         <h2>{t(F["follow_title"])}</h2>
         <div class="tbf-socials">{socials}</div>
+        {bay(embed)}
         <ul>{follow}</ul>
       </div>
     </div>
@@ -102,6 +109,9 @@ CSS = '''#tbx-footer{--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Rob
 #tbx-footer .tbf-socials a{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;transition:background-color .18s ease,transform .18s ease}
 #tbx-footer .tbf-socials a:hover{background:#E59641;color:#fff;transform:translateY(-2px);text-decoration:none}
 #tbx-footer .tbf-socials svg{width:23px;height:23px;display:block}
+#tbx-footer .tbf-bay{display:block;width:176px;margin:.2rem 0 .7rem;transition:opacity .18s ease}
+#tbx-footer .tbf-bay:hover{opacity:.8}
+#tbx-footer .tbf-bay img{width:100%}
 #tbx-footer .tbf-follow li{padding:.3rem 0}
 #tbx-footer .tbf-bottom{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1.35rem}
 #tbx-footer .tbf-links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
