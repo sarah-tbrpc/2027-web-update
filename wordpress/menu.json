@@ -1,5 +1,5 @@
 {
-  "_note": "Live tbrpc.org Primary Menu (Appearance > Menus, December 2026) arranged in the new header's sections. Only pages that exist on the live site. A url of '#' means the live address still has to be filled in.",
+  "_note": "Live tbrpc.org Primary Menu (December 2026) arranged in the new header's sections. Only pages that exist on the live site. Sections marked no_page have no landing page on the live site, so their heading is not a link.",
   "home_url": "/",
   "search_action": "/",
   "search_param": "s",
@@ -7,48 +7,224 @@
   "logo_icon_url": "",
   "logo_color_url": "",
   "mission": "To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.",
-  "mission_link": {"label": "Who We Are", "url": "#"},
+  "mission_link": {
+    "label": "Who We Are",
+    "url": "#"
+  },
   "sections": [
-    {"key": "about", "label": "About", "url": "#", "links": [
-      "Who We Are", "What We Do", "Council Leadership", "Staff Directory", "Careers", "RFPs", "Contact"]},
-    {"key": "boards", "label": "Boards and Committees", "url": "#", "links": [
-      "Tampa Bay Regional Planning Council", "Agency on Bay and Coastal Management", "Tampa Bay Regional Resiliency Coalition",
-      "Tampa Bay Local Emergency Planning Committee", "Stormwater Management Public Education and Training Committee",
-      "Courtney Campbell Scenic Highway Corridor Advisory Committee"]},
-    {"key": "services", "label": "Services", "url": "#", "links": [
-      "Resiliency Planning", "Emergency Management", "Environmental Planning", "Economic Development", "Civic Technology", "Geographic Information Systems"]},
-
-    {"key": "resiliency", "label": "Resiliency Planning", "url": "#", "group": true, "links": [
-      "Tampa Bay Regional Resiliency Coalition", "Coalition Work Groups", "Regional Resiliency Action Plan (RRAP)",
-      "Clean Air Tampa Bay Climate Action Planning", "Military Installation Resilience Review", "Tampa Bay Coastal Master Plan"]},
-    {"key": "emergency", "label": "Emergency Management", "url": "#", "links": [
-      "Disaster Preparedness and Recovery", "Project Phoenix Hurricane Simulation", "Hazard Mitigation and Vulnerability Assessments",
-      "Tampa Bay Local Emergency Planning Committee"]},
-    {"key": "environment", "label": "Environmental Planning", "url": "#", "links": [
-      "Agency on Bay and Coastal Management", "Stormwater Outreach and Education Funding", "Stormwater Management Public Education and Training Committee",
-      "Bay Soundings Science and Nature News Journal", "Clean Air Tampa Bay Climate Action Planning", "Tampa Bay Coastal Master Plan"]},
-    {"key": "economy", "label": "Economic Development", "url": "#", "links": [
-      "Economic Development District (CEDS and EDA)", "Economic and Fiscal Impact Analysis"]},
-    {"key": "civictech", "label": "Civic Technology", "url": "#", "links": [
-      "Planning and Design Visualization"]},
-    {"key": "gis", "label": "Geographic Information Systems", "url": "#", "links": [
-      "GeoHub - GIS Data", "Resilience Roadmap", "Regional Information Center"]},
-
-    {"key": "news", "label": "News and Events", "url": "#", "group": true, "links": [
-      "News and Press Releases", "Events and Meetings Calendar", "Regional Resiliency Summit", "Future of the Region Awards", "Subscribe to Our Email Lists"]},
-    {"key": "resources", "label": "Resources", "url": "#", "links": [
-      "Document Library", "Meeting Materials Library", "Bay Soundings Science and Nature News Journal", "Data Center Resource Hub",
-      "Disaster Recovery Hub", "GeoHub - GIS Data", "Hurricane Resource Hub", "Red Tide Resource Hub", "Regional Information Center",
-      "Resilience Roadmap", "Resilient Shorelines Resource Hub", "Stormwater Stewardship Month Campaign"]}
+    {
+      "key": "about",
+      "label": "About",
+      "url": "#",
+      "links": [
+        "Who We Are",
+        "What We Do",
+        "Council Leadership",
+        "Staff Directory",
+        "Careers",
+        "RFPs",
+        "Contact"
+      ]
+    },
+    {
+      "key": "boards",
+      "label": "Boards and Committees",
+      "url": "#",
+      "links": [
+        "Tampa Bay Regional Planning Council",
+        "Agency on Bay and Coastal Management",
+        "Tampa Bay Regional Resiliency Coalition",
+        "Tampa Bay Local Emergency Planning Committee",
+        "Stormwater Management Public Education and Training Committee",
+        "Courtney Campbell Scenic Highway Corridor Advisory Committee"
+      ],
+      "no_page": true
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "url": "#",
+      "links": [
+        "Resiliency Planning",
+        "Emergency Management",
+        "Environmental Planning",
+        "Economic Development",
+        "Civic Technology",
+        "Geographic Information Systems"
+      ]
+    },
+    {
+      "key": "resiliency",
+      "label": "Resiliency Planning",
+      "url": "#",
+      "group": true,
+      "links": [
+        "Tampa Bay Regional Resiliency Coalition",
+        "Coalition Work Groups",
+        "Regional Resiliency Action Plan (RRAP)",
+        "Clean Air Tampa Bay Climate Action Planning",
+        "Military Installation Resilience Review",
+        "Tampa Bay Coastal Master Plan"
+      ]
+    },
+    {
+      "key": "emergency",
+      "label": "Emergency Management",
+      "url": "#",
+      "links": [
+        "Disaster Preparedness and Recovery",
+        "Project Phoenix Hurricane Simulation",
+        "Hazard Mitigation and Vulnerability Assessments",
+        "Tampa Bay Local Emergency Planning Committee"
+      ]
+    },
+    {
+      "key": "environment",
+      "label": "Environmental Planning",
+      "url": "#",
+      "links": [
+        "Agency on Bay and Coastal Management",
+        "Stormwater Outreach and Education Funding",
+        "Stormwater Management Public Education and Training Committee",
+        "Bay Soundings Science and Nature News Journal",
+        "Clean Air Tampa Bay Climate Action Planning",
+        "Tampa Bay Coastal Master Plan"
+      ]
+    },
+    {
+      "key": "economy",
+      "label": "Economic Development",
+      "url": "#",
+      "links": [
+        "Economic Development District (CEDS and EDA)",
+        "Economic and Fiscal Impact Analysis"
+      ]
+    },
+    {
+      "key": "civictech",
+      "label": "Civic Technology",
+      "url": "#",
+      "links": [
+        "Planning and Design Visualization"
+      ]
+    },
+    {
+      "key": "gis",
+      "label": "Geographic Information Systems",
+      "url": "#",
+      "links": [
+        "GeoHub - GIS Data",
+        "Resilience Roadmap",
+        "Regional Information Center"
+      ]
+    },
+    {
+      "key": "news",
+      "label": "News and Events",
+      "url": "#",
+      "group": true,
+      "links": [
+        "News and Press Releases",
+        "Events and Meetings Calendar",
+        "Regional Resiliency Summit",
+        "Future of the Region Awards",
+        "Subscribe to Our Email Lists"
+      ],
+      "no_page": true
+    },
+    {
+      "key": "resources",
+      "label": "Resources",
+      "url": "#",
+      "links": [
+        "Document Library",
+        "Meeting Materials Library",
+        "Bay Soundings Science and Nature News Journal",
+        "Data Center Resource Hub",
+        "Disaster Recovery Hub",
+        "GeoHub - GIS Data",
+        "Hurricane Resource Hub",
+        "Red Tide Resource Hub",
+        "Regional Information Center",
+        "Resilience Roadmap",
+        "Resilient Shorelines Resource Hub",
+        "Stormwater Stewardship Month Campaign"
+      ],
+      "no_page": true
+    }
   ],
-  "plain_links": [{"label": "Data", "url": "#"}],
-  "quick_dropdowns": ["news", "resources"],
-  "quick_links": [{"label": "Contact", "url": "#"}],
-  "badge": {"label": "Data", "url": "#"},
+  "plain_links": [
+    {
+      "label": "Data",
+      "url": "#"
+    }
+  ],
+  "quick_dropdowns": [
+    "news",
+    "resources"
+  ],
+  "quick_links": [
+    {
+      "label": "Contact",
+      "url": "#"
+    }
+  ],
+  "badge": {
+    "label": "Data",
+    "url": "#"
+  },
   "urls": {
-    "_note": "Label -> live address. Anything missing here comes out as '#'.",
-    "GeoHub - GIS Data": "https://opendata-tbrpc.hub.arcgis.com/",
+    "_note": "Label -> live address, from the live header on December 4, 2026. Site pages are relative so the block also works on staging.",
+    "About": "/about/",
+    "Who We Are": "/about/",
+    "What We Do": "/about/services/",
+    "Council Leadership": "/about/council-leadership/",
+    "Staff Directory": "/about/staff-directory/",
+    "Careers": "/about/careers/",
+    "RFPs": "/about/rfp/",
+    "Contact": "/contact/",
+    "Services": "/about/services/",
+    "Civic Technology": "/about/services/civic-technology/",
+    "Planning and Design Visualization": "/about/services/civic-technology/planning-and-design-visualization/",
+    "Economic Development": "/about/services/economic-development/",
+    "Economic Development District (CEDS and EDA)": "/about/services/economic-development/edd/",
+    "Economic and Fiscal Impact Analysis": "/about/services/economic-development/economic-modeling/",
+    "Emergency Management": "/about/services/emergency-management/",
+    "Disaster Preparedness and Recovery": "/about/services/emergency-management/disaster-preparedness-and-recovery/",
+    "Project Phoenix Hurricane Simulation": "/phoenix/",
+    "Hazard Mitigation and Vulnerability Assessments": "/about/services/emergency-management/hazard-mitigation/",
+    "Tampa Bay Local Emergency Planning Committee": "/about/services/emergency-management/lepc/",
+    "Environmental Planning": "/about/services/environmental-planning/",
+    "Agency on Bay and Coastal Management": "/about/services/environmental-planning/abcm/",
+    "Stormwater Outreach and Education Funding": "/about/services/environmental-planning/stormwater-funding/",
+    "Stormwater Management Public Education and Training Committee": "/about/services/environmental-planning/stormwater-management-committee/",
     "Bay Soundings Science and Nature News Journal": "https://baysoundings.com/",
-    "Resilience Roadmap": "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
+    "Clean Air Tampa Bay Climate Action Planning": "/cleanairtb/",
+    "Tampa Bay Coastal Master Plan": "/tbcmp/",
+    "Geographic Information Systems": "/about/services/geographic-information-systems/",
+    "Resiliency Planning": "/about/services/resiliency-planning/",
+    "Tampa Bay Regional Resiliency Coalition": "/about/services/resiliency-planning/coalition/",
+    "Coalition Work Groups": "/about/services/resiliency-planning/coalition-work-groups/",
+    "Regional Resiliency Action Plan (RRAP)": "/about/services/resiliency-planning/rrap/",
+    "Military Installation Resilience Review": "/macdill-mirr/",
+    "Tampa Bay Regional Planning Council": "/about/council-leadership/",
+    "Courtney Campbell Scenic Highway Corridor Advisory Committee": "/scenic/",
+    "Document Library": "/document-library/",
+    "Meeting Materials Library": "/meeting-materials-library/",
+    "Data Center Resource Hub": "/data-centers/",
+    "Disaster Recovery Hub": "https://www.notion.so/tbrpc/Disaster-Recovery-Hub-1ca69bc7b16680dbbe35f9d4660a5cc9",
+    "GeoHub - GIS Data": "https://opendata-tbrpc.hub.arcgis.com/",
+    "Hurricane Resource Hub": "/hurricane-resources/",
+    "Red Tide Resource Hub": "/redtide/",
+    "Regional Information Center": "https://tbrpc.notion.site/",
+    "Resilience Roadmap": "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20",
+    "Resilient Shorelines Resource Hub": "/shorelines/",
+    "Stormwater Stewardship Month Campaign": "/stormwaterstewardship/",
+    "News and Press Releases": "/news/",
+    "Events and Meetings Calendar": "/events/",
+    "Regional Resiliency Summit": "/events/summit/",
+    "Future of the Region Awards": "/events/for/",
+    "Subscribe to Our Email Lists": "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988",
+    "Data": "https://opendata-tbrpc.hub.arcgis.com/"
   }
 }

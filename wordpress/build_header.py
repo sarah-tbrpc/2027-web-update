@@ -29,26 +29,31 @@ def data_uri(name):
 def logo(key, name, embed):
     return M.get(key) or (data_uri(name) if embed else '../' + name)
 
+def title(s, su, cls):
+    # Sections without a landing page get a plain heading instead of a link
+    if su == '#': return f'<span class="{cls}">{t(s["label"])}</span>'
+    return f'<a class="{cls}" href="{su}">{t(s["label"])} <span class="arrow">{ARROW}</span></a>'
+
 def header(embed):
     S = M['sections']; by = {s['key']: s for s in S}
     tabs = f'<li role="presentation"><button type="button" role="tab" id="tbx-t-home" aria-controls="tbx-p-home" aria-selected="true" tabindex="0" data-href="{html.escape(M["home_url"])}">Home</button></li>'
     panels = ''
     for s in S:
-        k = s['key']; su = u(s['label'], s.get('url'))
+        k = s['key']; su = '#' if s.get('no_page') else u(s['label'], s.get('url'))
         tabs += f'<li role="presentation"{" class=grp" if s.get("group") else ""}><button type="button" role="tab" id="tbx-t-{k}" aria-controls="tbx-p-{k}" aria-selected="false" tabindex="-1" data-href="{su}">{t(s["label"])}</button></li>'
         lis = ''.join(f'<li>{a(l, inner=t(l) + ARROW)}</li>' for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
           <button type="button" class="back">All Sections</button>
-          <div class="panel-grid"><div><a class="p-title" href="{su}">{t(s["label"])} <span class="arrow">{ARROW}</span></a><ul class="p-links">{lis}</ul></div><div></div></div>
+          <div class="panel-grid"><div>{title(s, su, "p-title")}<ul class="p-links">{lis}</ul></div><div></div></div>
         </div>'''
     for i, p in enumerate(M.get('plain_links', [])):
         tabs += f'<li role="presentation"{" class=grp" if i == 0 and False else ""}>{a(p["label"], given=p.get("url"))}</li>'
     drops = ''
     for k in M.get('quick_dropdowns', []):
-        s = by[k]; su = u(s['label'], s.get('url'))
+        s = by[k]; su = '#' if s.get('no_page') else u(s['label'], s.get('url'))
         lis = ''.join(f'<li>{a(l)}</li>' for l in s['links'])
         drops += f'''<div class="dd"><button type="button" aria-expanded="false" aria-controls="tbx-drop-{k}">{t(s["label"])} {CHEV}</button>
-      <div class="drop" id="tbx-drop-{k}"><a class="drop-title" href="{su}">{t(s["label"])} <span class="arrow">{ARROW}</span></a><ul>{lis}</ul></div></div>'''
+      <div class="drop" id="tbx-drop-{k}">{title(s, su, "drop-title")}<ul>{lis}</ul></div></div>'''
     quick = ''.join(a(q['label'], given=q.get('url')) for q in M.get('quick_links', []))
     b = M.get('badge'); badge = f'<a class="plus-link" href="{u(b["label"], b.get("url"))}"><span class="live">{t(b["label"])}</span></a>' if b else ''
     ml = M['mission_link']
