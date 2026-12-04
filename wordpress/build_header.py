@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONCEPT = os.path.join(HERE, '..', 'concepts', 'b-explore')
 M = json.load(open(os.path.join(HERE, 'menu.json'), encoding='utf-8'))
 URLS = M.get('urls', {})
-GLOBE = '<svg class="tbx-globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></g></svg>'
+GLOBE = '<svg class="tbx-globe" viewBox="2 2 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></g></svg>'
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 MISSING = []
@@ -130,7 +130,8 @@ EXTRA_CSS = '''
 #tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
 #tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.32rem;height:32px;padding:0 .65rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
 #tbx-header .top-links .tbx-lang>button:hover,#tbx-header .top-links .tbx-lang>button[aria-expanded="true"]{background:#fff;color:#084051;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun);text-decoration:none}
-#tbx-header .tbx-globe,#tbx-header .top-links .tbx-lang>button svg.tbx-globe{width:15px!important;height:15px!important;flex:0 0 auto;margin:0}
+#tbx-header .tbx-globe,#tbx-header .top-links .tbx-lang>button svg.tbx-globe{width:14px!important;height:14px!important;flex:0 0 auto;margin:0;overflow:visible}
+#tbx-header .tbx-lang-code{margin-right:-.05em}
 /* Same visible gap on both sides of the language button as between the two dropdowns */
 @media (min-width:901px){#tbx-header .top-links .tbx-lang+a.tbx-cta{margin-left:1.05rem}}
 #tbx-header .tbx-lang .drop{min-width:210px;padding:1.25rem 1.5rem .5rem}
