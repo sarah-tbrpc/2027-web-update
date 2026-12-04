@@ -223,7 +223,9 @@ EXTRA_CSS = '''
 #tbx-header.tbx-overlay{background:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0))}
 #tbx-header.tbx-overlay header.site{background:none}
 #tbx-header.tbx-overlay header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--teal);opacity:0;transition:opacity .3s ease;pointer-events:none}
-#tbx-header.tbx-overlay:hover header.site::before,#tbx-header.tbx-overlay:focus-within header.site::before,#tbx-header.tbx-overlay.tbx-open header.site::before{opacity:1}
+#tbx-header.tbx-overlay.tbx-open header.site::before,#tbx-header.tbx-overlay:has(:focus-visible) header.site::before{opacity:1}
+/* Hover only on devices with a mouse: on phones a tap counts as hover until the next tap, which kept the header solid after the Menu closed */
+@media (hover:hover){#tbx-header.tbx-overlay:hover header.site::before{opacity:1}}
 @media (prefers-reduced-motion:reduce){#tbx-header.tbx-overlay header.site::before{transition:none}}
 /* Small screens: the search icon opens a full-screen search, since the field itself does not fit in the bar */
 #tbx-header .tbx-search{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(5,40,51,.94);opacity:0;transition:opacity .18s ease}
