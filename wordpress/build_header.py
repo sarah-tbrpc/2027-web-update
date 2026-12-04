@@ -252,6 +252,10 @@ EXTRA_CSS = '''
 #tbx-header .subnav.scroll-strip ul.dragging a{pointer-events:none}
 /* Section names stay bold at every screen size */
 #tbx-header .sections button,#tbx-header .sections a,#tbx-header .sections button[aria-selected="true"],#tbx-header .sections button:hover{font-weight:700!important}
+/* More room between the pages in the section strip, so the names do not run together */
+#tbx-header .subnav ul{gap:.5rem!important}
+#tbx-header .subnav a{padding-left:.85rem!important;padding-right:.85rem!important}
+@media (max-width:640px){#tbx-header .subnav ul{gap:.25rem!important}#tbx-header .subnav a{padding-left:.75rem!important;padding-right:.75rem!important}}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
