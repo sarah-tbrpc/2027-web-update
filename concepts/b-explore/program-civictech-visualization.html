@@ -78,7 +78,7 @@
   .search svg{width:20px;height:20px}
   .top-links{display:flex;gap:.25rem;position:relative}
   .top-links a,.top-links button{color:#fff;text-decoration:none;font:600 1rem var(--sans);padding:.75rem .85rem;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
-  .top-links a:hover,.top-links button:hover,.top-links button[aria-expanded="true"]{background:rgba(255,255,255,.12)}
+  .top-links a:hover,.top-links button:hover,.top-links button[aria-expanded="true"]{background:none;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:8px;text-decoration-thickness:3px}
   .top-links a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
   .top-links svg{width:12px;height:12px}
   .drop{position:absolute;right:0;top:calc(100% + 8px);background:#27576b;color:#fff;border-radius:var(--radius);min-width:320px;width:max-content;max-width:min(440px,92vw);padding:1.5rem 1.75rem 1.5rem;display:none;box-shadow:0 14px 34px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12)}
@@ -114,7 +114,7 @@
   .plus-link .live{transition:background-color .15s,color .15s;font-size:.72rem!important;padding:.2rem .55rem!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
-  .top-links button[aria-current="page"],.top-links button[aria-current="page"]:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:1.5px}
+  .top-links button[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:8px;text-decoration-thickness:1.5px}
   .subnav{background:var(--teal);border-top:1px solid rgba(255,255,255,.18)}
   .scroll-strip{position:relative}
   .scroll-strip ul{cursor:grab;user-select:none;scroll-behavior:auto}
