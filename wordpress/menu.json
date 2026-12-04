@@ -240,5 +240,40 @@
       "code": "zh-CN",
       "label": "中文"
     }
-  ]
+  ],
+  "feeds": {
+    "_note": "Where the menu's Updates and Upcoming Meetings come from. posts is the WordPress posts feed; events is The Events Calendar feed. Sections listed in 'everything' show the newest items site-wide; other sections show only items whose title or category contains one of their keywords, and show nothing when none match.",
+    "posts": "/wp-json/wp/v2/posts?per_page=20&_embed=wp:featuredmedia,wp:term",
+    "events": "/wp-json/tribe/events/v1/events?per_page=20&start_date=now",
+    "all_updates": {
+      "label": "All Recent Updates",
+      "url": "/news/"
+    },
+    "calendar": {
+      "label": "Full Calendar",
+      "url": "/events/"
+    },
+    "everything": [
+      "news",
+      "about",
+      "services"
+    ],
+    "posts_only": [
+      "resources"
+    ],
+    "meetings_only": [
+      "about",
+      "services",
+      "boards"
+    ],
+    "concept_keys": {
+      "boards": [
+        "council",
+        "committees"
+      ],
+      "gis": [
+        "maps"
+      ]
+    }
+  }
 }

@@ -35,6 +35,39 @@ def title(s, su, cls):
     if su == '#': return f'<span class="{cls}">{t(s["label"])}</span>'
     return f'<a class="{cls}" href="{su}">{t(s["label"])} <span class="arrow">{ARROW}</span></a>'
 
+def concept_data():
+    import ast
+    want = ('EV_STYLE', 'UPCOMING', 'RECENT_ITEMS', 'POST_TAGS', 'EV_TAGS'); D = {}
+    for n in ast.parse(open(os.path.join(CONCEPT, 'build.py'), encoding='utf-8').read()).body:
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in want: D[n.targets[0].id] = ast.literal_eval(n.value)
+    return D
+CD = concept_data()
+def feed_config(embed):
+    F = M['feeds']; ck = F.get('concept_keys', {}); pt = dict(CD['POST_TAGS']); match = {}
+    for s in M['sections']:
+        k = s['key']
+        if k in F['everything']: continue
+        keys = ck.get(k, [k])
+        match[k] = {'p': sorted({w for c in keys for w in pt.get(c, []) if w}), 'e': sorted({w for w, ts in CD['EV_TAGS'] if set(ts) & set(keys)})}
+    return {'posts': F['posts'] if embed else 'sample-posts.json', 'events': F['events'] if embed else 'sample-events.json',
+            'all': [t(F['all_updates']['label']), F['all_updates']['url']], 'cal': [t(F['calendar']['label']), F['calendar']['url']],
+            'everything': F['everything'], 'postsOnly': F['posts_only'], 'meetingsOnly': F['meetings_only'], 'match': match,
+            'colors': [[k, bg] for k, bg, fg, img in CD['EV_STYLE']]}
+def samples():
+    # Stand-ins for the two live feeds, in the same shape WordPress returns, so the preview runs the real code path
+    import datetime as dt
+    posts = [{'id': i, 'date': d + 'T09:00:00', 'link': '#', 'title': {'rendered': html.escape(ti)},
+              '_embedded': {'wp:featuredmedia': [{'source_url': '../img/' + img}], 'wp:term': [[{'name': kind}]]}} for i, (d, kind, ti, src, href, img) in enumerate(CD['RECENT_ITEMS'])]
+    today = dt.date.today().isoformat(); evs = []
+    for i, (d, ti, w, tags) in enumerate(CD['UPCOMING']):
+        if d < today: continue
+        mt = re.search(r'(\d+):(\d+) ([ap])\.m\.', w); hh = (int(mt.group(1)) % 12 + (12 if mt.group(3) == 'p' else 0)) if mt else 0
+        venue = w.split(' · ')[-1] if ' · ' in w else ''
+        evs.append({'id': i, 'title': html.escape(ti), 'url': '#', 'start_date': f'{d} {hh:02d}:{mt.group(2) if mt else "00"}:00', 'all_day': not mt, 'venue': {'venue': venue}, 'categories': []})
+    return posts, {'events': evs}
+# Markup the menu script builds from the feeds; this copy only exists so the matching styles are collected
+SAMPLE = '<div><p class="label">Updates</p><ul class="p-feat"><li><img src="" alt="" width="700" height="438"><div><span class="kind">News</span><h3><a href="#">Title</a></h3><span class="meta">December 1, 2026</span></div></li><li class="fit-hide"></li></ul><a class="mev-all" href="#">All ' + ARROW + '</a><div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d"><span>Dec</span><b>14</b></span><div><a href="#">Meeting</a><span>Monday</span></div></li></ul><a class="mev-all" href="#">Full ' + ARROW + '</a></div></div>'
+
 def header(embed):
     S = M['sections']; by = {s['key']: s for s in S}
     tabs = f'<li role="presentation"><button type="button" role="tab" id="tbx-t-home" aria-controls="tbx-p-home" aria-selected="true" tabindex="0" data-href="{html.escape(M["home_url"])}">Home</button></li>'
@@ -45,7 +78,7 @@ def header(embed):
         lis = ''.join(f'<li>{a(l, inner=t(l) + ARROW)}</li>' for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
           <button type="button" class="back">All Sections</button>
-          <div class="panel-grid"><div>{title(s, su, "p-title")}<ul class="p-links">{lis}</ul></div><div></div></div>
+          <div class="panel-grid"><div>{title(s, su, "p-title")}<ul class="p-links">{lis}</ul></div><div class="tbx-feed" data-key="{k}"></div></div>
         </div>'''
     for i, p in enumerate(M.get('plain_links', [])):
         tabs += f'<li role="presentation"{" class=grp" if i == 0 and False else ""}>{a(p["label"], given=p.get("url"))}</li>'
@@ -126,6 +159,8 @@ EXTRA_CSS = '''
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
+/* Posts without a featured image show the round mark on teal */
+#tbx-header .p-feat img.tbx-ph{object-fit:contain;background:var(--teal);padding:10px;box-sizing:border-box}
 /* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
 #tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
 #tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.32rem;height:32px;padding:0 .65rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
@@ -170,9 +205,9 @@ JS = r'''(function(){
   function mobile(){ return window.matchMedia('(max-width:900px)').matches; }
   function panel(t){ return document.getElementById(t.getAttribute('aria-controls')); }
   function mark(){ R.classList.toggle('tbx-open', mega.dataset.open==='true'||dds.some(function(d){return d.b.getAttribute('aria-expanded')==='true';})); }
-  function select(tab,focus){ tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; panel(t).dataset.active=String(on); }); if(focus) tab.focus(); }
+  function select(tab,focus){ tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; panel(t).dataset.active=String(on); }); if(focus) tab.focus(); if(typeof fit==='function') fit(); }
   function setDrop(d,open){ d.b.setAttribute('aria-expanded',String(open)); d.p.dataset.open=String(open); mark(); }
-  function setMega(open){ ex.setAttribute('aria-expanded',String(open)); mega.dataset.open=String(open); mega.dataset.drill='false'; if(open){ dds.forEach(function(d){setDrop(d,false);}); select(tabs[0]); tabs[0].focus(); } mark(); }
+  function setMega(open){ ex.setAttribute('aria-expanded',String(open)); mega.dataset.open=String(open); mega.dataset.drill='false'; if(open){ dds.forEach(function(d){setDrop(d,false);}); select(tabs[0]); tabs[0].focus(); load(); } mark(); }
   var timer;
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){ select(t); if(mobile()){ mega.dataset.drill='true'; var b=panel(t).querySelector('.back'); if(b) b.focus(); } else if(t.dataset.href&&t.dataset.href!=='#'){ location.href=t.dataset.href; } });
@@ -184,6 +219,62 @@ JS = r'''(function(){
   [].forEach.call(mega.querySelectorAll('.back'),function(b){ b.addEventListener('click',function(){ mega.dataset.drill='false'; var cur=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]; if(cur) cur.focus(); }); });
   ex.addEventListener('click',function(){ setMega(ex.getAttribute('aria-expanded')!=='true'); });
   dds.forEach(function(d){ d.b.addEventListener('click',function(){ var open=d.b.getAttribute('aria-expanded')==='true'; if(mega.dataset.open==='true') setMega(false); dds.forEach(function(x){setDrop(x,false);}); setDrop(d,!open); }); });
+  /* Updates and Upcoming Meetings: read once from the site's own feeds when the menu is first used */
+  var CFG=JSON.parse(R.getAttribute('data-feeds')||'null'), FEED=null, asked=false;
+  var ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'], DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function plain(h){ var x=document.createElement('textarea'); x.innerHTML=String(h||''); return x.value.replace(/<[^>]*>/g,''); }
+  function safe(u){ return /^(https?:|\/|#|\.\.?\/|[\w-]+\.json)/i.test(u||'')?u:'#'; }
+  function hit(text,words){ text=text.toLowerCase(); return words.some(function(w){ return text.indexOf(w.toLowerCase())>-1; }); }
+  function more(pair){ var a=el('a','mev-all'); a.href=pair[1]; a.innerHTML=ARW; a.insertBefore(document.createTextNode(pair[0]+' '),a.firstChild); return a; }
+  function tidy(posts,events){
+    var P=(posts||[]).map(function(p){ var em=p._embedded||{}, fm=(em['wp:featuredmedia']||[])[0]||{}, sz=(fm.media_details||{}).sizes||{}, tm=((em['wp:term']||[])[0]||[])[0]||{}, d=new Date(p.date);
+      return {t:plain(p.title&&p.title.rendered), u:safe(p.link), i:safe((sz.medium_large||sz.medium||{}).source_url||fm.source_url||''), k:plain(tm.name||'Update'), m:isNaN(d)?'':MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(), c:(em['wp:term']||[]).reduce(function(a,g){ return a.concat((g||[]).map(function(x){return x.name;})); },[]).join(' ')}; });
+    var E=((events&&events.events)||[]).map(function(e){ var d=new Date(String(e.start_date).replace(' ','T')), h=d.getHours(), mi=d.getMinutes(), v=e.venue&&e.venue.venue?plain(e.venue.venue):'';
+      var when=isNaN(d)?'':DAY[d.getDay()]+(e.all_day?'':', '+((h%12)||12)+':'+(mi<10?'0':'')+mi+(h<12?' a.m.':' p.m.'));
+      return {t:plain(e.title), u:safe(e.url), d:isNaN(d)?null:[MON[d.getMonth()].slice(0,3),d.getDate()], w:when+(when&&v?' \u00b7 ':'')+v, c:(e.categories||[]).map(function(x){return x.name;}).join(' ')}; }).filter(function(e){return e.d;});
+    return {P:P,E:E};
+  }
+  function draw(){
+    if(!FEED) return; var ph=(R.querySelector('.logo-icon')||{}).src||'';
+    [].forEach.call(R.querySelectorAll('.tbx-feed'),function(box){
+      var k=box.dataset.key, all=CFG.everything.indexOf(k)>-1, mt=CFG.match[k]||{p:[],e:[]};
+      var P=CFG.meetingsOnly.indexOf(k)>-1?[]:FEED.P.filter(function(p){ return all||hit(p.t+' '+p.c,mt.p); });
+      var E=CFG.postsOnly.indexOf(k)>-1?[]:FEED.E.filter(function(e){ return all||CFG.meetingsOnly.indexOf(k)>-1&&!mt.e.length||hit(e.t+' '+e.c,mt.e); });
+      box.textContent='';
+      if(P.length){ box.appendChild(el('p','label','Updates')); var ul=el('ul','p-feat');
+        P.slice(0,6).forEach(function(p){ var li=el('li'), im=el('img'), dv=el('div'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); dv.appendChild(el('span','kind',p.k)); dv.appendChild(h); dv.appendChild(el('span','meta',p.m)); li.appendChild(im); li.appendChild(dv); ul.appendChild(li); });
+        box.appendChild(ul); box.appendChild(more(CFG.all)); }
+      if(E.length){ var wr=el('div','mev-wrap'); wr.appendChild(el('p','label','Upcoming Meetings')); var ml=el('ul','mev-list');
+        E.slice(0,6).forEach(function(e){ var li=el('li','mev'), d=el('span','d'), dv=el('div'), a=el('a',null,e.t), bg='#185568'; CFG.colors.some(function(c){ if(hit(e.t+' '+e.c,[c[0]])){ bg=c[1]; return true; } });
+          d.style.background=bg; d.style.color='#fff'; d.appendChild(el('span',null,e.d[0])); d.appendChild(el('b',null,e.d[1])); a.href=e.u; dv.appendChild(a); dv.appendChild(el('span',null,e.w)); li.appendChild(d); li.appendChild(dv); ml.appendChild(li); });
+        wr.appendChild(ml); wr.appendChild(more(CFG.cal)); box.appendChild(wr); }
+    });
+    fit();
+  }
+  function load(){
+    if(asked||!CFG) return; asked=true;
+    try{ var c=JSON.parse(sessionStorage.getItem('tbx-feed-v1')||'null'); if(c&&Date.now()-c.at<6e5){ FEED=c.f; draw(); return; } }catch(e){}
+    function get(u){ return fetch(u,{credentials:'omit'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+    Promise.all([get(CFG.posts),get(CFG.events)]).then(function(r){ FEED=tidy(r[0],r[1]); try{ sessionStorage.setItem('tbx-feed-v1',JSON.stringify({at:Date.now(),f:FEED})); }catch(e){} draw(); });
+  }
+  /* Show as many updates and meetings as fit beside the section list, at least one of each */
+  function fit(){
+    var p=mega.querySelector('.panel[data-active="true"]'); if(!p) return;
+    var F=[].slice.call(p.querySelectorAll('.p-feat>li')), Mv=[].slice.call(p.querySelectorAll('.mev-list>.mev'));
+    F.concat(Mv).forEach(function(e){ e.classList.remove('fit-hide'); });
+    if(mega.dataset.open!=='true'||!(F.length+Mv.length)) return;
+    function cap(L,n){ L.slice(n).forEach(function(e){ e.classList.add('fit-hide'); }); }
+    var links=p.querySelector('.p-links'), grid=p.querySelector('.panel-grid');
+    if(mobile()||grid.lastElementChild.getBoundingClientRect().top>=links.getBoundingClientRect().bottom){ cap(F,2); cap(Mv,2); return; }
+    var rows=mega.querySelectorAll('.sections>li:not(.tbx-lang-row)'), budget=Math.max(rows[rows.length-1].getBoundingClientRect().bottom,links.getBoundingClientRect().bottom)+1;
+    var f=F.length, m=Mv.length, guard=40, box=p.querySelector('.tbx-feed'); function bot(){ var l=box.lastElementChild; return l?l.getBoundingClientRect().bottom:0; }
+    while(guard--&&bot()>budget&&(f>1||m>1)){ if(f>1&&(m<=1||f>=m)) F[--f].classList.add('fit-hide'); else Mv[--m].classList.add('fit-hide'); }
+    [[F,f],[Mv,m]].forEach(function(x){ var L=x[0], i=x[1]; while(i<L.length){ L[i].classList.remove('fit-hide'); if(bot()>budget){ L[i].classList.add('fit-hide'); break; } i++; } });
+  }
+  var ft; window.addEventListener('resize',function(){ clearTimeout(ft); ft=setTimeout(fit,100); });
+  ex.addEventListener('pointerenter',load); ex.addEventListener('focus',load);
   /* Language: hands the choice to GTranslate when it is on the page; the standalone preview only updates the label */
   var lb=R.querySelector('.tbx-lang>button'), ls=R.querySelector('#tbx-lang-sel'), lo=[].slice.call(R.querySelectorAll('.tbx-lang [data-lang]'));
   function showLang(c){ lo.forEach(function(a){ if(a.dataset.lang===c){ a.setAttribute('aria-current','true'); if(lb){ lb.setAttribute('aria-label','Language: '+a.textContent); lb.querySelector('.tbx-lang-code').textContent=c.slice(0,2).toUpperCase(); } } else a.removeAttribute('aria-current'); }); if(ls) ls.value=c; }
@@ -198,17 +289,19 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 def block(css, overlay, embed):
     cls = ' class="tbx-overlay"' if overlay else ''
-    return f'<!-- TBRPC header {"(homepage, transparent)" if overlay else "(all other pages)"}: generated by wordpress/build_header.py, do not edit by hand -->\n{FONTS}\n<style>\n{css}{EXTRA_CSS}</style>\n<div id="tbx-header"{cls}>\n{header(embed)}\n</div>\n<script>\n{JS}\n</script>\n'
+    return f'<!-- TBRPC header {"(homepage, transparent)" if overlay else "(all other pages)"}: generated by wordpress/build_header.py, do not edit by hand -->\n{FONTS}\n<style>\n{css}{EXTRA_CSS}</style>\n<div id="tbx-header"{cls} data-feeds="{html.escape(json.dumps(feed_config(embed), ensure_ascii=False))}">\n{header(embed)}\n</div>\n<script>\n{JS}\n</script>\n'
 
 def main():
     os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
     tmp = os.path.join(HERE, 'dist', '_header.html'); cssf = os.path.join(HERE, 'dist', '_header.css')
-    open(tmp, 'w', encoding='utf-8').write(header(False))
+    open(tmp, 'w', encoding='utf-8').write(header(False).replace('<div class="tbx-feed" data-key="about"></div>', SAMPLE, 1))
     subprocess.run(['node', os.path.join(HERE, 'purge.js'), 'http://localhost:8765/governance.html', tmp, cssf], check=True)
     css = open(cssf, encoding='utf-8').read(); os.remove(tmp); os.remove(cssf)
     for name, ov in (('header-global.html', False), ('header-home.html', True)):
         open(os.path.join(HERE, 'dist', name), 'w', encoding='utf-8').write(block(css, ov, True))
     pv = os.path.join(CONCEPT, 'wp-header'); os.makedirs(pv, exist_ok=True)
+    sp, se = samples()
+    json.dump(sp, open(os.path.join(pv, 'sample-posts.json'), 'w', encoding='utf-8'), ensure_ascii=False); json.dump(se, open(os.path.join(pv, 'sample-events.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     shell = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{title}</title><style>body{{margin:0;font-family:system-ui,sans-serif;color:#15262C}}.note{{max-width:760px;margin:3rem auto;padding:0 1.5rem;line-height:1.6}}.hero{{height:78vh;min-height:480px;background:url(../img/plant-park.jpg) center/cover;display:flex;align-items:flex-end}}.hero h1{{color:#fff;font:700 clamp(2rem,5vw,3.5rem)/1.1 Merriweather,serif;margin:0 0 3rem 6vw;max-width:14em;text-shadow:0 2px 20px rgba(0,0,0,.5)}}</style></head><body>{body}</body></html>'
     note = '<div class="note"><h2>Header preview for the live site</h2><p>This is the new header on its own, using only the pages in the live Primary Menu. Links marked in the list below still need their live addresses. <a href="{other}">{other_label}</a></p>{missing}</div>'
     miss = '<p><b>Still need a live address:</b> ' + ', '.join(t(m) for m in MISSING) + '</p>' if MISSING else '<p>Every link has an address.</p>'
