@@ -97,6 +97,8 @@ CSS = r'''
   .top-links .drop li a{display:block;color:#fff;font-weight:500;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1px;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:none;color:var(--sun)}
   .top-links .drop .drop-title,.top-links .drop .drop-title:hover{background:none;border-radius:0}
+  .top-links .drop .drop-title,.top-links .drop li a{padding-left:0;padding-right:0}
+  .top-links .drop .drop-title{padding-top:0;margin-bottom:.4rem}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.75rem}}
   @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
   @media (max-width:900px){.bar{gap:.5rem}.logo img{width:min(190px,44vw)}.top-links a,.top-links button{padding:.75rem .45rem;font-size:.92rem}.plus-link{font-size:.9rem!important}.bar-left{margin-left:0;gap:.25rem}}
