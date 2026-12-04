@@ -227,7 +227,10 @@ CSS = r'''
   .mev-all svg{width:12px;height:12px;flex:none;color:var(--sun)}
   #mega .mev-all,.top-links .drop .mev-all{margin-top:1.25rem!important}
   #mega .m-text{margin-bottom:0!important}
-  #mega .mev-list>.mev:last-child{min-height:0}
+  #mega .mev,.top-links .drop .mev{align-items:stretch!important;min-height:0!important}
+  #mega .mev .d,.top-links .drop .mev .d{display:flex!important;flex-direction:column;justify-content:center;height:auto!important;min-height:52px;align-self:stretch}
+  #mega .mev>div,.top-links .drop .mev>div{align-self:center}
+  #mega .mev>div>a,.top-links .drop .mev>div>a{margin-top:0!important;display:block}
   .mev-all:hover{text-decoration:none;color:var(--sun)}
   @media (min-width:1301px){.feat+div .mev-list,.mev-wrap .mev-list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
   .feat article{position:relative}
