@@ -243,7 +243,7 @@
   ],
   "feeds": {
     "_note": "Where the menu's Updates and Upcoming Meetings come from. posts is the WordPress posts feed; events is The Events Calendar feed. Sections listed in 'everything' show the newest items site-wide; other sections show only items whose title or category contains one of their keywords, and show nothing when none match.",
-    "posts": "/wp-json/wp/v2/posts?per_page=20&_embed=wp:featuredmedia,wp:term",
+    "posts": "/wp-json/wp/v2/posts?per_page=20&_embed=wp:featuredmedia,wp:term&_fields=date,link,title,_links,_embedded",
     "events": "/wp-json/tribe/events/v1/events?per_page=20&start_date=now",
     "all_updates": {
       "label": "All Recent Updates",
@@ -281,9 +281,9 @@
         "featured-news",
         "featured"
       ],
-      "tags": "/wp-json/wp/v2/tags?slug=featured-news,featured",
-      "categories": "/wp-json/wp/v2/categories?slug=featured-news,featured",
-      "posts": "/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia,wp:term",
+      "tags": "/wp-json/wp/v2/tags?slug=featured-news,featured&_fields=id",
+      "categories": "/wp-json/wp/v2/categories?slug=featured-news,featured&_fields=id",
+      "posts": "/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia,wp:term&_fields=date,link,title,_links,_embedded",
       "names": [
         "Featured News",
         "Featured"
