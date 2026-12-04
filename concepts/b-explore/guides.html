@@ -55,7 +55,7 @@
   .concept-note .wrap{padding:.5rem var(--gutter)}
 
   /* ---------- Header ---------- */
-  header.site{background:var(--night);color:#fff;position:sticky;top:0;z-index:50}
+  header.site{background:var(--teal);color:#fff;position:sticky;top:0;z-index:50}
   .bar{display:flex;align-items:center;gap:1.25rem;min-height:84px}
   .bar-left{display:flex;align-items:center;gap:.75rem;margin-left:1.5rem}
   .bar-right{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;margin-left:auto}
@@ -140,7 +140,7 @@
   @media (max-width:900px){.subnav ul{justify-content:flex-start}}
 
   /* ---------- Explore menu ---------- */
-  .mega{display:none;background:var(--night);color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .mega{display:none;background:var(--teal);color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
   .mega[data-open="true"]{display:block}
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
@@ -656,7 +656,7 @@
   <div class="wrap wide bar">
     <a class="logo" href="index.html" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="logo-stacked-wide-white.png" alt="" width="600" height="206"><img class="logo-icon" src="logo-icon.png" alt="" width="44" height="44"></a>
     <div class="bar-left">
-      <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
+      <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Menu <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" action="search.html">
         <label class="visually-hidden" for="q">Search the site</label>
         <input id="q" name="q" type="search" placeholder="Search">
@@ -672,7 +672,7 @@
     </nav>
 
   </div>
-  <nav class="mega" id="mega" aria-label="Explore">
+  <nav class="mega" id="mega" aria-label="Menu">
     <div class="wrap wide">
       <ul class="sections" role="tablist" aria-label="Sections" aria-orientation="vertical">
         <li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0" data-href="index.html">Home</button></li>
