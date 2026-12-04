@@ -412,8 +412,10 @@ def mega_contact(key):
     ini = ''.join(w[0] for w in name.split(',')[0].split()[:2])
     return f'<div class="mcontact"><p class="label">Contact</p><div class="mc"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span><span>727-570-5151 ext. {ext} · {email}</span></div></div></div>'
 RECENT_ITEMS=[('2026-11-24','Press Coverage','Regional planning council wins national award for data center guidance','Tampa Bay Times','in-the-news.html','img9079.jpg'),('2026-11-23','News Release','TBRPC Honored With 2026 Impact Award From NADO','','article.html','img9079.jpg'),('2026-11-19','Event','Registration Is Open for the 2027 Regional Resiliency Summit','','summit.html','summit.jpg'),('2026-11-19','News Release','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','','article.html','cover-trails.jpg'),('2026-11-18','Recording','Tampa Bay Local Emergency Planning Committee, November 18','1:05:33','recording.html','standing-water.jpg'),('2026-11-18','Recording','Resilient Infrastructure and Stormwater Work Group','58:20','recording.html','river.jpg'),('2026-11-12','Recording','Agency on Bay and Coastal Management, November 12','2:10:45','recording.html','mangrove.jpg'),('2026-10-12','Recording','Council Meeting, October 12','1:42:10','recording.html','council.jpg'),('2026-10-12','Meeting Materials','Council Meeting Agenda Packet and Minutes','PDF','documents.html','council.jpg'),('2026-11-04','Newsletter','Council Newsletter, October 2026','','newsletters.html','council.jpg'),('2026-10-19','Project','Economic Analysis of Multi-Use Trails in Hillsborough County','','project.html','cover-trails.jpg'),('2026-10-12','Report','Tampa Bay Regional Tree Canopy Study','84 pages','resource.html','oaks.jpg'),('2026-10-12','News Release','Debrief on the Dengue Fever Outbreak','','article.html','hurricane-sat.jpg'),('2026-09-29','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','','project.html','clearwater.jpg'),('2026-09-29','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','','project.html','cover-hub.jpg'),('2026-09-14','Map','Resilience Roadmap','Interactive','tools.html','cover-roadmap.jpg'),('2026-09-03','Resource','Hurricane Preparedness and Recovery Resources','','hub-hurricane.html','flooding.jpg'),('2026-08-06','News Release','TBRPC Launches New Data Center Hub to Support Local Governments','','article.html','datacenter.jpg')]
+_SMALLW = {'a','an','the','and','or','for','of','to','in','on','at','by','as','with','from','into','per','vs'}
+def tcase(t): return ' '.join(w if (i and w.lower() in _SMALLW) else w[:1].upper() + w[1:] for i, w in enumerate(t.split(' ')))
 def feat_item(img, kind, title, meta, href="#"):
-    return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><span class="meta">{meta}</span></div></li>'
+    return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><span class="meta">{tcase(meta)}</span></div></li>'
 def extra_feats(key, have, n=6):
     # More items for the menu, newest first; the menu script shows as many as fit
     import datetime as _d
@@ -869,8 +871,6 @@ def fix_links(html):
         return f'<a{attrs} target="_blank" rel="noopener">{inner}{hint}</a>'
     rest = re.sub(r'<a\b([^>]*\bhref="https?://[^"]*"[^>]*)>(.*?)</a>', ext, rest, flags=re.S)
     return head + sep + rest
-_SMALLW = {'a','an','the','and','or','for','of','to','in','on','at','by','as','with','from','into','per','vs'}
-def tcase(t): return ' '.join(w if (i and w.lower() in _SMALLW) else w[:1].upper() + w[1:] for i, w in enumerate(t.split(' ')))
 def wrap_tables(html):
     def w(m):
         t = m.group(0)
