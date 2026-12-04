@@ -1,0 +1,54 @@
+{
+  "_note": "Live tbrpc.org Primary Menu (Appearance > Menus, December 2026) arranged in the new header's sections. Only pages that exist on the live site. A url of '#' means the live address still has to be filled in.",
+  "home_url": "/",
+  "search_action": "/",
+  "search_param": "s",
+  "logo_wide_url": "",
+  "logo_icon_url": "",
+  "logo_color_url": "",
+  "mission": "To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.",
+  "mission_link": {"label": "Who We Are", "url": "#"},
+  "sections": [
+    {"key": "about", "label": "About", "url": "#", "links": [
+      "Who We Are", "What We Do", "Council Leadership", "Staff Directory", "Careers", "RFPs", "Contact"]},
+    {"key": "boards", "label": "Boards and Committees", "url": "#", "links": [
+      "Tampa Bay Regional Planning Council", "Agency on Bay and Coastal Management", "Tampa Bay Regional Resiliency Coalition",
+      "Tampa Bay Local Emergency Planning Committee", "Stormwater Management Public Education and Training Committee",
+      "Courtney Campbell Scenic Highway Corridor Advisory Committee"]},
+    {"key": "services", "label": "Services", "url": "#", "links": [
+      "Resiliency Planning", "Emergency Management", "Environmental Planning", "Economic Development", "Civic Technology", "Geographic Information Systems"]},
+
+    {"key": "resiliency", "label": "Resiliency Planning", "url": "#", "group": true, "links": [
+      "Tampa Bay Regional Resiliency Coalition", "Coalition Work Groups", "Regional Resiliency Action Plan (RRAP)",
+      "Clean Air Tampa Bay Climate Action Planning", "Military Installation Resilience Review", "Tampa Bay Coastal Master Plan"]},
+    {"key": "emergency", "label": "Emergency Management", "url": "#", "links": [
+      "Disaster Preparedness and Recovery", "Project Phoenix Hurricane Simulation", "Hazard Mitigation and Vulnerability Assessments",
+      "Tampa Bay Local Emergency Planning Committee"]},
+    {"key": "environment", "label": "Environmental Planning", "url": "#", "links": [
+      "Agency on Bay and Coastal Management", "Stormwater Outreach and Education Funding", "Stormwater Management Public Education and Training Committee",
+      "Bay Soundings Science and Nature News Journal", "Clean Air Tampa Bay Climate Action Planning", "Tampa Bay Coastal Master Plan"]},
+    {"key": "economy", "label": "Economic Development", "url": "#", "links": [
+      "Economic Development District (CEDS and EDA)", "Economic and Fiscal Impact Analysis"]},
+    {"key": "civictech", "label": "Civic Technology", "url": "#", "links": [
+      "Planning and Design Visualization"]},
+    {"key": "gis", "label": "Geographic Information Systems", "url": "#", "links": [
+      "GeoHub - GIS Data", "Resilience Roadmap", "Regional Information Center"]},
+
+    {"key": "news", "label": "News and Events", "url": "#", "group": true, "links": [
+      "News and Press Releases", "Events and Meetings Calendar", "Regional Resiliency Summit", "Future of the Region Awards", "Subscribe to Our Email Lists"]},
+    {"key": "resources", "label": "Resources", "url": "#", "links": [
+      "Document Library", "Meeting Materials Library", "Bay Soundings Science and Nature News Journal", "Data Center Resource Hub",
+      "Disaster Recovery Hub", "GeoHub - GIS Data", "Hurricane Resource Hub", "Red Tide Resource Hub", "Regional Information Center",
+      "Resilience Roadmap", "Resilient Shorelines Resource Hub", "Stormwater Stewardship Month Campaign"]}
+  ],
+  "plain_links": [{"label": "Data", "url": "#"}],
+  "quick_dropdowns": ["news", "resources"],
+  "quick_links": [{"label": "Contact", "url": "#"}],
+  "badge": {"label": "Data", "url": "#"},
+  "urls": {
+    "_note": "Label -> live address. Anything missing here comes out as '#'.",
+    "GeoHub - GIS Data": "https://opendata-tbrpc.hub.arcgis.com/",
+    "Bay Soundings Science and Nature News Journal": "https://baysoundings.com/",
+    "Resilience Roadmap": "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
+  }
+}
