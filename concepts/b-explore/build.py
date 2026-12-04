@@ -74,7 +74,7 @@ CSS = r'''
   .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
   .search button:hover{background:none}
   .search button svg{transition:transform .18s ease}
-  .search button:hover svg,.search button:focus-visible svg{transform:translateY(-2px) scale(1.18)}
+  .search button:hover svg,.search button:focus-visible svg{transform:translateY(-1px) scale(1.06)}
   .search button:active svg{transform:scale(.95)}
   @media (prefers-reduced-motion:reduce){.search button svg{transition:none}}
   .search svg{width:20px;height:20px}

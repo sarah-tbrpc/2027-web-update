@@ -46,8 +46,6 @@ def header(embed):
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid"><div>{title(s, su, "p-title")}<ul class="p-links">{lis}</ul></div><div></div></div>
         </div>'''
-    for q in M.get('quick_links', []):   # phones have no room for the Contact button, so it joins the list
-        tabs += f'<li role="presentation" class="tbx-phone">{a(q["label"], given=q.get("url"))}</li>'
     for i, p in enumerate(M.get('plain_links', [])):
         tabs += f'<li role="presentation"{" class=grp" if i == 0 and False else ""}>{a(p["label"], given=p.get("url"))}</li>'
     drops = ''
@@ -61,7 +59,7 @@ def header(embed):
     ml = M['mission_link']
     return f'''<header class="site">
   <div class="wrap wide bar">
-    <a class="logo" href="{html.escape(M["home_url"])}" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="{logo("logo_wide_url", "logo-stacked-wide-white.png", embed)}" alt="" width="600" height="206"><img class="logo-icon" src="{logo("logo_icon_url", "logo-icon.png", embed)}" alt="" width="44" height="44"></a>
+    <a class="logo" href="{html.escape(M["home_url"])}" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="{logo("logo_wide_url", "logo-stacked-wide-white.png", embed)}" alt="" width="600" height="206"><img class="logo-icon" src="{logo("logo_icon_url", "logo-icon-white.png", embed)}" alt="" width="44" height="44"></a>
     <div class="bar-left">
       <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Menu <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" action="{html.escape(M["search_action"])}">
@@ -101,16 +99,19 @@ EXTRA_CSS = '''
 /* Contact button: the live site's orange-to-gold gradient */
 #tbx-header .top-links>a.tbx-cta,#tbx-header .top-links>a.tbx-cta:hover{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;font:700 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;display:inline-flex;align-items:center;height:32px;padding:0 1.15rem;border-radius:999px;text-decoration:none;margin-left:.6rem}
 #tbx-header .top-links>a.tbx-cta:hover{filter:brightness(1.07)}
-/* Menu, Search, and Contact share one height wherever Contact is shown */
-@media (min-width:641px){#tbx-header .explore,#tbx-header .search{min-height:32px;height:32px}#tbx-header .explore{padding:0 .9rem;font-size:.95rem}#tbx-header .search button{width:28px;height:28px}#tbx-header .search svg{width:16px;height:16px}#tbx-header .search input{font-size:.95rem}}
-@media (min-width:641px) and (max-width:1120px){#tbx-header .search{width:32px}}
+/* Menu, Search, and Contact share one height at every screen size */
+#tbx-header .explore,#tbx-header .search{min-height:32px;height:32px}#tbx-header .explore{padding:0 .9rem;font-size:.95rem}#tbx-header .search button{width:28px;height:28px}#tbx-header .search svg{width:16px;height:16px}#tbx-header .search input{font-size:.95rem}
+@media (max-width:1120px){#tbx-header .search{width:32px}}
 /* Small screens: the full logo stays, the two dropdowns go (they are in the Menu), Contact stays */
 #tbx-header .logo img.logo-word{width:min(148px,38vw)!important;height:auto!important}
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
+/* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
+@media (max-width:480px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
+@media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar-left{margin-left:.6rem!important}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .95rem}}
+@media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{margin-left:.4rem!important;gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
-@media (min-width:641px) and (max-width:900px){#tbx-header .bar-left{margin-left:.75rem}}
-#tbx-header .sections li.tbx-phone{display:none}
-@media (max-width:640px){#tbx-header .sections li.tbx-phone{display:block}}
+@media (max-width:900px){#tbx-header .bar-left{margin-left:.75rem}}
+
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
