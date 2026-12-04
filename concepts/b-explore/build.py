@@ -111,7 +111,7 @@ CSS = r'''
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
   .top-links button[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:8px;text-decoration-thickness:1.5px}
-  .subnav{background:var(--teal);border-top:1px solid rgba(255,255,255,.18)}
+  .subnav{background:#c5dcdf;border-top:0}
   .scroll-strip{position:relative}
   .scroll-strip ul{cursor:grab;user-select:none;scroll-behavior:auto}
   .scroll-strip ul.dragging{cursor:grabbing}
@@ -130,8 +130,8 @@ CSS = r'''
   .row-strip .strip-arrow.prev{left:-12px}.row-strip .strip-arrow.next{right:-12px}
   @media (hover:none){.strip-arrow{display:none}}
   .subnav ul{list-style:none;margin:0;padding:0 clamp(20px,5vw,96px);display:flex;justify-content:safe center;gap:.25rem;overflow-x:auto;scrollbar-width:none}
-  .subnav a{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:.9rem .8rem;white-space:nowrap;border-bottom:3px solid transparent}
-  .subnav a:hover{color:var(--sun)}
+  .subnav a{display:block;color:var(--teal);text-decoration:none;font-weight:700;font-size:.95rem;padding:.9rem .8rem;white-space:nowrap;border-bottom:3px solid transparent}
+  .subnav a:hover{color:#084052;border-bottom-color:rgba(24,85,104,.35)}
   .subnav a[aria-current="page"]{border-bottom-color:var(--sun)}
   @media (max-width:900px){.subnav ul{justify-content:flex-start}}
 
