@@ -74,8 +74,8 @@ CSS = r'''
   .search svg{width:20px;height:20px}
   .top-links{display:flex;gap:.25rem;position:relative}
   .top-links a,.top-links button{color:#fff;text-decoration:none;font:600 1rem var(--sans);padding:.75rem .85rem;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
-  .top-links a:hover,.top-links button:hover,.top-links button[aria-expanded="true"]{background:none;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1.5px}
-  .top-links a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1.5px}
+  .top-links a:hover,.top-links button:hover,.top-links button[aria-expanded="true"]{background:none;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
+  .top-links a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
   .top-links svg{width:12px;height:12px}
   .drop{position:absolute;right:0;top:calc(100% + 20px);border-top-left-radius:0!important;border-top-right-radius:0!important;background:#084052;color:#fff;border-radius:var(--radius);min-width:320px;width:max-content;max-width:min(440px,92vw);padding:1.5rem 1.75rem 1.5rem;display:none;box-shadow:0 18px 30px -8px rgba(0,0,0,.45);border:0;clip-path:inset(0 -40px -60px -40px)}
   .drop[data-open="true"]{display:block}
@@ -90,11 +90,11 @@ CSS = r'''
   .top-links .drop .mev-all{display:inline-flex}
   @media (max-width:1000px){.drop-grid{grid-template-columns:1fr}.drop.wide{max-height:calc(100vh - 110px);overflow:auto}}
   .drop .drop-title{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
-  .drop .drop-title:hover{color:var(--sun)}
+  .drop .drop-title:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
   .drop .arrow{width:17px;height:17px;min-width:17px;max-width:17px;min-height:17px;max-height:17px;aspect-ratio:1;padding:0;box-sizing:border-box;line-height:0;align-self:center;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .drop .arrow svg{width:10px;height:10px;display:block}
   .drop ul{list-style:none;margin:0;padding:0}
-  .top-links .drop li a{display:block;color:#fff;font-weight:500;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1.5px;border-radius:0;white-space:normal}
+  .top-links .drop li a{display:block;color:#fff;font-weight:500;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1px;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:none;color:var(--sun)}
   .top-links .drop .drop-title,.top-links .drop .drop-title:hover{background:none;border-radius:0}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.75rem}}
@@ -110,7 +110,7 @@ CSS = r'''
   .plus-link .live{transition:background-color .15s,color .15s;font-size:.72rem!important;padding:.2rem .55rem!important}
   .live{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .55rem;border:1.5px solid #E3A538;color:#E3A538;border-radius:2px;line-height:1.25}
   .plus-link:hover .live,.plus-link[aria-current="page"] .live{background:#E3A538;border-color:#E3A538;color:#15262C}
-  .top-links button[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1.5px}
+  .top-links button[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
   .subnav{background:#c5dcdf;border-top:0}
   .scroll-strip{position:relative}
   .scroll-strip ul{cursor:grab;user-select:none;scroll-behavior:auto}
@@ -144,8 +144,8 @@ CSS = r'''
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
   .sections button,.sections a{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 1.05rem/1.3 var(--sans);padding:.55rem 1rem .55rem 0;cursor:pointer;text-decoration:none}
-  .sections button[aria-selected="true"],.sections button:hover,.sections a:hover{color:var(--sun)}
-  .sections button[aria-selected="true"]{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1.5px}
+  .sections button[aria-selected="true"],.sections button:hover,.sections a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
+  .sections button[aria-selected="true"]{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
   .sections .lang{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.18)}
   .sections .grp{margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.18);margin-right:1.75rem}
   .sections .m-only a{font-weight:700}
@@ -155,7 +155,7 @@ CSS = r'''
   .label{font-size:.8rem;font-weight:700;color:var(--teal-pale);margin:0 0 1rem;letter-spacing:.04em;text-transform:uppercase}
   .panel-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(2.5rem,4vw,5rem);align-items:start}
   .p-title{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.5rem;line-height:1.15;color:#fff;text-decoration:none;margin-bottom:1rem;letter-spacing:-.01em;white-space:nowrap}
-  .p-title:hover{color:var(--sun)}
+  .p-title:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:1px}
   .p-title .arrow{width:18px;height:18px;min-width:18px;max-width:18px;min-height:18px;max-height:18px;aspect-ratio:1;padding:0;box-sizing:border-box;line-height:0;align-self:center;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
   .p-title .arrow svg{width:11px;height:11px;display:block}
   .p-links{list-style:none;margin:0;padding:0;max-width:520px}
