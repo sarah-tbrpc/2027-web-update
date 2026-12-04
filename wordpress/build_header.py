@@ -176,9 +176,9 @@ EXTRA_CSS = '''
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
 /* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
 @media (max-width:450px){#tbx-header .logo img.logo-word{width:124px!important}}
-@media (max-width:400px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
+@media (max-width:400px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo{--i:44px}#tbx-header .logo .logo-icon{display:block!important;max-width:none;width:calc(var(--i)*1.2865);height:calc(var(--i)*1.1488);margin:calc(var(--i)*-.0744) calc(var(--i)*-.1433) calc(var(--i)*-.0771) calc(var(--i)*-.1433)}}
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
-@media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
+@media (max-width:350px){#tbx-header .logo{--i:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Put the class tbx-gt-hidden on GTranslate's own switcher so it stays on the page (it does the translating) but out of sight */
 .tbx-gt-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important}
@@ -207,7 +207,7 @@ EXTRA_CSS = '''
 @media (max-width:640px){#tbx-header .top-links .dd.tbx-lang{display:none}
 #tbx-header .sections li.tbx-lang-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0 0;border-bottom:0;color:#fff}
 #tbx-header .tbx-lang-row label{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem/1 var(--sans);color:#fff}
-#tbx-header .tbx-lang-row select{font:600 .95rem/1 var(--sans);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;height:36px;padding:0 2.2rem 0 .95rem;max-width:60%;-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .95rem center/11px 11px}
+#tbx-header .tbx-lang-row select{font:600 .85rem/1.5 var(--sans);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;height:36px;padding:0 2.2rem 0 .95rem;max-width:60%;-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .95rem center/11px 11px}
 #tbx-header .tbx-lang-row select option{color:#084051;background:#fff}
 #tbx-header .mega[data-drill="true"] .tbx-lang-row{display:none}}
 /* Tablets: Menu and Search stay beside the logo. Phones: centered between the logo and Contact */
@@ -384,6 +384,8 @@ JS = r'''(function(){
       var L=prev.hidden?'#000 0,#000 0':'transparent 0,transparent 48px,#000 104px', Rt=next.hidden?'#000 100%':'#000 calc(100% - 104px),transparent calc(100% - 48px),transparent 100%', m='linear-gradient(90deg,'+L+','+Rt+')'; ul.style.webkitMaskImage=m; ul.style.maskImage=m; }
     var c=ul.querySelector('[aria-current]'); if(c&&ul.scrollWidth>ul.clientWidth){ var l=c.parentElement; if(l.offsetLeft+l.offsetWidth>ul.clientWidth-24) ul.scrollLeft=l.offsetLeft-(ul.clientWidth-l.offsetWidth)/2; }
     ul.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(upd);
+    /* Re-check once the rest of the page has settled, and whenever the strip changes size, so the arrows never go missing */
+    window.addEventListener('load',upd); [300,1200,3000].forEach(function(t){ setTimeout(upd,t); }); if(window.ResizeObserver) new ResizeObserver(upd).observe(ul);
   })();
   /* Language: hands the choice to GTranslate when it is on the page; the standalone preview only updates the label */
   var lb=R.querySelector('.tbx-lang>button'), ls=R.querySelector('#tbx-lang-sel'), lo=[].slice.call(R.querySelectorAll('.tbx-lang [data-lang]'));
