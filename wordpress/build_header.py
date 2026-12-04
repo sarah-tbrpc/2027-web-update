@@ -54,7 +54,7 @@ def header(embed):
         lis = ''.join(f'<li>{a(l)}</li>' for l in s['links'])
         drops += f'''<div class="dd"><button type="button" aria-expanded="false" aria-controls="tbx-drop-{k}">{t(s["label"])} {CHEV}</button>
       <div class="drop" id="tbx-drop-{k}">{title(s, su, "drop-title")}<ul>{lis}</ul></div></div>'''
-    quick = ''.join(a(q['label'], given=q.get('url')) for q in M.get('quick_links', []))
+    quick = ''.join(a(q['label'], cls='tbx-cta', given=q.get('url')) for q in M.get('quick_links', []))
     b = M.get('badge'); badge = f'<a class="plus-link" href="{u(b["label"], b.get("url"))}"><span class="live">{t(b["label"])}</span></a>' if b else ''
     ml = M['mission_link']
     return f'''<header class="site">
@@ -96,7 +96,9 @@ EXTRA_CSS = '''
 #tbx-header img{max-width:100%;height:auto;display:block}
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-#tbx-header .top-links>a{font-family:var(--serif)!important;font-weight:700}
+/* Contact button: the live site's orange-to-gold gradient */
+#tbx-header .top-links>a.tbx-cta,#tbx-header .top-links>a.tbx-cta:hover{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;font:800 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;padding:.7rem 1.05rem;border-radius:2px;text-decoration:none;margin-left:.6rem;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+#tbx-header .top-links>a.tbx-cta:hover{filter:brightness(1.07)}
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
