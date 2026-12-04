@@ -52,12 +52,14 @@ def feed_config(embed):
     return {'posts': F['posts'] if embed else 'sample-posts.json', 'events': F['events'] if embed else 'sample-events.json',
             'all': [t(F['all_updates']['label']), F['all_updates']['url']], 'cal': [t(F['calendar']['label']), F['calendar']['url']],
             'everything': F['everything'], 'postsOnly': F['posts_only'], 'meetingsOnly': F['meetings_only'], 'match': match,
-            'colors': [[k, bg] for k, bg, fg, img in CD['EV_STYLE']]}
+            'colors': [[k, bg] for k, bg, fg, img in CD['EV_STYLE']],
+            'feat': {'slug': [x.lower() for x in F['featured']['slug'] + F['featured']['names']], 'tags': F['featured']['tags'] if embed else None, 'cats': F['featured']['categories'] if embed else None, 'posts': F['featured']['posts']}}
+FEATURED_SAMPLE = ('Registration Is Open', 'Tree Canopy', 'Dengue')
 def samples():
     # Stand-ins for the two live feeds, in the same shape WordPress returns, so the preview runs the real code path
     import datetime as dt
     posts = [{'id': i, 'date': d + 'T09:00:00', 'link': '#', 'title': {'rendered': html.escape(ti)},
-              '_embedded': {'wp:featuredmedia': [{'source_url': '../img/' + img}], 'wp:term': [[{'name': kind}]]}} for i, (d, kind, ti, src, href, img) in enumerate(CD['RECENT_ITEMS'])]
+              '_embedded': {'wp:featuredmedia': [{'source_url': '../img/' + img}], 'wp:term': [[{'name': kind}]] + ([[{'name': 'Featured News', 'slug': 'featured-news'}]] if any(x in ti for x in FEATURED_SAMPLE) else [])}} for i, (d, kind, ti, src, href, img) in enumerate(CD['RECENT_ITEMS'])]
     today = dt.date.today().isoformat(); evs = []
     for i, (d, ti, w, tags) in enumerate(CD['UPCOMING']):
         if d < today: continue
@@ -231,9 +233,9 @@ JS = r'''(function(){
   function safe(u){ return /^(https?:|\/|#|\.\.?\/|[\w-]+\.json)/i.test(u||'')?u:'#'; }
   function hit(text,words){ text=text.toLowerCase(); return words.some(function(w){ return text.indexOf(w.toLowerCase())>-1; }); }
   function more(pair){ var a=el('a','mev-all'); a.href=pair[1]; a.innerHTML=ARW; a.insertBefore(document.createTextNode(pair[0]+' '),a.firstChild); return a; }
-  function tidy(posts,events){
-    var P=(posts||[]).map(function(p){ var em=p._embedded||{}, fm=(em['wp:featuredmedia']||[])[0]||{}, sz=(fm.media_details||{}).sizes||{}, tm=((em['wp:term']||[])[0]||[])[0]||{}, d=new Date(p.date);
-      return {t:plain(p.title&&p.title.rendered), u:safe(p.link), i:safe((sz.medium_large||sz.medium||{}).source_url||fm.source_url||''), k:plain(tm.name||'Update'), m:isNaN(d)?'':MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(), c:(em['wp:term']||[]).reduce(function(a,g){ return a.concat((g||[]).map(function(x){return x.name;})); },[]).join(' ')}; });
+  function tidy(posts,events,forceF){
+    var P=(posts||[]).map(function(p){ var em=p._embedded||{}, fm=(em['wp:featuredmedia']||[])[0]||{}, sz=(fm.media_details||{}).sizes||{}, terms=(em['wp:term']||[]).reduce(function(a,g){ return a.concat(g||[]); },[]), isF=function(x){ var s=CFG.feat.slug; return s.indexOf(String(x.slug||'').toLowerCase())>-1||s.indexOf(String(x.name||'').toLowerCase())>-1; }, tm=((em['wp:term']||[])[0]||[]).filter(function(x){ return !isF(x); })[0]||{}, d=new Date(p.date);
+      return {t:plain(p.title&&p.title.rendered), u:safe(p.link), i:safe((sz.medium_large||sz.medium||{}).source_url||fm.source_url||''), k:plain(tm.name||'Update'), m:isNaN(d)?'':MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(), s:isNaN(d)?0:d.getTime(), f:forceF||terms.some(isF), c:terms.map(function(x){return x.name;}).join(' ')}; });
     var E=((events&&events.events)||[]).map(function(e){ var d=new Date(String(e.start_date).replace(' ','T')), h=d.getHours(), mi=d.getMinutes(), v=e.venue&&e.venue.venue?plain(e.venue.venue):'';
       var when=isNaN(d)?'':DAY[d.getDay()]+(e.all_day?'':', '+((h%12)||12)+':'+(mi<10?'0':'')+mi+(h<12?' a.m.':' p.m.'));
       return {t:plain(e.title), u:safe(e.url), d:isNaN(d)?null:[MON[d.getMonth()].slice(0,3),d.getDate()], w:when+(when&&v?' \u00b7 ':'')+v, c:(e.categories||[]).map(function(x){return x.name;}).join(' ')}; }).filter(function(e){return e.d;});
@@ -259,16 +261,22 @@ JS = r'''(function(){
     var hb=R.querySelector('.tbx-home-feed');
     if(hb){ hb.textContent='';
       if(FEED.P.length){ var col=el('div'), ft2=el('div','feat'); col.appendChild(el('p','label','Updates'));
-        FEED.P.slice(0,6).forEach(function(p){ var ar=el('article'), im=el('img'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); ar.appendChild(im); ar.appendChild(el('span','kind',p.k)); ar.appendChild(h); ar.appendChild(el('span','meta',p.m)); ft2.appendChild(ar); });
+        FEED.P.filter(function(p){return p.f;}).concat(FEED.P.filter(function(p){return !p.f;})).slice(0,6).forEach(function(p){ var ar=el('article'), im=el('img'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); ar.appendChild(im); ar.appendChild(el('span','kind',p.k)); ar.appendChild(h); ar.appendChild(el('span','meta',p.m)); ft2.appendChild(ar); });
         col.appendChild(ft2); col.appendChild(more(CFG.all)); hb.appendChild(col); }
       if(FEED.E.length) hb.appendChild(meet(FEED.E)); }
     fit();
   }
   function load(){
     if(asked||!CFG) return; asked=true;
-    try{ var c=JSON.parse(sessionStorage.getItem('tbx-feed-v1')||'null'); if(c&&Date.now()-c.at<6e5){ FEED=c.f; draw(); return; } }catch(e){}
+    try{ var c=JSON.parse(sessionStorage.getItem('tbx-feed-v2')||'null'); if(c&&Date.now()-c.at<6e5){ FEED=c.f; draw(); return; } }catch(e){}
     function get(u){ return fetch(u,{credentials:'omit'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
-    Promise.all([get(CFG.posts),get(CFG.events)]).then(function(r){ FEED=tidy(r[0],r[1]); try{ sessionStorage.setItem('tbx-feed-v1',JSON.stringify({at:Date.now(),f:FEED})); }catch(e){} draw(); });
+    function ids(u){ return u?get(u).then(function(a){ return (a||[]).map(function(x){return x.id;}); }):Promise.resolve([]); }
+    /* Featured posts older than the newest batch are fetched by their tag or category so they still lead Home */
+    var older=Promise.all([ids(CFG.feat.tags),ids(CFG.feat.cats)]).then(function(x){ var q=[]; if(x[0].length) q.push(get(CFG.feat.posts+'&tags='+x[0].join(','))); if(x[1].length) q.push(get(CFG.feat.posts+'&categories='+x[1].join(','))); return Promise.all(q); }).then(function(a){ return a.reduce(function(o,l){ return o.concat(l||[]); },[]); }).catch(function(){ return []; });
+    Promise.all([get(CFG.posts),get(CFG.events),older]).then(function(r){ FEED=tidy(r[0],r[1]); var seen={}; FEED.P.forEach(function(p){ seen[p.u+p.t]=p; });
+      tidy(r[2],null,true).P.forEach(function(p){ var k=p.u+p.t; if(seen[k]) seen[k].f=true; else { seen[k]=p; FEED.P.push(p); } });
+      FEED.P.sort(function(a,b){ return b.s-a.s; });
+      try{ sessionStorage.setItem('tbx-feed-v2',JSON.stringify({at:Date.now(),f:FEED})); }catch(e){} draw(); });
   }
   /* Show as many updates and meetings as fit beside the section list, at least one of each */
   function fit(){

@@ -274,6 +274,20 @@
       "gis": [
         "maps"
       ]
+    },
+    "featured": {
+      "_note": "Posts carrying this tag or category lead the Home panel's Updates, newest first; other recent posts fill any remaining space.",
+      "slug": [
+        "featured-news",
+        "featured"
+      ],
+      "tags": "/wp-json/wp/v2/tags?slug=featured-news,featured",
+      "categories": "/wp-json/wp/v2/categories?slug=featured-news,featured",
+      "posts": "/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia,wp:term",
+      "names": [
+        "Featured News",
+        "Featured"
+      ]
     }
   }
 }
