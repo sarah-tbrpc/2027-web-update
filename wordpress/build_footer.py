@@ -40,7 +40,7 @@ def markup(embed):
     socials = ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener" aria-label="{html.escape(n)}">{ICONS[n]}</a>' for n, u in F['socials'] if u)
     follow = ''.join(f'<li>{x}</li>' for x in (link(p, embed) for p in F['follow_links']) if x)
     links = ''.join(x for x in (link(p, embed) for p in F['links']) if x)
-    join = link(F['join'], embed, 'tbf-join', f'{t(F["join"][0])} <span class="tbf-arrow">{ARROW}</span>')
+    join = link(F['join'], embed, 'tbf-join', f'{t(F["join"][0])} <span class="tbf-arrow">{ARROW}</span>') if F.get('join') else ''
     year = datetime.date.today().year
     return f'''<footer class="tbf">
   <div class="tbf-wrap">

@@ -1,5 +1,5 @@
 {
-  "_note": "Footer content for the live site. A link with an empty address is left out of the code for the live site and listed on the preview page.",
+  "_note": "Footer content for the live site. Every link here was checked against tbrpc.org on December 4, 2026. A link with an empty address is left out.",
   "logo_url": "",
   "home_url": "/",
   "email": "info@tbrpc.org",
@@ -12,10 +12,7 @@
     "About the Council's Mission",
     "/about/"
   ],
-  "join": [
-    "Join Us",
-    ""
-  ],
+  "join": null,
   "follow_title": "Follow TBRPC",
   "socials": [
     [
@@ -37,10 +34,6 @@
   ],
   "follow_links": [
     [
-      "More TBRPC Social Accounts",
-      ""
-    ],
-    [
       "TBRPC Newsletters",
       "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988"
     ],
@@ -55,28 +48,8 @@
       "/sitemap/"
     ],
     [
-      "For Media",
-      ""
-    ],
-    [
-      "Privacy Policy",
-      ""
-    ],
-    [
-      "Public Records",
-      ""
-    ],
-    [
       "Non-Discrimination and Civil Rights",
       "#popup-disclaimer"
-    ],
-    [
-      "Budget and Annual Reports",
-      ""
-    ],
-    [
-      "Financial Reports",
-      ""
     ],
     [
       "Accessibility",
