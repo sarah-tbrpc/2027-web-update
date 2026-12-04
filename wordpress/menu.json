@@ -214,5 +214,31 @@
     "Subscribe to Our Email Lists": "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988",
     "News and Events": "/news/",
     "Resources": "/document-library/"
-  }
+  },
+  "languages": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "es",
+      "label": "Español"
+    },
+    {
+      "code": "ht",
+      "label": "Kreyòl Ayisyen"
+    },
+    {
+      "code": "vi",
+      "label": "Tiếng Việt"
+    },
+    {
+      "code": "pt",
+      "label": "Português"
+    },
+    {
+      "code": "zh-CN",
+      "label": "中文"
+    }
+  ]
 }

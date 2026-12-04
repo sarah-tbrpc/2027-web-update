@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONCEPT = os.path.join(HERE, '..', 'concepts', 'b-explore')
 M = json.load(open(os.path.join(HERE, 'menu.json'), encoding='utf-8'))
 URLS = M.get('urls', {})
+GLOBE = '<svg class="tbx-globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></g></svg>'
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 MISSING = []
@@ -54,6 +55,15 @@ def header(embed):
         lis = ''.join(f'<li>{a(l)}</li>' for l in s['links'])
         drops += f'''<div class="dd"><button type="button" aria-expanded="false" aria-controls="tbx-drop-{k}">{t(s["label"])} {CHEV}</button>
       <div class="drop" id="tbx-drop-{k}">{title(s, su, "drop-title")}<ul>{lis}</ul></div></div>'''
+    L = M.get('languages', []); lang = lang_row = ''
+    if L:
+        # Language names stay in their own language, so translation tools must leave them alone
+        items = ''.join(f'<li><a href="#" class="notranslate" translate="no" lang="{l["code"]}" data-lang="{l["code"]}"{" aria-current=true" if i == 0 else ""}>{html.escape(l["label"])}</a></li>' for i, l in enumerate(L))
+        lang = f'''<div class="dd tbx-lang"><button type="button" class="notranslate" translate="no" aria-expanded="false" aria-controls="tbx-drop-lang" aria-label="Language: {html.escape(L[0]["label"])}">{GLOBE}<span class="tbx-lang-code">{L[0]["code"][:2].upper()}</span></button>
+      <div class="drop" id="tbx-drop-lang"><p class="label">Language</p><ul>{items}</ul></div></div>'''
+        opts = ''.join(f'<option value="{l["code"]}" lang="{l["code"]}">{html.escape(l["label"])}</option>' for l in L)
+        lang_row = f'<li role="presentation" class="tbx-lang-row notranslate" translate="no"><label for="tbx-lang-sel">{GLOBE}<span>Language</span></label><select id="tbx-lang-sel">{opts}</select></li>'
+        tabs += lang_row
     quick = ''.join(a(q['label'], cls='tbx-cta', given=q.get('url')) for q in M.get('quick_links', []))
     b = M.get('badge'); badge = f'<a class="plus-link" href="{u(b["label"], b.get("url"))}"><span class="live">{t(b["label"])}</span></a>' if b else ''
     ml = M['mission_link']
@@ -70,6 +80,7 @@ def header(embed):
     </div>
     <nav class="top-links bar-right" aria-label="Quick links">
       {drops}
+      {lang}
       {quick}
       {badge}
     </nav>
@@ -111,6 +122,23 @@ EXTRA_CSS = '''
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
+/* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
+#tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
+#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .65rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .78rem/1 var(--sans)!important;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#tbx-header .top-links .tbx-lang>button:hover,#tbx-header .top-links .tbx-lang>button[aria-expanded="true"]{background:#fff;color:#084051;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun);text-decoration:none}
+#tbx-header .tbx-globe{width:16px;height:16px;flex:0 0 auto}
+#tbx-header .tbx-lang .drop{min-width:210px;padding:1.25rem 1.5rem}
+#tbx-header .tbx-lang .drop .label{margin:0 0 .5rem;font:700 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+#tbx-header .top-links .tbx-lang .drop li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.5rem;padding-bottom:.5rem}
+#tbx-header .top-links .tbx-lang .drop li a[aria-current]{color:var(--sun);font-weight:700}
+#tbx-header .tbx-lang .drop li a[aria-current]::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);flex:0 0 auto}
+#tbx-header .sections li.tbx-lang-row{display:none}
+@media (max-width:640px){#tbx-header .top-links .dd.tbx-lang{display:none}
+#tbx-header .sections li.tbx-lang-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:0;color:#fff}
+#tbx-header .tbx-lang-row label{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem/1 var(--sans);color:#fff}
+#tbx-header .tbx-lang-row select{font:600 .95rem/1 var(--sans);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;height:36px;padding:0 .8rem;max-width:60%}
+#tbx-header .tbx-lang-row select option{color:#084051;background:#fff}
+#tbx-header .mega[data-drill="true"] .tbx-lang-row{display:none}}
 /* Tablets: Menu and Search stay beside the logo. Phones: centered between the logo and Contact */
 @media (max-width:900px){#tbx-header .bar-left{margin-left:.75rem}}
 @media (max-width:640px){#tbx-header .bar-left{margin-left:auto!important}#tbx-header .top-links{margin-left:auto!important}}
@@ -147,6 +175,13 @@ JS = r'''(function(){
   [].forEach.call(mega.querySelectorAll('.back'),function(b){ b.addEventListener('click',function(){ mega.dataset.drill='false'; var cur=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]; if(cur) cur.focus(); }); });
   ex.addEventListener('click',function(){ setMega(ex.getAttribute('aria-expanded')!=='true'); });
   dds.forEach(function(d){ d.b.addEventListener('click',function(){ var open=d.b.getAttribute('aria-expanded')==='true'; if(mega.dataset.open==='true') setMega(false); dds.forEach(function(x){setDrop(x,false);}); setDrop(d,!open); }); });
+  /* Language: hands the choice to GTranslate when it is on the page; the standalone preview only updates the label */
+  var lb=R.querySelector('.tbx-lang>button'), ls=R.querySelector('#tbx-lang-sel'), lo=[].slice.call(R.querySelectorAll('.tbx-lang [data-lang]'));
+  function showLang(c){ lo.forEach(function(a){ if(a.dataset.lang===c){ a.setAttribute('aria-current','true'); if(lb){ lb.setAttribute('aria-label','Language: '+a.textContent); lb.querySelector('.tbx-lang-code').textContent=c.slice(0,2).toUpperCase(); } } else a.removeAttribute('aria-current'); }); if(ls) ls.value=c; }
+  function setLang(c){ showLang(c); if(typeof window.doGTranslate==='function') window.doGTranslate('en|'+c); }
+  lo.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); setLang(a.dataset.lang); dds.forEach(function(d){setDrop(d,false);}); if(lb) lb.focus(); }); });
+  if(ls) ls.addEventListener('change',function(){ setLang(ls.value); });
+  var gm=document.cookie.match(/(?:^|; )googtrans=\/[^\/]*\/([^;]+)/); if(gm) showLang(decodeURIComponent(gm[1]));
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(mega.dataset.open==='true'){ setMega(false); ex.focus(); } dds.forEach(function(d){ if(d.b.getAttribute('aria-expanded')==='true'){ setDrop(d,false); d.b.focus(); } }); });
   document.addEventListener('click',function(e){ if(R.contains(e.target)) return; if(mega.dataset.open==='true') setMega(false); dds.forEach(function(d){setDrop(d,false);}); });
 })();'''
