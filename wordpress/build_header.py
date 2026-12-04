@@ -240,6 +240,10 @@ EXTRA_CSS = '''
 #tbx-header .tbx-search-x svg{width:18px;height:18px}
 #tbx-header .tbx-search button:focus-visible{outline:2px solid #E1B032;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#tbx-header .tbx-search{transition:none}}
+/* Search looks the same on hover as it does when selected, matching the Menu button */
+#tbx-header .search:hover{background:#fff;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun)}
+#tbx-header .search:hover input,#tbx-header .search:hover button{color:#084051}
+#tbx-header .search:hover input::placeholder{color:#084051;opacity:1}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
