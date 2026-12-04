@@ -71,9 +71,8 @@ CSS = r'''
   .search:focus-within{outline:none;background:#fff;border-color:var(--sun);box-shadow:0 0 0 1.5px var(--sun)}
   .search:focus-within input,.search:focus-within button{color:var(--night)}
   .search:focus-within input::placeholder{color:var(--night);opacity:1}
-  .search:focus-within button:hover{background:rgba(14,34,41,.1)}
   .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
-  .search button:hover{background:rgba(255,255,255,.12)}
+  .search button:hover{background:none}
   .search svg{width:20px;height:20px}
   .top-links{display:flex;gap:.25rem;position:relative}
   .top-links a,.top-links button{color:#fff;text-decoration:none;font:600 1rem var(--sans);padding:.75rem .85rem;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
