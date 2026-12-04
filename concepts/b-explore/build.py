@@ -116,7 +116,7 @@ CSS = r'''
   .scroll-strip ul{cursor:grab;user-select:none;scroll-behavior:auto}
   .scroll-strip ul.dragging{cursor:grabbing}
   .scroll-strip ul.dragging a{pointer-events:none}
-  .strip-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:var(--night);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .strip-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:var(--teal);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
   .strip-arrow svg{width:12px;height:12px;display:block}
   .strip-arrow{padding:0;line-height:0}
   .strip-arrow:hover{background:var(--sun);color:var(--ink);border-color:var(--sun)}
