@@ -138,6 +138,8 @@ CSS = r'''
   /* ---------- Explore menu ---------- */
   .mega{display:none;background:#084052;color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
   .mega[data-open="true"]{display:block}
+  .search input,.search input::placeholder{font-family:var(--serif)}
+  @media (min-width:1121px){.explore,.search{min-height:40px}.explore{padding:0 .95rem}.search button{width:34px;height:34px}.search svg{width:18px;height:18px}}
   .sections button,.sections a,.top-links button[aria-controls],.explore,.top-links .drop .drop-title{font-family:var(--serif)!important;font-weight:700}
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
