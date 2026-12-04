@@ -1,0 +1,89 @@
+{
+  "_note": "Footer content for the live site. A link with an empty address is left out of the code for the live site and listed on the preview page.",
+  "logo_url": "",
+  "home_url": "/",
+  "email": "info@tbrpc.org",
+  "phone": "727-570-5151",
+  "address": [
+    "4000 Gateway Centre Blvd. Suite 100, Pinellas Park, Florida 33782",
+    "https://www.google.com/maps/search/?api=1&query=4000+Gateway+Centre+Blvd+Suite+100+Pinellas+Park+FL+33782"
+  ],
+  "mission": [
+    "About the Council's Mission",
+    "/about/"
+  ],
+  "join": [
+    "Join Us",
+    ""
+  ],
+  "follow_title": "Follow TBRPC",
+  "socials": [
+    [
+      "Facebook",
+      "https://www.facebook.com/tampabayrpc/"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/tampabayrpc/"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/company/tampabayrpc"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/channel/UCmHpFM3taiu-hIjwdjBqPHA"
+    ]
+  ],
+  "follow_links": [
+    [
+      "More TBRPC Social Accounts",
+      ""
+    ],
+    [
+      "TBRPC Newsletters",
+      "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988"
+    ],
+    [
+      "Contact TBRPC",
+      "/contact/"
+    ]
+  ],
+  "links": [
+    [
+      "Sitemap",
+      "/sitemap/"
+    ],
+    [
+      "For Media",
+      ""
+    ],
+    [
+      "Privacy Policy",
+      ""
+    ],
+    [
+      "Public Records",
+      ""
+    ],
+    [
+      "Non-Discrimination and Civil Rights",
+      "#popup-disclaimer"
+    ],
+    [
+      "Budget and Annual Reports",
+      ""
+    ],
+    [
+      "Financial Reports",
+      ""
+    ],
+    [
+      "Accessibility",
+      "#popup-accessibility"
+    ]
+  ],
+  "page_editor": "Sarah Vitale",
+  "official": "Maria Robles, Manager of Administration/Public Information",
+  "legal": "Under Florida law, email addresses are public records. If you do not want your email address released in response to a public records request, do not send electronic mail to this entity. Instead, contact this office by phone or in writing."
+}
