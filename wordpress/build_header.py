@@ -97,7 +97,7 @@ EXTRA_CSS = '''
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Contact button: the live site's orange-to-gold gradient */
-#tbx-header .top-links>a.tbx-cta,#tbx-header .top-links>a.tbx-cta:hover{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;font:800 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;padding:.55rem 1.15rem;border-radius:999px;text-decoration:none;margin-left:.6rem;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+#tbx-header .top-links>a.tbx-cta,#tbx-header .top-links>a.tbx-cta:hover{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;font:700 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;padding:.55rem 1.15rem;border-radius:999px;text-decoration:none;margin-left:.6rem}
 #tbx-header .top-links>a.tbx-cta:hover{filter:brightness(1.07)}
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
