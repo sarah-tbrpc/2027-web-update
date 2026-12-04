@@ -243,7 +243,8 @@ JS = r'''(function(){
   ex.addEventListener('click',function(){ setMega(ex.getAttribute('aria-expanded')!=='true'); });
   dds.forEach(function(d){ d.b.addEventListener('click',function(){ var open=d.b.getAttribute('aria-expanded')==='true'; if(mega.dataset.open==='true') setMega(false); dds.forEach(function(x){setDrop(x,false);}); setDrop(d,!open); }); });
   /* Updates and Upcoming Meetings: read once from the site's own feeds when the menu is first used */
-  var CFG=JSON.parse(R.getAttribute('data-feeds')||'null'), FEED=null, asked=false;
+  var CFG=null, FEED=null, asked=false, STAT={}, DBG=/[?&]tbxdebug\b/.test(location.search);
+  try{ CFG=JSON.parse(R.getAttribute('data-feeds')||'null'); }catch(e){ STAT.config='could not read settings: '+e.message; }
   var ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var MON=['January','February','March','April','May','June','July','August','September','October','November','December'], DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
@@ -252,11 +253,14 @@ JS = r'''(function(){
   function hit(text,words){ text=text.toLowerCase(); return words.some(function(w){ return text.indexOf(w.toLowerCase())>-1; }); }
   function more(pair){ var a=el('a','mev-all'); a.href=pair[1]; a.innerHTML=ARW; a.insertBefore(document.createTextNode(pair[0]+' '),a.firstChild); return a; }
   function tidy(posts,events,forceF){
-    var P=(posts||[]).map(function(p){ var em=p._embedded||{}, fm=(em['wp:featuredmedia']||[])[0]||{}, sz=(fm.media_details||{}).sizes||{}, terms=(em['wp:term']||[]).reduce(function(a,g){ return a.concat(g||[]); },[]), isF=function(x){ var s=CFG.feat.slug; return s.indexOf(String(x.slug||'').toLowerCase())>-1||s.indexOf(String(x.name||'').toLowerCase())>-1; }, tm=((em['wp:term']||[])[0]||[]).filter(function(x){ return !isF(x); })[0]||{}, d=new Date(p.date);
+    function arr(x){ return Array.isArray(x)?x:[]; }
+    function each(list,fn){ var o=[]; arr(list).forEach(function(x){ try{ var v=fn(x); if(v) o.push(v); }catch(e){ STAT.item=String(e.message||e); } }); return o; }
+    var P=each(posts,function(p){ var em=p._embedded||{}, fm=arr(em['wp:featuredmedia'])[0]||{}, sz=(fm.media_details||{}).sizes||{}, groups=arr(em['wp:term']).map(arr), terms=groups.reduce(function(a,g){ return a.concat(g); },[]), isF=function(x){ var s=CFG.feat.slug; return s.indexOf(String(x.slug||'').toLowerCase())>-1||s.indexOf(String(x.name||'').toLowerCase())>-1; }, tm=(groups[0]||[]).filter(function(x){ return !isF(x); })[0]||{}, d=new Date(p.date);
+      if(!p.title||!plain(p.title.rendered)) return null;
       return {t:plain(p.title&&p.title.rendered), u:safe(p.link), i:safe((sz.medium_large||sz.medium||{}).source_url||fm.source_url||''), k:plain(tm.name||'Update'), m:isNaN(d)?'':MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(), s:isNaN(d)?0:d.getTime(), f:forceF||terms.some(isF), c:terms.map(function(x){return x.name;}).join(' ')}; });
-    var E=((events&&events.events)||[]).map(function(e){ var d=new Date(String(e.start_date).replace(' ','T')), h=d.getHours(), mi=d.getMinutes(), v=e.venue&&e.venue.venue?plain(e.venue.venue):'';
+    var E=each(events&&events.events,function(e){ var d=new Date(String(e.start_date).replace(' ','T')), h=d.getHours(), mi=d.getMinutes(), v=e.venue&&e.venue.venue?plain(e.venue.venue):'';
       var when=isNaN(d)?'':DAY[d.getDay()]+(e.all_day?'':', '+((h%12)||12)+':'+(mi<10?'0':'')+mi+(h<12?' a.m.':' p.m.'));
-      return {t:plain(e.title), u:safe(e.url), d:isNaN(d)?null:[MON[d.getMonth()].slice(0,3),d.getDate()], w:when+(when&&v?' \u00b7 ':'')+v, c:(e.categories||[]).map(function(x){return x.name;}).join(' ')}; }).filter(function(e){return e.d;});
+      return {t:plain(e.title), u:safe(e.url), d:isNaN(d)?null:[MON[d.getMonth()].slice(0,3),d.getDate()], w:when+(when&&v?' \u00b7 ':'')+v, c:arr(e.categories).map(function(x){return x.name;}).join(' ')}; }).filter(function(e){return e.d;});
     return {P:P,E:E};
   }
   function meet(E){ var wr=el('div','mev-wrap'); wr.appendChild(el('p','label','Upcoming Meetings')); var ml=el('ul','mev-list');
@@ -282,19 +286,23 @@ JS = r'''(function(){
         FEED.P.filter(function(p){return p.f;}).concat(FEED.P.filter(function(p){return !p.f;})).slice(0,6).forEach(function(p){ var ar=el('article'), im=el('img'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); ar.appendChild(im); ar.appendChild(el('span','kind',p.k)); ar.appendChild(h); ar.appendChild(el('span','meta',p.m)); ft2.appendChild(ar); });
         col.appendChild(ft2); col.appendChild(more(CFG.all)); hb.appendChild(col); }
       if(FEED.E.length) hb.appendChild(meet(FEED.E)); }
+    if(DBG){ var note=el('p',null,'Header check: '+Object.keys(STAT).map(function(k){ return k+' = '+STAT[k]; }).join('; ')); note.style.cssText='margin:1rem 0 0;padding:.6rem .8rem;background:#fff;color:#084051;font:500 .85rem/1.4 var(--sans);border-radius:6px'; (hb||R.querySelector('.tbx-feed')).appendChild(note); }
     fit();
   }
   function load(){
-    if(asked||!CFG) return; asked=true;
-    try{ var c=JSON.parse(sessionStorage.getItem('tbx-feed-v2')||'null'); if(c&&Date.now()-c.at<6e5){ FEED=c.f; draw(); return; } }catch(e){}
-    function get(u){ return fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'}}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+    if(asked) return; if(!CFG){ if(DBG){ FEED={P:[],E:[]}; draw(); } return; } asked=true;
+    try{ var c=JSON.parse(sessionStorage.getItem('tbx-feed-v3')||'null'); if(!DBG&&c&&Date.now()-c.at<6e5){ FEED=c.f; draw(); return; } }catch(e){}
+    function get(u,name){ return fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'}}).then(function(r){ if(name) STAT[name]='HTTP '+r.status; return r.ok?r.json():null; }).then(function(j){ if(name&&j) STAT[name]+=', '+(Array.isArray(j)?j.length:arr0(j.events).length)+' items'; return j; }).catch(function(e){ if(name) STAT[name]=(STAT[name]||'')+' failed: '+(e.message||e); return null; }); }
+    function arr0(x){ return Array.isArray(x)?x:[]; }
     function ids(u){ return u?get(u).then(function(a){ return (a||[]).map(function(x){return x.id;}); }):Promise.resolve([]); }
     /* Featured posts older than the newest batch are fetched by their tag or category so they still lead Home */
     var older=Promise.all([ids(CFG.feat.tags),ids(CFG.feat.cats)]).then(function(x){ var q=[]; if(x[0].length) q.push(get(CFG.feat.posts+'&tags='+x[0].join(','))); if(x[1].length) q.push(get(CFG.feat.posts+'&categories='+x[1].join(','))); return Promise.all(q); }).then(function(a){ return a.reduce(function(o,l){ return o.concat(l||[]); },[]); }).catch(function(){ return []; });
-    Promise.all([get(CFG.posts),get(CFG.events),older]).then(function(r){ FEED=tidy(r[0],r[1]); var seen={}; FEED.P.forEach(function(p){ seen[p.u+p.t]=p; });
+    Promise.all([get(CFG.posts,'posts'),get(CFG.events,'events'),older]).then(function(r){ FEED=tidy(r[0],r[1]); var seen={}; FEED.P.forEach(function(p){ seen[p.u+p.t]=p; });
       tidy(r[2],null,true).P.forEach(function(p){ var k=p.u+p.t; if(seen[k]) seen[k].f=true; else { seen[k]=p; FEED.P.push(p); } });
       FEED.P.sort(function(a,b){ return b.s-a.s; });
-      try{ sessionStorage.setItem('tbx-feed-v2',JSON.stringify({at:Date.now(),f:FEED})); }catch(e){} draw(); });
+      STAT.shown=FEED.P.length+' posts, '+FEED.E.length+' events';
+      if(r[0]&&r[1]){ try{ sessionStorage.setItem('tbx-feed-v3',JSON.stringify({at:Date.now(),f:FEED})); }catch(e){} } else asked=false;
+      draw(); }).catch(function(e){ STAT.error=String(e&&e.message||e); asked=false; FEED=FEED||{P:[],E:[]}; draw(); });
   }
   /* Show as many updates and meetings as fit beside the section list, at least one of each */
   function fit(){
