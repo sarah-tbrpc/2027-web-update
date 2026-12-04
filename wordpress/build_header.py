@@ -174,11 +174,12 @@ EXTRA_CSS = '''
 /* Small screens: the full logo stays, the two dropdowns go (they are in the Menu), Contact stays */
 #tbx-header .logo img.logo-word{width:min(148px,38vw)!important;height:auto!important}
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
-/* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
+/* Phones: the full logo stays and scales down a little so Menu and Contact still fit beside it */
 @media (max-width:450px){#tbx-header .logo img.logo-word{width:124px!important}}
-@media (max-width:400px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo{--i:44px}#tbx-header .logo .logo-icon{display:block!important;max-width:none;width:calc(var(--i)*1.2865);height:calc(var(--i)*1.1488);margin:calc(var(--i)*-.0744) calc(var(--i)*-.1433) calc(var(--i)*-.0771) calc(var(--i)*-.1433)}}
+@media (max-width:400px){#tbx-header .logo img.logo-word{width:116px!important}}
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
-@media (max-width:350px){#tbx-header .logo{--i:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
+@media (max-width:380px){#tbx-header .logo img.logo-word{width:100px!important}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
+@media (max-width:340px){#tbx-header .logo img.logo-word{width:84px!important}#tbx-header .explore{padding:0 .5rem}#tbx-header .top-links>a.tbx-cta{padding:0 .55rem}#tbx-header .bar{gap:.3rem}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Put the class tbx-gt-hidden on GTranslate's own switcher so it stays on the page (it does the translating) but out of sight */
 .tbx-gt-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important}
