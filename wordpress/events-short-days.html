@@ -1,0 +1,31 @@
+<!-- TBRPC events list: on phones the date boxes show THU / DEC instead of THURSDAY / DECEMBER. Paste as an HTML snippet in WPCode, site wide. -->
+<style>
+.tribe-events .tbx-date-short{display:none}
+@media (max-width:768px){
+  .tribe-events .tbx-date-long{display:none}
+  .tribe-events .tbx-date-short{display:inline}
+}
+</style>
+<script>
+(function(){
+  var SEL='.tribe-events-calendar-list__event-date-tag-weekday, .tribe-events-calendar-list__event-date-tag-month';
+  /* Keeps the full word for larger screens and adds the first three letters for phones */
+  function run(){
+    var list=document.querySelectorAll(SEL);
+    for(var i=0;i<list.length;i++){
+      var el=list[i]; if(el.getAttribute('data-tbx-short')) continue;
+      var t=(el.textContent||'').trim(); if(!t) continue;
+      el.setAttribute('data-tbx-short','1'); el.textContent='';
+      var full=document.createElement('span'); full.className='tbx-date-long'; full.textContent=t;
+      var abbr=document.createElement('span'); abbr.className='tbx-date-short'; abbr.textContent=t.slice(0,3);
+      el.appendChild(full); el.appendChild(abbr);
+    }
+  }
+  /* The calendar loads more events in place (Next Events, search), so new date boxes are shortened too */
+  function start(){
+    run(); if(!window.MutationObserver) return; var queued=false;
+    new MutationObserver(function(){ if(queued) return; queued=true; requestAnimationFrame(function(){ queued=false; run(); }); }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
