@@ -107,10 +107,11 @@ EXTRA_CSS = '''
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
 /* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
 @media (max-width:480px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
-@media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar-left{margin-left:.6rem!important}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .95rem}}
-@media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{margin-left:.4rem!important;gap:.35rem!important}}
+@media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .95rem}}
+@media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
-@media (max-width:900px){#tbx-header .bar-left{margin-left:.75rem}}
+/* Small screens: Menu and Search sit centered between the logo and Contact */
+@media (max-width:900px){#tbx-header .bar-left{margin-left:auto!important}#tbx-header .top-links{margin-left:auto!important}}
 
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
