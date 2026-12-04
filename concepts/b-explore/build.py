@@ -437,7 +437,7 @@ def panel(key, title, links, feats):
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
             <div><a class="p-title" href="{TITLE_LINK.get(key,"#")}">{title} <span class="arrow">{SVG_ARROW}</span></a><ul class="p-links">{lis}</ul></div>
-            <div>{f'<p class="label">Featured</p><ul class="p-feat">{fl}</ul>{mega_updates(key)}' if fl else ''}{mega_events(key)}</div>
+            <div>{f'<p class="label">Updates</p><ul class="p-feat">{fl}</ul>{mega_updates(key)}' if fl else ''}{mega_events(key)}</div>
           </div>
         </div>'''
 
@@ -478,7 +478,7 @@ def header(current='', subnav_items=None):
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
           <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a class="mev-all" href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
-          <div class="home-row"><div><p class="label">Featured</p>
+          <div class="home-row"><div><p class="label">Updates</p>
           <div class="feat">
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
             <article><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><span class="kind">Report</span><h3><a href="#">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3><span class="meta">October 12, 2026</span></article>
