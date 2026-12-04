@@ -97,7 +97,7 @@ EXTRA_CSS = '''
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Contact button: the live site's orange-to-gold gradient */
-#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:600 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 1rem;border-radius:999px;margin-left:.6rem;padding-top:2.25px!important;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
+#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;padding-top:2.25px!important;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
 /* Hover changes only the glow and brightness, never the size or spacing */
 #tbx-header .top-links>a.tbx-cta:hover,#tbx-header .top-links>a.tbx-cta:focus-visible{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 99px rgba(255,255,255,.12)}
 /* Menu, Search, and Contact share one height at every screen size */
@@ -108,7 +108,7 @@ EXTRA_CSS = '''
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
 /* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
 @media (max-width:480px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
-@media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .9rem}}
+@media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Tablets: Menu and Search stay beside the logo. Phones: centered between the logo and Contact */
