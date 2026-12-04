@@ -161,7 +161,7 @@ CSS = r'''
   .p-links{list-style:none;margin:0;padding:0;max-width:520px}
   .p-links li{border-bottom:1px solid rgba(255,255,255,.2)}
   .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding-top:.7rem;padding-bottom:.7rem}
-  .p-links a svg{width:16px;height:16px;flex:none;opacity:.8}
+  .p-links a svg{width:16px;height:16px;flex:none;color:var(--sun)}
   .p-links a:hover{color:var(--sun)}
   .p-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
   .p-feat li{display:grid;grid-template-rows:auto 1fr;gap:.75rem;align-items:start;position:relative}
