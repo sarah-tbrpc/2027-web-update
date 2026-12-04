@@ -176,9 +176,12 @@
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
-#tbx-header.tbx-overlay header.site{background-color:transparent;background-image:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0));transition:background-color .2s}
-/* Homepage: the bar turns solid on hover, on keyboard focus, and while a menu is open */
-#tbx-header.tbx-overlay:hover header.site,#tbx-header.tbx-overlay:focus-within header.site,#tbx-header.tbx-overlay.tbx-open header.site{background-color:var(--teal);background-image:none}
+/* Homepage: transparent over the hero. A solid layer fades in on hover, on keyboard focus, and while a menu is open */
+#tbx-header.tbx-overlay{background:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0))}
+#tbx-header.tbx-overlay header.site{background:none}
+#tbx-header.tbx-overlay header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--teal);opacity:0;transition:opacity .3s ease;pointer-events:none}
+#tbx-header.tbx-overlay:hover header.site::before,#tbx-header.tbx-overlay:focus-within header.site::before,#tbx-header.tbx-overlay.tbx-open header.site::before{opacity:1}
+@media (prefers-reduced-motion:reduce){#tbx-header.tbx-overlay header.site::before{transition:none}}
 </style>
 <div id="tbx-header" class="tbx-overlay">
 <header class="site">
