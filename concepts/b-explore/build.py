@@ -375,19 +375,21 @@ def ev_tags(title):
     return sorted({t for k, ts in EV_TAGS if k.lower() in title.lower() for t in ts})
 SECTION_NAMES = {'ric':'Live Data','home':'Upcoming','about':'About','council':'Governance','services':'Services','committees':'Committee','news':'News and Events','resources':'Resources','resiliency':'Resiliency Planning','emergency':'Emergency Management',
  'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
+# Sections with no updates or meetings of their own show the site-wide lists
+GENERAL = ('home', 'news', 'about', 'services')
 def mega_updates(key):
-    if key in ('home', 'news'): return f'<a class="mev-all" href="recent.html">All Recent Updates {SVG_ARROW}</a>'
+    if key in GENERAL: return f'<a class="mev-all" href="recent.html">All Recent Updates {SVG_ARROW}</a>'
     return f'<a class="mev-all" href="recent.html?tag={key}">All {SECTION_NAMES.get(key, "")} Updates {SVG_ARROW}</a>'
 def mega_events(key, n=6):
     import datetime as _d
-    evs = (UPCOMING[:n] if key in ('news', 'home') else [e for e in UPCOMING if key in e[3]][:n])
+    evs = (UPCOMING[:n] if key in GENERAL else [e for e in UPCOMING if key in e[3]][:n])
     if not evs: return ''
     lis = ''
     for d, t, w, _ in evs:
         dt = _d.date.fromisoformat(d); bg, fg, _img = ev_style(t)
         lis += f'<li class="mev"><span class="d" style="background:{bg};color:{fg}"><span>{dt.strftime("%b")}</span><b>{dt.day}</b></span><div><a href="event.html">{t}</a><span>{w}</span></div></li>'
-    tag = '' if key in ('home', 'news') else f'?tag={key}'
-    label = 'Full Calendar' if key in ('home', 'news') else f'All {SECTION_NAMES.get(key, "")} Meetings'
+    tag = '' if key in GENERAL else f'?tag={key}'
+    label = 'Full Calendar' if key in GENERAL else f'All {SECTION_NAMES.get(key, "")} Meetings'
     return f'<div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list">{lis}</ul><a class="mev-all" href="events.html{tag}">{label} {SVG_ARROW}</a></div>'
 # Staff contact shown under each Explore section's links
 MEGA_CONTACTS = {
@@ -419,7 +421,7 @@ def extra_feats(key, have, n=6):
     for d,k,t,src,href,img in RECENT_ITEMS:
         tl=t.lower().replace('&','and')
         if tl in seen: continue
-        if key in ('home','news') or key in post_tags(t):
+        if key in GENERAL or key in post_tags(t):
             seen.add(tl); dt=_d.date.fromisoformat(d)
             out.append((img,k,t,f'{dt.strftime("%B")} {dt.day}, {dt.year}',href))
     return out[:max(0,n-len(have))]
@@ -432,7 +434,9 @@ TITLE_LINK={'news':'news.html','ric':'information-center.html','resiliency':'pro
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
     feats = [f for f in feats if f[1] != 'Meeting']
-    fl = ''.join(feat_item(*f) for f in feats + (extra_feats(key, [f[2] for f in feats]) if feats else []))
+    had = bool(feats)
+    if key in ('about', 'services'): feats = []
+    fl = ''.join(feat_item(*f) for f in feats + (extra_feats(key, [f[2] for f in feats]) if had else []))
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
