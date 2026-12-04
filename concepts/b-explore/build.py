@@ -53,7 +53,7 @@ CSS = r'''
   /* ---------- Header ---------- */
   header.site{background:var(--teal);color:#fff;position:sticky;top:0;z-index:50}
   .bar{display:flex;align-items:center;gap:1.25rem;min-height:84px}
-  .bar-left{display:flex;align-items:center;gap:1rem;margin-left:1.5rem}
+  .bar-left{display:flex;align-items:center;gap:.75rem;margin-left:1.5rem}
   .bar-right{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;margin-left:auto}
   .logo{display:flex;align-items:center;flex:none}
   .logo img{width:min(250px,44vw)}
@@ -109,7 +109,7 @@ CSS = r'''
   .m-only{display:none}
   @media (max-width:900px){.m-only{display:block}}
 
-  @media (max-width:1120px){.bar-left{gap:.75rem!important}.search:focus-within{box-shadow:inset 0 0 0 2px var(--sun)}}
+  @media (max-width:1120px){.bar-left{gap:.5rem!important}.search:focus-within{box-shadow:inset 0 0 0 2px var(--sun)}}
   .dd{position:relative;align-self:stretch;display:flex;align-items:center}
   .bar>.top-links{align-self:stretch}
   .top-links .dd>.drop{top:100%!important}
