@@ -138,6 +138,7 @@ CSS = r'''
   /* ---------- Explore menu ---------- */
   .mega{display:none;background:var(--teal);color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
   .mega[data-open="true"]{display:block}
+  .sections button,.sections a,.top-links button[aria-controls],.explore,.top-links .drop li a,.top-links .drop .drop-title{font-family:var(--serif)!important;font-weight:700}
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
   .sections button,.sections a{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 1.05rem/1.3 var(--sans);padding:.55rem 1rem .55rem 0;cursor:pointer;text-decoration:none}
