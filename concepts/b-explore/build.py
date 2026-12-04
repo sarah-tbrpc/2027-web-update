@@ -226,9 +226,9 @@ CSS = r'''
   .mev a{color:#fff;font-weight:700;text-decoration:none;line-height:1.3}
   .mev a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .mev div span{display:block;font-size:.82rem;color:#B9CDD3;margin-top:.15rem}
-  .mev-all{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;color:#fff;font-weight:700;text-decoration:none}
-  .mev-all svg{width:14px;height:14px;color:var(--sun)}
-  .mev-all:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+  .mev-all{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;color:#fff;font-weight:600;font-size:.86rem!important;line-height:1.3;text-decoration:none}
+  .mev-all svg{width:12px;height:12px;flex:none;color:var(--sun)}
+  .mev-all:hover{text-decoration:none;color:var(--sun)}
   @media (min-width:1301px){.feat+div .mev-list,.mev-wrap .mev-list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
   .feat article{position:relative}
   .feat img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;width:100%}
