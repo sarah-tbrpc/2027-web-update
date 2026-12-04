@@ -297,7 +297,7 @@
  },
  "civictech/storymaps": {
   "title": "StoryMaps and Resource Hubs",
-  "lede": "The Council builds StoryMaps, resource hubs, and custom web applications that put data, maps, and plans in one public place.",
+  "lede": "The Council builds StoryMaps, resource hubs, and custom web applications for data, maps, and plans.",
   "paragraphs": [
    "A StoryMap combines maps, photos, text, and data into a guided report that readers move through at their own pace. The Council has published StoryMaps about the Council and its work, the decline of seagrasses in Tampa Bay, and the Tampa Bay Regional Inundation Project (TBRIC). The TBRIC StoryMap covers best practices for using the project's GIS data and flood tools in vulnerability assessments.",
    "Resource hubs gather guidance, data, and links on a single topic for local governments and residents. The Council's hubs cover data centers, resilient shorelines, red tide, and hurricanes. For the Southwest Florida Regional Planning Council, TBRPC built a custom StoryMap for the Southwest Florida Resiliency Hub and a Resilient Futures web application. The application shows nature-based and green stormwater adaptations at four study sites, with before-and-after sliders.",
@@ -847,7 +847,7 @@
   "lede": "The Council is developing a regional plan to identify flood-vulnerable communities and prioritize projects that reduce flood risk.",
   "paragraphs": [
    "The Tampa Bay region faces sea level rise, storm surge, intense rainfall, and high-tide flooding. Current efforts to address flood resilience are often fragmented and lack a long-term strategic framework. The Tampa Bay Coastal Master Plan is a four-year, grant-funded project to identify flood-vulnerable communities, prioritize restoration and flood reduction projects, and guide adaptation strategies.",
-   "The plan area covers more than 2,200 square miles of counties and municipalities with inland and coastal ecosystems. The finished plan will serve as a roadmap for funding and carrying out flood risk projects. A kick-off workshop in May 2025 began work on the plan's vision, goals, and objectives. The plan's community and technical workgroups hold joint meetings online.",
+   "The plan area covers more than 2,200 square miles of counties and municipalities with inland and coastal ecosystems. The finished plan will set out how the region funds and builds flood risk projects. A kick-off workshop in May 2025 began work on the plan's vision, goals, and objectives. The plan's community and technical workgroups hold joint meetings online.",
    "The Coastal Master Plan is part of both the resiliency and environmental planning programs. For questions about the plan, contact Alana Todd, Principal Environmental Planner. For workgroup meetings, contact Jessica Sirois, Gulf Research Program Fellow. The plan has its own project website. Email updates are available by sign-up."
   ],
   "offerings": [
@@ -1308,7 +1308,7 @@
   "title": "Disaster Recovery Hub",
   "lede": "Recovery guidance, grant information, and contacts for communities after a disaster.",
   "paragraphs": [
-   "After a disaster, the program shifts to recovery: debriefs with local emergency managers, coordination of recovery grants, and the Disaster Recovery Hub. The hub keeps grant information, recovery guidance, and contacts in one place. It supports the work of the Tampa Bay Disaster Recovery Grants Coordinator, Alison Prater, who helps local governments, economic development organizations, and businesses find recovery and resilience resources from multiple agencies.",
+   "After a disaster, the program shifts to recovery: debriefs with local emergency managers, coordination of recovery grants, and the Disaster Recovery Hub. The hub has grant information, recovery guidance, and contacts. It supports the work of the Tampa Bay Disaster Recovery Grants Coordinator, Alison Prater, who helps local governments, economic development organizations, and businesses find recovery and resilience resources from multiple agencies.",
    "Other recovery tools include a directory of federal and state program contacts and the federal Recovery Resource Roadmap, an interagency guide to post-disaster funding for state, local, tribal, and territorial governments. Communities can also submit recovery and resiliency project ideas on a Project Summary Sheet. Summaries are shared with federal and state partners for follow-up as funding becomes available.",
    "The Council also convenes the region after major storms. In December 2024 it hosted a session with the University of South Florida on the impacts of and recovery from Hurricanes Debby, Helene, and Milton. It has held recovery listening sessions with state and federal partners. In September 2026 the Council reported that Hernando County, the City of Treasure Island, and Tampa Bay Wave had received U.S. Economic Development Administration FY25 Disaster Supplemental Grants."
   ],

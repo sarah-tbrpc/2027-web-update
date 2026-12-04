@@ -32,10 +32,10 @@ A photograph behind the breadcrumb, title, and intro. Used for sections and for 
 
 Breadcrumb, title, and intro on white (or on the dark background in the Live Data section). Used for utility, listing, and reference pages.
 
-- **Full-width bands (13):** About, Leadership, Membership Benefits, Services, Staff Directory, Meeting Space, Agendas and Materials, DRI Records, In the News, Recently Published, Requests for Proposals, Subscribe, Resources.
+- **Full-width bands (14):** About, What Guides Us, Leadership, Membership Benefits, Services, Staff Directory, Meeting Space, Agendas and Materials, DRI Records, In the News, Recently Published, Requests for Proposals, Subscribe, Resources.
 - **Listings with filters (9):** Projects, Events, Our Members, Videos and Recordings, Regional Information Center, Indicators, Cameras, Search, Sitemap.
 - **Two columns with a side box (9):** Brand Center, Contact, Documents, Job, Media Resources, Newsletters, Public Records, Request Assistance, RFP.
-- **"On This Page" layout (4):** Accessibility, How to Attend, Privacy, What Guides Us.
+- **"On This Page" layout (3):** Accessibility, How to Attend, Privacy.
 
 ## 3. Detail Heading (4 pages)
 

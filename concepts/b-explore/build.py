@@ -45,7 +45,7 @@ CSS = r'''
   section.band{padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5.5rem)}
   main{padding-bottom:clamp(2.5rem,5vw,4.5rem)}
   main>.band:last-child,main>.dark-band:last-child,main>.req:last-child,main>.annual:last-child,main>.media-cta:last-child,main>.form-band:last-child,main>.join-band:last-child,main>.appointees:last-child,main>.types:last-child{margin-bottom:calc(-1*clamp(2.5rem,5vw,4.5rem))}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}.sec-head:has(>h2+p){display:block}
   .sec-head p{margin:.5rem 0 0;color:var(--ink-2);max-width:40em}
   .concept-note{background:#FBEFD3;color:#5A4414;font-size:.9rem}
   .concept-note .wrap{padding:.5rem var(--gutter)}
@@ -426,7 +426,7 @@ def header(current='', subnav_items=None):
       <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" action="search.html">
         <label class="visually-hidden" for="q">Search the site</label>
-        <input id="q" type="search" placeholder="Search">
+        <input id="q" name="q" type="search" placeholder="Search">
         <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </form>
     </div>
@@ -648,7 +648,7 @@ SCRIPT = r'''<script>
     // Explore menu, header dropdown, footer, and page links: close the menu and load the page in place, starting at the top (or the #section)
     document.addEventListener('click',e=>{ const a=e.target.closest('#mega a, .top-links .drop a, .logo, footer a, main a'); if(a&&a.closest('.ptabs, .subnav')) return; if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target||(a.getAttribute('href')||'#').startsWith('#')) return;
       const u=new URL(a.href,location.href); if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname)) return;
-      if(u.pathname===location.pathname&&u.hash) return;
+      if(u.pathname===location.pathname&&u.hash){ const ex0=document.querySelector('.explore'); if(ex0&&ex0.getAttribute('aria-expanded')==='true') ex0.click(); document.querySelectorAll('.top-links button[aria-expanded="true"]').forEach(b=>b.click()); return; }
       e.preventDefault();
       const ex=document.querySelector('.explore'); if(ex&&ex.getAttribute('aria-expanded')==='true') ex.click();
       document.querySelectorAll('.top-links button[aria-expanded="true"]').forEach(b=>b.click());
@@ -948,6 +948,7 @@ FIX_CSS = r"""
   @media (max-width:760px){
     .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     .tbl.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+    .tbl.stack tr[hidden]{display:none}
     .tbl.stack td{border:0;padding:.15rem 0}
     .tbl.stack td:nth-child(1){grid-column:1/-1}}
   /* button pairs wrap with a gap instead of touching */
@@ -993,10 +994,10 @@ FIX_CSS = r"""
   @media (max-width:860px){.ta-layout .side-box{order:-1}}
   .lead-row{grid-template-columns:minmax(0,72ch) 340px;justify-content:start;column-gap:clamp(3rem,6vw,6rem)}
   @media (max-width:860px){.lead-row{grid-template-columns:minmax(0,1fr);row-gap:2rem}}
-  .content .next,.content .rules{padding-left:0}.next li{margin:0}.next{max-width:62ch}
+  .content .next,.content .rules{padding-left:0}ul.next li{margin:0}ul.next{max-width:62ch}
   .content{container-type:inline-size}
-  @container (max-width:620px){.next{grid-template-columns:1fr}}
-  @container (min-width:621px){.next{grid-template-columns:repeat(3,1fr)}}
+  @container (max-width:620px){ul.next{grid-template-columns:1fr}}
+  @container (min-width:621px){ul.next{grid-template-columns:repeat(3,1fr)}}
   .onpage a{padding:.45rem 0 .45rem 1rem}
   .steps li:last-child{border-bottom:0}.content section:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
   @media (max-width:1500px){.aud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1015,7 +1016,7 @@ FIX_CSS = r"""
   .clip .outlet{white-space:nowrap}
   @media (max-width:540px){.ifilters select,.ifilters input{flex:1 1 100%;min-width:0}ul.ifilters,ul.filters,ul.ev-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}ul.ifilters li,ul.filters li,ul.ev-filters li{flex:none}}
   @media (max-width:760px){.news-hero{min-height:clamp(220px,55vw,360px)}}
-  @media (max-width:860px){.side-box dl{columns:2;column-gap:2rem}}
+  @media (max-width:860px){.side-box dl{columns:2;column-gap:2rem}.side-box dt{break-after:avoid}.side-box dd{break-inside:avoid}}
   @media (max-width:540px){.side-box dl{columns:1}}
 
   /* dropdowns that always open downward */
@@ -1050,9 +1051,9 @@ FIX_CSS = r"""
   :is(p,div):has(> a.btn[style*="margin-left"]){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
   a.btn[style*="margin-left"]{margin-left:0!important}
   @media (max-width:700px){.stage::after{background:linear-gradient(180deg,rgba(14,34,41,.5) 0%,rgba(14,34,41,.92) 45%)}}
-  @media (max-width:760px){.tbl td:last-child a{display:inline-block;padding:.6rem .25rem;min-width:44px}}
+  @media (max-width:760px){.tbl td:last-child a,.tbl.stack td a{display:inline-block;padding:.6rem .25rem .6rem 0;min-width:44px}}
   .cam h3 a{display:inline}.cam h3 svg{display:inline-block;vertical-align:-1px;margin-left:.3rem;width:14px;height:14px;opacity:.7}
-  @media (max-width:600px){.ftools>*,.atools>*,.mm-tools>*{flex:1 1 100%;min-width:0}.ftools input,.atools input,.mm-tools select{min-width:0;max-width:100%}}
+  @media (max-width:600px){.ftools>*,.atools>*,.mm-tools>*{flex:1 1 100%;min-width:0}.ftools>.btn{flex:0 0 auto}.ftools input,.atools input,.mm-tools select{min-width:0;max-width:100%}}
   @media (max-width:860px){.types ul{grid-template-columns:1fr 1fr}.types a{min-height:0}}
   @media (max-width:540px){.types ul{grid-template-columns:1fr}}
   .atable-wrap{overflow-x:auto}
@@ -1109,6 +1110,14 @@ FIX_CSS = r"""
   main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>:last-child:not(script,style),.doc-body>.doc-sec:nth-last-child(1 of .doc-sec){margin-bottom:0!important}
   .doc-story .doc-body>.doc-sec:nth-last-child(1 of .doc-sec){padding-bottom:0!important}
   .prose>:last-child,.doc-body>:last-child,.cp-main>:last-child{margin-bottom:0}
+  .doc-body>.doc-sec:nth-last-child(1 of .doc-sec)>:last-child,main>:nth-last-child(1 of :not(script,style)):not(.email-band,.dark-band,.archive,.annual,.media-cta,.region,.form-band,.events,.how,.types)>.wrap:nth-last-child(1 of :not(script,style))>:last-child{margin-bottom:0!important}
+  main>.two-col:nth-last-child(1 of :not(script,style))>.art-body{padding-bottom:0!important}
+  main>.ph2+.two-col>.prose>:first-child,main>.mh+*>.mtools:first-child,main>.page-hero+*>:first-child:not(.wrap){margin-top:0!important}
+  .page-hero .crumbs{max-width:none!important}
+  .ric-head .chips+.stage{margin-top:var(--t-gap)!important}
+  @media (max-width:700px){.page-hero .wrap{padding-top:2rem}}@media (max-height:800px) and (min-width:701px){.page-hero .wrap{padding-top:3rem}}
+  .art-head h1:has(>.mdate){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;align-items:start;margin-top:.5rem}
+  a[href^="tel:"]{white-space:nowrap}
   /* one heading size inside reading columns */
   .doc-sec>h2,.cp-main h2,.prose h2{font-size:1.75rem}
 """
@@ -1466,7 +1475,7 @@ RIC = f'''
     *[camcard(c) for c in CAMS[:7]],
     vcard('All Cameras','mangrove.jpg','Browse All Regional Cameras','Beaches, bridges, downtowns, rivers, the bay',None,'cam',False)])}
 
-  {row('weather','Weather, Tides and Water','Current conditions from NOAA and the water management district.',[
+  {row('weather','Weather, Tides and Water','Current weather, tides, river levels, air quality, and red tide status.',[
     vcard('NOAA · Live','palms-wind.jpg','Tampa Bay Forecast and Alerts','Live radar, National Weather Service Tampa Bay',None,M,False,('img','https://radar.weather.gov/ridge/standard/KTBW_loop.gif')),
     vcard('NOAA · Live','seagrass.jpg','Tides and Water Levels, St. Petersburg','Last 24 hours, NOAA station 8726520',None,M,False,('tides','8726520')),
     vcard('NHC · Live','hurricane-sat.jpg','Tropical Outlook','National Hurricane Center, updated every 6 hours in season',None,M,False,('img','https://www.nhc.noaa.gov/xgtwo/two_atl_7d0.png')),
@@ -1637,7 +1646,9 @@ NOTE_RIC = 'Concept B, Live Data: the Regional Information Center as a live-data
 NOTE_GI = 'Concept B, Get Involved page: modeled on nasa.gov/get-involved. Programs named are real; details such as term lengths should be checked before publishing.'
 
 (OUT/'index.html').write_text(page('Concept B: Explore | TBRPC Homepage', NOTE_B, HOME_CSS, HOME))
-(OUT/'information-center.html').write_text(page('Live Data | Regional Information Center | TBRPC Concept B', NOTE_RIC, RIC_CSS, RIC+RIC_SCRIPT, 'ric'))
+RIC_SUB=[('Regional Information Center','information-center.html',False),('Indicators','vital-signs.html',False),('Cameras','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
+def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
+(OUT/'information-center.html').write_text(page('Live Data | Regional Information Center | TBRPC Concept B', NOTE_RIC, RIC_CSS, RIC+RIC_SCRIPT, 'ric', ric_sub('Regional Information Center')))
 ABOUT_SUB = [('Who We Are','about.html'),('What Guides Us','guides.html'),('Staff Directory','staff.html'),('Careers','careers.html'),('Requests for Proposals','rfps.html'),('Get Involved','get-involved.html'),('Meeting Space','meeting-space.html'),('Brand Center','brand.html'),('Contact','contact.html')]
 def about_sub(cur):
     return [(t,h,t==cur) for t,h in ABOUT_SUB]
@@ -1780,7 +1791,7 @@ TOOLS_CSS = r"""
   @media (max-width:860px){.tools-head{grid-template-columns:1fr}}
   .showcase{position:relative;border-radius:12px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:var(--night)}
   .showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,41,0) 40%,rgba(14,34,41,.92) 100%)}
+  .showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,41,0) 15%,rgba(14,34,41,.72) 50%,rgba(14,34,41,.94) 100%)}
   .showcase .t{position:relative;z-index:2;padding:2rem;max-width:640px}
   .showcase h2{color:#fff;margin-top:.4rem}
   .showcase p{color:#D5E4E8;margin:.6rem 0 1rem}
@@ -1824,7 +1835,7 @@ TOOLS = f"""
       <div class="sec-head"><h2 id="maps-h">Maps and Apps</h2><a href="#">All Maps and Apps</a></div>
       <ul class="tgrid">
         {tcard('map.jpg','GIS','Regional GeoHub','Authoritative layers for all six counties: land use, hazards, infrastructure, environment.')}
-        {tcard('cover-roadmap.jpg','Map','Resilience Roadmap','Every adaptation project in the region, filterable by county, hazard, and status.')}
+        {tcard('cover-roadmap.jpg','Map','Resilience Roadmap','Adaptation projects across the region, filterable by county, hazard, and status.')}
         {tcard('cover-ready.jpg','Map','Resilient Ready Tampa Bay','Flood and heat exposure by neighborhood, with the actions that reduce it.')}
       </ul>
     </div>
@@ -1916,7 +1927,7 @@ PROJECTS_DATA = [
  ('cover-trails.jpg','completed','Economic Development','Hillsborough','2026','Economic Analysis of Multi-Use Trails in Hillsborough County','Technical assistance for the Hillsborough Transportation Planning Organization.'),
  ('cover-hub.jpg','completed','Civic Technology','Regional','2026','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','StoryMaps and open data for the Southwest Florida Regional Planning Council.'),
  ('clearwater.jpg','completed','Civic Technology','Pinellas','2026','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','Downtown redevelopment plan at full scale, on site.'),
- ('cover-roadmap.jpg','active','Resiliency Planning','Regional','2026','Resilience Roadmap','Every adaptation project in the region, mapped and tracked.'),
+ ('cover-roadmap.jpg','active','Resiliency Planning','Regional','2026','Resilience Roadmap','Adaptation projects across the region, mapped and tracked.'),
  ('datacenter.jpg','active','Economic Development','Regional','2026','Data Center Resource Hub','Guidance for local governments weighing data center proposals.'),
  ('safety-harbor.jpg','completed','Resiliency Planning','Hernando','2025','2025 Hernando County Vulnerability Assessment','Flood exposure of critical assets under current and future conditions.'),
  ('pier.jpg','completed','Resiliency Planning','Citrus','2025','2025 Citrus County Vulnerability Assessment','Statewide Resilient Florida standard, applied county-wide.'),
@@ -2298,7 +2309,7 @@ MEM_SCRIPT = r"""<script>
   const ms=document.getElementById('ms');
   ms.addEventListener('input',()=>{ const t=ms.value.trim().toLowerCase();
     document.querySelectorAll('[data-county]').forEach(c=>{ const cname=c.querySelector('h2').textContent.toLowerCase(); let any=false;
-      c.querySelectorAll('.cities li').forEach(li=>{ const ok=!t||li.dataset.name.includes(t)||cname.includes(t); li.hidden=!ok; if(ok) any=true; });
+      c.querySelectorAll('.cities li').forEach(li=>{ const ok=!t||(li.dataset.name||'').includes(t)||cname.includes(t); li.hidden=!ok; if(ok) any=true; });
       c.hidden=!(any||cname.includes(t)||!t); }); });
 </script>"""
 (OUT/'members.html').write_text(page('Our Members | TBRPC Concept B', 'Concept B, Our Members page: modeled on ABAG’s member directory. Representative names and the city membership roster are placeholders to be confirmed with staff.', MEM_CSS, MEMBERS+MEM_SCRIPT, '', gov_sub('Our Members')))
@@ -2518,7 +2529,7 @@ ATT_CSS = PAGE_HEAD_CSS + r"""
   .onpage{position:sticky;top:100px}
   .onpage h2{font-size:.85rem;font-weight:700;color:var(--ink-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5rem}
   .onpage ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-  .onpage a{display:block;padding-top:.45rem;padding-bottom:.45rem 1rem;color:var(--ink);text-decoration:none;font-weight:500;margin-left:-2px;border-left:2px solid transparent}
+  .onpage a{display:block;padding:.45rem 1rem;color:var(--ink);text-decoration:none;font-weight:500;margin-left:-2px;border-left:2px solid transparent}
   .onpage a:hover,.onpage a[aria-current="true"]{border-left-color:var(--sun);color:var(--night);font-weight:700}
   .content h2{font-size:1.6rem;margin:0 0 .75rem}
   .content section{padding:0 0 2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}
@@ -2528,10 +2539,10 @@ ATT_CSS = PAGE_HEAD_CSS + r"""
   .content li{margin:.35rem 0}
   .callout{background:var(--mist);border-left:4px solid var(--sun);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin:1rem 0;max-width:62ch}
   .callout b{display:block;color:var(--night);margin-bottom:.25rem}
-  .next{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;list-style:none;padding:0}
-  .next li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;max-width:none}
-  .next b{display:block;color:var(--night)}
-  .next span{color:var(--ink-2);font-size:.92rem}
+  ul.next{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;list-style:none;padding:0}
+  ul.next li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;max-width:none}
+  ul.next b{display:block;color:var(--night)}
+  ul.next span{color:var(--ink-2);font-size:.92rem}
   .steps{list-style:none;counter-reset:s;padding:0;margin:0}
   .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;padding-top:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--line);max-width:none}
   .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800}
@@ -2539,7 +2550,7 @@ ATT_CSS = PAGE_HEAD_CSS + r"""
   .rules{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
   .rules li{display:grid;grid-template-columns:28px 1fr;gap:.75rem;align-items:start;max-width:none}
   .rules svg{width:24px;height:24px;color:var(--teal)}
-  @media (max-width:860px){.layout{grid-template-columns:1fr}.onpage{position:static}.next{grid-template-columns:1fr}}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}.onpage{position:static}ul.next{grid-template-columns:1fr}}
 """
 CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
 RULES=[("Speak only when recognized by the Chair and from the podium or the online queue."),("Address the issue, not the person. Personal attacks, profanity, and threats are out of order."),("Signs and props are welcome in the lobby but not in the chambers, so everyone can see."),("Applause and outbursts delay the meeting. The Chair may recess or clear the room if order cannot be kept."),("Meetings are recorded. By speaking, you consent to appearing in the public recording.")]
@@ -2640,7 +2651,7 @@ MEETING = f"""
     <ul class="specs"><li><b>75</b><span>Seats, theater style</span></li><li><b>40</b><span>Seats, classroom style</span></li><li><b>24</b><span>Seats, boardroom style</span></li><li><b>1,800</b><span>Square feet (to be confirmed)</span></li></ul>
   </div>
   <section class="band" aria-labelledby="incl-h"><div class="wrap incl">
-    <div><h2 id="incl-h">What's Included</h2><p style="color:var(--ink-2);margin-top:.75rem">Equipment and services in the room.</p></div>
+    <div><h2 id="incl-h">What's Included</h2><p style="color:var(--ink-2);margin-top:.75rem">Equipment, on-site services, and parking.</p></div>
     <ul>{''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in INCL)}</ul>
   </div></section>
   <section class="band" style="padding-top:0" aria-labelledby="rates-h"><div class="wrap">
@@ -2780,27 +2791,27 @@ MB_VALUE = [
  ('Public meeting in the Council Chambers', '$1,200', 'Included'),
 ]
 MB_PROGS = [
- ('resiliency', 'Resiliency Planning', '#E7F1F2', '#185568', 'Keeping members eligible for state resilience funding.',
+ ('resiliency', 'Resiliency Planning', '#E7F1F2', '#185568', 'Keeping Members Eligible for State Resilience Funding',
   ['Florida’s Resilient Florida grant program funds projects identified in vulnerability assessments that meet state law. The Council prepares those assessments with its members and keeps the data in one regional format, so a county and its cities plan from the same picture.'],
   ['Vulnerability assessments that meet Section 380.093, Florida Statutes', 'Work alongside neighboring governments in the Tampa Bay Regional Resiliency Coalition', 'The Resilience Roadmap of adaptation projects across the region', 'The Regional Resiliency Summit the Council hosts each year'],
   'flooding.jpg', 'In 2025 the Council completed vulnerability assessments with Hernando County and the City of Brooksville, and with Citrus County and the City of Inverness.', [('Hernando County assessment', 'project-2025-hernando-vulnerability-assessment.html'), ('Citrus County assessment', 'project-2025-citrus-vulnerability-assessment.html')]),
- ('emergency', 'Emergency Management', '#FBF0E4', '#8A4512', 'Plans that keep members eligible for federal mitigation grants.',
+ ('emergency', 'Emergency Management', '#FBF0E4', '#8A4512', 'Plans That Keep Members Eligible for Federal Mitigation Grants',
   ['A FEMA-approved hazard mitigation plan is a condition of most federal mitigation grants. The Council helps counties update their Local Mitigation Strategies, writes disaster planning guides, and runs exercises that test plans.'],
   ['Technical help for county Local Mitigation Strategy updates', 'Disaster planning guides for residents, updated each year', 'Project Phoenix hurricane exercises for emergency management agencies and small businesses', 'The Local Emergency Planning Committee for hazardous materials planning'],
   'phoenix.jpg', 'The Council supports county Local Mitigation Strategy working groups, including the 2025 Citrus County update, and produces annual disaster planning guides for Citrus, Hernando, and Manatee counties.', [('Local Mitigation Strategies', 'project-local-mitigation-strategy-updates.html'), ('Disaster planning guides', 'project-annual-disaster-planning-guides.html')]),
- ('environment', 'Environmental Planning', '#E9F2EA', '#2D5E37', 'Shared environmental programs across six counties.',
+ ('environment', 'Environmental Planning', '#E9F2EA', '#2D5E37', 'Shared Environmental Programs Across Six Counties',
   ['The Council coordinates members’ work on stormwater education, air quality, tree canopy, and the coast.'],
   ['Stormwater education programs that local governments can use for public outreach', 'The Agency on Bay and Coastal Management, a forum for agencies working on the bay', 'Clean Air Tampa Bay and the regional climate action plan', 'Regional tree canopy data and guidance'],
   'seagrass.jpg', 'Each year the Council leads Stormwater Stewardship Month with local governments across the region.', [('Stormwater Stewardship Month', 'project-stormwater-stewardship-month.html')]),
- ('economy', 'Economic Development', '#E8EFF8', '#1F4A80', 'Access to federal economic development funding for the region.',
+ ('economy', 'Economic Development', '#E8EFF8', '#1F4A80', 'Access to Federal Economic Development Funding for the Region',
   ['As the region’s Economic Development District, the Council maintains the Comprehensive Economic Development Strategy that U.S. Economic Development Administration grants rely on, and it prepares economic and fiscal analysis for members.'],
   ['Help shaping projects to fit the regional economic strategy that EDA grants rely on', 'Economic and fiscal impact analysis', 'Industrial land and workforce studies', 'The Data Center Resource Hub for local governments'],
   'cover-trails.jpg', 'The Council prepared industrial land strategies for Hernando and Pasco counties, and an economic analysis of multi-use trails in Hillsborough County.', [('Industrial land strategies', 'project-industrial-land-hernando-pasco.html'), ('Trails analysis', 'project-hillsborough-trails-economic-analysis.html')]),
- ('civictech', 'Civic Technology', '#F0ECF6', '#55377F', 'Helping residents see a plan before it is built.',
+ ('civictech', 'Civic Technology', '#F0ECF6', '#55377F', 'Helping Residents See a Plan Before It Is Built',
   ['3D models, augmented reality, and StoryMaps turn plans into something residents can explore, which makes public meetings more productive and decisions easier to explain.'],
   ['3D flythroughs and augmented reality models of plans and redevelopment', 'StoryMaps and dashboards for public engagement', 'Visioning workshops and master plans', 'Sea level rise visualizations'],
   'clearwater.jpg', 'For the City of Clearwater, the Council built a 3D flythrough and augmented reality model of downtown redevelopment.', [('Visualizing Downtown Clearwater', 'project-visualizing-downtown-clearwater.html'), ('Largo Medical Arts District', 'project-largo-medical-arts-district-plan.html')]),
- ('maps', 'Maps and Data', '#F5F1E6', '#5E4E14', 'Regional GIS data and maps for grants and plans.',
+ ('maps', 'Maps and Data', '#F5F1E6', '#5E4E14', 'Regional GIS Data and Maps for Grants and Plans',
   ['The Council maintains authoritative regional GIS layers and indicators, so member staff do not have to build them from scratch for every plan or application.'],
   ['The Regional GeoHub of GIS layers and downloads', 'The Tampa Bay Regional Information Center', 'Custom maps and data pulls for grants and comprehensive plans', 'The Regional GIS Data and Technology Group for local GIS staff'],
   'map.jpg', 'The Regional GeoHub gives every member government the same regional GIS data, free to download.', [('Regional GeoHub', 'project-regional-geohub-refresh.html'), ('Regional Information Center', 'project-tbric.html')]),
@@ -2890,6 +2901,7 @@ SV_CSS = PAGE_HEAD_CSS + r"""
   .how p{color:#D5E4E8}
   .how ol{color:#fff;padding-left:1.2rem}
   .how li{margin:.5rem 0}
+  .how a:not(.btn){color:#fff;text-decoration-color:rgba(255,255,255,.6)}
   @media (max-width:760px){.how .wrap{grid-template-columns:1fr}}
 """
 SERVICES_DATA = [
@@ -3067,14 +3079,14 @@ CEDS_IND_CSS = r"""
   .cgoals{display:flex;gap:.3rem;flex-wrap:wrap}
   .cgoal{font-size:.75rem;font-weight:700;padding:.1rem .45rem;border-radius:3px;background:#FBEFD3;color:#5A4414;text-decoration:none}
   .cgoal:hover{background:var(--sun);color:var(--ink)}
-  .carea{font-size:.85rem;font-weight:600}
+  .carea{font-size:.85rem;font-weight:600}.cind .carea{color:#185568}.cind+.hint{margin-top:1rem}
 """
 def area(key,title,desc,tiles,note):
     return f'<section class="area" id="{key}" aria-labelledby="{key}-h"><div class="wrap"><div class="sec-head"><div><h2 id="{key}-h">{title}</h2><p>{desc}</p></div><a href="#">Explore {title.split(" and ")[0]} Indicators</a></div><ul class="tiles">{"".join(tiles)}</ul><p class="src-note">{note}</p></div></section>'
 VITAL = f"""
   <div class="wrap vh">
     <div>
-      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Regional Information Center</a> <span class="sep" aria-hidden="true">›</span> Indicators</p>
+      <p class="crumbs"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="information-center.html">Live Data</a> <span class="sep" aria-hidden="true">›</span> Indicators</p>
       <h1>Regional Indicators</h1>
       <p>Indicators for the Tampa Bay region across the economy, people, environment, resilience, and transportation. Every number is pulled automatically from its source and every tile says where it came from.</p>
       <ul class="areas" aria-label="Jump to an area">{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t,*_ in AREAS)}<li><a href="#ceds">CEDS Indicators</a></li></ul>
@@ -3097,7 +3109,7 @@ VITAL = f"""
     <p style="margin:2.5rem 0 3rem"><a class="btn btn-sun" href="#">Download All Indicators (CSV)</a> <a class="btn btn-ghost" href="#" style="margin-left:.5rem">Indicator Methodology</a></p>
   </div>
 """
-(OUT/'vital-signs.html').write_text(page('Regional Indicators | TBRPC Concept B', 'Concept B, Regional Indicators: modeled on vitalsigns.mtc.ca.gov. Values are illustrative placeholders; sources shown are the intended feeds.', VS_CSS+CEDS_IND_CSS, VITAL, 'ric'))
+(OUT/'vital-signs.html').write_text(page('Regional Indicators | TBRPC Concept B', 'Concept B, Regional Indicators: modeled on vitalsigns.mtc.ca.gov. Values are illustrative placeholders; sources shown are the intended feeds.', VS_CSS+CEDS_IND_CSS, VITAL, 'ric', ric_sub('Indicators')))
 
 # ============================================================ DRI
 DRI_CSS = PAGE_HEAD_CSS + r"""
@@ -3113,7 +3125,7 @@ DRI_CSS = PAGE_HEAD_CSS + r"""
   .aside hr{border:0;border-top:1px solid var(--line);margin:1.25rem 0}
   @media (max-width:860px){.dri-grid{grid-template-columns:1fr}.aside{position:static}}
   .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-  .timeline li{padding-top:.4rem;padding-bottom:.4rem 1.25rem;position:relative;max-width:62ch}
+  .timeline li{padding:.4rem 0 .4rem 1.25rem;position:relative;max-width:62ch}.dri-grid .timeline{padding-left:0}
   .timeline li::before{content:"";position:absolute;left:-7px;top:.95rem;width:12px;height:12px;border-radius:50%;background:var(--sun)}
   .timeline b{color:var(--night);margin-right:.4rem}
   .archive{background:var(--mist)}
@@ -3175,8 +3187,7 @@ DRI_SCRIPT = r"""<script>
   function fd(){ const t=dq.value.trim().toLowerCase(); document.querySelectorAll('.atable tbody tr').forEach(r=>{ r.hidden=!((!dc.value||r.dataset.county===dc.value)&&(!t||r.textContent.toLowerCase().includes(t))); }); }
   [dq,dc].forEach(el=>el.addEventListener('input',fd));
 </script>"""
-DRI_SUB = [('Regional Information Center','information-center.html',False),('Indicators','vital-signs.html',False),('Document Library','documents.html',False),('Meeting Materials','documents.html',False),('Maps and GIS Data','#',False),('DRI Records','dri.html',True),('Resource Hubs','hub-hurricane.html',False)]
-(OUT/'dri.html').write_text(page('Developments of Regional Impact | TBRPC Concept B', 'Concept B, DRI page: answers the common DRI question and links to FloridaCommerce’s lookup. History dates and example DRIs to be verified.', DRI_CSS, DRI+DRI_SCRIPT, '', DRI_SUB))
+(OUT/'dri.html').write_text(page('Developments of Regional Impact | TBRPC Concept B', 'Concept B, DRI page: answers the common DRI question and links to FloridaCommerce’s lookup. History dates and example DRIs to be verified.', DRI_CSS, DRI+DRI_SCRIPT, 'ric', ric_sub('DRI Records')))
 
 # ============================================================ ABOUT (WHO WE ARE)
 AB_CSS = PAGE_HEAD_CSS + r"""
@@ -3369,7 +3380,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .dark-band{background:var(--night);color:#fff}
   .dark-band h2{color:#fff}
   .dark-band p{color:#D5E4E8}
-  .dark-band a{color:#fff}
+  .dark-band a{color:#fff}.dark-band a.btn-sun{color:var(--ink)}
 """
 COMM_LINK={'Council':'committee-council.html','ABCM':'committee-abcm.html','Resiliency Coalition':'committee-coalition.html','LEPC':'committee-lepc.html','Stormwater Committee':'committee-stormwater.html'}
 PROG_LINK={'Resiliency':'program-resiliency.html','Emergency Management':'program-emergency.html','Environment':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Maps and Data':'program-maps.html','Council':'committee-council.html'}
@@ -3427,7 +3438,7 @@ STAFF = [
 EMAIL_BAND = """
   <section class="email-band" aria-labelledby="eb-h"><img src="img/summit.jpg" alt="" width="1000" height="667" loading="lazy">
     <div class="wrap"><div><p class="eb-kick">Join Our Email List</p><h2 id="eb-h">Get Council News and Meeting Notices by Email</h2></div>
-    <div><p>Council news, meeting notices, and program updates in your inbox. Choose the lists you want and unsubscribe any time.</p><a class="btn eb-btn" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Subscribe to Email Updates</a></div></div>
+    <div><p>Choose the lists you want and unsubscribe any time.</p><a class="btn eb-btn" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Subscribe to Email Updates</a></div></div>
   </section>
 """
 PROG_CSS = GEN_CSS + r"""
@@ -3468,7 +3479,7 @@ PROG_CSS = GEN_CSS + r"""
   .news-list li{border-top:1px solid var(--line);padding-top:.9rem;padding-bottom:.9rem}
   /* program tabs: folder tabs on the bottom edge of the hero; the current tab joins the page */
   .page-hero.has-tabs .wrap{padding-bottom:0}
-  .ptabs{margin-top:2.25rem}
+  .ptabs{margin-top:var(--t-ctl)}
   .ptabs ul{list-style:none;margin:0;padding:0;display:flex;gap:.35rem;align-items:flex-end}
   .ptabs a{display:block;padding:.8rem 1.1rem;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:.93rem;line-height:1.25;border-radius:6px 6px 0 0;white-space:nowrap;border-top:3px solid transparent}
   .ptabs a:hover{background:#1F6A80;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px}
@@ -3510,7 +3521,7 @@ PROGRAMS = {
    body=["Tampa Bay is one of the most hurricane-exposed metropolitan regions in the country and the water is rising. Since 2018 the Council has convened the region's governments, businesses, and institutions in the Tampa Bay Regional Resiliency Coalition to coordinate regional planning for storms and sea level rise.","The program produces the Regional Resiliency Action Plan, runs county vulnerability assessments to the state's Resilient Florida standard, develops the Tampa Bay Coastal Master Plan with a joint workgroup, and hosts the Regional Resiliency Leadership Summit every spring."],
    contact=('Amy Bidwell','Manager of Resiliency and Emergency Management','727-570-5151 ext. 34 · amy@tbrpc.org'),
    subs=[('summit.jpg','Tampa Bay Regional Resiliency Coalition','7 counties, 26 municipalities, and 100+ private partners.','committee-coalition.html'),('cover-ready.jpg','Regional Resiliency Action Plan','Shared goals and local actions, second edition.','#'),('seagrass.jpg','Tampa Bay Coastal Master Plan','A unified strategy for reducing flood risk.','#'),('safety-harbor.jpg','Vulnerability Assessments','County assessments to the Resilient Florida standard.','#'),('skyline.jpg','Military Installation Resilience Review','MacDill Air Force Base and its neighbors.','#'),('summit-collage.jpg','Regional Resiliency Leadership Summit','Every spring. Registration open for 2027.','summit.html')],
-   projects=[('cover-roadmap.jpg','Map','Resilience Roadmap and Roadmap to Adaptation','Every adaptation project in the region, mapped and tracked.','2026'),('safety-harbor.jpg','Assessment','2025 Hernando and Citrus County Vulnerability Assessments','Flood exposure of critical assets under current and future conditions.','2025'),('cover-reach.jpg','Resource Hub','REACH: Resilient Shorelines Resource Hub','Living shoreline guidance and the Model Shoreline Ordinance.','2024'),('cover-ready.jpg','Tool','Resilient Ready Tampa Bay','Flood and heat exposure by neighborhood.','2022'),('hurricane-sat.jpg','Report','Taking Stock: Heat Impacts on the Regional Economy Through 2060','With the economic development program.','2021'),('seagrass.jpg','Workshops','Peril of Flood Workshops and Safe Shelter','Helping governments meet state comprehensive plan requirements.','2022')],
+   projects=[('cover-roadmap.jpg','Map','Resilience Roadmap and Roadmap to Adaptation','Adaptation projects across the region, mapped and tracked.','2026'),('safety-harbor.jpg','Assessment','2025 Hernando and Citrus County Vulnerability Assessments','Flood exposure of critical assets under current and future conditions.','2025'),('cover-reach.jpg','Resource Hub','REACH: Resilient Shorelines Resource Hub','Living shoreline guidance and the Model Shoreline Ordinance.','2024'),('cover-ready.jpg','Tool','Resilient Ready Tampa Bay','Flood and heat exposure by neighborhood.','2022'),('hurricane-sat.jpg','Report','Taking Stock: Heat Impacts on the Regional Economy Through 2060','With the economic development program.','2021'),('seagrass.jpg','Workshops','Peril of Flood Workshops and Safe Shelter','Helping governments meet state comprehensive plan requirements.','2022')],
    news=[('2026-11-19','Registration Is Open for the 2027 Regional Resiliency Summit'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-09-14','Resilience Roadmap Launches With 140 Mapped Projects'),('2025-12-11','Hernando County Vulnerability Assessment Complete')],
    meetings=[('Dec','3','Work Group','Tampa Bay Coastal Master Plan Joint Workgroup','Thursday, 1:00 p.m. · Online (Zoom)'),('Jan','21','Coalition','Regional Resiliency Coalition Quarterly Meeting','Thursday, January 21, 10:00 a.m. · Council Chambers and Online (Zoom)'),('Mar','18','Summit','2027 Regional Resiliency Leadership Summit','Two Days · Tampa')]),
  'emergency': dict(title='Emergency Management', hero='hurricane.jpg', lead='All-hazards regional planning with county emergency managers since 1978.',
@@ -3531,14 +3542,14 @@ PROGRAMS = {
    body=["The Council is the federally designated Economic Development District for the Tampa Bay region. It writes and updates the Comprehensive Economic Development Strategy, which makes member projects eligible for U.S. Economic Development Administration funding, and it is establishing an Economic Prosperity Advisory Committee to guide implementation.","The program's analysts produce economic and fiscal impact studies for projects, trails, events, and policies, using regional economic models."],
    contact=('Sarah Vitale, AICP','Director of Civic Technology','727-570-5151 ext. 27 · sarah@tbrpc.org'),
    subs=[('cover-region.jpg','Economic Development District (CEDS and EDA)','The regional strategy and federal eligibility.','#'),('cover-trails.jpg','Economic and Fiscal Impact Analysis','Jobs, output, and tax revenue for projects and policies.','#'),('flooding.jpg','Business Continuity and Disaster Recovery','Keeping employers open after a storm.','program-emergency.html'),('datacenter.jpg','Data Center Resource Hub','Guidance for local governments weighing proposals.','#'),('skyline.jpg','Economic Prosperity Advisory Committee','New under the Initiatives Plan.','#'),('vital-signs.html','Regional Indicators','Economy and competitiveness indicators.','vital-signs.html')],
-   projects=[('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Award of Merit, Florida Planning and Zoning Association.','2026'),('datacenter.jpg','Resource Hub','Data Center Resource Hub','NADO Impact Award winner.','2026'),('tarpon.jpg','Analysis','Economic Impact of the Florida Aquarium','Tourism and business activity analysis.','2024'),('skyline.jpg','Strategy','Industrial Land Strategies for Hernando and Pasco Counties','Where the region\u2019s industrial employers can locate.','2024'),('hurricane-sat.jpg','Report','Taking Stock: Heat Impacts on the Regional Economy Through 2060','With the resiliency program.','2021'),('cover-region.jpg','Strategy','Comprehensive Economic Development Strategy','2026 update.','2026')],
+   projects=[('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Award of Merit, Florida Planning and Zoning Association.','2026'),('datacenter.jpg','Resource Hub','Data Center Resource Hub','NADO Impact Award winner.','2026'),('tarpon.jpg','Analysis','Economic Impact of the Florida Aquarium','Tourism and business activity analysis.','2024'),('skyline.jpg','Strategy','Industrial Land Strategies for Hernando and Pasco Counties','Industrial land supply and how to preserve it for job growth.','2024'),('hurricane-sat.jpg','Report','Taking Stock: Heat Impacts on the Regional Economy Through 2060','With the resiliency program.','2021'),('cover-region.jpg','Strategy','Comprehensive Economic Development Strategy','2026 update.','2026')],
    news=[('2026-11-23','TBRPC Honored With 2026 Impact Award From NADO'),('2026-11-19','Award of Merit for the Economic Analysis of Multi-Use Trails'),('2026-08-06','TBRPC Launches New Data Center Hub to Support Local Governments'),('2026-01-15','2026 CEDS Update Adopted')],
    meetings=[('Feb','5','Committee','Economic Prosperity Advisory Committee (inaugural meeting)','Friday, February 5, 10:00 a.m. · Council Chambers and Online (Zoom)')]),
  'civictech': dict(title='Civic Technology', hero='clearwater.jpg', lead='3D visualization, augmented reality, and StoryMaps for plans and storm scenarios.',
    body=["Civic Technology is the Council's visualization studio. It builds 3D flythroughs, augmented reality experiences, StoryMaps, and the Project Phoenix hurricane simulation so residents and officials can see how a plan or a storm would affect their streets.","Under the Initiatives Plan the program is adding a menu of 3D and AR services for member governments, a Regional Geospatial Technologies work group, a drone program, and quarterly newsletters on tools and workflows."],
    contact=('Sarah Vitale, AICP','Director of Civic Technology','727-570-5151 ext. 27 · sarah@tbrpc.org'),
    subs=[('clearwater.jpg','Planning and Design Visualization','3D flythroughs, renderings, and on-site AR.','tools.html'),('datacenter.jpg','Data Center Resource Hub','Guidance for local governments weighing proposals.','#'),('phoenix.jpg','Project Phoenix','Hurricane simulation for emergency managers.','project.html'),('cover-hub.jpg','StoryMaps and Resource Hubs','Narrative reports built from maps and media.','tools.html'),('pier.jpg','Drone Program','Launching under the Initiatives Plan.','#'),('cover-initiatives.jpg','Civic Tech Survey','Tell us which tools your government needs.','#')],
-   projects=[('clearwater.jpg','3D · AR','Visualizing Downtown Clearwater','Flythrough and on-site augmented reality for the downtown redevelopment plan.','2026'),('cover-hub.jpg','StoryMap','Southwest Florida Resiliency Hub','Resilient futures told through maps, photos, and data.','2026'),('skyline.jpg','Animation','Clearwater US 19 Corridor Animations','Animated concepts for the corridor.','2023'),('pier.jpg','Concept','New Port Richey Conceptual Master Plan and Main Street Visioning','Downtown concepts and community visioning.','2021'),('datacenter.jpg','Plan','Largo Medical Arts District Strategic Plan','A strategic plan for the district.','2022'),('seagrass.jpg','3D','3D Sea Level Rise Models','Projected water on real streets.','2020')],
+   projects=[('clearwater.jpg','3D · AR','Visualizing Downtown Clearwater','Flythrough and on-site augmented reality for the downtown redevelopment plan.','2026'),('cover-hub.jpg','StoryMap','Southwest Florida Resiliency Hub','StoryMaps and open data for the Southwest Florida Regional Planning Council.','2026'),('skyline.jpg','Animation','Clearwater US 19 Corridor Animations','Animated concepts for the corridor.','2023'),('pier.jpg','Concept','New Port Richey Conceptual Master Plan and Main Street Visioning','Downtown concepts and community visioning.','2021'),('datacenter.jpg','Plan','Largo Medical Arts District Strategic Plan','A strategic plan for the district.','2022'),('seagrass.jpg','3D','3D Sea Level Rise Models','Projected water on real streets.','2020')],
    news=[('2026-09-29','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-04-09','Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning')],
    meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)')]),
  'maps': dict(title='Maps and Data', hero='map.jpg', lead='Regional GIS data, web maps, and custom analysis for member governments.',
@@ -4084,7 +4095,6 @@ STAFF_PAGE = f"""
 CAREERS_SECS = [
  ('difference', 'The Work', """
   <p class="doc-lead">Regional planning for six counties, done by a small staff.</p>
-  <p>The Council works on problems that cross city and county lines: hurricanes and sea level rise, the health of the bay, regional jobs and growth, and the data behind them.</p>
   <p>A planner here can lead a regional study, an analyst can brief elected officials, and a designer can build the model a whole county uses to plan for a storm. The team is small, so each person’s work is visible.</p>
   <figure class="doc-fig"><img src="img/council.jpg" alt="Council members and staff at a meeting of the Tampa Bay Regional Planning Council" width="900" height="594" loading="lazy"><figcaption>Council members and staff at a Council meeting in Pinellas Park.</figcaption></figure>"""),
  ('workplace', 'Office and Schedule', """
@@ -4133,7 +4143,7 @@ CAREERS_SECS = [
   <p class="doc-note">Positions and internships shown are illustrative.</p>
   <p><a class="btn btn-dark" href="subscribe.html">Get Job Alerts by Email</a> <a class="btn btn-outline" href="contact.html" style="margin-left:.5rem">Ask About a Position</a></p>"""),
 ]
-CAREERS_INTRO = """<p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together for storms and sea level rise, the economy, and the bay.</p>"""
+CAREERS_INTRO = """<p>The Tampa Bay Regional Planning Council helps six counties and their cities plan together for hurricanes and sea level rise, the health of the bay, regional jobs and growth, and the data behind them.</p>"""
 CAREERS = f"""
   <section class="page-hero" aria-labelledby="car-h"><img src="img/summit.jpg" alt="" width="1000" height="666"><div class="wrap">{crumbs(("Home","index.html"),("About","about.html"),("Careers",None))}<h1 id="car-h">Careers</h1><p>Open positions, benefits, and how hiring works at the Council.</p></div></section>
   {doc_layout(CAREERS_SECS, intro=CAREERS_INTRO, cls='doc-story')}
@@ -4191,6 +4201,7 @@ MM_CSS = GEN_CSS + r"""
   @media (max-width:760px){
     .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     .tbl.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+    .tbl.stack tr[hidden]{display:none}
     .tbl.stack td{border:0;padding:.15rem 0}
     .tbl.stack td:nth-child(1),.tbl.stack td:nth-child(2){grid-column:1/-1}}
 """
@@ -4296,8 +4307,6 @@ WEBCAMS=f"""
     document.querySelectorAll('.cam .embed').forEach(ph=>io.observe(ph));}}
   }})();</script>
 """
-RIC_SUB=[('Regional Information Center','information-center.html',False),('Indicators','vital-signs.html',False),('Cameras','webcams.html',False),('Weather and Tides','information-center.html#weather-h',False),('Traffic and Ports','information-center.html#move-h',False),('Economy','information-center.html#econ-h',False),('Disaster Recovery','information-center.html#recover-h',False),('DRI Records','dri.html',False)]
-def ric_sub(cur): return [(t,h,t==cur) for t,h,_ in RIC_SUB]
 (OUT/'webcams.html').write_text(page('Live Cameras | Live Data | TBRPC Concept B','Concept B, Live Cameras page under Live Data. Camera list and operators are illustrative; stills stand in for streams.',CAM_CSS,WEBCAMS,'ric',ric_sub('Cameras')))
 
 # ============================================================ DOCUMENTS (Plans, Documents and Reports)
@@ -4441,7 +4450,7 @@ SEARCH = f"""
   {page_head('Search','Search pages, news, documents, recordings, projects, events, staff, and live data.',("Search",None))}
   <div class="wrap"><form class="form" style="grid-template-columns:1fr auto;max-width:860px" onsubmit="event.preventDefault()"><div><label class="visually-hidden" for="sq">Search</label><input id="sq" type="search" value="tree canopy"></div><div><button class="btn btn-dark" type="submit" style="min-height:48px">Search</button></div></form>
   <div class="ftools" style="margin-top:1rem">{''.join(f'<button type="button" class="btn btn-outline" style="min-height:40px;padding:.3rem .9rem;font-size:.9rem" aria-pressed="{str(i==0).lower()}">{t}</button>' for i,t in enumerate(['All (14)','Documents (4)','News (3)','Recordings (2)','Projects (2)','Pages (2)','Live Data (1)']))}</div>
-  <p class="hint">14 results for <b>tree canopy</b>. Illustrative; production uses WordPress search with Relevanssi or SearchWP across all post types.</p>
+  <p class="hint">Sample results for <b>tree canopy</b>. Illustrative; production uses WordPress search with Relevanssi or SearchWP across all post types.</p>
   <ul class="news-list" style="list-style:none;padding:0;margin:1rem 0 0;max-width:860px">{SEARCH_ITEMS}</ul></div>
 """
 (OUT/'search.html').write_text(page('Search | TBRPC Concept B','Concept B, search results template.',PROG_CSS,SEARCH,''))
@@ -4675,7 +4684,7 @@ CONTENT_CSS = GEN_CSS + r"""
   .cp-links a{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.6rem 0;font-weight:600;text-decoration:none;color:var(--ink)}
   .cp-links a:hover{color:var(--teal);text-decoration:underline}
   .cp-links svg{width:14px;height:14px;flex:none;color:var(--teal)}
-  .cp-aside{position:sticky;top:1.5rem}
+  .cp-aside{position:sticky;top:100px}
   @media (max-width:980px){.cp-grid{grid-template-columns:1fr;gap:2rem}.cp-aside{position:static}}
   @media (max-width:700px){.res-groups{grid-template-columns:1fr}}
 """
@@ -4713,7 +4722,7 @@ CONTENT_SETUP = {
  'budget': dict(hero='council.jpg', crumbs=(("Home","index.html"),("Governance","governance.html"),("Budget and Financial Reports",None)), current='', subnav=gov_sub('Budget'), hub=False),
  'hub-recovery': dict(hero='pines.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Disaster Recovery Hub",None)), current='ric', subnav='ric', hub=True),
  'hub-redtide': dict(hero='tarpon.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Red Tide Resource Hub",None)), current='ric', subnav='ric', hub=True),
- 'hub-reach': dict(hero='cover-reach.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Resilient Shorelines Resource Hub",None)), current='ric', subnav='ric', hub=True),
+ 'hub-reach': dict(hero='mangrove.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Resilient Shorelines Resource Hub",None)), current='ric', subnav='ric', hub=True),
  'hub-datacenter': dict(hero='datacenter.jpg', crumbs=(("Home","index.html"),("Live Data","information-center.html"),("Data Center Resource Hub",None)), current='ric', subnav='ric', hub=True),
 }
 _HOLD = {'civil-rights':('Non-Discrimination and Civil Rights','en','The Council’s non-discrimination policy and how to file a complaint.'),
