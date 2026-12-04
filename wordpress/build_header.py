@@ -246,6 +246,12 @@ EXTRA_CSS = '''
 #tbx-header .search:hover input::placeholder{color:#084051;opacity:1}
 /* The word "Search" clears as soon as the field is clicked into */
 #tbx-header .search input:focus::placeholder{color:transparent!important}
+/* The section strip can be dragged sideways with a mouse */
+#tbx-header .subnav.scroll-strip ul{cursor:grab;user-select:none;-webkit-user-select:none;scroll-behavior:auto}
+#tbx-header .subnav.scroll-strip ul.dragging{cursor:grabbing}
+#tbx-header .subnav.scroll-strip ul.dragging a{pointer-events:none}
+/* Section names stay bold at every screen size */
+#tbx-header .sections button,#tbx-header .sections a,#tbx-header .sections button[aria-selected="true"],#tbx-header .sections button:hover{font-weight:700!important}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
@@ -384,6 +390,13 @@ JS = r'''(function(){
       var L=prev.hidden?'#000 0,#000 0':'transparent 0,transparent 48px,#000 104px', Rt=next.hidden?'#000 100%':'#000 calc(100% - 104px),transparent calc(100% - 48px),transparent 100%', m='linear-gradient(90deg,'+L+','+Rt+')'; ul.style.webkitMaskImage=m; ul.style.maskImage=m; }
     var c=ul.querySelector('[aria-current]'); if(c&&ul.scrollWidth>ul.clientWidth){ var l=c.parentElement; if(l.offsetLeft+l.offsetWidth>ul.clientWidth-24) ul.scrollLeft=l.offsetLeft-(ul.clientWidth-l.offsetWidth)/2; }
     ul.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(upd);
+    /* Mouse: press and drag the strip sideways, as a finger does on a phone. A drag does not count as a click on a link. */
+    var dx=null, moved=false;
+    ul.addEventListener('mousedown',function(e){ if(e.button||ul.scrollWidth<=ul.clientWidth) return; dx={x:e.clientX,l:ul.scrollLeft}; moved=false; e.preventDefault(); });
+    window.addEventListener('mousemove',function(e){ if(!dx) return; var d=e.clientX-dx.x; if(!moved&&Math.abs(d)<5) return; moved=true; ul.classList.add('dragging'); ul.scrollLeft=dx.l-d; });
+    window.addEventListener('mouseup',function(){ if(!dx) return; dx=null; setTimeout(function(){ ul.classList.remove('dragging'); },0); });
+    ul.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+    ul.addEventListener('dragstart',function(e){ e.preventDefault(); });
     /* Re-check once the rest of the page has settled, and whenever the strip changes size, so the arrows never go missing */
     window.addEventListener('load',upd); [300,1200,3000].forEach(function(t){ setTimeout(upd,t); }); if(window.ResizeObserver) new ResizeObserver(upd).observe(ul);
   })();
