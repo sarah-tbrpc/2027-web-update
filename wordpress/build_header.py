@@ -99,8 +99,9 @@ EXTRA_CSS = '''
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
-#tbx-header.tbx-overlay header.site{background:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0));transition:background-color .15s}
-#tbx-header.tbx-overlay.tbx-open header.site{background:var(--teal)}
+#tbx-header.tbx-overlay header.site{background-color:transparent;background-image:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0));transition:background-color .2s}
+/* Homepage: the bar turns solid on hover, on keyboard focus, and while a menu is open */
+#tbx-header.tbx-overlay:hover header.site,#tbx-header.tbx-overlay:focus-within header.site,#tbx-header.tbx-overlay.tbx-open header.site{background-color:var(--teal);background-image:none}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
