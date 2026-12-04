@@ -140,7 +140,7 @@ CSS = r'''
   .mega[data-open="true"]{display:block}
   .search input,.search input::placeholder{font-family:var(--serif)}
   @media (min-width:1121px){.explore,.search{min-height:40px}.explore{padding:0 .95rem}.search button{width:34px;height:34px}.search svg{width:18px;height:18px}}
-  .sections button,.sections a,.top-links button[aria-controls],.explore,.top-links .drop .drop-title{font-family:var(--serif)!important;font-weight:700}
+  .sections button,.sections a,.top-links button[aria-controls],.explore,.top-links .drop .drop-title,.p-title{font-family:var(--serif)!important;font-weight:700}
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
   .sections button,.sections a{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 1.05rem/1.3 var(--sans);padding:.55rem 1rem .55rem 0;cursor:pointer;text-decoration:none}
