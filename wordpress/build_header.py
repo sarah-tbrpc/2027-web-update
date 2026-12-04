@@ -138,7 +138,7 @@ EXTRA_CSS = '''
 @media (max-width:640px){#tbx-header .top-links .dd.tbx-lang{display:none}
 #tbx-header .sections li.tbx-lang-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:0;color:#fff}
 #tbx-header .tbx-lang-row label{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem/1 var(--sans);color:#fff}
-#tbx-header .tbx-lang-row select{font:600 .95rem/1 var(--sans);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;height:36px;padding:0 .8rem;max-width:60%}
+#tbx-header .tbx-lang-row select{font:600 .95rem/1 var(--sans);color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;height:36px;padding:0 2.2rem 0 .95rem;max-width:60%;-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .95rem center/11px 11px}
 #tbx-header .tbx-lang-row select option{color:#084051;background:#fff}
 #tbx-header .mega[data-drill="true"] .tbx-lang-row{display:none}}
 /* Tablets: Menu and Search stay beside the logo. Phones: centered between the logo and Contact */
