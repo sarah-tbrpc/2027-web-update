@@ -507,7 +507,7 @@
         FEED.P.filter(function(p){return p.f;}).concat(FEED.P.filter(function(p){return !p.f;})).slice(0,6).forEach(function(p){ var ar=el('article'), im=el('img'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); ar.appendChild(im); ar.appendChild(el('span','kind',p.k)); ar.appendChild(h); ar.appendChild(el('span','meta',p.m)); ft2.appendChild(ar); });
         col.appendChild(ft2); col.appendChild(more(CFG.all)); hb.appendChild(col); }
       if(FEED.E.length) hb.appendChild(meet(FEED.E)); }
-    if(DBG){ var note=el('p',null,'Header check: '+Object.keys(STAT).map(function(k){ return k+' = '+STAT[k]; }).join('; ')); note.style.cssText='margin:1rem 0 0;padding:.6rem .8rem;background:#fff;color:#084051;font:500 .85rem/1.4 var(--sans);border-radius:6px'; (hb||R.querySelector('.tbx-feed')).appendChild(note); }
+    if(DBG){ var X=function(q){ return [].filter.call(document.querySelectorAll(q),function(e){ return !R.contains(e); }).length; }; STAT.translate='doGTranslate '+(typeof window.doGTranslate)+', links '+X('a[data-gt-lang]')+', gt select '+X('select.gt_selector')+', google select '+X('select.goog-te-combo')+', wrapper '+X('.gtranslate_wrapper')+', cookies ['+(document.cookie.match(/googtrans=[^;]*/g)||[]).join(' ')+'], html '+document.documentElement.lang+' '+document.documentElement.className; var note=el('p',null,'Header check: '+Object.keys(STAT).map(function(k){ return k+' = '+STAT[k]; }).join('; ')); note.style.cssText='margin:1rem 0 0;padding:.6rem .8rem;background:#fff;color:#084051;font:500 .85rem/1.4 var(--sans);border-radius:6px'; (hb||R.querySelector('.tbx-feed')).appendChild(note); }
     fit();
   }
   function load(){
@@ -580,20 +580,30 @@
     document.cookie='googtrans='+gone;
     for(i=0;i<parts.length-1;i++){ d=parts.slice(i).join('.'); document.cookie='googtrans='+gone+';domain='+d; document.cookie='googtrans='+gone+';domain=.'+d; }
     if(c&&c!=='en') document.cookie='googtrans=/en/'+c+';path=/'; }
-  function setLang(c){ showLang(c); var q, done=false, was=gtAll().length>0;
-    if(!R.hasAttribute('data-preview')){ try{ localStorage.setItem('tbx-lang',c); }catch(e){} gtWrite(c); }
-    function outside(sel){ return [].filter.call(document.querySelectorAll(sel),function(e){ return !R.contains(e); })[0]; }
-    if(c!=='en') try{
-      if(typeof window.doGTranslate==='function'){ window.doGTranslate('en|'+c); done=true; }
+  function outside(sel){ return [].filter.call(document.querySelectorAll(sel),function(e){ return !R.contains(e); })[0]; }
+  function gtState(){ var h=document.documentElement; return { on:/\btranslated-(ltr|rtl)\b/.test(h.className), lang:h.lang }; }
+  /* Fast path: switch in place through GTranslate with no page reload. The result is checked, and the page reloads only when the in-place switch did not take. */
+  var langTimer=null, langBusy=false;
+  var lastC='', lastAt=0;
+  function setLang(c){ if(langBusy||(c===lastC&&Date.now()-lastAt<1500)) return; lastC=c; lastAt=Date.now(); showLang(c); if(R.hasAttribute('data-preview')) return;
+    var q, done=false, before=gtState(), had=gtAll().length>0;
+    try{ localStorage.setItem('tbx-lang',c); }catch(e){}
+    if(c==='en'&&!before.on&&!had){ gtWrite(c); return; }
+    try{
+      if((q=outside('select.goog-te-combo'))&&q.options.length>1){ q.value=c; q.dispatchEvent(new Event('change',{bubbles:true})); q.dispatchEvent(new Event('change',{bubbles:true})); done=true; }
       else if((q=outside('a[data-gt-lang="'+c+'"]'))){ q.click(); done=true; }
+      else if(typeof window.doGTranslate==='function'){ window.doGTranslate('en|'+c); done=true; }
       else if((q=outside('select.gt_selector'))){ q.value='en|'+c; q.dispatchEvent(new Event('change',{bubbles:true})); done=true; }
-      else if((q=outside('select.goog-te-combo'))){ q.value=c; q.dispatchEvent(new Event('change',{bubbles:true})); done=true; }
-    }catch(e){}
-    if(R.hasAttribute('data-preview')) return;
-    if(c==='en'){ if(was||/\btranslated-(ltr|rtl)\b/.test(document.documentElement.className)) location.reload(); }
-    else if(!done) location.reload(); }
-  lo.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); setLang(a.dataset.lang); dds.forEach(function(d){setDrop(d,false);}); if(lb) lb.focus(); }); });
-  if(ls) ls.addEventListener('change',function(){ setLang(ls.value); });
+    }catch(e){ done=false; }
+    if(!done){ langBusy=true; gtWrite(c); location.reload(); return; }
+    clearTimeout(langTimer); var tries=0;
+    langTimer=setTimeout(function check(){ var now=gtState(), ok=c==='en'?!now.on:(now.on&&(!before.on||now.lang!==before.lang));
+      if(ok){ gtWrite(c); return; }
+      if(++tries<6){ langTimer=setTimeout(check,400); return; }
+      langBusy=true; gtWrite(c); location.reload(); },500); }
+  R.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.tbx-lang [data-lang]'); if(!a) return; e.preventDefault(); setLang(a.dataset.lang); dds.forEach(function(d){setDrop(d,false);}); if(lb) lb.focus(); });
+  function fromSel(e){ var t=e.target; if(t&&t.id==='tbx-lang-sel'&&t.value) setLang(t.value); }
+  R.addEventListener('change',fromSel); R.addEventListener('input',fromSel);
   /* On every page: put the remembered choice back before the translator reads it */
   (function(){ if(R.hasAttribute('data-preview')) return; var saved=null, all=gtAll(), m;
     try{ saved=localStorage.getItem('tbx-lang'); }catch(e){}
