@@ -325,6 +325,10 @@
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
+/* Put the class tbx-gt-hidden on GTranslate's own switcher so it stays on the page (it does the translating) but out of sight */
+.tbx-gt-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important}
+/* Meetings with no Updates above them need no divider */
+#tbx-header .tbx-feed>.mev-wrap:first-child,#tbx-header .tbx-home-feed>.mev-wrap:first-child{border-top:0;margin-top:0;padding-top:0}
 /* Section strip under the header */
 #tbx-header .subnav{position:relative}#tbx-header .subnav[hidden]{display:none}
 /* Posts without a featured image show the round mark on teal */
@@ -569,7 +573,19 @@
   /* Language: hands the choice to GTranslate when it is on the page; the standalone preview only updates the label */
   var lb=R.querySelector('.tbx-lang>button'), ls=R.querySelector('#tbx-lang-sel'), lo=[].slice.call(R.querySelectorAll('.tbx-lang [data-lang]'));
   function showLang(c){ lo.forEach(function(a){ if(a.dataset.lang===c){ a.setAttribute('aria-current','true'); if(lb){ lb.setAttribute('aria-label','Language: '+a.textContent); lb.querySelector('.tbx-lang-code').textContent=c.slice(0,2).toUpperCase(); } } else a.removeAttribute('aria-current'); }); if(ls) ls.value=c; }
-  function setLang(c){ showLang(c); if(typeof window.doGTranslate==='function') window.doGTranslate('en|'+c); }
+  /* Tries each way GTranslate can be driven, newest plugin versions first, then falls back to Google's own cookie */
+  function setLang(c){ showLang(c); var q, done=false;
+    function outside(sel){ return [].filter.call(document.querySelectorAll(sel),function(e){ return !R.contains(e); })[0]; }
+    try{
+      if(typeof window.doGTranslate==='function'){ window.doGTranslate('en|'+c); done=true; }
+      else if((q=outside('a[data-gt-lang="'+c+'"]'))){ q.click(); done=true; }
+      else if((q=outside('select.gt_selector'))){ q.value='en|'+c; q.dispatchEvent(new Event('change',{bubbles:true})); done=true; }
+      else if((q=outside('select.goog-te-combo'))){ q.value=c; q.dispatchEvent(new Event('change',{bubbles:true})); done=true; }
+    }catch(e){}
+    if(done||R.hasAttribute('data-preview')) return;
+    var v=c==='en'?'':'/en/'+c, host=location.hostname, exp=c==='en'?';expires=Thu, 01 Jan 1970 00:00:00 GMT':'';
+    [host,'.'+host,'.'+host.split('.').slice(-2).join('.')].forEach(function(d){ document.cookie='googtrans='+v+exp+';path=/;domain='+d; }); document.cookie='googtrans='+v+exp+';path=/';
+    location.reload(); }
   lo.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); setLang(a.dataset.lang); dds.forEach(function(d){setDrop(d,false);}); if(lb) lb.focus(); }); });
   if(ls) ls.addEventListener('change',function(){ setLang(ls.value); });
   var gm=document.cookie.match(/(?:^|; )googtrans=\/[^\/]*\/([^;]+)/); if(gm) showLang(decodeURIComponent(gm[1]));
