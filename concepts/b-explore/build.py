@@ -91,8 +91,8 @@ CSS = r'''
   @media (max-width:1000px){.drop-grid{grid-template-columns:1fr}.drop.wide{max-height:calc(100vh - 110px);overflow:auto}}
   .drop .drop-title{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;line-height:1.15;font-weight:800;color:#fff;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
   .drop .drop-title:hover{color:var(--sun)}
-  .drop .arrow{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
-  .drop .arrow svg{width:12px;height:12px}
+  .drop .arrow{width:19px;height:19px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+  .drop .arrow svg{width:11px;height:11px}
   .drop ul{list-style:none;margin:0;padding:0}
   .top-links .drop li a{display:block;color:#fff;font-weight:500;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1.5px;border-radius:0;white-space:normal}
   .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:2px}
@@ -156,8 +156,8 @@ CSS = r'''
   .panel-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(2.5rem,4vw,5rem);align-items:start}
   .p-title{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.5rem;line-height:1.15;color:#fff;text-decoration:none;margin-bottom:1rem;letter-spacing:-.01em;white-space:nowrap}
   .p-title:hover{color:var(--sun)}
-  .p-title .arrow{width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
-  .p-title .arrow svg{width:13px;height:13px}
+  .p-title .arrow{width:20px;height:20px;border-radius:50%;background:var(--sun);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+  .p-title .arrow svg{width:12px;height:12px}
   .p-links{list-style:none;margin:0;padding:0;max-width:520px}
   .p-links li{border-bottom:1px solid rgba(255,255,255,.2)}
   .p-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff;text-decoration:none;font-weight:500;padding-top:.7rem;padding-bottom:.7rem}
