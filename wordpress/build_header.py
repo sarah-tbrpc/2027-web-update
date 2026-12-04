@@ -71,7 +71,7 @@ def header(embed):
   <div class="wrap wide bar">
     <a class="logo" href="{html.escape(M["home_url"])}" aria-label="Tampa Bay Regional Planning Council home"><img class="logo-word" src="{logo("logo_wide_url", "logo-stacked-wide-white.png", embed)}" alt="" width="600" height="206"><img class="logo-icon" src="{logo("logo_icon_url", "logo-icon-white.png", embed)}" alt="" width="44" height="44"></a>
     <div class="bar-left">
-      <button class="explore" type="button" aria-expanded="false" aria-controls="mega">Menu <span class="plus" aria-hidden="true"></span></button>
+      <button class="explore" type="button" aria-expanded="false" aria-controls="mega"><span class="tbx-cap">Menu</span> <span class="plus" aria-hidden="true"></span></button>
       <form class="search" role="search" action="{html.escape(M["search_action"])}">
         <label class="visually-hidden" for="tbx-q">Search the site</label>
         <input id="tbx-q" name="{html.escape(M["search_param"])}" type="search" placeholder="Search">
@@ -111,7 +111,7 @@ EXTRA_CSS = '''
 #tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
 /* The label is trimmed to its capital letters so it centers the same in every browser; older browsers get a small nudge */
 #tbx-header .top-links>a.tbx-cta>span{display:block;padding-top:1.5px}
-@supports (text-box:trim-both cap alphabetic){#tbx-header .top-links>a.tbx-cta>span{text-box:trim-both cap alphabetic;padding-top:0}#tbx-header .tbx-lang-code{display:block;text-box:trim-both cap alphabetic}}
+@supports (text-box:trim-both cap alphabetic){#tbx-header .top-links>a.tbx-cta>span{text-box:trim-both cap alphabetic;padding-top:0}#tbx-header .tbx-lang-code,#tbx-header .explore .tbx-cap{display:block;text-box:trim-both cap alphabetic}}
 /* Hover changes only the glow and brightness, never the size or spacing */
 #tbx-header .top-links>a.tbx-cta:hover,#tbx-header .top-links>a.tbx-cta:focus-visible{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 99px rgba(255,255,255,.12)}
 /* Menu, Search, and Contact share one height at every screen size */
@@ -121,15 +121,16 @@ EXTRA_CSS = '''
 #tbx-header .logo img.logo-word{width:min(148px,38vw)!important;height:auto!important}
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
 /* Phones: Contact stays in the bar, so the logo drops to the round mark to make room */
-@media (max-width:480px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
+@media (max-width:450px){#tbx-header .logo img.logo-word{width:124px!important}}
+@media (max-width:400px){#tbx-header .logo .logo-word{display:none!important}#tbx-header .logo .logo-icon{display:block!important;width:44px;height:44px}}
 @media (max-width:640px){#tbx-header .top-links{display:flex!important;margin-left:auto}#tbx-header .bar{gap:.4rem}#tbx-header .top-links>a.tbx-cta{margin-left:0;padding:0 .75rem}}
 @media (max-width:350px){#tbx-header .logo .logo-icon{width:38px;height:38px}#tbx-header .explore{padding:0 .65rem}#tbx-header .top-links>a.tbx-cta{padding:0 .7rem}#tbx-header .bar-left{gap:.35rem!important}}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
 #tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
-#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .6rem 0 .7rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.32rem;height:32px;padding:0 .65rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
 #tbx-header .top-links .tbx-lang>button:hover,#tbx-header .top-links .tbx-lang>button[aria-expanded="true"]{background:#fff;color:#084051;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun);text-decoration:none}
-#tbx-header .tbx-globe{width:16px;height:16px;flex:0 0 auto}
+#tbx-header .tbx-globe,#tbx-header .top-links .tbx-lang>button svg.tbx-globe{width:15px!important;height:15px!important;flex:0 0 auto;margin:0}
 /* Same visible gap on both sides of the language button as between the two dropdowns */
 @media (min-width:901px){#tbx-header .top-links .tbx-lang+a.tbx-cta{margin-left:1.05rem}}
 #tbx-header .tbx-lang .drop{min-width:210px;padding:1.25rem 1.5rem .5rem}
