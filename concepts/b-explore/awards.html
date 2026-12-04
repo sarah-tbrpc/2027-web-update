@@ -77,6 +77,10 @@
   .search:focus-within input::placeholder{color:var(--night);opacity:1}
   .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
   .search button:hover{background:none}
+  .search button svg{transition:transform .18s ease}
+  .search button:hover svg,.search button:focus-visible svg{transform:translateY(-2px) scale(1.18)}
+  .search button:active svg{transform:scale(.95)}
+  @media (prefers-reduced-motion:reduce){.search button svg{transition:none}}
   .search svg{width:20px;height:20px}
   .top-links{display:flex;gap:.25rem;position:relative}
   .top-links a,.top-links button{color:#fff;text-decoration:none;font:600 1rem var(--sans);padding:.75rem .85rem;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
