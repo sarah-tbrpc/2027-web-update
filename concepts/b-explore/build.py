@@ -58,7 +58,7 @@ CSS = r'''
   .logo{display:flex;align-items:center;flex:none}
   .logo img{width:min(250px,44vw)}
   .explore{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font:700 1rem/1 var(--sans);cursor:pointer}
-  .explore:hover,.explore[aria-expanded="true"]{background:#E3A538;color:#15262C;border-color:#E3A538}
+  .explore:hover,.explore[aria-expanded="true"]{background:#fff;color:var(--night);border-color:#fff;outline:3px solid var(--sun);outline-offset:3px}
   .explore .plus{width:14px;height:14px;position:relative}
   .explore .plus::before,.explore .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;inset:6px 0;transition:transform .2s}
   .explore .plus::after{inset:0 6px}
