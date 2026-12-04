@@ -244,6 +244,8 @@ EXTRA_CSS = '''
 #tbx-header .search:hover{background:#fff;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun)}
 #tbx-header .search:hover input,#tbx-header .search:hover button{color:#084051}
 #tbx-header .search:hover input::placeholder{color:#084051;opacity:1}
+/* The word "Search" clears as soon as the field is clicked into */
+#tbx-header .search input:focus::placeholder{color:transparent!important}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
