@@ -227,6 +227,8 @@ CSS = r'''
   .mev-all svg{width:12px;height:12px;flex:none;color:var(--sun)}
   #mega .mev-all,.top-links .drop .mev-all{margin-top:1.25rem!important}
   #mega .m-text{margin-bottom:0!important}
+  .fit-hide{display:none!important}
+  #mega .panel-grid .mev-list{grid-template-columns:minmax(0,1fr)!important}
   #mega .p-feat li,.top-links .drop .p-feat li,#mega .home-row .feat article{align-items:stretch!important;min-height:64px}
   #mega .p-feat li>img,.top-links .drop .p-feat li>img,#mega .home-row .feat article>img{aspect-ratio:auto!important;height:0;min-height:100%;width:100%;object-fit:cover;align-self:stretch}
   #mega .p-feat li>div{align-self:center}
@@ -376,7 +378,7 @@ SECTION_NAMES = {'ric':'Live Data','home':'Upcoming','about':'About','council':'
 def mega_updates(key):
     if key in ('home', 'news'): return f'<a class="mev-all" href="recent.html">All Recent Updates {SVG_ARROW}</a>'
     return f'<a class="mev-all" href="recent.html?tag={key}">All {SECTION_NAMES.get(key, "")} Updates {SVG_ARROW}</a>'
-def mega_events(key, n=2):
+def mega_events(key, n=6):
     import datetime as _d
     evs = (UPCOMING[:n] if key in ('news', 'home') else [e for e in UPCOMING if key in e[3]][:n])
     if not evs: return ''
@@ -407,8 +409,20 @@ def mega_contact(key):
     name, role, ext, email = c
     ini = ''.join(w[0] for w in name.split(',')[0].split()[:2])
     return f'<div class="mcontact"><p class="label">Contact</p><div class="mc"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span><span>727-570-5151 ext. {ext} · {email}</span></div></div></div>'
-def feat_item(img, kind, title, meta):
-    return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="#">{title}</a></h3><span class="meta">{meta}</span></div></li>'
+RECENT_ITEMS=[('2026-11-24','Press Coverage','Regional planning council wins national award for data center guidance','Tampa Bay Times','in-the-news.html','img9079.jpg'),('2026-11-23','News Release','TBRPC Honored With 2026 Impact Award From NADO','','article.html','img9079.jpg'),('2026-11-19','Event','Registration Is Open for the 2027 Regional Resiliency Summit','','summit.html','summit.jpg'),('2026-11-19','News Release','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','','article.html','cover-trails.jpg'),('2026-11-18','Recording','Tampa Bay Local Emergency Planning Committee, November 18','1:05:33','recording.html','standing-water.jpg'),('2026-11-18','Recording','Resilient Infrastructure and Stormwater Work Group','58:20','recording.html','river.jpg'),('2026-11-12','Recording','Agency on Bay and Coastal Management, November 12','2:10:45','recording.html','mangrove.jpg'),('2026-10-12','Recording','Council Meeting, October 12','1:42:10','recording.html','council.jpg'),('2026-10-12','Meeting Materials','Council Meeting Agenda Packet and Minutes','PDF','documents.html','council.jpg'),('2026-11-04','Newsletter','Council Newsletter, October 2026','','newsletters.html','council.jpg'),('2026-10-19','Project','Economic Analysis of Multi-Use Trails in Hillsborough County','','project.html','cover-trails.jpg'),('2026-10-12','Report','Tampa Bay Regional Tree Canopy Study','84 pages','resource.html','oaks.jpg'),('2026-10-12','News Release','Debrief on the Dengue Fever Outbreak','','article.html','hurricane-sat.jpg'),('2026-09-29','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','','project.html','clearwater.jpg'),('2026-09-29','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','','project.html','cover-hub.jpg'),('2026-09-14','Map','Resilience Roadmap','Interactive','tools.html','cover-roadmap.jpg'),('2026-09-03','Resource','Hurricane Preparedness and Recovery Resources','','hub-hurricane.html','flooding.jpg'),('2026-08-06','News Release','TBRPC Launches New Data Center Hub to Support Local Governments','','article.html','datacenter.jpg')]
+def feat_item(img, kind, title, meta, href="#"):
+    return f'<li><img src="img/{img}" alt="" width="700" height="438"><div><span class="kind">{kind}</span><h3><a href="{href}">{title}</a></h3><span class="meta">{meta}</span></div></li>'
+def extra_feats(key, have, n=6):
+    # More items for the menu, newest first; the menu script shows as many as fit
+    import datetime as _d
+    seen={h.lower().replace('&','and') for h in have}; out=[]
+    for d,k,t,src,href,img in RECENT_ITEMS:
+        tl=t.lower().replace('&','and')
+        if tl in seen: continue
+        if key in ('home','news') or key in post_tags(t):
+            seen.add(tl); dt=_d.date.fromisoformat(d)
+            out.append((img,k,t,f'{dt.strftime("%B")} {dt.day}, {dt.year}',href))
+    return out[:max(0,n-len(have))]
 
 # Explore order: key sections first, then the six program topics, then the rest
 _ORDER=['about','council','committees','services','resiliency','emergency','environment','economy','civictech','maps','news','resources','ric']
@@ -417,7 +431,8 @@ LINKMAP={'Governance Overview':'governance.html','Governance':'governance.html',
 TITLE_LINK={'news':'news.html','ric':'information-center.html','resiliency':'program-resiliency.html','emergency':'program-emergency.html','environment':'program-environment.html','economy':'program-economy.html','civictech':'program-civictech.html','maps':'program-maps.html','services':'services.html','council':'governance.html','committees':'committee-abcm.html','resources':'tools.html','about':'about.html'}
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
-    fl = ''.join(feat_item(*f) for f in feats if f[1] != 'Meeting')
+    feats = [f for f in feats if f[1] != 'Meeting']
+    fl = ''.join(feat_item(*f) for f in feats + (extra_feats(key, [f[2] for f in feats]) if feats else []))
     return f'''<div class="panel" id="p-{key}" role="tabpanel" aria-labelledby="t-{key}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid">
@@ -430,6 +445,7 @@ NEWS_FEAT = ''.join(feat_item(*f) for f in [('img9079.jpg','Award','TBRPC Honore
 def header(current='', subnav_items=None):
     tabs = ''.join(f'<li role="presentation"{" class=grp" if k in ("resiliency","news") else ""}><button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="false" tabindex="-1" data-href="{TITLE_LINK.get(k,'#')}">{t}</button></li>' for k,t,*_ in SECTIONS)
     panels = ''.join(panel(k,t,l,f) for k,t,l,f in SECTIONS)
+    HOME_MORE = ''.join(f'<article><img src="img/{img}" alt="" width="700" height="438"><span class="kind">{k}</span><h3><a href="{href}">{t}</a></h3><span class="meta">{m}</span></article>' for img,k,t,m,href in extra_feats('home', ['Registration Is Open for the 2027 Regional Resiliency Summit','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth','Watch the November Council Meeting']))
     cur = lambda name: ' aria-current="page"' if current==name else ''
     sub = subnav(subnav_items) if subnav_items else ''
     return f'''<header class="site">
@@ -467,8 +483,9 @@ def header(current='', subnav_items=None):
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
             <article><img src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594"><span class="kind">Report</span><h3><a href="#">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3><span class="meta">October 12, 2026</span></article>
             <article><img src="img/council.jpg" alt="Council members standing together in the Council Chambers" width="900" height="594"><span class="kind">Recording</span><h3><a href="information-center.html">Watch the November Council Meeting</a></h3><span class="meta">1 hr 42 min</span></article>
+            {HOME_MORE}
           </div>
-          {mega_updates('home')}</div>{mega_events('home', 3)}</div>
+          {mega_updates('home')}</div>{mega_events('home', 6)}</div>
         </div>
         {panels}
       </div>
@@ -678,7 +695,34 @@ SCRIPT = r'''<script>
   function select(tab,focus){
     tabs.forEach(t=>{ const on=t===tab; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).dataset.active=String(on); });
     if(focus) tab.focus();
+    fitMega();
   }
+  // Show as many featured items and meetings as the open panel has room for, never fewer than one of each.
+  function fitMega(){
+    const p=mega.querySelector('.panel[data-active="true"]'); if(!p) return;
+    const F=[...p.querySelectorAll('.p-feat>li, .feat>article')], M=[...p.querySelectorAll('.mev-list>.mev')];
+    [...F,...M].forEach(e=>e.classList.remove('fit-hide'));
+    if(mega.dataset.open!=='true'||!(F.length+M.length)) return;
+    const cap=(L,n)=>L.slice(n).forEach(e=>e.classList.add('fit-hide'));
+    const fc=F[0]&&F[0].parentElement.parentElement, mc=M[0]&&M[0].closest('.mev-wrap');
+    const links=p.querySelector('.p-links'), grid=p.querySelector('.panel-grid');
+    const stacked=mobile()||(links&&grid&&grid.lastElementChild.getBoundingClientRect().top>=links.getBoundingClientRect().bottom);
+    if(stacked){ cap(F,2); cap(M,2); return; }
+    const budget=Math.max(mega.querySelector('.sections>li:last-child').getBoundingClientRect().bottom, links?links.getBoundingClientRect().bottom:0)+1;
+    const side=fc&&mc&&Math.abs(fc.getBoundingClientRect().left-mc.getBoundingClientRect().left)>8;
+    let f=F.length, m=M.length, guard=40;
+    const bot=()=>p.getBoundingClientRect().bottom;
+    while(guard--&&bot()>budget&&(f>1||m>1)){
+      let pickF;
+      if(side){ const fo=fc.getBoundingClientRect().bottom>budget&&f>1, mo=mc.getBoundingClientRect().bottom>budget&&m>1; if(!fo&&!mo) break; pickF=fo&&(!mo||f>=m); }
+      else pickF=f>1&&(m<=1||f>=m);
+      if(pickF) F[--f].classList.add('fit-hide'); else M[--m].classList.add('fit-hide');
+    }
+    // Put back anything that still fits after trimming
+    for(const [L,n] of [[F,f],[M,m]]){ let i=n; while(i<L.length){ L[i].classList.remove('fit-hide'); if(bot()>budget){ L[i].classList.add('fit-hide'); break; } i++; } }
+  }
+  addEventListener('resize',()=>{ clearTimeout(fitMega.t); fitMega.t=setTimeout(fitMega,100); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitMega);
   let hoverTimer;
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>{ select(t); if(mobile()){ mega.dataset.drill='true'; mega.querySelector('.panel[data-active="true"] .back').focus(); } else if(t.dataset.href&&t.dataset.href!=='#'){ window.swapTo?swapTo(t.dataset.href):(location.href=t.dataset.href); } });
@@ -4630,7 +4674,6 @@ print('built videos')
 
 
 # ============================================================ RECENTLY PUBLISHED
-RECENT_ITEMS=[('2026-11-24','Press Coverage','Regional planning council wins national award for data center guidance','Tampa Bay Times','in-the-news.html','img9079.jpg'),('2026-11-23','News Release','TBRPC Honored With 2026 Impact Award From NADO','','article.html','img9079.jpg'),('2026-11-19','Event','Registration Is Open for the 2027 Regional Resiliency Summit','','summit.html','summit.jpg'),('2026-11-19','News Release','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','','article.html','cover-trails.jpg'),('2026-11-18','Recording','Tampa Bay Local Emergency Planning Committee, November 18','1:05:33','recording.html','standing-water.jpg'),('2026-11-18','Recording','Resilient Infrastructure and Stormwater Work Group','58:20','recording.html','river.jpg'),('2026-11-12','Recording','Agency on Bay and Coastal Management, November 12','2:10:45','recording.html','mangrove.jpg'),('2026-10-12','Recording','Council Meeting, October 12','1:42:10','recording.html','council.jpg'),('2026-10-12','Meeting Materials','Council Meeting Agenda Packet and Minutes','PDF','documents.html','council.jpg'),('2026-11-04','Newsletter','Council Newsletter, October 2026','','newsletters.html','council.jpg'),('2026-10-19','Project','Economic Analysis of Multi-Use Trails in Hillsborough County','','project.html','cover-trails.jpg'),('2026-10-12','Report','Tampa Bay Regional Tree Canopy Study','84 pages','resource.html','oaks.jpg'),('2026-10-12','News Release','Debrief on the Dengue Fever Outbreak','','article.html','hurricane-sat.jpg'),('2026-09-29','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','','project.html','clearwater.jpg'),('2026-09-29','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','','project.html','cover-hub.jpg'),('2026-09-14','Map','Resilience Roadmap','Interactive','tools.html','cover-roadmap.jpg'),('2026-09-03','Resource','Hurricane Preparedness and Recovery Resources','','hub-hurricane.html','flooding.jpg'),('2026-08-06','News Release','TBRPC Launches New Data Center Hub to Support Local Governments','','article.html','datacenter.jpg')]
 RECENT_CSS = PAGE_HEAD_CSS + r"""
   .ifilters{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.5rem;padding:0}
   .tagnote{margin:-.5rem 0 1.5rem;font-weight:600;color:var(--night)}
