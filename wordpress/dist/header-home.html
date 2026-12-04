@@ -368,6 +368,22 @@
 #tbx-header.tbx-overlay header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--teal);opacity:0;transition:opacity .3s ease;pointer-events:none}
 #tbx-header.tbx-overlay:hover header.site::before,#tbx-header.tbx-overlay:focus-within header.site::before,#tbx-header.tbx-overlay.tbx-open header.site::before{opacity:1}
 @media (prefers-reduced-motion:reduce){#tbx-header.tbx-overlay header.site::before{transition:none}}
+/* Small screens: the search icon opens a full-screen search, since the field itself does not fit in the bar */
+#tbx-header .tbx-search{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(5,40,51,.94);opacity:0;transition:opacity .18s ease}
+#tbx-header .tbx-search[hidden]{display:none}
+#tbx-header .tbx-search.is-in{opacity:1}
+#tbx-header .tbx-search form{display:flex;align-items:center;width:min(640px,100%);height:58px;padding:0 6px 0 1.4rem;border:2px solid #fff;border-radius:999px;background:transparent;margin:0}
+#tbx-header .tbx-search form:focus-within{border-color:#E1B032}
+#tbx-header .tbx-search input{flex:1;min-width:0;height:100%;background:transparent;border:0;color:#fff;font:700 1.15rem/1 var(--serif);outline:none;box-shadow:none}
+#tbx-header .tbx-search input::placeholder{color:rgba(255,255,255,.75);opacity:1}
+#tbx-header .tbx-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#tbx-header .tbx-search form button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(100deg,#E59641 0%,#E1B032 100%)}
+#tbx-header .tbx-search form button svg{width:19px;height:19px}
+#tbx-header .tbx-search-x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);color:#fff;display:grid;place-items:center}
+#tbx-header .tbx-search-x:hover{background:#fff;color:#084051;border-color:#E1B032}
+#tbx-header .tbx-search-x svg{width:18px;height:18px}
+#tbx-header .tbx-search button:focus-visible{outline:2px solid #E1B032;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#tbx-header .tbx-search{transition:none}}
 </style>
 <div id="tbx-header" class="tbx-overlay" data-feeds="{&quot;posts&quot;: &quot;/wp-json/wp/v2/posts?per_page=20&amp;_embed=wp:featuredmedia,wp:term&quot;, &quot;events&quot;: &quot;/wp-json/tribe/events/v1/events?per_page=20&amp;start_date=now&quot;, &quot;all&quot;: [&quot;All Recent Updates&quot;, &quot;/news/&quot;], &quot;cal&quot;: [&quot;Full Calendar&quot;, &quot;/events/&quot;], &quot;everything&quot;: [&quot;news&quot;, &quot;about&quot;, &quot;services&quot;], &quot;postsOnly&quot;: [&quot;resources&quot;], &quot;meetingsOnly&quot;: [&quot;about&quot;, &quot;services&quot;, &quot;boards&quot;], &quot;match&quot;: {&quot;boards&quot;: {&quot;p&quot;: [&quot;ABCM&quot;, &quot;Agency on Bay&quot;, &quot;Award&quot;, &quot;Budget&quot;, &quot;Coalition&quot;, &quot;Committee&quot;, &quot;Council&quot;, &quot;Initiatives Plan&quot;, &quot;LEPC&quot;, &quot;Leadership&quot;, &quot;NADO&quot;, &quot;Stormwater&quot;], &quot;e&quot;: [&quot;ABCM&quot;, &quot;Agency on Bay&quot;, &quot;Awards&quot;, &quot;Coalition&quot;, &quot;Coastal Master Plan&quot;, &quot;Council Meeting&quot;, &quot;Economic Prosperity&quot;, &quot;Emergency Planning&quot;, &quot;Executive Budget&quot;, &quot;LEPC&quot;, &quot;Nominating&quot;, &quot;Stormwater&quot;]}, &quot;resiliency&quot;: {&quot;p&quot;: [&quot;Coastal&quot;, &quot;Heat&quot;, &quot;Resilien&quot;, &quot;Roadmap&quot;, &quot;Sea Level&quot;, &quot;Shoreline&quot;, &quot;Summit&quot;, &quot;Vulnerab&quot;], &quot;e&quot;: [&quot;Coalition&quot;, &quot;Coastal Master Plan&quot;, &quot;Summit&quot;]}, &quot;emergency&quot;: {&quot;p&quot;: [&quot;Dengue&quot;, &quot;Disaster&quot;, &quot;Emergency&quot;, &quot;Evacuat&quot;, &quot;Hazard&quot;, &quot;Hurricane&quot;, &quot;LEPC&quot;, &quot;Phoenix&quot;, &quot;Recovery&quot;], &quot;e&quot;: [&quot;Emergency Planning&quot;, &quot;LEPC&quot;, &quot;Phoenix&quot;]}, &quot;environment&quot;: {&quot;p&quot;: [&quot;Bay&quot;, &quot;Canopy&quot;, &quot;Clean Air&quot;, &quot;Environment&quot;, &quot;Red Tide&quot;, &quot;Seagrass&quot;, &quot;Stormwater&quot;, &quot;Tree&quot;], &quot;e&quot;: [&quot;ABCM&quot;, &quot;Agency on Bay&quot;, &quot;Coastal Master Plan&quot;, &quot;Stormwater&quot;]}, &quot;economy&quot;: {&quot;p&quot;: [&quot;Aquarium&quot;, &quot;CEDS&quot;, &quot;Data Center&quot;, &quot;Economic&quot;, &quot;Jobs&quot;, &quot;NADO&quot;, &quot;Prosperity&quot;, &quot;Trails&quot;], &quot;e&quot;: [&quot;CEDS&quot;, &quot;Economic Prosperity&quot;]}, &quot;civictech&quot;: {&quot;p&quot;: [&quot;3D&quot;, &quot;Augmented&quot;, &quot;Drone&quot;, &quot;Flythrough&quot;, &quot;Hub&quot;, &quot;Phoenix&quot;, &quot;StoryMap&quot;, &quot;Visualiz&quot;], &quot;e&quot;: [&quot;Geospatial&quot;]}, &quot;gis&quot;: {&quot;p&quot;: [&quot;Canopy&quot;, &quot;Data&quot;, &quot;GIS&quot;, &quot;GeoHub&quot;, &quot;Indicator&quot;, &quot;Map&quot;], &quot;e&quot;: [&quot;GIS&quot;, &quot;Geospatial&quot;]}, &quot;resources&quot;: {&quot;p&quot;: [&quot;Map&quot;, &quot;Recording&quot;, &quot;Report&quot;, &quot;StoryMap&quot;, &quot;Video&quot;], &quot;e&quot;: []}}, &quot;colors&quot;: [[&quot;Coastal Master Plan&quot;, &quot;#C97A1F&quot;], [&quot;Agency on Bay&quot;, &quot;#E59641&quot;], [&quot;ABCM&quot;, &quot;#E59641&quot;], [&quot;Nominating&quot;, &quot;#3F7F88&quot;], [&quot;Executive Budget&quot;, &quot;#3F7F88&quot;], [&quot;Council Meeting&quot;, &quot;#185568&quot;], [&quot;LEPC&quot;, &quot;#D8402B&quot;], [&quot;Emergency Planning&quot;, &quot;#D8402B&quot;], [&quot;Stormwater&quot;, &quot;#3F7F88&quot;], [&quot;Resiliency Coalition&quot;, &quot;#C97A1F&quot;], [&quot;Coalition&quot;, &quot;#C97A1F&quot;], [&quot;Summit&quot;, &quot;#A3561A&quot;], [&quot;Awards&quot;, &quot;#E59641&quot;], [&quot;Phoenix&quot;, &quot;#D8402B&quot;], [&quot;Geospatial&quot;, &quot;#185568&quot;], [&quot;Economic Prosperity&quot;, &quot;#185568&quot;], [&quot;Work Group&quot;, &quot;#C97A1F&quot;], [&quot;Scenic&quot;, &quot;#4F7A3A&quot;]], &quot;feat&quot;: {&quot;slug&quot;: [&quot;featured-news&quot;, &quot;featured&quot;, &quot;featured news&quot;, &quot;featured&quot;], &quot;tags&quot;: &quot;/wp-json/wp/v2/tags?slug=featured-news,featured&quot;, &quot;cats&quot;: &quot;/wp-json/wp/v2/categories?slug=featured-news,featured&quot;, &quot;posts&quot;: &quot;/wp-json/wp/v2/posts?per_page=6&amp;_embed=wp:featuredmedia,wp:term&quot;}}">
 <header class="site">
@@ -438,7 +454,7 @@
     </div>
   </nav>
 </header>
-<nav class="subnav" aria-label="Section" hidden><ul></ul></nav>
+<nav class="subnav" aria-label="Section" hidden><ul></ul></nav><div class="tbx-search" role="dialog" aria-modal="true" aria-label="Search the site" hidden><button type="button" class="tbx-search-x" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><form role="search" action="/"><label class="visually-hidden" for="tbx-q2">Search the site</label><input id="tbx-q2" name="s" type="search" placeholder="Search" autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form></div>
 </div>
 <script>
 (function(){
@@ -609,6 +625,17 @@
     try{ saved=localStorage.getItem('tbx-lang'); }catch(e){}
     if(saved){ var want=saved==='en'?[]:['/en/'+saved]; if(all.join('|')!==want.join('|')) gtWrite(saved); showLang(saved); }
     else if(all.length&&(m=all[0].match(/^\/[^\/]*\/(.+)$/))) showLang(m[1]); })();
+  /* Search: where the field is hidden (smaller screens) the icon opens a full-screen search instead of sending an empty search */
+  (function(){ var sf=R.querySelector('form.search'), pop=R.querySelector('.tbx-search'); if(!sf||!pop) return;
+    var si=sf.querySelector('input'), sb=sf.querySelector('button'), pi=pop.querySelector('input'), px=pop.querySelector('.tbx-search-x'), ps=pop.querySelector('form button');
+    function shut(){ if(pop.hidden) return; pop.classList.remove('is-in'); pop.hidden=true; document.documentElement.style.overflow=''; sb.setAttribute('aria-label','Search'); sb.focus(); }
+    function open(){ if(mega.dataset.open==='true') setMega(false); pop.hidden=false; document.documentElement.style.overflow='hidden'; pop.offsetWidth; pop.classList.add('is-in'); pi.value=''; pi.focus(); }
+    sf.addEventListener('submit',function(e){ if(si.offsetParent===null){ e.preventDefault(); open(); } else if(!si.value.trim()){ e.preventDefault(); si.focus(); } });
+    pop.querySelector('form').addEventListener('submit',function(e){ if(!pi.value.trim()){ e.preventDefault(); pi.focus(); } });
+    px.addEventListener('click',shut);
+    pop.addEventListener('click',function(e){ if(e.target===pop) shut(); });
+    pop.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); shut(); return; } if(e.key!=='Tab') return; var f=[px,pi,ps], n=f.indexOf(document.activeElement); e.preventDefault(); f[(n+(e.shiftKey?-1:1)+3)%3].focus(); });
+  })();
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(mega.dataset.open==='true'){ setMega(false); ex.focus(); } dds.forEach(function(d){ if(d.b.getAttribute('aria-expanded')==='true'){ setDrop(d,false); d.b.focus(); } }); });
   document.addEventListener('click',function(e){ if(R.contains(e.target)) return; if(mega.dataset.open==='true') setMega(false); dds.forEach(function(d){setDrop(d,false);}); });
 })();
