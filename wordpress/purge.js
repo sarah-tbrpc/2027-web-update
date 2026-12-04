@@ -20,4 +20,5 @@ const css=await p.evaluate((html)=>{
   for(const k of kf) if(o.includes(k.name)) o+=k.cssText+'\n';
   return '#tbx-header{'+vars+'}\n'+o;
 },html);
+const empty=css.match(/[a-z-]+:\s*;/g); if(empty) console.log('WARNING: declarations lost their value:',[...new Set(empty)].join(' '));
 fs.writeFileSync(out,css);console.log('css bytes',css.length);await b.close()})();
