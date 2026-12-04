@@ -15,12 +15,12 @@
 #tbx-header .visually-hidden{width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; position: absolute !important;}
 #tbx-header header.site{background: var(--teal); color: rgb(255, 255, 255); position: sticky; top: 0px; z-index: 50;}
 #tbx-header .bar{display: flex; align-items: center; gap: 1.25rem; min-height: 84px;}
-#tbx-header .bar-left{display: flex; align-items: center; gap: 1.25rem; margin-left: 1.5rem;}
+#tbx-header .bar-left{display: flex; align-items: center; gap: 1rem; margin-left: 1.5rem;}
 #tbx-header .bar-right{display: flex; align-items: center; justify-content: flex-end; gap: 0.25rem; margin-left: auto;}
 #tbx-header .logo{display: flex; align-items: center; flex: 0 0 auto;}
 #tbx-header .logo img{width: min(250px, 44vw);}
 #tbx-header .explore{display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0px 1.1rem; background: transparent; border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 999px; color: rgb(255, 255, 255); font: 700 1rem/1 var(--sans); cursor: pointer;}
-#tbx-header .explore:hover,#tbx-header .explore[aria-expanded="true"]{background: rgb(255, 255, 255); color: var(--night); border-color: rgb(255, 255, 255); outline: 2px solid var(--sun); outline-offset: 2px;}
+#tbx-header .explore:hover,#tbx-header .explore[aria-expanded="true"]{background: rgb(255, 255, 255); color: var(--night); border-color: rgb(255, 255, 255); outline: 2px solid var(--sun); outline-offset: 3px;}
 #tbx-header .explore .plus{width: 14px; height: 14px; position: relative;}
 #tbx-header .explore .plus::before,#tbx-header .explore .plus::after{content: ""; position: absolute; background: currentcolor; border-radius: 2px; inset: 6px 0px; transition: transform 0.2s;}
 #tbx-header .explore .plus::after{inset: 0px 6px;}
@@ -30,7 +30,7 @@
 #tbx-header .search input::placeholder{color: rgb(255, 255, 255); opacity: 1; font-weight: 700;}
 #tbx-header .search input:focus,#tbx-header .search input:focus-visible{outline: none; box-shadow: none;}
 #tbx-header .search button:focus-visible{box-shadow: none;}
-#tbx-header .search:focus-within{outline: 2px solid var(--sun); outline-offset: 2px; background: rgb(255, 255, 255); border-color: rgb(255, 255, 255);}
+#tbx-header .search:focus-within{outline: 2px solid var(--sun); outline-offset: 3px; background: rgb(255, 255, 255); border-color: rgb(255, 255, 255);}
 #tbx-header .search:focus-within input,#tbx-header .search:focus-within button{color: var(--night);}
 #tbx-header .search:focus-within input::placeholder{color: var(--night); opacity: 1;}
 #tbx-header .search:focus-within button:hover{background: rgba(14, 34, 41, 0.1);}

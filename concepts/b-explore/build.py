@@ -53,12 +53,12 @@ CSS = r'''
   /* ---------- Header ---------- */
   header.site{background:var(--teal);color:#fff;position:sticky;top:0;z-index:50}
   .bar{display:flex;align-items:center;gap:1.25rem;min-height:84px}
-  .bar-left{display:flex;align-items:center;gap:1.25rem;margin-left:1.5rem}
+  .bar-left{display:flex;align-items:center;gap:1rem;margin-left:1.5rem}
   .bar-right{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;margin-left:auto}
   .logo{display:flex;align-items:center;flex:none}
   .logo img{width:min(250px,44vw)}
   .explore{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font:700 1rem/1 var(--sans);cursor:pointer}
-  .explore:hover,.explore[aria-expanded="true"]{background:#fff;color:var(--night);border-color:#fff;outline:2px solid var(--sun);outline-offset:2px}
+  .explore:hover,.explore[aria-expanded="true"]{background:#fff;color:var(--night);border-color:#fff;outline:2px solid var(--sun);outline-offset:3px}
   .explore .plus{width:14px;height:14px;position:relative}
   .explore .plus::before,.explore .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;inset:6px 0;transition:transform .2s}
   .explore .plus::after{inset:0 6px}
@@ -68,7 +68,7 @@ CSS = r'''
   .search input::placeholder{color:#fff;opacity:1;font-weight:700}
   .search input:focus,.search input:focus-visible{outline:none;box-shadow:none}
   .search button:focus-visible{box-shadow:none}
-  .search:focus-within{outline:2px solid var(--sun);outline-offset:2px;background:#fff;border-color:#fff}
+  .search:focus-within{outline:2px solid var(--sun);outline-offset:3px;background:#fff;border-color:#fff}
   .search:focus-within input,.search:focus-within button{color:var(--night)}
   .search:focus-within input::placeholder{color:var(--night);opacity:1}
   .search:focus-within button:hover{background:rgba(14,34,41,.1)}
