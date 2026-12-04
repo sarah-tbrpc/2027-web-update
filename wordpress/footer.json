@@ -8,9 +8,19 @@
     "4000 Gateway Centre Blvd. Suite 100, Pinellas Park, Florida 33782",
     "https://www.google.com/maps/search/?api=1&query=4000+Gateway+Centre+Blvd+Suite+100+Pinellas+Park+FL+33782"
   ],
-  "mission": [
-    "About the Council's Mission",
-    "/about/"
+  "about_links": [
+    [
+      "About the Council's Mission",
+      "/about/"
+    ],
+    [
+      "Staff Directory",
+      "/about/staff-directory/"
+    ],
+    [
+      "Careers",
+      "/about/careers/"
+    ]
   ],
   "join": null,
   "follow_title": "Follow TBRPC",
