@@ -70,7 +70,7 @@ CSS = r'''
   .search button:focus-visible{box-shadow:none}
   .search:focus-within{outline:3px solid var(--sun);outline-offset:3px;background:#fff;border-color:#fff}
   .search:focus-within input,.search:focus-within button{color:var(--night)}
-  .search:focus-within input::placeholder{color:var(--night);opacity:.6}
+  .search:focus-within input::placeholder{color:var(--night);opacity:1}
   .search:focus-within button:hover{background:rgba(14,34,41,.1)}
   .search button{width:40px;height:40px;border:0;background:transparent;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
   .search button:hover{background:rgba(255,255,255,.12)}
