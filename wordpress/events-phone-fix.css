@@ -1,0 +1,74 @@
+/* TBRPC events list on phones and small tablets: a compact colored date box on the left, the event details beside it. */
+@media (max-width: 768px) {
+  body .tribe-events .tribe-events-calendar-list .tribe-events-calendar-list__event-row,
+  body .tribe-events div .tribe-events-calendar-list__event-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 14px;
+    margin: 0 0 22px !important;
+    padding: 0 !important;
+  }
+  body .tribe-events .tribe-common-g-row .tribe-events-calendar-list__event-date-tag {
+    flex: 0 0 78px !important;
+    width: 78px !important;
+    min-width: 0 !important;
+    max-width: 78px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 4px !important;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-date-tag-datetime {
+    height: auto !important;
+    padding: 0 !important;
+    line-height: 1.15 !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-date-tag-weekday,
+  body .tribe-events .tribe-events-calendar-list__event-date-tag-month {
+    font-size: 11px !important;
+    letter-spacing: .04em;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-date-tag-daynum {
+    font-size: 26px !important;
+    line-height: 1.1 !important;
+    margin-top: 2px;
+  }
+  body .tribe-events .tribe-common-g-row .tribe-events-calendar-list__event-wrapper {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-wrapper > .tribe-events-calendar-list__event {
+    margin: 0 !important;
+    width: auto !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-wrapper .tribe-common-g-col {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-featured-image-wrapper {
+    display: none !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-title {
+    font-size: 19px !important;
+    line-height: 1.25 !important;
+    margin: 4px 0 6px !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-datetime-wrapper,
+  body .tribe-events .tribe-events-calendar-list__event-venue {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  body .tribe-events .tribe-events-calendar-list__event-header {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
