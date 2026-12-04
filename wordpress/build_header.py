@@ -64,7 +64,7 @@ def header(embed):
         opts = ''.join(f'<option value="{l["code"]}" lang="{l["code"]}">{html.escape(l["label"])}</option>' for l in L)
         lang_row = f'<li role="presentation" class="tbx-lang-row notranslate" translate="no"><label for="tbx-lang-sel">{GLOBE}<span>Language</span></label><select id="tbx-lang-sel">{opts}</select></li>'
         tabs += lang_row
-    quick = ''.join(a(q['label'], cls='tbx-cta', given=q.get('url')) for q in M.get('quick_links', []))
+    quick = ''.join(a(q['label'], cls='tbx-cta', inner=f'<span>{t(q["label"])}</span>', given=q.get('url')) for q in M.get('quick_links', []))
     b = M.get('badge'); badge = f'<a class="plus-link" href="{u(b["label"], b.get("url"))}"><span class="live">{t(b["label"])}</span></a>' if b else ''
     ml = M['mission_link']
     return f'''<header class="site">
@@ -108,7 +108,10 @@ EXTRA_CSS = '''
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Contact button: the live site's orange-to-gold gradient */
-#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;padding-top:2.25px!important;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
+#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
+/* The label is trimmed to its capital letters so it centers the same in every browser; older browsers get a small nudge */
+#tbx-header .top-links>a.tbx-cta>span{display:block;padding-top:1.5px}
+@supports (text-box:trim-both cap alphabetic){#tbx-header .top-links>a.tbx-cta>span{text-box:trim-both cap alphabetic;padding-top:0}#tbx-header .tbx-lang-code{display:block;text-box:trim-both cap alphabetic}}
 /* Hover changes only the glow and brightness, never the size or spacing */
 #tbx-header .top-links>a.tbx-cta:hover,#tbx-header .top-links>a.tbx-cta:focus-visible{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 99px rgba(255,255,255,.12)}
 /* Menu, Search, and Contact share one height at every screen size */
@@ -124,7 +127,7 @@ EXTRA_CSS = '''
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
 #tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
-#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .56rem 0 .74rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .78rem/1 var(--sans)!important;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .6rem 0 .7rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
 #tbx-header .top-links .tbx-lang>button:hover,#tbx-header .top-links .tbx-lang>button[aria-expanded="true"]{background:#fff;color:#084051;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun);text-decoration:none}
 #tbx-header .tbx-globe{width:16px;height:16px;flex:0 0 auto}
 /* Same visible gap on both sides of the language button as between the two dropdowns */

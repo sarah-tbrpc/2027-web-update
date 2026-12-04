@@ -185,7 +185,10 @@
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Contact button: the live site's orange-to-gold gradient */
-#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;padding-top:2.25px!important;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
+#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .72rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;height:32px;padding:0 .8rem;border-radius:999px;margin-left:.6rem;box-sizing:border-box;transition:box-shadow .2s ease,filter .2s ease}
+/* The label is trimmed to its capital letters so it centers the same in every browser; older browsers get a small nudge */
+#tbx-header .top-links>a.tbx-cta>span{display:block;padding-top:1.5px}
+@supports (text-box:trim-both cap alphabetic){#tbx-header .top-links>a.tbx-cta>span{text-box:trim-both cap alphabetic;padding-top:0}#tbx-header .tbx-lang-code{display:block;text-box:trim-both cap alphabetic}}
 /* Hover changes only the glow and brightness, never the size or spacing */
 #tbx-header .top-links>a.tbx-cta:hover,#tbx-header .top-links>a.tbx-cta:focus-visible{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 99px rgba(255,255,255,.12)}
 /* Menu, Search, and Contact share one height at every screen size */
@@ -201,7 +204,7 @@
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 /* Language: a globe button before Contact; on phones it becomes a row at the end of the Menu list */
 #tbx-header .top-links .dd.tbx-lang{display:flex;margin-left:.5rem}
-#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .56rem 0 .74rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .78rem/1 var(--sans)!important;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#tbx-header .top-links .tbx-lang>button{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .6rem 0 .7rem;border:2px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 .68rem/1 var(--sans)!important;letter-spacing:.05em;text-decoration:none;cursor:pointer;box-sizing:border-box}
 #tbx-header .top-links .tbx-lang>button:hover,#tbx-header .top-links .tbx-lang>button[aria-expanded="true"]{background:#fff;color:#084051;border-color:var(--sun);box-shadow:0 0 0 .75px var(--sun);text-decoration:none}
 #tbx-header .tbx-globe{width:16px;height:16px;flex:0 0 auto}
 /* Same visible gap on both sides of the language button as between the two dropdowns */
@@ -252,7 +255,7 @@
       <div class="drop" id="tbx-drop-resources"><a class="drop-title" href="/document-library/">Resources <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><ul><li><a href="/document-library/">Document Library</a></li><li><a href="/meeting-materials-library/">Meeting Materials Library</a></li><li><a href="https://baysoundings.com/" target="_blank" rel="noopener">Bay Soundings Science &amp; Nature News Journal</a></li><li><a href="/data-centers/">Data Center Resource Hub</a></li><li><a href="https://www.notion.so/tbrpc/Disaster-Recovery-Hub-1ca69bc7b16680dbbe35f9d4660a5cc9" target="_blank" rel="noopener">Disaster Recovery Hub</a></li><li><a href="https://opendata-tbrpc.hub.arcgis.com/" target="_blank" rel="noopener">GeoHub - GIS Data</a></li><li><a href="/hurricane-resources/">Hurricane Resource Hub</a></li><li><a href="/redtide/">Red Tide Resource Hub</a></li><li><a href="https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20" target="_blank" rel="noopener">Resilience Roadmap</a></li><li><a href="/shorelines/">Resilient Shorelines Resource Hub</a></li><li><a href="/stormwaterstewardship/">Stormwater Stewardship Month Campaign</a></li></ul></div></div>
       <div class="dd tbx-lang"><button type="button" class="notranslate" translate="no" aria-expanded="false" aria-controls="tbx-drop-lang" aria-label="Language: English"><svg class="tbx-globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></g></svg><span class="tbx-lang-code">EN</span></button>
       <div class="drop" id="tbx-drop-lang"><p class="label">Language</p><ul><li><a href="#" class="notranslate" translate="no" lang="en" data-lang="en" aria-current=true>English</a></li><li><a href="#" class="notranslate" translate="no" lang="es" data-lang="es">Español</a></li><li><a href="#" class="notranslate" translate="no" lang="ht" data-lang="ht">Kreyòl Ayisyen</a></li><li><a href="#" class="notranslate" translate="no" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="#" class="notranslate" translate="no" lang="pt" data-lang="pt">Português</a></li><li><a href="#" class="notranslate" translate="no" lang="zh-CN" data-lang="zh-CN">中文</a></li></ul></div></div>
-      <a class="tbx-cta" href="/contact/">Contact</a>
+      <a class="tbx-cta" href="/contact/"><span>Contact</span></a>
       
     </nav>
   </div>
