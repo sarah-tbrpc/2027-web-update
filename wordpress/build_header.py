@@ -256,6 +256,13 @@ EXTRA_CSS = '''
 #tbx-header .subnav ul{gap:.5rem!important}
 #tbx-header .subnav a{padding-left:.85rem!important;padding-right:.85rem!important}
 @media (max-width:640px){#tbx-header .subnav ul{gap:.25rem!important}#tbx-header .subnav a{padding-left:.75rem!important;padding-right:.75rem!important}}
+/* Section strip: shorter, and its arrows show on touch screens too (phones and tablets) */
+#tbx-header .subnav a{padding-top:.42rem!important;padding-bottom:.38rem!important;border-bottom-width:3px}
+@media (max-width:900px){#tbx-header .subnav a{padding-top:.55rem!important;padding-bottom:.5rem!important}}
+#tbx-header .subnav .strip-arrow{display:grid;width:28px;height:28px;top:calc(50% - 1.5px)}
+#tbx-header .subnav .strip-arrow svg{width:11px;height:11px}
+#tbx-header .subnav .strip-arrow[hidden]{display:none}
+@media (hover:none){#tbx-header .subnav .strip-arrow{display:grid}#tbx-header .subnav .strip-arrow[hidden]{display:none}#tbx-header .subnav .strip-arrow:hover{background:var(--teal);color:#fff;border-color:rgba(255,255,255,.35)}}
 '''
 JS = r'''(function(){
   var R=document.getElementById('tbx-header'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
