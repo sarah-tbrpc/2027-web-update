@@ -97,8 +97,9 @@ EXTRA_CSS = '''
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Contact button: the live site's orange-to-gold gradient */
-#tbx-header .top-links>a.tbx-cta,#tbx-header .top-links>a.tbx-cta:hover{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;font:700 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;display:inline-flex;align-items:center;height:32px;padding:0 1.15rem;border-radius:999px;text-decoration:none;margin-left:.6rem}
-#tbx-header .top-links>a.tbx-cta:hover{filter:brightness(1.07)}
+#tbx-header .top-links>a.tbx-cta{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;font:700 .82rem/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.07em;display:inline-flex;align-items:center;height:32px;padding:0 1.15rem;border-radius:999px;margin-left:.6rem;transition:box-shadow .2s ease,filter .2s ease}
+/* Hover changes only the glow and brightness, never the size or spacing */
+#tbx-header .top-links>a.tbx-cta:hover,#tbx-header .top-links>a.tbx-cta:focus-visible{background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;text-decoration:none;filter:brightness(1.08);box-shadow:0 0 0 3px rgba(225,176,50,.35)}
 /* Menu, Search, and Contact share one height at every screen size */
 #tbx-header .explore,#tbx-header .search{min-height:32px;height:32px}#tbx-header .explore{padding:0 .9rem;font-size:.95rem}#tbx-header .search button{width:28px;height:28px}#tbx-header .search svg{width:16px;height:16px}#tbx-header .search input{font-size:.95rem}
 @media (max-width:1120px){#tbx-header .search{width:32px}}
