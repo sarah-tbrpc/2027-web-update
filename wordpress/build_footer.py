@@ -60,7 +60,7 @@ def markup(embed):
     </div>
     <div class="tbf-bottom">
       <nav class="tbf-links" aria-label="Footer">{links}</nav>
-      <div class="tbf-meta"><span class="tbf-updated" hidden>Page Last Updated:<b></b></span><span>Page Editor:<b>{html.escape(F["page_editor"])}</b></span><span>Responsible Official:<b>{html.escape(F["official"])}</b></span></div>
+      <div class="tbf-meta"><span class="tbf-updated" hidden>Page Last Updated:<b></b></span><span>Page Editor:<b>{html.escape(F["page_editor"])}</b></span><span>Public Records Custodian:<b>{html.escape(F["official"])}</b></span></div>
       <p class="tbf-legal">{html.escape(F["legal"])} © <span class="tbf-year">{year}</span> Tampa Bay Regional Planning Council.</p>
     </div>
   </div>
