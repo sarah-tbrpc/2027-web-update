@@ -136,7 +136,7 @@ CSS = r'''
   @media (max-width:900px){.subnav ul{justify-content:flex-start}}
 
   /* ---------- Explore menu ---------- */
-  .mega{display:none;background:var(--teal);color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .mega{display:none;background:#27576b;color:#fff;border-top:1px solid rgba(255,255,255,.12);position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
   .mega[data-open="true"]{display:block}
   .mega .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4rem;padding-top:2.25rem;padding-bottom:2.75rem}
   .sections{list-style:none;margin:0;padding:0;border-right:1px solid rgba(255,255,255,.18)}
