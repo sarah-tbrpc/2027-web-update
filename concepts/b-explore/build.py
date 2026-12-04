@@ -181,9 +181,6 @@ CSS = r'''
   @media (max-width:900px){.logo img.logo-word{height:48px}}
   @media (max-width:380px){.logo img.logo-word{height:42px;width:auto}}
   .mission .m-text{font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,1.3vw,1.35rem);line-height:1.45;color:#fff;max-width:56em;margin:.25rem 0 1rem}
-  .mission a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:700;text-decoration:none}
-  .mission a svg{width:14px;height:14px;color:var(--sun)}
-  .mission a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
   .mev a{display:block}
   .p-feat{grid-template-columns:1fr!important;gap:1rem}
@@ -453,7 +450,7 @@ def header(current='', subnav_items=None):
       <div class="panels">
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
-          <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
+          <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a class="mev-all" href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
           <div class="home-row"><div><p class="label">Featured</p>
           <div class="feat">
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
