@@ -216,6 +216,7 @@ EXTRA_CSS = '''
 
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
+@media (min-width:901px){#tbx-header .sections button,#tbx-header .sections a,#tbx-header .sections button:hover,#tbx-header .sections button:focus,#tbx-header .sections button[aria-selected="true"]{font-weight:700!important;letter-spacing:normal!important;border:0!important}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
 /* Homepage: transparent over the hero. A solid layer fades in on hover, on keyboard focus, and while a menu is open */
 #tbx-header.tbx-overlay{background:linear-gradient(rgba(8,40,52,.72),rgba(8,40,52,0))}
@@ -250,7 +251,10 @@ JS = r'''(function(){
   function mark(){ R.classList.toggle('tbx-open', mega.dataset.open==='true'||dds.some(function(d){return d.b.getAttribute('aria-expanded')==='true';})); }
   function select(tab,focus){ tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; panel(t).dataset.active=String(on); }); if(focus) tab.focus(); if(typeof fit==='function') fit(); }
   function setDrop(d,open){ d.b.setAttribute('aria-expanded',String(open)); d.p.dataset.open=String(open); mark(); }
-  function setMega(open){ ex.setAttribute('aria-expanded',String(open)); mega.dataset.open=String(open); mega.dataset.drill='false'; if(open){ dds.forEach(function(d){setDrop(d,false);}); select(tabs[0]); tabs[0].focus(); load(); } mark(); }
+  function setMega(open){ ex.setAttribute('aria-expanded',String(open)); mega.dataset.open=String(open); mega.dataset.drill='false'; if(open){ dds.forEach(function(d){setDrop(d,false);}); select(tabs[0]); tabs[0].focus(); load(); lockCol(); } mark(); }
+  /* Holds the section list at one width while the menu is open, so the panel beside it never shifts when a different section is picked */
+  function lockCol(){ var S=mega.querySelector('.sections'); if(!S) return; S.style.width=''; if(mega.dataset.open!=='true'||!window.matchMedia('(min-width:901px)').matches) return; var cs=getComputedStyle(S); S.style.boxSizing='content-box'; S.style.width=Math.ceil(S.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth))+'px'; }
+  addEventListener('resize',lockCol); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(lockCol);
   var timer;
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){ select(t); if(mobile()){ mega.dataset.drill='true'; var b=panel(t).querySelector('.back'); if(b) b.focus(); } else if(t.dataset.href&&t.dataset.href!=='#'){ location.href=t.dataset.href; } });
