@@ -95,7 +95,7 @@ CSS = r'''
   .drop .arrow svg{width:12px;height:12px}
   .drop ul{list-style:none;margin:0;padding:0}
   .top-links .drop li a{display:block;color:#fff;font-weight:500;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1.5px;border-radius:0;white-space:normal}
-  .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun)}
+  .top-links .drop li a:hover{background:none;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:7px;text-decoration-thickness:2px}
   .top-links .drop .drop-title,.top-links .drop .drop-title:hover{background:none;border-radius:0}
   @media (max-width:1320px){.top-links a,.top-links button{padding:.75rem .55rem;font-size:.93rem}.search input{width:120px}.bar{gap:.75rem}.bar-left{margin-left:.75rem}}
   @media (max-width:1120px){.search{padding:0;background:transparent;border:0}.search input{display:none}.explore{padding:0 .8rem}.logo img{width:200px}.bar-left{gap:.25rem}}
