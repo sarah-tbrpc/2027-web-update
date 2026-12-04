@@ -175,7 +175,7 @@ CSS = r'''
   .p-feat li:hover h3 a{text-decoration:underline;text-decoration-color:var(--sun)}
   .p-feat .meta{display:block;font-size:.8rem;color:#B9CDD3;margin-top:.35rem}
   .mission{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,4vw,4rem);align-items:center}
-  .mission .m-logo{width:clamp(110px,10vw,150px);height:auto}
+  .mission .m-logo{width:clamp(120px,10vw,160px);height:auto;background:#fff;border-radius:12px}
   @media (max-width:700px){.mission{grid-template-columns:1fr}.mission .m-logo{display:none}}
   .logo img.logo-word{width:auto;height:58px}
   @media (max-width:900px){.logo img.logo-word{height:48px}}
@@ -477,7 +477,7 @@ def header(current='', subnav_items=None):
       <div class="panels">
         <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
-          <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a class="mev-all" href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-white.png" alt="" width="400" height="467"></div>
+          <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">To serve our citizens and member governments by providing a forum to foster communication, coordination, and collaboration in identifying and addressing issues and needs regionally.</p><a class="mev-all" href="guides.html">What Guides Us {SVG_ARROW}</a></div><img class="m-logo" src="logo-stacked-color.png" alt="" width="793" height="894"></div>
           <div class="home-row"><div><p class="label">Updates</p>
           <div class="feat">
             <article><img src="img/summit.jpg" alt="A full conference room at the Regional Resiliency Summit" width="1000" height="667"><span class="kind">Event</span><h3><a href="#">Registration Is Open for the 2027 Regional Resiliency Summit</a></h3><span class="meta">November 19, 2026</span></article>
