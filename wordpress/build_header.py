@@ -68,6 +68,8 @@ def samples():
 # Markup the menu script builds from the feeds; this copy only exists so the matching styles are collected
 SAMPLE = '<div><p class="label">Updates</p><ul class="p-feat"><li><img src="" alt="" width="700" height="438"><div><span class="kind">News</span><h3><a href="#">Title</a></h3><span class="meta">December 1, 2026</span></div></li><li class="fit-hide"></li></ul><a class="mev-all" href="#">All ' + ARROW + '</a><div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d"><span>Dec</span><b>14</b></span><div><a href="#">Meeting</a><span>Monday</span></div></li></ul><a class="mev-all" href="#">Full ' + ARROW + '</a></div></div>'
 
+SAMPLE_HOME = '<div class="home-row"><div><p class="label">Updates</p><div class="feat"><article><img src="" alt="" width="700" height="438"><span class="kind">News</span><h3><a href="#">Title</a></h3><span class="meta">December 1, 2026</span></article><article class="fit-hide"></article></div><a class="mev-all" href="#">All ' + ARROW + '</a></div><div class="mev-wrap"><p class="label">Upcoming Meetings</p><ul class="mev-list"><li class="mev"><span class="d"><span>Dec</span><b>14</b></span><div><a href="#">Meeting</a><span>Monday</span></div></li></ul><a class="mev-all" href="#">Full ' + ARROW + '</a></div></div>'
+
 def header(embed):
     S = M['sections']; by = {s['key']: s for s in S}
     tabs = f'<li role="presentation"><button type="button" role="tab" id="tbx-t-home" aria-controls="tbx-p-home" aria-selected="true" tabindex="0" data-href="{html.escape(M["home_url"])}">Home</button></li>'
@@ -125,6 +127,7 @@ def header(embed):
         <div class="panel" id="tbx-p-home" role="tabpanel" aria-labelledby="tbx-t-home" data-active="true">
           <button type="button" class="back">All Sections</button>
           <div class="mission"><div><p class="label">Our Mission</p><p class="m-text">{html.escape(M["mission"])}</p>{a(ml["label"], cls="mev-all", inner=t(ml["label"]) + " " + ARROW, given=ml.get("url"))}</div><img class="m-logo" src="{logo("logo_color_url", "logo-stacked-color.png", embed)}" alt="" width="793" height="894"></div>
+          <div class="home-row tbx-home-feed"></div>
         </div>
         {panels}
       </div>
@@ -236,6 +239,10 @@ JS = r'''(function(){
       return {t:plain(e.title), u:safe(e.url), d:isNaN(d)?null:[MON[d.getMonth()].slice(0,3),d.getDate()], w:when+(when&&v?' \u00b7 ':'')+v, c:(e.categories||[]).map(function(x){return x.name;}).join(' ')}; }).filter(function(e){return e.d;});
     return {P:P,E:E};
   }
+  function meet(E){ var wr=el('div','mev-wrap'); wr.appendChild(el('p','label','Upcoming Meetings')); var ml=el('ul','mev-list');
+    E.slice(0,6).forEach(function(e){ var li=el('li','mev'), d=el('span','d'), dv=el('div'), a=el('a',null,e.t), bg='#185568'; CFG.colors.some(function(c){ if(hit(e.t+' '+e.c,[c[0]])){ bg=c[1]; return true; } });
+      d.style.background=bg; d.style.color='#fff'; d.appendChild(el('span',null,e.d[0])); d.appendChild(el('b',null,e.d[1])); a.href=e.u; dv.appendChild(a); dv.appendChild(el('span',null,e.w)); li.appendChild(d); li.appendChild(dv); ml.appendChild(li); });
+    wr.appendChild(ml); wr.appendChild(more(CFG.cal)); return wr; }
   function draw(){
     if(!FEED) return; var ph=(R.querySelector('.logo-icon')||{}).src||'';
     [].forEach.call(R.querySelectorAll('.tbx-feed'),function(box){
@@ -246,11 +253,15 @@ JS = r'''(function(){
       if(P.length){ box.appendChild(el('p','label','Updates')); var ul=el('ul','p-feat');
         P.slice(0,6).forEach(function(p){ var li=el('li'), im=el('img'), dv=el('div'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); dv.appendChild(el('span','kind',p.k)); dv.appendChild(h); dv.appendChild(el('span','meta',p.m)); li.appendChild(im); li.appendChild(dv); ul.appendChild(li); });
         box.appendChild(ul); box.appendChild(more(CFG.all)); }
-      if(E.length){ var wr=el('div','mev-wrap'); wr.appendChild(el('p','label','Upcoming Meetings')); var ml=el('ul','mev-list');
-        E.slice(0,6).forEach(function(e){ var li=el('li','mev'), d=el('span','d'), dv=el('div'), a=el('a',null,e.t), bg='#185568'; CFG.colors.some(function(c){ if(hit(e.t+' '+e.c,[c[0]])){ bg=c[1]; return true; } });
-          d.style.background=bg; d.style.color='#fff'; d.appendChild(el('span',null,e.d[0])); d.appendChild(el('b',null,e.d[1])); a.href=e.u; dv.appendChild(a); dv.appendChild(el('span',null,e.w)); li.appendChild(d); li.appendChild(dv); ml.appendChild(li); });
-        wr.appendChild(ml); wr.appendChild(more(CFG.cal)); box.appendChild(wr); }
+      if(E.length) box.appendChild(meet(E));
     });
+    /* Home: the newest updates and all upcoming meetings, side by side under the mission */
+    var hb=R.querySelector('.tbx-home-feed');
+    if(hb){ hb.textContent='';
+      if(FEED.P.length){ var col=el('div'), ft2=el('div','feat'); col.appendChild(el('p','label','Updates'));
+        FEED.P.slice(0,6).forEach(function(p){ var ar=el('article'), im=el('img'), h=el('h3'), a=el('a',null,p.t); im.alt=''; im.width=700; im.height=438; im.loading='lazy'; im.src=p.i||ph; if(!p.i) im.className='tbx-ph'; a.href=p.u; h.appendChild(a); ar.appendChild(im); ar.appendChild(el('span','kind',p.k)); ar.appendChild(h); ar.appendChild(el('span','meta',p.m)); ft2.appendChild(ar); });
+        col.appendChild(ft2); col.appendChild(more(CFG.all)); hb.appendChild(col); }
+      if(FEED.E.length) hb.appendChild(meet(FEED.E)); }
     fit();
   }
   function load(){
@@ -262,15 +273,21 @@ JS = r'''(function(){
   /* Show as many updates and meetings as fit beside the section list, at least one of each */
   function fit(){
     var p=mega.querySelector('.panel[data-active="true"]'); if(!p) return;
-    var F=[].slice.call(p.querySelectorAll('.p-feat>li')), Mv=[].slice.call(p.querySelectorAll('.mev-list>.mev'));
+    var F=[].slice.call(p.querySelectorAll('.p-feat>li, .feat>article')), Mv=[].slice.call(p.querySelectorAll('.mev-list>.mev'));
     F.concat(Mv).forEach(function(e){ e.classList.remove('fit-hide'); });
     if(mega.dataset.open!=='true'||!(F.length+Mv.length)) return;
     function cap(L,n){ L.slice(n).forEach(function(e){ e.classList.add('fit-hide'); }); }
-    var links=p.querySelector('.p-links'), grid=p.querySelector('.panel-grid');
-    if(mobile()||grid.lastElementChild.getBoundingClientRect().top>=links.getBoundingClientRect().bottom){ cap(F,2); cap(Mv,2); return; }
-    var rows=mega.querySelectorAll('.sections>li:not(.tbx-lang-row)'), budget=Math.max(rows[rows.length-1].getBoundingClientRect().bottom,links.getBoundingClientRect().bottom)+1;
-    var f=F.length, m=Mv.length, guard=40, box=p.querySelector('.tbx-feed'); function bot(){ var l=box.lastElementChild; return l?l.getBoundingClientRect().bottom:0; }
-    while(guard--&&bot()>budget&&(f>1||m>1)){ if(f>1&&(m<=1||f>=m)) F[--f].classList.add('fit-hide'); else Mv[--m].classList.add('fit-hide'); }
+    var links=p.querySelector('.p-links'), grid=p.querySelector('.panel-grid'), box=p.querySelector('.tbx-feed,.tbx-home-feed');
+    var fc=F[0]&&F[0].parentElement.parentElement, mc=Mv[0]&&Mv[0].closest('.mev-wrap');
+    if(mobile()||(links&&grid.lastElementChild.getBoundingClientRect().top>=links.getBoundingClientRect().bottom)){ cap(F,2); cap(Mv,2); return; }
+    var rows=mega.querySelectorAll('.sections>li:not(.tbx-lang-row)'), budget=Math.max(rows[rows.length-1].getBoundingClientRect().bottom,links?links.getBoundingClientRect().bottom:0)+1;
+    var side=fc&&mc&&Math.abs(fc.getBoundingClientRect().left-mc.getBoundingClientRect().left)>8;
+    var f=F.length, m=Mv.length, guard=40;
+    function bot(){ return [].reduce.call(box.children,function(b,c){ return Math.max(b,c.getBoundingClientRect().bottom); },0); }
+    while(guard--&&bot()>budget&&(f>1||m>1)){ var pickF;
+      if(side){ var fo=fc.getBoundingClientRect().bottom>budget&&f>1, mo=mc.getBoundingClientRect().bottom>budget&&m>1; if(!fo&&!mo) break; pickF=fo&&(!mo||f>=m); }
+      else pickF=f>1&&(m<=1||f>=m);
+      if(pickF) F[--f].classList.add('fit-hide'); else Mv[--m].classList.add('fit-hide'); }
     [[F,f],[Mv,m]].forEach(function(x){ var L=x[0], i=x[1]; while(i<L.length){ L[i].classList.remove('fit-hide'); if(bot()>budget){ L[i].classList.add('fit-hide'); break; } i++; } });
   }
   var ft; window.addEventListener('resize',function(){ clearTimeout(ft); ft=setTimeout(fit,100); });
@@ -294,7 +311,7 @@ def block(css, overlay, embed):
 def main():
     os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
     tmp = os.path.join(HERE, 'dist', '_header.html'); cssf = os.path.join(HERE, 'dist', '_header.css')
-    open(tmp, 'w', encoding='utf-8').write(header(False).replace('<div class="tbx-feed" data-key="about"></div>', SAMPLE, 1))
+    open(tmp, 'w', encoding='utf-8').write(header(False).replace('<div class="tbx-feed" data-key="about"></div>', SAMPLE, 1).replace('<div class="home-row tbx-home-feed"></div>', SAMPLE_HOME, 1))
     subprocess.run(['node', os.path.join(HERE, 'purge.js'), 'http://localhost:8765/governance.html', tmp, cssf], check=True)
     css = open(cssf, encoding='utf-8').read(); os.remove(tmp); os.remove(cssf)
     for name, ov in (('header-global.html', False), ('header-home.html', True)):
