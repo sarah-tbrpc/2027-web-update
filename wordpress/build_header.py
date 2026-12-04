@@ -96,6 +96,7 @@ EXTRA_CSS = '''
 #tbx-header img{max-width:100%;height:auto;display:block}
 #tbx-header button{text-transform:none;letter-spacing:normal;box-shadow:none}
 #tbx-header a:focus-visible,#tbx-header button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#tbx-header .top-links>a{font-family:var(--serif)!important;font-weight:700}
 /* Long section names stay on one line; the left column grows to fit */
 @media (min-width:901px){#tbx-header .mega .wrap{grid-template-columns:max-content minmax(0,1fr)}#tbx-header .sections{padding-right:1.75rem}#tbx-header .sections li{width:max-content;min-width:100%}#tbx-header .sections button,#tbx-header .sections a{white-space:nowrap;width:auto;padding-right:0}}
 #tbx-header.tbx-overlay{position:absolute;left:0;right:0;top:0}
