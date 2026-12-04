@@ -105,6 +105,7 @@ EXTRA_CSS = '''
 @media (min-width:641px){#tbx-header .explore,#tbx-header .search{min-height:32px;height:32px}#tbx-header .explore{padding:0 .9rem;font-size:.95rem}#tbx-header .search button{width:28px;height:28px}#tbx-header .search svg{width:16px;height:16px}#tbx-header .search input{font-size:.95rem}}
 @media (min-width:641px) and (max-width:1120px){#tbx-header .search{width:32px}}
 /* Small screens: the full logo stays, the two dropdowns go (they are in the Menu), Contact stays */
+#tbx-header .logo img.logo-word{width:min(148px,38vw)!important;height:auto!important}
 #tbx-header .logo .logo-word{display:block!important}#tbx-header .logo .logo-icon{display:none!important}
 @media (max-width:900px){#tbx-header .top-links .dd{display:none}}
 @media (min-width:641px) and (max-width:900px){#tbx-header .bar-left{margin-left:.75rem}}
