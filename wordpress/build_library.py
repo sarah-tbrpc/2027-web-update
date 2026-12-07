@@ -10,7 +10,7 @@ Staff control it from WordPress alone:
     Without one, the type is read from the title.
   - Program and committee filters: the document tags already in use.
   - Area filter: Regional unless a tag or the title names a county or city. Tag a document
-    "Regional", a county ("Pasco County"), or a city ("Largo") to set it.
+    "Regional", a county ("Pasco County"), or a city ("Largo", filed under its county) to set it.
   - Most Requested: tag a document "Most Requested". Without any, the four listed in FEATURED show.
 """
 import json, pathlib
@@ -75,11 +75,12 @@ CONFIG = {
                  ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
                  ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for and responds to hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
                  ['Data Center White Paper, 2026', 'Guidance for local governments weighing data center proposals.', 'https://tbrpc.org/wp-content/uploads/2026/08/Data-center-scaled-e1786035133430-768x488.jpg', 'center']],
-    # Area filter. A document is Regional unless a tag or its title names a county or city.
+    # Area filter: Regional or a county. A document is Regional unless a tag or its title names
+    # a county or a city in it (a Tampa study files under Hillsborough County).
     # Staff can set it with doc tags: "Regional", a county ("Pasco County"), or a city ("Largo").
     'counties': {'Citrus County': r'\bCitrus County\b', 'Hernando County': r'\bHernando\b', 'Hillsborough County': r'\bHillsborough\b',
                  'Manatee County': r'\bManatee County\b', 'Pasco County': r'\bPasco\b', 'Pinellas County': r'\bPinellas\b'},
-    # city, its county, and the title pattern
+    # cities, used only to file a document under its county: city, county, title pattern
     'cities': [['Brooksville', 'Hernando County', r'\bBrooksville\b'], ['Crystal River', 'Citrus County', r'\bCrystal River\b'],
                ['Inverness', 'Citrus County', r'\bInverness\b'], ['Tampa', 'Hillsborough County', r'\bTampa\b(?! Bay)'],
                ['Plant City', 'Hillsborough County', r'\bPlant City\b'], ['Temple Terrace', 'Hillsborough County', r'\bTemple Terrace\b'],
@@ -275,7 +276,7 @@ const C=__CONFIG__;
 // the REST address of whatever WordPress site the widget is on (live or staging); the GitHub preview reads tbrpc.org
 const wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 const API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
-const KEY='tbx-lib-v2', $=id=>document.getElementById(id), PAGE=25;
+const KEY='tbx-lib-v3', $=id=>document.getElementById(id), PAGE=25;
 const TYPE={}; C.types.forEach(([k,l,c,i])=>TYPE[k]={label:l,color:c,icon:i});
 const typeByLabel={}; C.types.forEach(([k,l])=>{ typeByLabel[l.toLowerCase()]=k; typeByLabel[k.toLowerCase()]=k; });
 const MONTHS='January|February|March|April|May|June|July|August|September|October|November|December';
@@ -294,8 +295,8 @@ function classify(raw,tags,cats){
   const prog=new Set(tn.filter(t=>C.programTags[t]).map(t=>C.programTags[t])); comm.forEach(c=>C.committeeProgram[c]&&prog.add(C.committeeProgram[c]));
   let type=meeting?'Meeting Materials':(cn.map(c=>typeByLabel[c.toLowerCase()]).find(k=>k&&k!=='Meeting Materials')||(C.titleType.find(([,p])=>re(p).test(title))||['Reports and Studies'])[0]);
   const area=new Set();
-  tn.forEach(t=>{ if(/^(regional|regionwide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c){ area.add(c[0]); area.add(c[1]); } });
-  if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)){ area.add(n); area.add(co); } }); }
+  tn.forEach(t=>{ if(/^(regional|regionwide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
+  if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
   return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
     url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
@@ -339,7 +340,7 @@ let fp,fc,fa;
 const isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
 function facet(box,key,skip,set,colors,nofold){
   const vals=[...new Set(docs.flatMap(d=>d[key]))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
-  box.innerHTML=vals.map((v,i)=>`${key==='areas'&&isCity(v)&&!isCity(vals[i-1])?'<p class="tl-sub">Cities</p>':''}<label class="ck" data-v="${esc(v)}"${i>5&&!nofold?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6&&!nofold?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
+  box.innerHTML=vals.map((v,i)=>`<label class="ck" data-v="${esc(v)}"${i>5&&!nofold?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6&&!nofold?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
   const more=box.querySelector('.more'), fold=o=>box.querySelectorAll('[data-extra]').forEach(l=>l.hidden=!o&&!l.querySelector('input').checked);
   if(more){ fold(false); more.onclick=()=>{ const o=more.getAttribute('aria-expanded')!=='true'; more.setAttribute('aria-expanded',o); more.textContent=o?'Show fewer':'Show all'; fold(o); }; }
   box.onchange=e=>{ const v=e.target.value; e.target.checked?set.add(v):set.delete(v); S.shown=PAGE; run(); };
