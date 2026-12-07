@@ -62,6 +62,8 @@ CONFIG = {
                   ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$']],
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
     # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
+    # Most Requested section; False hides it
+    'showFeatured': False,
     'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/08/Initiatives-Plan.png', 'center 12%', 1.3],
                  ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
                  ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
@@ -137,6 +139,7 @@ CSS = r"""
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-browse{border-top:1px solid var(--line);padding:2.5rem 0 3rem}
+#tbx-library .tl-feat[hidden]+.tl-browse{border-top:0;padding-top:0}
 #tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:760px;height:58px;padding:0 .4rem 0 1.2rem;border:2px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
 #tbx-library .tl-search svg{width:20px;height:20px;flex:none;color:var(--ink2)}
@@ -409,7 +412,7 @@ function render(){
   if(!feat.length) feat=C.featured.map(([t,b,img,pos,z])=>[docs.find(d=>d.title===t),b,img,pos,z]).filter(([d])=>d);
   $('tl-feat-list').innerHTML=feat.map(([d,b,img,pos,z])=>{ const k=`<span class="k">${TYPE[d.type].label}</span>`;
     return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?k.replace('class="k"','class="k k2"'):k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
-  $('tl-feat').hidden=!feat.length;
+  $('tl-feat').hidden=!C.showFeatured||!feat.length;
   // ?tag= links from elsewhere on the site
   const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'CEDS Committee'};
   const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag, all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
