@@ -93,7 +93,7 @@ CONFIG = {
                ['Oldsmar', 'Pinellas County', r'\bOldsmar\b'], ['Pinellas Park', 'Pinellas County', r'\bPinellas Park\b'],
                ['Safety Harbor', 'Pinellas County', r'\bSafety Harbor\b'], ['St. Pete Beach', 'Pinellas County', r'\bSt\.? Pete Beach\b'],
                ['St. Petersburg', 'Pinellas County', r'\bSt\.? Petersburg\b'], ['Tarpon Springs', 'Pinellas County', r'\bTarpon Springs\b']],
-    'popular': ['CEDS', 'Hurricane', 'Stormwater', 'Economic Impact'],
+    'popular': ['CEDS', 'Hurricane', 'Stormwater', 'Economic Impact', 'Resiliency', 'Funding', 'Hazardous Materials'],
 }
 
 CSS = r"""
@@ -336,7 +336,7 @@ const S={q:'',type:'',prog:new Set(),comm:new Set(),area:new Set(),sort:'new',sh
 const P=new URLSearchParams(location.search);
 S.q=P.get('q')||''; S.type=P.get('type')||'';
 P.getAll('program').forEach(v=>S.prog.add(v)); P.getAll('committee').forEach(v=>S.comm.add(v)); P.getAll('area').forEach(v=>S.area.add(v));
-const when=d=>d.meet||d.date, words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const when=d=>d.meet||d.date, words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>5?w.replace(/(ions?|ies|cy|ce|ing|ed|y|s)$/,''):w.length>3?w.replace(/s$/,''):w);
 const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 const match=(d,skip)=>{
   if(skip!=='type'&&S.type&&d.type!==S.type) return false;
