@@ -22,12 +22,13 @@ FOOTER = json.loads((HERE / 'footer.json').read_text())
 NEWSLETTER = dict(FOOTER['follow_links']).get('TBRPC Newsletters', '/contact/')
 
 CONFIG = {
-    'types': [['Plans and Strategies', 'Plans & Strategies', '#185568', 'PLAN'],
+    'types': [['Meeting Materials', 'Meeting Materials', '#8A6D1A', ''],
+              ['Plans and Strategies', 'Plans & Strategies', '#185568', 'PLAN'],
               ['Reports and Studies', 'Reports & Studies', '#3F7F88', 'REPORT'],
               ['Guides and Toolkits', 'Guides & Toolkits', '#A85A16', 'GUIDE'],
               ['Funding and Grants', 'Funding & Grants', '#6B5B95', 'FUND'],
-              ['Governance and Membership', 'Governance & Membership', '#0E2229', 'GOV'],
-              ['Meeting Materials', 'Meeting Materials', '#8A6D1A', '']],
+              ['Governance and Membership', 'Governance & Membership', '#0E2229', 'GOV']],
+
     # live document tags -> filters
     'programTags': {'Economic Development': 'Economic Development', 'Emergency Preparedness': 'Emergency Management',
                     'Environmental Planning': 'Environmental Planning', 'Resiliency Planning': 'Resiliency Planning',
@@ -60,16 +61,6 @@ CONFIG = {
                   ['Plans and Strategies', r'\bPlan\b|Strategy|\bCEDS\b|Strategic|Guidebook|Ordinance'],
                   ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$']],
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
-    # older edition -> newer edition (the older one shows a note pointing to the newer one)
-    'superseded': {'TBRPC Initiatives Plan 2019-2024': 'TBRPC Initiatives Plan 2025-2029', 'TBRPC Strategic Policy Plan': 'TBRPC Initiatives Plan 2025-2029',
-                   'TBRPC Regulatory Plan, 2022-2023': 'TBRPC Regulatory Plan, 2024-2025', 'TBRPC Regulatory Plan, 2023-2024': 'TBRPC Regulatory Plan, 2024-2025',
-                   'FY2026 Stormwater Education Funding Application Materials': 'FY2027 Stormwater Education Funding Application Materials',
-                   'FY2025 Stormwater Education Application': 'FY2027 Stormwater Education Funding Application Materials',
-                   'FY2024 Stormwater Education Application': 'FY2027 Stormwater Education Funding Application Materials',
-                   'FY2025 Stormwater Funding NOFO': 'FY2027 Stormwater Education Funding Application Materials',
-                   'Stormwater Funding RFP 2024': 'FY2027 Stormwater Education Funding Application Materials',
-                   'LEPC HAZMAT Plan': '2025 Hazardous Materials Emergency Plan',
-                   '2023 Hazardous Materials Emergency Plan': '2025 Hazardous Materials Emergency Plan'},
     # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
     'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/08/Initiatives-Plan.png', 'center 12%', 1.3],
                  ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
@@ -92,7 +83,7 @@ CONFIG = {
                ['Oldsmar', 'Pinellas County', r'\bOldsmar\b'], ['Pinellas Park', 'Pinellas County', r'\bPinellas Park\b'],
                ['Safety Harbor', 'Pinellas County', r'\bSafety Harbor\b'], ['St. Pete Beach', 'Pinellas County', r'\bSt\.? Pete Beach\b'],
                ['St. Petersburg', 'Pinellas County', r'\bSt\.? Petersburg\b'], ['Tarpon Springs', 'Pinellas County', r'\bTarpon Springs\b']],
-    'popular': ['CEDS', 'Hurricane', 'Sea Level Rise', 'Stormwater', 'Economic Impact', 'Pasco'],
+    'popular': ['CEDS', 'Hurricane', 'Stormwater', 'Economic Impact'],
 }
 
 CSS = r"""
@@ -192,7 +183,6 @@ CSS = r"""
 #tbx-library .lr-m button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.5}
 #tbx-library .lr-m button:hover{border-color:var(--t);color:var(--t)}
 #tbx-library .lr-m .cm{border-left:4px solid var(--c)}
-#tbx-library .lr-new{margin-top:.45rem;font-size:.88rem;color:#8A5A00;font-weight:600}
 #tbx-library .lr-open{align-self:center;display:inline-flex;align-items:center;gap:.3rem;color:var(--t);font-weight:700;font-size:.85rem;white-space:nowrap}
 #tbx-library .lr-open svg{width:14px;height:14px}
 #tbx-library .tl-moreb{display:flex;justify-content:center;margin-top:1.5rem}
@@ -299,7 +289,7 @@ function classify(raw,tags,cats){
   if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
   return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
-    url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
+    url:raw.download_url||raw.link,page:raw.link,featured:tn.includes('Most Requested')};
 }
 async function getAll(){
   const j=async u=>{ const r=await fetch(API+u,{credentials:'same-origin'}); if(!r.ok) throw new Error(r.status); return [await r.json(),r]; };
@@ -334,7 +324,7 @@ function row(d){
   const tags=d.programs.map(p=>`<button type="button" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
     +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by committee: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
-  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?`<p class="lr-new">A newer edition is available: ${esc(pretty(d.newer))}</p>`:''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
+  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div></div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
 let fp,fc,fa;
 const isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
