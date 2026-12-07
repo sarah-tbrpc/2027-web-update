@@ -62,8 +62,8 @@ CONFIG = {
                   ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$']],
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
     # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
-    # Most Requested section; False hides it
-    'showFeatured': False,
+    # Most Requested card beside the search, one document at a time; False hides it
+    'showFeatured': True,
     'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/08/Initiatives-Plan.png', 'center 12%', 1.3],
                  ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
                  ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
@@ -95,13 +95,13 @@ CONFIG = {
                ['Oldsmar', 'Pinellas County', r'\bOldsmar\b'], ['Pinellas Park', 'Pinellas County', r'\bPinellas Park\b'],
                ['Safety Harbor', 'Pinellas County', r'\bSafety Harbor\b'], ['St. Pete Beach', 'Pinellas County', r'\bSt\.? Pete Beach\b'],
                ['St. Petersburg', 'Pinellas County', r'\bSt\.? Petersburg\b'], ['Tarpon Springs', 'Pinellas County', r'\bTarpon Springs\b']],
-    'popular': ['CEDS', 'Hurricane', 'Stormwater', 'Economic Impact', 'Resiliency', 'Funding', 'Hazardous Materials'],
+    'popular': ['Hurricane', 'Stormwater', 'Economic Impact', 'Resiliency', 'Funding', 'Hazardous Materials'],
 }
 
 CSS = r"""
 #tbx-library{--hd:#18596B;--n:#0E2229;--t:#185568;--tl:#5C9DA5;--tp:#A9CBD1;--ink:#15262C;--ink2:#4A5C62;--line:#D7E2E5;--mist:#F1F6F7;--sun:#E3A538;
   --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;--serif:"Merriweather",Georgia,serif;--focus:0 0 0 3px #fff,0 0 0 6px #E3A538;
-  font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px);box-sizing:border-box;text-align:left}
+  font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;--px:clamp(14px,3vw,40px);width:100%;max-width:1220px;margin:0 auto;padding:0 var(--px);box-sizing:border-box;text-align:left}
 #tbx-library *,#tbx-library *::before,#tbx-library *::after{box-sizing:border-box}
 #tbx-library button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--sans)}
 #tbx-library button:focus-visible,#tbx-library a:focus-visible,#tbx-library select:focus-visible,#tbx-library input:focus-visible{outline:none!important;box-shadow:var(--focus)!important;border-radius:6px}
@@ -114,13 +114,26 @@ CSS = r"""
 #tbx-library.no-head{padding-top:clamp(2rem,4vw,3rem)}
 /* inside an Elementor HTML widget the page section already adds space and side margins */
 .elementor-widget-html #tbx-library.no-head{padding-top:0}
-@media (min-width:768px){.elementor-widget-html #tbx-library{padding-left:0;padding-right:0}}
+/* 1220px wide like the Meeting Materials Library; side margins only when the screen is narrower */
+@media (min-width:1300px){#tbx-library{--px:0px}}
+/* inside an Elementor HTML widget the page section already sets the side margins, as on the Meeting Materials Library */
+.elementor-widget-html #tbx-library{--px:0px}
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
-#tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--hd)!important;margin:0 0 1.1rem}
-#tbx-library .tl-feat{padding-bottom:2.25rem}
+#tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
+#tbx-library h2{display:inline-block;font:900 clamp(28px,2.6vw,36px)/1.2 var(--serif);color:var(--hd)!important;padding-bottom:6px;border-bottom:5px solid #E59642;margin:0 0 1.1rem}
 #tbx-library .tl-feat[hidden]{display:none}
-#tbx-library .tl-feat ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2.5rem;align-items:start;margin-bottom:.4rem}
+#tbx-library .tl-feat{align-self:stretch;display:flex;flex-direction:column;gap:.55rem}
+#tbx-library .tl-fh{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#tbx-library .tl-fk{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n)}
+#tbx-library .tl-fnav{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--ink2)}
+#tbx-library .tl-fnav button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--n)}
+#tbx-library .tl-fnav button:hover{border-color:var(--t)}
+#tbx-library .tl-fnav svg{width:13px;height:13px}
+#tbx-library .tl-fnav[hidden]{display:none}
+#tbx-library .tl-feat ol{list-style:none;display:grid;flex:1}
+#tbx-library .tl-feat li[hidden]{display:none!important}
 #tbx-library .tl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff;overflow:hidden}
 #tbx-library .tl-card:hover{border-color:var(--t);border-top-color:var(--c)}
 #tbx-library .tl-card.has-img{border-top:1px solid var(--line)}
@@ -138,26 +151,26 @@ CSS = r"""
 #tbx-library .tl-card:hover h3 a{text-decoration:underline}
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
-#tbx-library .tl-browse{border-top:1px solid var(--line);padding:2.5rem 0 3rem}
-#tbx-library .tl-feat[hidden]+.tl-browse{border-top:0;padding-top:0}
-#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:760px;height:58px;padding:0 .4rem 0 1.2rem;border:2px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
+#tbx-library .tl-browse{padding:0 0 3rem}
+#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:600px;height:44px;padding:0 .3rem 0 1rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
-#tbx-library .tl-search svg{width:20px;height:20px;flex:none;color:var(--ink2)}
-#tbx-library .tl-search input{flex:1;min-width:0;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:500 1.1rem var(--sans)!important;color:var(--ink)!important;outline:none!important}
+#tbx-library .tl-search svg{width:17px;height:17px;flex:none;color:var(--ink2)}
+#tbx-library .tl-search input{flex:1;min-width:0;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:500 .95rem var(--sans)!important;color:var(--ink)!important;outline:none!important}
 #tbx-library .tl-search input::placeholder{color:#6B7C82;opacity:1}
+#tbx-library .tl-search input::-webkit-search-cancel-button,#tbx-library .tl-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 #tbx-library .tl-search input:focus::placeholder{color:transparent}
-#tbx-library .tl-search button{padding:.6rem 1rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
+#tbx-library .tl-search button{padding:.35rem .8rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
 #tbx-library .tl-search button[hidden]{display:none}
 #tbx-library .tl-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0 0 1.5rem;font-size:.92rem;color:var(--ink2)}
 #tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
-#tbx-library .tl-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.75rem}
-#tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;white-space:nowrap}
+#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1.5rem}
+#tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap}
 #tbx-library .tl-tabs button:hover{border-color:var(--t)}
-#tbx-library .tl-tabs .n{font-weight:500;color:var(--ink2);font-size:.85rem}
+#tbx-library .tl-tabs .n{font-weight:500;color:var(--ink2);font-size:.78rem}
 #tbx-library .tl-tabs button[aria-pressed="true"]{background:var(--n);color:#fff;border-color:var(--n)}
 #tbx-library .tl-tabs button[aria-pressed="true"] .n{color:#cfe0e3}
 #tbx-library .tl-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start}
-#tbx-library .tl-rail{position:sticky;top:1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+#tbx-library .tl-rail{position:static;display:flex;flex-direction:column;gap:1.5rem}
 #tbx-library fieldset{border:0;margin:0;padding:0;min-width:0}
 #tbx-library legend{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n);margin:0 0 .6rem;padding:0}
 #tbx-library label.ck{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem 0;font-size:.95rem;line-height:1.3;cursor:pointer;color:var(--ink)}
@@ -195,8 +208,8 @@ CSS = r"""
 #tbx-library .tl-chips button svg{width:10px;height:10px}
 #tbx-library .tl-chips .clear{background:none;border-color:transparent;color:var(--t);text-decoration:underline}
 #tbx-library .tl-list{border-top:1px solid var(--line)}
-#tbx-library .lr{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:1rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-#tbx-library .lr:hover{background:linear-gradient(90deg,var(--mist),#fff 70%)}
+#tbx-library .lr{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:1rem;align-items:start;padding:1.1rem .6rem;margin:0 -.6rem;border-bottom:1px solid var(--line)}
+#tbx-library .lr:hover{background:linear-gradient(90deg,var(--mist),#fff 70%);border-radius:10px}
 #tbx-library .lr-ico{width:48px;height:58px;border-radius:4px 14px 4px 4px;display:grid;place-items:center;color:#fff;font:800 .55rem/1 var(--sans);letter-spacing:0;padding:0 2px;text-align:center;overflow:hidden}
 #tbx-library .lr-date{width:56px;text-align:center;border-radius:6px;padding:.35rem 0 .4rem;color:#fff;line-height:1.05}
 #tbx-library .lr-date span{display:block;font:800 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
@@ -223,14 +236,16 @@ CSS = r"""
 #tbx-library .btn:hover{background:var(--n);color:#fff}
 #tbx-library .btn.dark{background:var(--n);color:#fff}
 #tbx-library .tl-empty,#tbx-library .tl-load{padding:2rem;border:1px dashed var(--line);border-radius:8px;color:var(--ink2);margin-top:1rem}
-#tbx-library .tl-help{margin:0 calc(-1 * clamp(20px,4vw,56px));padding:clamp(2.5rem,5vw,4rem) clamp(20px,4vw,56px);background:var(--mist);border-radius:0}
+#tbx-library .tl-help{margin:0 calc(-1 * var(--px));padding:clamp(2.5rem,5vw,4rem) var(--px);background:var(--mist);border-radius:0}
 #tbx-library .tl-help ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 #tbx-library .tl-help li{background:#fff;border-radius:8px;padding:1.4rem 1.4rem 1.5rem;border-top:4px solid var(--sun)}
 #tbx-library .tl-help h3{font:700 1.1rem/1.3 var(--sans);color:var(--n);margin-bottom:.4rem}
 #tbx-library .tl-help p{color:var(--ink2);font-size:.95rem;margin-bottom:.75rem}
 #tbx-library .tl-help a{font-weight:700}
-@media (max-width:1000px){#tbx-library .tl-feat ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1fr) 290px;gap:1.75rem}}
 @media (max-width:900px){
+  #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem}
+  #tbx-library .tl-feat{max-width:520px}
   #tbx-library .tl-main{grid-template-columns:minmax(0,1fr)}
   #tbx-library .tl-rail{position:static;display:none;border:1px solid var(--line);border-radius:8px;padding:1.1rem}
   #tbx-library .tl-rail.open{display:flex}
@@ -239,7 +254,6 @@ CSS = r"""
   #tbx-library .tl-help ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:540px){
-  #tbx-library .tl-feat ol{grid-template-columns:minmax(0,1fr);gap:.75rem}
   #tbx-library .tl-card.has-img{flex-direction:row}
   #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 96px;aspect-ratio:auto;min-height:96px}
   #tbx-library .tl-card.has-img .tl-thumb .k,#tbx-library .tl-card p{display:none}
@@ -250,11 +264,13 @@ CSS = r"""
   #tbx-library .lr-ico{width:42px;height:50px}
   #tbx-library .lr-date{width:48px}
   #tbx-library .lr-open{display:none}
-  #tbx-library .tl-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * clamp(20px,4vw,56px));margin-right:calc(-1 * clamp(20px,4vw,56px));padding:0 clamp(20px,4vw,56px) .3rem;scrollbar-width:none}
+  #tbx-library .tl-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--px));margin-right:calc(-1 * var(--px));padding:0 var(--px) .3rem;scrollbar-width:none}
   #tbx-library .tl-tabs::-webkit-scrollbar{display:none}
 }
 """
 
+PREV_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+NEXT_SVG = PREV_SVG.replace('M10 3L5 8l5 5', 'M6 3l5 5-5 5')
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
 # "Can’t Find What You Need?" section, hidden for now; set True to bring it back
@@ -277,10 +293,15 @@ HEAD = """  <div class="tl-head">
 """
 
 HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
-{HEAD if SHOW_HEAD else ''}  <section class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" hidden><h2 id="tl-feat-h">Most Requested</h2><ol id="tl-feat-list"></ol></section>
-  <section class="tl-browse" aria-labelledby="tl-browse-h"><h2 id="tl-browse-h">Browse the Library</h2>
+{HEAD if SHOW_HEAD else ''}  <section class="tl-browse" aria-labelledby="tl-browse-h">
+    <div class="tl-top"><div class="tl-intro"><h2 id="tl-browse-h">Browse the Library</h2>
+    <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, committee, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
-    <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p>
+    <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p></div>
+    <aside class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" aria-roledescription="carousel" hidden>
+      <div class="tl-fh"><p class="tl-fk" id="tl-feat-h">Most Requested</p><div class="tl-fnav"><button type="button" id="tl-fprev" aria-label="Previous document">{PREV_SVG}</button><span id="tl-fpos" aria-live="polite"></span><button type="button" id="tl-fnext" aria-label="Next document">{NEXT_SVG}</button></div></div>
+      <ol id="tl-feat-list"></ol>
+    </aside></div>
     <div class="tl-tabs" id="tl-tabs" role="group" aria-label="Document type"></div>
     <button type="button" class="tl-fbtn" aria-expanded="false" aria-controls="tl-rail">Filters <span id="tl-fn"></span></button>
     <div class="tl-main">
@@ -411,8 +432,15 @@ function render(){
   let feat=docs.filter(d=>d.featured).slice(0,4).map(d=>[d,'']);
   if(!feat.length) feat=C.featured.map(([t,b,img,pos,z])=>[docs.find(d=>d.title===t),b,img,pos,z]).filter(([d])=>d);
   $('tl-feat-list').innerHTML=feat.map(([d,b,img,pos,z])=>{ const k=`<span class="k">${TYPE[d.type].label}</span>`;
-    return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?k.replace('class="k"','class="k k2"'):k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
+    return `<li class="tl-card${img?' has-img':''}" aria-roledescription="slide" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?k.replace('class="k"','class="k k2"'):k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
   $('tl-feat').hidden=!C.showFeatured||!feat.length;
+  // one card at a time: arrows, swipe on phones
+  const slides=[...$('tl-feat-list').children]; let fi=0;
+  const show=i=>{ fi=(i+slides.length)%slides.length; slides.forEach((li,j)=>li.hidden=j!==fi); $('tl-fpos').textContent=(fi+1)+' of '+slides.length; };
+  $('tl-fprev').onclick=()=>show(fi-1); $('tl-fnext').onclick=()=>show(fi+1);
+  R.querySelector('.tl-fnav').hidden=slides.length<2;
+  let sx=null; $('tl-feat-list').ontouchstart=e=>{ sx=e.touches[0].clientX; }; $('tl-feat-list').ontouchend=e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(fi+(dx<0?1:-1)); sx=null; };
+  if(slides.length) show(0);
   // ?tag= links from elsewhere on the site
   const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'CEDS Committee'};
   const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag, all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
