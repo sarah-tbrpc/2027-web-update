@@ -121,10 +121,15 @@ CSS = r"""
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
-#tbx-library h2{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;padding-bottom:1px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
+#tbx-library h2{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;padding-bottom:5px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
 #tbx-library .tl-feat[hidden]{display:none}
-#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:2.5rem;align-items:start;margin-bottom:.4rem}
-#tbx-library .tl-feat{display:flex;flex-direction:column;gap:.45rem}
+#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.5rem;align-items:stretch;margin-bottom:.4rem}
+#tbx-library .tl-feat{position:relative;margin-bottom:1.5rem}
+#tbx-library .tl-fin{display:flex;flex-direction:column;gap:.45rem}
+/* desktop: the card fills the space beside the search and never makes the row taller */
+@media (min-width:901px){#tbx-library .tl-fin{position:absolute;inset:0}
+  #tbx-library .tl-feat ol{flex:1;min-height:0}
+  #tbx-library .tl-feat .tl-card{height:100%}}
 #tbx-library .tl-fh{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 #tbx-library .tl-fk{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n)}
 #tbx-library .tl-fnav{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--ink2)}
@@ -133,13 +138,15 @@ CSS = r"""
 #tbx-library .tl-fnav svg{width:13px;height:13px}
 #tbx-library .tl-fnav[hidden]{display:none}
 #tbx-library .tl-feat ol{list-style:none;display:grid}
-#tbx-library .tl-feat .tl-thumb{aspect-ratio:2.6/1}
+#tbx-library .tl-feat .tl-card.has-img{flex-direction:row}
+#tbx-library .tl-feat .tl-thumb{flex:0 0 44%;aspect-ratio:auto;min-height:120px}
 #tbx-library .tl-feat .tl-thumb .k{font-size:.62rem;left:.45rem;top:.45rem}
-#tbx-library .tl-feat .tl-cb{padding:.55rem .75rem .65rem;gap:.2rem}
-#tbx-library .tl-feat .tl-card h3{font-size:.88rem}
-#tbx-library .tl-feat .tl-card p{font-size:.78rem}
-#tbx-library .tl-feat .tl-card .d{font-size:.72rem}
-#tbx-library .tl-feat li[hidden]{display:none!important}
+#tbx-library .tl-feat .tl-cb{padding:.8rem .95rem .85rem;gap:.3rem;min-width:0}
+#tbx-library .tl-feat .tl-card h3{font-size:.98rem}
+#tbx-library .tl-feat .tl-card p{font-size:.84rem;-webkit-line-clamp:3}
+#tbx-library .tl-feat .tl-card .d{font-size:.76rem}
+#tbx-library .tl-feat li{grid-area:1/1}
+#tbx-library .tl-feat li[hidden]{display:flex!important;visibility:hidden}
 #tbx-library .tl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff;overflow:hidden}
 #tbx-library .tl-card:hover{border-color:var(--t);border-top-color:var(--c)}
 #tbx-library .tl-card.has-img{border-top:1px solid var(--line)}
@@ -158,7 +165,7 @@ CSS = r"""
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-browse{padding:0 0 3rem}
-#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:600px;height:44px;padding:0 .3rem 0 1rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
+#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:560px;height:44px;padding:0 .3rem 0 1rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
 #tbx-library .tl-search svg{width:17px;height:17px;flex:none;color:var(--ink2)}
 #tbx-library .tl-search input{flex:1;min-width:0;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:500 .95rem var(--sans)!important;color:var(--ink)!important;outline:none!important}
@@ -167,8 +174,8 @@ CSS = r"""
 #tbx-library .tl-search input:focus::placeholder{color:transparent}
 #tbx-library .tl-search button{padding:.35rem .8rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
 #tbx-library .tl-search button[hidden]{display:none}
-#tbx-library .tl-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0 0 1.5rem;font-size:.92rem;color:var(--ink2)}
-#tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
+#tbx-library .tl-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;margin:0 0 1.5rem;font-size:.82rem;color:var(--ink2)}
+#tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
 #tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1.5rem}
 #tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap}
 #tbx-library .tl-tabs button:hover{border-color:var(--t)}
@@ -248,10 +255,11 @@ CSS = r"""
 #tbx-library .tl-help h3{font:700 1.1rem/1.3 var(--sans);color:var(--n);margin-bottom:.4rem}
 #tbx-library .tl-help p{color:var(--ink2);font-size:.95rem;margin-bottom:.75rem}
 #tbx-library .tl-help a{font-weight:700}
-@media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1fr) 240px;gap:1.75rem}}
+@media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.75rem}
+  #tbx-library .tl-feat .tl-card p{-webkit-line-clamp:2}}
 @media (max-width:900px){
   #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem}
-  #tbx-library .tl-feat{max-width:520px}
+  #tbx-library .tl-feat{max-width:560px;margin-bottom:0}
   #tbx-library .tl-main{grid-template-columns:minmax(0,1fr)}
   #tbx-library .tl-rail{position:static;display:none;border:1px solid var(--line);border-radius:8px;padding:1.1rem}
   #tbx-library .tl-rail.open{display:flex}
@@ -305,10 +313,10 @@ HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
     <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, committee, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
     <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p></div>
-    <aside class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" aria-roledescription="carousel" hidden>
+    <aside class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" aria-roledescription="carousel" hidden><div class="tl-fin">
       <div class="tl-fh"><p class="tl-fk" id="tl-feat-h">Most Requested</p><div class="tl-fnav"><button type="button" id="tl-fprev" aria-label="Previous document">{PREV_SVG}</button><span id="tl-fpos" aria-live="polite"></span><button type="button" id="tl-fnext" aria-label="Next document">{NEXT_SVG}</button></div></div>
       <ol id="tl-feat-list"></ol>
-    </aside></div>
+    </div></aside></div>
     <div class="tl-tabs" id="tl-tabs" role="group" aria-label="Document type"></div>
     <button type="button" class="tl-fbtn" aria-expanded="false" aria-controls="tl-rail">Filters <span id="tl-fn"></span></button>
     <div class="tl-main">
