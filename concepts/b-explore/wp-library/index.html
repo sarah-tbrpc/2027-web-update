@@ -91,7 +91,7 @@
 #tbx-library .tl-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start}
 #tbx-library .tl-rail{position:static;display:flex;flex-direction:column;gap:1.5rem}
 /* desktop: filters stay in view under the site header and scroll on their own when taller than the screen */
-@media (min-width:901px){#tbx-library .tl-rail{position:sticky;top:137px;max-height:calc(100vh - 157px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;padding-right:.5rem}}
+@media (min-width:901px){#tbx-library .tl-rail{position:sticky;top:137px;max-height:calc(100vh - 157px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;margin-right:-1.5rem;padding-right:1.5rem}}
 #tbx-library fieldset{border:0;margin:0;padding:0;min-width:0}
 #tbx-library legend{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n);margin:0 0 .6rem;padding:0}
 #tbx-library label.ck{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem 0;font-size:.95rem;line-height:1.3;cursor:pointer;color:var(--ink)}
@@ -163,13 +163,23 @@
 #tbx-library .tl-help h3{font:700 1.1rem/1.3 var(--sans);color:var(--n);margin-bottom:.4rem}
 #tbx-library .tl-help p{color:var(--ink2);font-size:.95rem;margin-bottom:.75rem}
 #tbx-library .tl-help a{font-weight:700}
+/* tablets: two cards side by side */
+@media (min-width:541px) and (max-width:900px){
+  #tbx-library .tl-feat ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  #tbx-library .tl-feat li{grid-area:auto}
+  #tbx-library .tl-feat li[hidden]{display:none!important}
+  #tbx-library .tl-feat .tl-card p{display:none}
+}
 @media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.75rem}
   #tbx-library .tl-feat .tl-card p{-webkit-line-clamp:2}}
 @media (max-width:900px){
   #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "pop" "feat";gap:0;margin-bottom:1.5rem}
   #tbx-library .tl-top .tl-pop{margin:.8rem 0 1.5rem}
   #tbx-library .tl-feat .tl-thumb{flex:0 0 110px;min-height:100px}
-  #tbx-library .tl-feat{max-width:560px;margin-bottom:0}
+  #tbx-library .tl-feat{margin-bottom:0}
+  /* type goes in the text, not over the small photo */
+  #tbx-library .tl-feat .tl-thumb .k{display:none}
+  #tbx-library .tl-feat .tl-cb .k2{display:block;font-size:.68rem}
   #tbx-library .tl-main{grid-template-columns:minmax(0,1fr)}
   #tbx-library .tl-rail{position:static;display:none;border:1px solid var(--line);border-radius:8px;padding:1.1rem}
   #tbx-library .tl-rail.open{display:flex}
@@ -342,8 +352,12 @@ function render(){
   $('tl-feat').hidden=!C.showFeatured||!feat.length;
   // one card at a time: arrows, swipe on phones
   const slides=[...$('tl-feat-list').children]; let fi=0;
-  const show=i=>{ fi=(i+slides.length)%slides.length; slides.forEach((li,j)=>li.hidden=j!==fi); $('tl-fpos').textContent=(fi+1)+' of '+slides.length; };
-  $('tl-fprev').onclick=()=>show(fi-1); $('tl-fnext').onclick=()=>show(fi+1);
+  // tablets show two at a time, everything else one
+  const two=matchMedia('(min-width:541px) and (max-width:900px)'), per=()=>two.matches&&slides.length>2?2:1;
+  const show=i=>{ const n=per(), L=slides.length; fi=((Math.floor(i/n)*n)%L+L)%L; slides.forEach((li,j)=>li.hidden=!(j>=fi&&j<fi+n));
+    const last=Math.min(fi+n,L); $('tl-fpos').textContent=(n>1&&last>fi+1?(fi+1)+'–'+last:(fi+1))+' of '+L; };
+  $('tl-fprev').onclick=()=>show(fi-per()); $('tl-fnext').onclick=()=>show(fi+per());
+  two.addEventListener('change',()=>show(fi));
   R.querySelector('.tl-fnav').hidden=slides.length<2;
   let sx=null; $('tl-feat-list').ontouchstart=e=>{ sx=e.touches[0].clientX; }; $('tl-feat-list').ontouchend=e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(fi+(dx<0?1:-1)); sx=null; };
   if(slides.length) show(0);
