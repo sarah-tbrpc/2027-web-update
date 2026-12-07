@@ -150,7 +150,7 @@ CSS = r"""
 #tbx-library .tl-list{border-top:1px solid var(--line)}
 #tbx-library .lr{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:1rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 #tbx-library .lr:hover{background:linear-gradient(90deg,var(--mist),#fff 70%)}
-#tbx-library .lr-ico{width:48px;height:58px;border-radius:4px 14px 4px 4px;display:grid;place-items:center;color:#fff;font:800 .66rem/1 var(--sans);letter-spacing:.06em}
+#tbx-library .lr-ico{width:48px;height:58px;border-radius:4px 14px 4px 4px;display:grid;place-items:center;color:#fff;font:800 .55rem/1 var(--sans);letter-spacing:0;padding:0 2px;text-align:center;overflow:hidden}
 #tbx-library .lr-date{width:56px;text-align:center;border-radius:6px;padding:.35rem 0 .4rem;color:#fff;line-height:1.05}
 #tbx-library .lr-date span{display:block;font:800 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
 #tbx-library .lr-date b{display:block;font:800 1.45rem var(--sans)}
