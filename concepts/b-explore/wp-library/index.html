@@ -80,7 +80,8 @@
 #tbx-library .tl-search button[hidden]{display:none}
 #tbx-library .tl-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;margin:0 0 1.5rem;font-size:.82rem;color:var(--ink2)}
 #tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
-#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;margin:0 0 1.5rem;padding-bottom:.35rem}
+#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin:0 0 1.5rem;padding-bottom:.35rem}
+#tbx-library .tl-tabs:hover{scrollbar-color:#E3EBED transparent}
 #tbx-library .tl-tabs button{flex:none}
 #tbx-library .tl-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 #tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap}
@@ -91,7 +92,8 @@
 #tbx-library .tl-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start}
 #tbx-library .tl-rail{position:static;display:flex;flex-direction:column;gap:1.5rem}
 /* desktop: filters stay in view under the site header and scroll on their own when taller than the screen */
-@media (min-width:901px){#tbx-library .tl-rail{position:sticky;top:137px;max-height:calc(100vh - 157px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;margin-right:-1.5rem;padding-right:1.5rem}}
+@media (min-width:901px){#tbx-library .tl-rail{position:sticky;top:137px;max-height:calc(100vh - 157px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-1.5rem;padding-right:1.5rem;transition:scrollbar-color .2s}
+  #tbx-library .tl-rail:hover,#tbx-library .tl-rail:focus-within{scrollbar-color:#E3EBED transparent}}
 #tbx-library fieldset{border:0;margin:0;padding:0;min-width:0}
 #tbx-library legend{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n);margin:0 0 .6rem;padding:0}
 #tbx-library label.ck{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem 0;font-size:.95rem;line-height:1.3;cursor:pointer;color:var(--ink)}
