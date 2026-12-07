@@ -9,6 +9,8 @@ Staff control it from WordPress alone:
   - Type tabs: add a document category named exactly like a tab (for example "Reports & Studies").
     Without one, the type is read from the title.
   - Program and committee filters: the document tags already in use.
+  - Area filter: Regional unless a tag or the title names a county or city. Tag a document
+    "Regional", a county ("Pasco County"), or a city ("Largo") to set it.
   - Most Requested: tag a document "Most Requested". Without any, the four listed in FEATURED show.
 """
 import json, pathlib
@@ -58,7 +60,7 @@ CONFIG = {
                   ['Plans and Strategies', r'\bPlan\b|Strategy|\bCEDS\b|Strategic|Guidebook|Ordinance'],
                   ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$']],
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
-    # older edition -> newer edition (hidden unless "Include replaced editions" is ticked)
+    # older edition -> newer edition (the older one shows a note pointing to the newer one)
     'superseded': {'TBRPC Initiatives Plan 2019-2024': 'TBRPC Initiatives Plan 2025-2029', 'TBRPC Strategic Policy Plan': 'TBRPC Initiatives Plan 2025-2029',
                    'TBRPC Regulatory Plan, 2022-2023': 'TBRPC Regulatory Plan, 2024-2025', 'TBRPC Regulatory Plan, 2023-2024': 'TBRPC Regulatory Plan, 2024-2025',
                    'FY2026 Stormwater Education Funding Application Materials': 'FY2027 Stormwater Education Funding Application Materials',
@@ -73,6 +75,22 @@ CONFIG = {
                  ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
                  ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for and responds to hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
                  ['Data Center White Paper, 2026', 'Guidance for local governments weighing data center proposals.', 'https://tbrpc.org/wp-content/uploads/2026/08/Data-center-scaled-e1786035133430-768x488.jpg', 'center']],
+    # Area filter. A document is Regional unless a tag or its title names a county or city.
+    # Staff can set it with doc tags: "Regional", a county ("Pasco County"), or a city ("Largo").
+    'counties': {'Citrus County': r'\bCitrus County\b', 'Hernando County': r'\bHernando\b', 'Hillsborough County': r'\bHillsborough\b',
+                 'Manatee County': r'\bManatee County\b', 'Pasco County': r'\bPasco\b', 'Pinellas County': r'\bPinellas\b'},
+    # city, its county, and the title pattern
+    'cities': [['Brooksville', 'Hernando County', r'\bBrooksville\b'], ['Crystal River', 'Citrus County', r'\bCrystal River\b'],
+               ['Inverness', 'Citrus County', r'\bInverness\b'], ['Tampa', 'Hillsborough County', r'\bTampa\b(?! Bay)'],
+               ['Plant City', 'Hillsborough County', r'\bPlant City\b'], ['Temple Terrace', 'Hillsborough County', r'\bTemple Terrace\b'],
+               ['Bradenton', 'Manatee County', r'\bBradenton\b'], ['Palmetto', 'Manatee County', r'\bPalmetto\b'],
+               ['Dade City', 'Pasco County', r'\bDade City\b'], ['New Port Richey', 'Pasco County', r'\bNew Port Richey\b'],
+               ['Port Richey', 'Pasco County', r'(?<!New )\bPort Richey\b'], ['Zephyrhills', 'Pasco County', r'\bZephyrhills\b'],
+               ['Clearwater', 'Pinellas County', r'\bClearwater\b'], ['Dunedin', 'Pinellas County', r'\bDunedin\b'],
+               ['Gulfport', 'Pinellas County', r'\bGulfport\b'], ['Largo', 'Pinellas County', r'\bLargo\b'],
+               ['Oldsmar', 'Pinellas County', r'\bOldsmar\b'], ['Pinellas Park', 'Pinellas County', r'\bPinellas Park\b'],
+               ['Safety Harbor', 'Pinellas County', r'\bSafety Harbor\b'], ['St. Pete Beach', 'Pinellas County', r'\bSt\.? Pete Beach\b'],
+               ['St. Petersburg', 'Pinellas County', r'\bSt\.? Petersburg\b'], ['Tarpon Springs', 'Pinellas County', r'\bTarpon Springs\b']],
     'popular': ['CEDS', 'Hurricane', 'Sea Level Rise', 'Stormwater', 'Economic Impact', 'Pasco'],
 }
 
@@ -91,8 +109,6 @@ CSS = r"""
 #tbx-library .tl-head{padding:3rem 0 2rem}
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--n);letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
-#tbx-library .tl-stats{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.25rem;color:var(--ink2);font-size:.95rem}
-#tbx-library .tl-stats b{color:var(--n);font-size:1.15rem;margin-right:.25rem}
 #tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--n);margin:0 0 1.1rem}
 #tbx-library .tl-feat{padding-bottom:3rem}
 #tbx-library .tl-feat[hidden]{display:none}
@@ -111,7 +127,7 @@ CSS = r"""
 #tbx-library .tl-card h3 a{color:var(--ink);text-decoration:none}
 #tbx-library .tl-card h3 a::after{content:"";position:absolute;inset:0}
 #tbx-library .tl-card:hover h3 a{text-decoration:underline}
-#tbx-library .tl-card p{color:var(--ink2);font-size:.92rem}
+#tbx-library .tl-card p{color:var(--ink2);font-size:.92rem;line-height:1.4!important;margin:0!important}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.3rem;font-size:.85rem}
 #tbx-library .tl-browse{border-top:1px solid var(--line);padding:2.5rem 0 3rem}
 #tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:760px;height:58px;padding:0 .4rem 0 1.2rem;border:2px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
@@ -140,16 +156,18 @@ CSS = r"""
 #tbx-library label.ck .n{margin-left:auto;padding-left:.5rem;color:var(--ink2);font-size:.85rem}
 #tbx-library label.ck.zero{color:#8a9a9f}
 #tbx-library .sw{width:10px;height:10px;border-radius:2px;flex:none;margin-top:.3rem}
-#tbx-library .tl-yr{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-#tbx-library .tl-yr label{display:block;font-size:.82rem;color:var(--ink2);margin-bottom:.2rem}
 #tbx-library select{width:100%;min-width:0;min-height:44px;padding:.3rem 2rem .3rem .7rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%2315262C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center/11px!important;-webkit-appearance:none;appearance:none;font:500 .95rem var(--sans)!important;color:var(--ink)!important;box-shadow:none}
 #tbx-library .more{color:var(--t);font-weight:600;font-size:.9rem;text-decoration:underline;padding:.2rem 0}
 #tbx-library .tl-fbtn,#tbx-library .btn.tl-done{display:none}
 #tbx-library .tl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;margin:0 0 .9rem}
-#tbx-library .tl-count{color:var(--ink2)}
+#tbx-library .tl-count{color:var(--ink2);outline:none!important}
+#tbx-library .tl-bar{scroll-margin-top:90px}
 #tbx-library .tl-count b{color:var(--n)}
 #tbx-library .tl-sort{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--ink2)}
-#tbx-library .tl-sort select{width:auto;min-width:11rem}
+#tbx-library .tl-sort select{width:auto;min-width:11rem;cursor:pointer}
+#tbx-library .tl-sort label{margin:0;font:inherit;color:inherit;cursor:pointer}
+#tbx-library select:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+#tbx-library .tl-sub{margin:.7rem 0 .35rem;font-size:.8rem;font-weight:700;color:var(--ink2)}
 #tbx-library .tl-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
 #tbx-library .tl-chips:empty{display:none}
 #tbx-library .tl-chips button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .75rem;border-radius:999px;border:1.5px solid var(--tp);background:var(--mist);color:var(--n);font-weight:600;font-size:.85rem}
@@ -213,8 +231,7 @@ SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="
 HTML = f"""<div id="tbx-library">
   <div class="tl-head">
     <h1>Document Library</h1>
-    <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and year.</p>
-    <p class="tl-stats" id="tl-stats" aria-live="polite"></p>
+    <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and area.</p>
   </div>
   <section class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" hidden><h2 id="tl-feat-h">Most Requested</h2><ol id="tl-feat-list"></ol></section>
   <section class="tl-browse" aria-labelledby="tl-browse-h"><h2 id="tl-browse-h">Browse the Library</h2>
@@ -226,12 +243,11 @@ HTML = f"""<div id="tbx-library">
       <div class="tl-rail" id="tl-rail">
         <fieldset><legend>Program</legend><div id="tl-prog"></div></fieldset>
         <fieldset><legend>Committee</legend><div id="tl-comm"></div></fieldset>
-        <fieldset><legend>Year</legend><div class="tl-yr"><div><label for="tl-y1">From</label><select id="tl-y1"><option value="">Any</option></select></div><div><label for="tl-y2">To</label><select id="tl-y2"><option value="">Any</option></select></div></div></fieldset>
-        <fieldset><legend>Editions</legend><label class="ck"><input type="checkbox" id="tl-old">Include replaced editions <span class="n" id="tl-oldn"></span></label></fieldset>
+        <fieldset><legend>Area</legend><div id="tl-area"></div></fieldset>
         <button type="button" class="btn dark tl-done" id="tl-done">Show Results</button>
       </div>
       <div>
-        <div class="tl-bar"><p class="tl-count" id="tl-count" aria-live="polite"></p><label class="tl-sort" for="tl-sort">Sort by <select id="tl-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></label></div>
+        <div class="tl-bar"><p class="tl-count" id="tl-count" aria-live="polite" tabindex="-1"></p><div class="tl-sort"><label for="tl-sort">Sort by</label><select id="tl-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div></div>
         <ul class="tl-chips" id="tl-chips" aria-label="Active filters"></ul>
         <p class="tl-load" id="tl-load">Loading documents…</p>
         <ol class="tl-list" id="tl-list"></ol>
@@ -255,7 +271,7 @@ const C=__CONFIG__;
 // the REST address of whatever WordPress site the widget is on (live or staging); the GitHub preview reads tbrpc.org
 const wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 const API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
-const KEY='tbx-lib-v1', $=id=>document.getElementById(id), PAGE=25;
+const KEY='tbx-lib-v2', $=id=>document.getElementById(id), PAGE=25;
 const TYPE={}; C.types.forEach(([k,l,c,i])=>TYPE[k]={label:l,color:c,icon:i});
 const typeByLabel={}; C.types.forEach(([k,l])=>{ typeByLabel[l.toLowerCase()]=k; typeByLabel[k.toLowerCase()]=k; });
 const MONTHS='January|February|March|April|May|June|July|August|September|October|November|December';
@@ -273,7 +289,11 @@ function classify(raw,tags,cats){
   if(!comm.length){ const hit=C.titleCommittee.find(([p])=>re(p).test(title)); if(hit) comm=[hit[1]]; }
   const prog=new Set(tn.filter(t=>C.programTags[t]).map(t=>C.programTags[t])); comm.forEach(c=>C.committeeProgram[c]&&prog.add(C.committeeProgram[c]));
   let type=meeting?'Meeting Materials':(cn.map(c=>typeByLabel[c.toLowerCase()]).find(k=>k&&k!=='Meeting Materials')||(C.titleType.find(([,p])=>re(p).test(title))||['Reports and Studies'])[0]);
-  return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),
+  const area=new Set();
+  tn.forEach(t=>{ if(/^(regional|regionwide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c){ area.add(c[0]); area.add(c[1]); } });
+  if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)){ area.add(n); area.add(co); } }); }
+  if(!area.size) area.add('Regional');
+  return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
     url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
 }
 async function getAll(){
@@ -286,18 +306,17 @@ async function getAll(){
   return all.map(d=>classify(d,tags,cats));
 }
 let docs=[];
-const S={q:'',type:'',prog:new Set(),comm:new Set(),y1:'',y2:'',old:false,sort:'new',shown:PAGE};
+const S={q:'',type:'',prog:new Set(),comm:new Set(),area:new Set(),sort:'new',shown:PAGE};
 const P=new URLSearchParams(location.search);
-S.q=P.get('q')||''; S.type=P.get('type')||''; S.y1=P.get('from')||''; S.y2=P.get('to')||'';
-P.getAll('program').forEach(v=>S.prog.add(v)); P.getAll('committee').forEach(v=>S.comm.add(v));
-const when=d=>d.meet||d.date, yr=d=>when(d).slice(0,4), words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
+S.q=P.get('q')||''; S.type=P.get('type')||'';
+P.getAll('program').forEach(v=>S.prog.add(v)); P.getAll('committee').forEach(v=>S.comm.add(v)); P.getAll('area').forEach(v=>S.area.add(v));
+const when=d=>d.meet||d.date, words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
 const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 const match=(d,skip)=>{
-  if(!S.old&&d.newer) return false;
   if(skip!=='type'&&S.type&&d.type!==S.type) return false;
   if(skip!=='prog'&&S.prog.size&&!d.programs.some(p=>S.prog.has(p))) return false;
   if(skip!=='comm'&&S.comm.size&&!d.committees.some(c=>S.comm.has(c))) return false;
-  const y=yr(d); if(S.y1&&y<S.y1) return false; if(S.y2&&y>S.y2) return false;
+  if(skip!=='area'&&S.area.size&&!d.areas.some(a=>S.area.has(a))) return false;
   const t=d.title.toLowerCase(); return words().every(w=>t.includes(w));
 };
 const ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -312,10 +331,11 @@ function row(d){
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?`<p class="lr-new">A newer edition is available: ${esc(pretty(d.newer))}</p>`:''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
-let fp,fc;
-function facet(box,key,skip,set,colors){
-  const vals=[...new Set(docs.flatMap(d=>d[key]))].sort((a,b)=>a==='Council'?-1:b==='Council'?1:a.localeCompare(b));
-  box.innerHTML=vals.map((v,i)=>`<label class="ck" data-v="${esc(v)}"${i>5?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
+let fp,fc,fa;
+const isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
+function facet(box,key,skip,set,colors,nofold){
+  const vals=[...new Set(docs.flatMap(d=>d[key]))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+  box.innerHTML=vals.map((v,i)=>`${key==='areas'&&isCity(v)&&!isCity(vals[i-1])?'<p class="tl-sub">Cities</p>':''}<label class="ck" data-v="${esc(v)}"${i>5&&!nofold?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6&&!nofold?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
   const more=box.querySelector('.more'), fold=o=>box.querySelectorAll('[data-extra]').forEach(l=>l.hidden=!o&&!l.querySelector('input').checked);
   if(more){ fold(false); more.onclick=()=>{ const o=more.getAttribute('aria-expanded')!=='true'; more.setAttribute('aria-expanded',o); more.textContent=o?'Show fewer':'Show all'; fold(o); }; }
   box.onchange=e=>{ const v=e.target.value; e.target.checked?set.add(v):set.delete(v); S.shown=PAGE; run(); };
@@ -323,13 +343,12 @@ function facet(box,key,skip,set,colors){
 }
 function chips(){
   const c=[]; if(S.q) c.push(['q','','“'+S.q+'”']); if(S.type) c.push(['type','',TYPE[S.type]?TYPE[S.type].label:S.type]);
-  S.prog.forEach(v=>c.push(['prog',v,v])); S.comm.forEach(v=>c.push(['comm',v,v]));
-  if(S.y1||S.y2) c.push(['yr','',(S.y1||'Any')+' to '+(S.y2||'now')]); if(S.old) c.push(['old','','Replaced editions']);
+  S.prog.forEach(v=>c.push(['prog',v,v])); S.comm.forEach(v=>c.push(['comm',v,v])); S.area.forEach(v=>c.push(['area',v,v]));
   $('tl-chips').innerHTML=c.map(([k,v,l])=>`<li><button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} ${X}</button></li>`).join('')+(c.length>1?'<li><button type="button" class="clear" data-k="all">Clear all</button></li>':'');
-  const n=S.prog.size+S.comm.size+(S.y1||S.y2?1:0)+(S.old?1:0); $('tl-fn').textContent=n?'('+n+')':'';
+  const n=S.prog.size+S.comm.size+S.area.size; $('tl-fn').textContent=n?'('+n+')':'';
 }
-function sync(){ const u=new URLSearchParams(location.search); ['q','type','program','committee','from','to','tag'].forEach(k=>u.delete(k));
-  if(S.q)u.set('q',S.q); if(S.type)u.set('type',S.type); S.prog.forEach(v=>u.append('program',v)); S.comm.forEach(v=>u.append('committee',v)); if(S.y1)u.set('from',S.y1); if(S.y2)u.set('to',S.y2);
+function sync(){ const u=new URLSearchParams(location.search); ['q','type','program','committee','area','from','to','tag'].forEach(k=>u.delete(k));
+  if(S.q)u.set('q',S.q); if(S.type)u.set('type',S.type); S.prog.forEach(v=>u.append('program',v)); S.comm.forEach(v=>u.append('committee',v)); S.area.forEach(v=>u.append('area',v));
   const s=u.toString(); history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash); }
 function run(){
   if(!docs.length) return;
@@ -339,12 +358,10 @@ function run(){
   $('tl-count').innerHTML=r.length?`Showing <b>${Math.min(S.shown,r.length)}</b> of <b>${r.length}</b> ${r.length===1?'document':'documents'}`:'';
   $('tl-empty').hidden=!!r.length; $('tl-more').hidden=r.length<=S.shown;
   $('tl-tabs').querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.type===S.type)); b.querySelector('.n').textContent=docs.filter(d=>(!b.dataset.type||d.type===b.dataset.type)&&match(d,'type')).length; });
-  fp._count(); fc._count(); $('tl-oldn').textContent=docs.filter(d=>d.newer).length; $('tl-qx').hidden=!S.q; chips(); sync();
+  fp._count(); fc._count(); fa._count(); $('tl-qx').hidden=!S.q; chips(); sync();
 }
 function render(){
   $('tl-load').hidden=true;
-  const nd=docs.filter(d=>d.type!=='Meeting Materials').length, nm=docs.length-nd, oldest=docs.reduce((m,d)=>yr(d)<m?yr(d):m,'9999');
-  $('tl-stats').innerHTML=`<span><b>${nd}</b>plans, reports &amp; guides</span><span><b>${nm}</b>sets of meeting materials</span><span><b>${oldest}</b>oldest document</span>`;
   $('tl-q').placeholder='Search '+docs.length+' documents by title';
   // tabs, only types that have documents
   $('tl-tabs').innerHTML='<button type="button" data-type="" aria-pressed="true">All <span class="n"></span></button>'+C.types.filter(([k])=>docs.some(d=>d.type===k)).map(([k,l])=>`<button type="button" data-type="${k}" aria-pressed="false">${l} <span class="n"></span></button>`).join('');
@@ -354,14 +371,11 @@ function render(){
   $('tl-feat-list').innerHTML=feat.map(([d,b,img,pos,z])=>{ const k=`<span class="k">${TYPE[d.type].label}</span>`;
     return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?'':k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
   $('tl-feat').hidden=!feat.length;
-  const years=[...new Set(docs.map(yr))].sort();
-  $('tl-y1').innerHTML='<option value="">Any</option>'+years.map(y=>`<option>${y}</option>`).join(''); $('tl-y2').innerHTML='<option value="">Any</option>'+years.slice().reverse().map(y=>`<option>${y}</option>`).join('');
-  $('tl-y1').value=S.y1; $('tl-y2').value=S.y2;
   // ?tag= links from elsewhere on the site
   const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'CEDS Committee'};
-  const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag, all=docs.flatMap(d=>d.programs.concat(d.committees)), hit=all.find(v=>v.toLowerCase()===t.toLowerCase());
-    if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:S.comm).add(hit); else S.q=tag; $('tl-q').value=S.q; }
-  fp=$('tl-prog'); fc=$('tl-comm'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm,C.committeeColor);
+  const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag, all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
+    if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=tag; $('tl-q').value=S.q; }
+  fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm,C.committeeColor); facet(fa,'areas','area',S.area,null,true);
   run();
 }
 // events (set once)
@@ -370,19 +384,18 @@ q.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ S.q=q.val
 $('tl-qx').onclick=()=>{ q.value=''; S.q=''; run(); q.focus(); };
 R.querySelectorAll('.tl-pop button').forEach(b=>b.onclick=()=>{ q.value=b.dataset.q; S.q=b.dataset.q; S.shown=PAGE; run(); });
 $('tl-tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; S.type=b.dataset.type; S.shown=PAGE; run(); };
-['tl-y1','tl-y2'].forEach((id,i)=>$(id).onchange=()=>{ S[i?'y2':'y1']=$(id).value; S.shown=PAGE; run(); });
-$('tl-old').onchange=e=>{ S.old=e.target.checked; run(); };
 $('tl-sort').onchange=e=>{ S.sort=e.target.value; run(); };
 $('tl-moreb').onclick=()=>{ const f=S.shown; S.shown+=PAGE; run(); const a=$('tl-list').children[f]; if(a) a.querySelector('a').focus(); };
-const box=k=>k==='prog'?fp:fc, unck=(f,v)=>{ const cb=box(f).querySelector(`input[value="${CSS.escape(v)}"]`); if(cb) cb.checked=false; };
+const box=k=>k==='prog'?fp:k==='area'?fa:fc, unck=(f,v)=>{ const cb=box(f).querySelector(`input[value="${CSS.escape(v)}"]`); if(cb) cb.checked=false; };
 $('tl-list').onclick=e=>{ const b=e.target.closest('button[data-f]'); if(!b) return; (b.dataset.f==='prog'?S.prog:S.comm).add(b.dataset.v);
-  const cb=box(b.dataset.f).querySelector(`input[value="${CSS.escape(b.dataset.v)}"]`); if(cb){ cb.checked=true; cb.closest('label').hidden=false; } S.shown=PAGE; run(); };
+  const cb=box(b.dataset.f).querySelector(`input[value="${CSS.escape(b.dataset.v)}"]`); if(cb){ cb.checked=true; cb.closest('label').hidden=false; } S.shown=PAGE; run();
+  const bar=R.querySelector('.tl-bar'), bt=bar.getBoundingClientRect().top; if(bt<0) window.scrollTo({top:scrollY+bt-90,behavior:'instant'}); };
 $('tl-chips').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k, v=b.dataset.v;
   if(k==='q'||k==='all'){ S.q=''; q.value=''; } if(k==='type'||k==='all') S.type='';
-  if(k==='prog'){ S.prog.delete(v); unck('prog',v); } if(k==='comm'){ S.comm.delete(v); unck('comm',v); }
-  if(k==='all'){ S.prog.forEach(x=>unck('prog',x)); S.comm.forEach(x=>unck('comm',x)); S.prog.clear(); S.comm.clear(); }
-  if(k==='yr'||k==='all'){ S.y1=S.y2=''; $('tl-y1').value=$('tl-y2').value=''; } if(k==='old'||k==='all'){ S.old=false; $('tl-old').checked=false; }
-  S.shown=PAGE; run(); q.focus(); };
+  if(k==='prog'){ S.prog.delete(v); unck('prog',v); } if(k==='comm'){ S.comm.delete(v); unck('comm',v); } if(k==='area'){ S.area.delete(v); unck('area',v); }
+  if(k==='all'){ S.prog.forEach(x=>unck('prog',x)); S.comm.forEach(x=>unck('comm',x)); S.area.forEach(x=>unck('area',x)); S.prog.clear(); S.comm.clear(); S.area.clear(); }
+  const i=[...$('tl-chips').querySelectorAll('button')].indexOf(b); S.shown=PAGE; run();
+  const left=[...$('tl-chips').querySelectorAll('button')], nx=left[Math.min(i,left.length-1)]||$('tl-count'); nx.focus({preventScroll:true}); };
 const fb=R.querySelector('.tl-fbtn'), panel=o=>{ fb.setAttribute('aria-expanded',o); $('tl-rail').classList.toggle('open',o); };
 fb.onclick=()=>panel(fb.getAttribute('aria-expanded')!=='true');
 $('tl-done').onclick=()=>{ panel(false); $('tl-count').scrollIntoView({block:'start'}); fb.focus({preventScroll:true}); };
@@ -392,7 +405,7 @@ const now=Date.now();
 if(cache&&now-cache.t<7*864e5&&Array.isArray(cache.d)&&cache.d.length){ docs=cache.d; render(); }
 if(!cache||now-cache.t>6e5||!docs.length){
   getAll().then(d=>{ const changed=JSON.stringify(d)!==JSON.stringify(docs); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d})); }catch(e){}
-    if(changed||!R.querySelector('.lr')){ docs=d; if(fp){ fp.innerHTML=''; fc.innerHTML=''; } render(); } })
+    if(changed||!R.querySelector('.lr')){ docs=d; if(fp){ fp.innerHTML=''; fc.innerHTML=''; fa.innerHTML=''; } render(); } })
   .catch(()=>{ if(!docs.length){ $('tl-load').innerHTML='The library could not load right now. Please refresh the page, or email <a href="mailto:__EMAIL__">__EMAIL__</a> for a document.'; } });
 }
 })();"""
