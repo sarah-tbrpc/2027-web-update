@@ -109,6 +109,10 @@ CSS = r"""
 #tbx-library a{color:var(--t)}
 #tbx-library .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tbx-library .tl-head{padding:3rem 0 2rem}
+#tbx-library.no-head{padding-top:clamp(2rem,4vw,3rem)}
+/* inside an Elementor HTML widget the page section already adds space and side margins */
+.elementor-widget-html #tbx-library.no-head{padding-top:0}
+@media (min-width:768px){.elementor-widget-html #tbx-library{padding-left:0;padding-right:0}}
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--hd)!important;margin:0 0 1.1rem}
@@ -261,12 +265,16 @@ HELP = f"""  <section class="tl-help" aria-labelledby="tl-help-h"><h2 id="tl-hel
   </section>
 """
 
-HTML = f"""<div id="tbx-library">
-  <div class="tl-head">
+# Title and intro, off because the page banner already says "Document Library"; set True to show them
+SHOW_HEAD = False
+HEAD = """  <div class="tl-head">
     <h1>Document Library</h1>
     <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and area.</p>
   </div>
-  <section class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" hidden><h2 id="tl-feat-h">Most Requested</h2><ol id="tl-feat-list"></ol></section>
+"""
+
+HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
+{HEAD if SHOW_HEAD else ''}  <section class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" hidden><h2 id="tl-feat-h">Most Requested</h2><ol id="tl-feat-list"></ol></section>
   <section class="tl-browse" aria-labelledby="tl-browse-h"><h2 id="tl-browse-h">Browse the Library</h2>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
     <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p>
