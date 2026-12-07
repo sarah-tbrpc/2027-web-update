@@ -97,7 +97,7 @@ CONFIG = {
 }
 
 CSS = r"""
-#tbx-library{--n:#0E2229;--t:#185568;--tl:#5C9DA5;--tp:#A9CBD1;--ink:#15262C;--ink2:#4A5C62;--line:#D7E2E5;--mist:#F1F6F7;--sun:#E3A538;
+#tbx-library{--hd:#18596B;--n:#0E2229;--t:#185568;--tl:#5C9DA5;--tp:#A9CBD1;--ink:#15262C;--ink2:#4A5C62;--line:#D7E2E5;--mist:#F1F6F7;--sun:#E3A538;
   --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;--serif:"Merriweather",Georgia,serif;--focus:0 0 0 3px #fff,0 0 0 6px #E3A538;
   font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px);box-sizing:border-box;text-align:left}
 #tbx-library *,#tbx-library *::before,#tbx-library *::after{box-sizing:border-box}
@@ -109,9 +109,9 @@ CSS = r"""
 #tbx-library a{color:var(--t)}
 #tbx-library .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tbx-library .tl-head{padding:3rem 0 2rem}
-#tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--n);letter-spacing:-.01em}
+#tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
-#tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--n);margin:0 0 1.1rem}
+#tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--hd)!important;margin:0 0 1.1rem}
 #tbx-library .tl-feat{padding-bottom:2.25rem}
 #tbx-library .tl-feat[hidden]{display:none}
 #tbx-library .tl-feat ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
@@ -127,7 +127,7 @@ CSS = r"""
 #tbx-library .tl-cb .k2{display:none}
 #tbx-library .tl-card .k{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
 #tbx-library .tl-card h3{font:700 1rem/1.3 var(--sans)}
-#tbx-library .tl-card h3 a{color:var(--ink);text-decoration:none}
+#tbx-library .tl-card h3 a{color:var(--hd)!important;text-decoration:none}
 #tbx-library .tl-card h3 a::after{content:"";position:absolute;inset:0}
 #tbx-library .tl-card:hover h3 a{text-decoration:underline}
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -197,12 +197,12 @@ CSS = r"""
 #tbx-library .lr-date i{display:block;font:600 .7rem var(--sans);font-style:normal;opacity:.92}
 #tbx-library .lr-k{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.2rem}
 #tbx-library .lr h3{font:700 1.08rem/1.35 var(--sans)}
-#tbx-library .lr h3 a{color:var(--ink);text-decoration:none}
+#tbx-library .lr h3 a{color:var(--hd)!important;text-decoration:none}
 #tbx-library .lr h3 a::after{content:"";position:absolute;inset:0}
 #tbx-library .lr-new{margin-top:.45rem;font-size:.88rem;color:#8A5A00;font-weight:600}
 #tbx-library .lr-new a{position:relative;z-index:1;margin-left:.35rem;color:inherit!important;font-weight:700;text-decoration:underline;white-space:nowrap}
 #tbx-library .lr-new a svg{width:.8em;height:.8em;margin-left:.2rem;vertical-align:-.05em}
-#tbx-library .lr:hover h3 a{text-decoration:underline;color:var(--t)}
+#tbx-library .lr:hover h3 a{text-decoration:underline}
 #tbx-library .lr mark{background:#FCE7B4;color:inherit;padding:0 .05em}
 #tbx-library .lr-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.45rem;font-size:.85rem;color:var(--ink2)}
 #tbx-library .lr-m button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.5}
