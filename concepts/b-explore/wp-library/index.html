@@ -221,7 +221,10 @@ async function getAll(){
 let docs=[];
 const S={q:'',type:'',prog:new Set(),comm:new Set(),area:new Set(),sort:'new',shown:PAGE};
 const P=new URLSearchParams(location.search);
-S.q=P.get('q')||''; S.type=P.get('type')||'';
+S.q=P.get('q')||'';
+// ?type= takes a tab name or a short name: meetings, plans, reports, guides, funding, governance
+{ const t=(P.get('type')||'').toLowerCase().replace(/[-+_]/g,' ').trim(), short={meetings:'Meeting Materials',plans:'Plans and Strategies',reports:'Reports and Studies',guides:'Guides and Toolkits',funding:'Funding and Grants',governance:'Governance and Membership'};
+  S.type=t?(short[t]||typeByLabel[t]||typeByLabel[t.replace(' and ',' & ')]||''):''; }
 P.getAll('program').forEach(v=>S.prog.add(v)); P.getAll('committee').forEach(v=>S.comm.add(v)); P.getAll('area').forEach(v=>S.area.add(v));
 const when=d=>d.meet||d.date, words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>5?w.replace(/(ions?|ies|cy|ce|ing|ed|y|s)$/,''):w.length>3?w.replace(/s$/,''):w);
 const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
