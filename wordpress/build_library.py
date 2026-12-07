@@ -123,7 +123,11 @@ CSS = r"""
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
 #tbx-library h2{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;padding-bottom:5px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
 #tbx-library .tl-feat[hidden]{display:none}
-#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.5rem;align-items:stretch;margin-bottom:.4rem}
+#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"intro feat" "pop .";gap:.9rem 2.5rem;align-items:stretch;margin-bottom:1.5rem}
+#tbx-library .tl-intro{grid-area:intro}
+#tbx-library .tl-intro .tl-search{margin-bottom:0}
+#tbx-library .tl-top .tl-pop{grid-area:pop;margin:0}
+#tbx-library .tl-top .tl-feat{grid-area:feat;margin:0}
 #tbx-library .tl-feat{position:relative;margin-bottom:1.5rem}
 #tbx-library .tl-fin{display:flex;flex-direction:column;gap:.45rem}
 /* desktop: the card fills the space beside the search and never makes the row taller */
@@ -255,11 +259,11 @@ CSS = r"""
 #tbx-library .tl-help h3{font:700 1.1rem/1.3 var(--sans);color:var(--n);margin-bottom:.4rem}
 #tbx-library .tl-help p{color:var(--ink2);font-size:.95rem;margin-bottom:.75rem}
 #tbx-library .tl-help a{font-weight:700}
-@media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.75rem}
+@media (max-width:1100px){#tbx-library .tl-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.75rem}
   #tbx-library .tl-feat .tl-card p{-webkit-line-clamp:2}}
 @media (max-width:900px){
-  #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-bottom:1.5rem}
-  #tbx-library .tl-pop{margin-bottom:0}
+  #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "pop" "feat";gap:0;margin-bottom:1.5rem}
+  #tbx-library .tl-top .tl-pop{margin:.8rem 0 1.5rem}
   #tbx-library .tl-feat .tl-thumb{flex:0 0 110px;min-height:100px}
   #tbx-library .tl-feat{max-width:560px;margin-bottom:0}
   #tbx-library .tl-main{grid-template-columns:minmax(0,1fr)}
@@ -270,9 +274,14 @@ CSS = r"""
   #tbx-library .tl-help ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:540px){
+  #tbx-library .tl-pop,#tbx-library .tl-pop button{font-size:.76rem}
+  #tbx-library .tl-pop{gap:0 .5rem}
+  #tbx-library .tl-pop button{padding:.15rem .1rem}
+  #tbx-library .tl-feat .tl-cb{padding:.6rem .75rem;gap:.15rem}
+  #tbx-library .tl-feat .tl-card h3{font-size:.9rem}
   #tbx-library h2{font-size:28px}
   #tbx-library .tl-card.has-img{flex-direction:row}
-  #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 84px;aspect-ratio:auto;min-height:84px}
+  #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 76px;aspect-ratio:auto;min-height:76px}
   #tbx-library .tl-card.has-img .tl-thumb .k,#tbx-library .tl-card p{display:none}
   #tbx-library .tl-cb .k2{display:block;font-size:.68rem}
   #tbx-library .tl-cb{padding:.7rem .85rem;gap:.2rem}
@@ -314,7 +323,8 @@ HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
     <div class="tl-top"><div class="tl-intro"><h2 id="tl-browse-h">Browse the Library</h2>
     <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, committee, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
-    <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p></div>
+    </div>
+    <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p>
     <aside class="tl-feat" id="tl-feat" aria-labelledby="tl-feat-h" aria-roledescription="carousel" hidden><div class="tl-fin">
       <div class="tl-fh"><p class="tl-fk" id="tl-feat-h">Most Requested</p><div class="tl-fnav"><button type="button" id="tl-fprev" aria-label="Previous document">{PREV_SVG}</button><span id="tl-fpos" aria-live="polite"></span><button type="button" id="tl-fnext" aria-label="Next document">{NEXT_SVG}</button></div></div>
       <ol id="tl-feat-list"></ol>
