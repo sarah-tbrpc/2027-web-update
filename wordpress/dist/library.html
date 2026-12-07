@@ -68,7 +68,7 @@
 #tbx-library .tl-card:hover h3 a{text-decoration:underline}
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
-#tbx-library .tl-browse{padding:0 0 3rem}
+#tbx-library .tl-browse{padding:0}
 #tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:560px;height:44px;padding:0 .3rem 0 1rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
 #tbx-library .tl-search svg{width:17px;height:17px;flex:none;color:var(--ink2)}
@@ -90,6 +90,8 @@
 #tbx-library .tl-tabs button[aria-pressed="true"] .n{color:#cfe0e3}
 #tbx-library .tl-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start}
 #tbx-library .tl-rail{position:static;display:flex;flex-direction:column;gap:1.5rem}
+/* desktop: filters stay in view under the site header and scroll on their own when taller than the screen */
+@media (min-width:901px){#tbx-library .tl-rail{position:sticky;top:137px;max-height:calc(100vh - 157px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;padding-right:.5rem}}
 #tbx-library fieldset{border:0;margin:0;padding:0;min-width:0}
 #tbx-library legend{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n);margin:0 0 .6rem;padding:0}
 #tbx-library label.ck{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem 0;font-size:.95rem;line-height:1.3;cursor:pointer;color:var(--ink)}
