@@ -4420,6 +4420,285 @@ DOCS_PAGE=f"""
 """
 (OUT/'documents.html').write_text(page('Plans, Documents and Reports | TBRPC Concept B','Concept B, document library under Resources with shared topic, program, committee, and project tags. Entries are illustrative.',GEN_CSS,DOCS_PAGE,'tools',[(t,h,t=='Plans, Documents and Reports') for t,h,_ in TOOLS_SUB]))
 
+# ============================================================ DOCUMENT LIBRARY (concept v2, real entries from tbrpc.org)
+# Data: content/library.json, exported from the live Document Library Pro entries by content/library_export.py
+_LIBFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'library.json'
+LIB = _json0.loads(_LIBFILE.read_text()) if _LIBFILE.exists() else {'documents': [], 'exported': ''}
+LIB_TYPES = [('Plans and Strategies', 'Plans & Strategies'), ('Reports and Studies', 'Reports & Studies'), ('Guides and Toolkits', 'Guides & Toolkits'),
+             ('Funding and Grants', 'Funding & Grants'), ('Governance and Membership', 'Governance & Membership'), ('Meeting Materials', 'Meeting Materials')]
+LIB_TYPE_COLOR = {'Plans and Strategies': '#185568', 'Reports and Studies': '#3F7F88', 'Guides and Toolkits': '#B5651D', 'Funding and Grants': '#6B5B95',
+                  'Governance and Membership': '#0E2229', 'Meeting Materials': '#8A6D1A'}
+LIB_COMM_COLOR = {c: ev_style(c)[0] for d in LIB['documents'] for c in d['committees']}
+LIB_COMM_COLOR.update({'Council': '#185568', 'CEDS Committee': '#3F7F88', 'Clean Air Tampa Bay': '#5C9DA5', 'Courtney Campbell Scenic Highway': '#4E7A3A'})
+_lib_by_title = {d['title']: d for d in LIB['documents']}
+LIB_FEATURED = [
+    ('TBRPC Initiatives Plan 2025-2029', 'cover-initiatives.jpg', 'The Council’s five-year plan: mission, vision, values, and the priorities that guide its work.'),
+    ('Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'skyline.jpg', 'The region’s economic development strategy, kept current with the CEDS Committee.'),
+    ('2025 Hazardous Materials Emergency Plan', 'standing-water.jpg', 'How the region prepares for and responds to hazardous materials releases.'),
+    ('Data Center White Paper, 2026', 'datacenter.jpg', 'Guidance for local governments weighing data center proposals.'),
+]
+NEWTAB = '<span class="visually-hidden"> (opens in a new tab)</span>'
+
+def _lib_feat(title, img, blurb):
+    d = _lib_by_title.get(title)
+    if not d: return ''
+    when = _dt.date.fromisoformat(d['date']).strftime('%B %Y')
+    shown = title.replace('-', '–') if re.search(r'\d{4}-\d{4}', title) else title
+    return (f'<li class="lf-card"><div class="lf-thumb"><img src="img/{img}" alt="" loading="lazy" width="640" height="360"><span class="lf-type">{dict(LIB_TYPES)[d["type"]]}</span></div>'
+            f'<div class="lf-body"><h3><a href="{d["link"]}" target="_blank" rel="noopener">{shown}{NEWTAB}</a></h3><p>{blurb}</p><p class="lf-meta">Updated {when}</p></div></li>')
+
+_lib_types_count = {t: sum(1 for d in LIB['documents'] if d['type'] == t) for t, _ in LIB_TYPES}
+_lib_years = sorted({(d.get('meeting_date') or d['date'])[:4] for d in LIB['documents']}, reverse=True)
+LIB_CSS = GEN_CSS + r"""
+  .lib-head{padding-top:3.5rem;padding-bottom:2rem}
+  .lib-head h1{color:var(--night);font-size:clamp(2.4rem,5vw,4rem)}
+  .lib-head p.lede{color:var(--ink-2);max-width:46em;font-size:1.1rem;margin:.75rem 0 0}
+  .lib-stats{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.25rem 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:.95rem}
+  .lib-stats b{color:var(--night);font-size:1.15rem;margin-right:.25rem}
+  /* Most requested */
+  .lf{padding-bottom:3rem}
+  .lf h2,.lib-browse h2{font-size:clamp(1.5rem,2.4vw,2rem);color:var(--night);margin:0 0 1.1rem}
+  .lf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+  .lf-card{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .lf-card:hover{border-color:var(--teal)}
+  .lf-thumb{position:relative;aspect-ratio:16/9;background:var(--night);overflow:hidden}
+  .lf-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .lf-type{position:absolute;left:.6rem;top:.6rem;background:#fff;color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px}
+  .lf-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .lf-body h3{font-size:1.05rem;line-height:1.3}
+  .lf-body h3 a{color:var(--ink);text-decoration:none}
+  .lf-body h3 a::after{content:"";position:absolute;inset:0}
+  .lf-card:hover h3 a{text-decoration:underline}
+  .lf-body p{margin:0;color:var(--ink-2);font-size:.92rem}
+  .lf-body .lf-meta{margin-top:auto;padding-top:.4rem;font-size:.85rem}
+  @media (max-width:1000px){.lf ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:540px){.lf ol{grid-template-columns:minmax(0,1fr)}}
+  /* Browse */
+  .lib-browse{border-top:1px solid var(--line);padding-top:2.5rem;padding-bottom:3rem}
+  .lib-search{display:flex;align-items:center;gap:.5rem;max-width:760px;height:58px;padding:0 .4rem 0 1.2rem;border:2px solid var(--night);border-radius:999px;background:#fff;margin:0 0 1.25rem}
+  .lib-search:focus-within{box-shadow:var(--focus)}
+  .lib-search svg{width:20px;height:20px;flex:none;color:var(--ink-2)}
+  .lib-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:500 1.1rem var(--sans);color:var(--ink);outline:none}
+  .lib-search button{flex:none;min-height:44px;padding:0 1rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:600 .95rem var(--sans);cursor:pointer}
+  .lib-search button[hidden]{display:none}
+  .lib-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin:-.35rem 0 1.5rem;font-size:.92rem;color:var(--ink-2)}
+  .lib-pop button{border:0;background:none;padding:.25rem .1rem;color:var(--teal);font:600 .92rem var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .lib-tabs{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1.75rem;padding:0}
+  .lib-tabs button{min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 .95rem var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+  .lib-tabs button .n{font-weight:500;color:var(--ink-2);font-size:.85rem}
+  .lib-tabs button[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+  .lib-tabs button[aria-pressed="true"] .n{color:#cfe0e3}
+  .lib-main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start}
+  .lib-rail{position:sticky;top:1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+  .lib-rail fieldset{border:0;margin:0;padding:0}
+  .lib-rail legend{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--night);margin:0 0 .6rem;padding:0}
+  .lib-rail label.ck{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem 0;font-size:.95rem;cursor:pointer;line-height:1.3}
+  .lib-rail label.ck input{width:18px;height:18px;margin:.1rem 0 0;flex:none;accent-color:var(--teal)}
+  .lib-rail label.ck .n{margin-left:auto;color:var(--ink-2);font-size:.85rem;padding-left:.5rem}
+  .lib-rail label.ck.zero{color:#93a3a8}
+  .lib-rail .sw{width:10px;height:10px;border-radius:2px;flex:none;margin-top:.3rem}
+  .lib-rail .yr{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .lib-rail .yr>div{min-width:0}
+  .lib-rail .yr select{width:100%}
+  .lib-rail .done{display:none}
+  .lib-rail .yr label{font-size:.82rem;color:var(--ink-2);display:block;margin-bottom:.2rem}
+  .lib-rail select{width:100%;min-height:44px;padding:.3rem .6rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .lib-rail .more{border:0;background:none;padding:.2rem 0;color:var(--teal);font:600 .9rem var(--sans);text-decoration:underline;cursor:pointer}
+  .lib-filter-btn{display:none}
+  .lib-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;margin:0 0 .9rem}
+  .lib-bar .count{margin:0;color:var(--ink-2)}
+  .lib-bar .count b{color:var(--night)}
+  .lib-bar label{font-size:.9rem;color:var(--ink-2);display:flex;align-items:center;gap:.5rem}
+  .lib-bar select{min-width:10.5rem;min-height:40px;padding:.2rem .6rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  .lib-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
+  .lib-chips:empty{display:none}
+  .lib-chips button{display:inline-flex;align-items:center;gap:.4rem;min-height:34px;padding:.2rem .75rem;border-radius:999px;border:1.5px solid var(--teal-pale);background:var(--mist);color:var(--night);font:600 .85rem var(--sans);cursor:pointer}
+  .lib-chips button svg{width:10px;height:10px}
+  .lib-chips .clear{background:none;border-color:transparent;color:var(--teal);text-decoration:underline}
+  .lib-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .lr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:1rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line);position:relative}
+  .lr:hover{background:linear-gradient(90deg,var(--mist),#fff 70%)}
+  .lr-ico{width:48px;height:58px;border-radius:4px 14px 4px 4px;display:grid;place-items:center;color:#fff;font:800 .68rem/1 var(--sans);letter-spacing:.06em}
+  .lr-ico svg{width:22px;height:22px}
+  .lr-date{width:56px;text-align:center;border-radius:6px;padding:.35rem 0 .4rem;color:#fff;line-height:1.05}
+  .lr-date span{display:block;font:800 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
+  .lr-date b{display:block;font:800 1.45rem var(--sans)}
+  .lr-date i{display:block;font:600 .7rem var(--sans);font-style:normal;opacity:.9}
+  .lr-kind{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin:0 0 .2rem}
+  .lr h3{font-size:1.08rem;line-height:1.35;margin:0}
+  .lr h3 a{color:var(--ink);text-decoration:none}
+  .lr h3 a::after{content:"";position:absolute;inset:0}
+  .lr:hover h3 a{text-decoration:underline;color:var(--teal)}
+  .lr h3 mark{background:#FCE7B4;color:inherit;padding:0 .05em}
+  .lr-meta{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:.45rem 0 0;font-size:.85rem;color:var(--ink-2);align-items:center}
+  .lr-meta button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font:600 .78rem var(--sans);color:var(--ink-2);cursor:pointer}
+  .lr-meta button:hover{border-color:var(--teal);color:var(--teal)}
+  .lr-meta .cm{border-left:4px solid var(--c)}
+  .lr-newer{margin:.45rem 0 0;font-size:.88rem;color:#8A5A00;font-weight:600}
+  .lr-open{align-self:center;font:700 .85rem var(--sans);color:var(--teal);white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem}
+  .lr-open svg{width:14px;height:14px}
+  .lib-more{display:flex;justify-content:center;margin:1.5rem 0 0}
+  .lib-more[hidden]{display:none}
+  .lib-empty{padding:2rem;border:1px dashed var(--line);border-radius:8px;color:var(--ink-2);margin-top:1rem}
+  .lib-empty[hidden]{display:none}
+  .lib-help{background:var(--mist)}
+  .lib-help ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .lib-help li{background:#fff;border-radius:8px;padding:1.4rem 1.4rem 1.5rem;border-top:4px solid var(--sun)}
+  .lib-help h3{font-size:1.1rem;margin:0 0 .4rem;color:var(--night)}
+  .lib-help p{margin:0 0 .75rem;color:var(--ink-2);font-size:.95rem}
+  .lib-help a{font-weight:700}
+  @media (max-width:900px){
+    .lib-main{grid-template-columns:minmax(0,1fr)}
+    .lib-rail{position:static;display:none;border:1px solid var(--line);border-radius:8px;padding:1.1rem}
+    .lib-rail.open{display:flex}
+    .lib-rail .done{display:inline-flex;justify-content:center}
+    .lib-filter-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--night);background:#fff;color:var(--night);font:700 .95rem var(--sans);cursor:pointer;margin:0 0 1rem}
+    .lib-help ul{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:540px){
+    .lr{grid-template-columns:48px minmax(0,1fr);gap:.8rem}
+    .lr-ico{width:42px;height:50px}.lr-date{width:48px}
+    .lr-open{display:none}
+    .lib-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));padding:0 var(--gutter) .25rem;scrollbar-width:none}
+    .lib-tabs button{white-space:nowrap}
+  }
+"""
+_lib_data = _json0.dumps({'docs': LIB['documents'], 'typeColor': LIB_TYPE_COLOR, 'commColor': LIB_COMM_COLOR, 'labels': dict(LIB_TYPES)}, ensure_ascii=False).replace('</', '<\\/')
+_n_docs = sum(1 for d in LIB['documents'] if d['kind'] == 'document')
+_n_meet = len(LIB['documents']) - _n_docs
+_first_year = min((d.get('meeting_date') or d['date'])[:4] for d in LIB['documents']) if LIB['documents'] else ''
+LIB_PAGE = f"""
+  <div class="wrap lib-head">{crumbs(("Home","index.html"),("Resources","tools.html"),("Document Library",None))}
+    <h1>Document Library</h1>
+    <p class="lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and year.</p>
+    <ul class="lib-stats"><li><b>{_n_docs}</b>plans, reports &amp; guides</li><li><b>{_n_meet}</b>sets of meeting materials</li><li><b>{_first_year}</b>oldest document</li></ul>
+  </div>
+  <section class="wrap lf" aria-labelledby="lf-h"><h2 id="lf-h">Most Requested</h2>
+    <ol>{''.join(_lib_feat(*f) for f in LIB_FEATURED)}</ol>
+  </section>
+  <section class="wrap lib-browse" aria-labelledby="lb-h"><h2 id="lb-h">Browse the Library</h2>
+    <form class="lib-search" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <label class="visually-hidden" for="lq">Search the library</label><input id="lq" type="search" placeholder="Search {len(LIB['documents'])} documents by title" autocomplete="off"><button type="button" id="lq-x" hidden>Clear</button></form>
+    <p class="lib-pop"><span>Popular:</span><button type="button" data-q="CEDS">CEDS</button><button type="button" data-q="Hurricane">Hurricane</button><button type="button" data-q="Sea Level Rise">Sea Level Rise</button><button type="button" data-q="Stormwater">Stormwater</button><button type="button" data-q="Economic Impact">Economic Impact</button><button type="button" data-q="Pasco">Pasco</button></p>
+    <ul class="lib-tabs" aria-label="Document type"><li><button type="button" data-type="" aria-pressed="true">All <span class="n">{len(LIB['documents'])}</span></button></li>{''.join(f'<li><button type="button" data-type="{t}" aria-pressed="false">{lbl} <span class="n">{_lib_types_count[t]}</span></button></li>' for t, lbl in LIB_TYPES)}</ul>
+    <button type="button" class="lib-filter-btn" aria-expanded="false" aria-controls="lib-rail">Filters <span id="lf-n"></span></button>
+    <div class="lib-main">
+      <div class="lib-rail" id="lib-rail">
+        <fieldset><legend>Program</legend><div id="f-prog"></div></fieldset>
+        <fieldset><legend>Committee</legend><div id="f-comm"></div></fieldset>
+        <fieldset><legend>Year</legend><div class="yr"><div><label for="y1">From</label><select id="y1"><option value="">Any</option>{''.join(f'<option>{y}</option>' for y in reversed(_lib_years))}</select></div><div><label for="y2">To</label><select id="y2"><option value="">Any</option>{''.join(f'<option>{y}</option>' for y in _lib_years)}</select></div></div></fieldset>
+        <fieldset><legend>Editions</legend><label class="ck"><input type="checkbox" id="f-old">Include replaced editions <span class="n" id="old-n"></span></label></fieldset>
+        <button type="button" class="btn btn-dark done" id="lib-done">Show Results</button>
+      </div>
+      <div>
+        <div class="lib-bar"><p class="count" id="lcount" aria-live="polite"></p><label for="lsort">Sort by <select id="lsort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></label></div>
+        <ul class="lib-chips" id="lchips" aria-label="Active filters"></ul>
+        <ol class="lib-list" id="llist"></ol>
+        <div class="lib-empty" id="lempty" hidden><p style="margin:0 0 .5rem"><b>No documents match.</b> Try fewer words, or clear a filter.</p><p style="margin:0">Looking for something older? <a href="public-records.html">Request it under Florida’s public records law</a>.</p></div>
+        <div class="lib-more" id="lmore" hidden><button type="button" class="btn btn-outline" id="lmore-btn">Show More</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="band lib-help" aria-labelledby="lh-h"><div class="wrap"><h2 id="lh-h" style="margin:0 0 1.25rem;color:var(--night)">Can’t Find What You Need?</h2>
+    <ul>
+      <li><h3>Need Another Format?</h3><p>Ask for any document in large print, plain text, an accessible PDF, or another language. Staff reply within two business days.</p><a href="accessibility.html">Request an Accessible Version</a></li>
+      <li><h3>Looking for Older Records?</h3><p>Documents not listed here, including older agendas and correspondence, are available under Florida’s public records law.</p><a href="public-records.html">Make a Public Records Request</a></li>
+      <li><h3>Get New Documents by Email</h3><p>Choose a program or committee and get an email when new plans, reports, or agendas are posted.</p><a href="subscribe.html">Subscribe to Updates</a></li>
+    </ul></div></section>
+  <script type="application/json" id="lib-data">{_lib_data}</script>
+"""
+LIB_SCRIPT = r"""<script>(()=>{
+  const D=JSON.parse(document.getElementById('lib-data').textContent), docs=D.docs;
+  const $=id=>document.getElementById(id), q=$('lq'), list=$('llist'), PAGE=25;
+  const ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const X='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const ICON={'Plans and Strategies':'PLAN','Reports and Studies':'REPORT','Guides and Toolkits':'GUIDE','Funding and Grants':'FUND','Governance and Membership':'GOV'};
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pretty=s=>s.replace(/(\d{4})-(\d{4})/g,'$1–$2').replace(/ - /g,' – ');
+  const when=d=>d.meeting_date||d.date, yr=d=>when(d).slice(0,4);
+  const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const S={q:'',type:'',prog:new Set(),comm:new Set(),y1:'',y2:'',old:false,sort:'new',shown:PAGE};
+  // read a shared link: ?q=&type=&program=&committee=&from=&to=  (and ?tag= from tags elsewhere on the site)
+  const P=new URLSearchParams(location.search);
+  S.q=P.get('q')||''; S.type=P.get('type')||''; S.y1=P.get('from')||''; S.y2=P.get('to')||'';
+  P.getAll('program').forEach(v=>S.prog.add(v)); P.getAll('committee').forEach(v=>S.comm.add(v));
+  const ALIAS={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',council:'Council',ceds:'CEDS Committee','resiliency coalition':'Regional Resiliency Coalition','stormwater committee':'Stormwater Education and Training Committee'};
+  const tag=(t=>t&&(ALIAS[t.toLowerCase()]||t))(P.get('tag')); if(tag){ const all=docs.flatMap(d=>d.programs.concat(d.committees)); const hit=all.find(v=>v.toLowerCase()===tag.toLowerCase()); if(hit){ (docs.some(d=>d.programs.includes(hit))?S.prog:S.comm).add(hit);} else S.q=tag; }
+  const words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const match=(d,skip)=>{
+    if(!S.old && d.newer) return false;
+    if(skip!=='type' && S.type && d.type!==S.type) return false;
+    if(skip!=='prog' && S.prog.size && !d.programs.some(p=>S.prog.has(p))) return false;
+    if(skip!=='comm' && S.comm.size && !d.committees.some(c=>S.comm.has(c))) return false;
+    const y=yr(d); if(S.y1 && y<S.y1) return false; if(S.y2 && y>S.y2) return false;
+    const t=d.title.toLowerCase(); return words().every(w=>t.includes(w));
+  };
+  function facet(box,key,skip,set,colors){
+    const vals=[...new Set(docs.flatMap(d=>d[key]))].sort((a,b)=>a==='Council'?-1:b==='Council'?1:a.localeCompare(b));
+    box.innerHTML=vals.map((v,i)=>`<label class="ck" data-v="${esc(v)}"${i>5?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
+    const more=box.querySelector('.more'); const fold=open=>box.querySelectorAll('[data-extra]').forEach(l=>l.hidden=!open&&!l.querySelector('input').checked);
+    if(more){ fold(false); more.addEventListener('click',()=>{ const o=more.getAttribute('aria-expanded')!=='true'; more.setAttribute('aria-expanded',o); more.textContent=o?'Show fewer':'Show all'; fold(o); }); }
+    box.addEventListener('change',e=>{ const v=e.target.value; e.target.checked?set.add(v):set.delete(v); S.shown=PAGE; run(); });
+    box._count=()=>box.querySelectorAll('label.ck').forEach(l=>{ const v=l.dataset.v, n=docs.filter(d=>d[key].includes(v)&&match(d,skip)).length; l.querySelector('.n').textContent=n; l.classList.toggle('zero',!n); });
+  }
+  const fp=$('f-prog'), fc=$('f-comm'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm,D.commColor);
+  const hi=s=>{ let h=esc(pretty(s)); words().forEach(w=>{ const r=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); h=h.replace(r,'<mark>$1</mark>'); }); return h; };
+  function row(d){
+    const meet=d.kind==='meeting', c=d.committees[0], col=meet?(D.commColor[c]||'#185568'):D.typeColor[d.type];
+    const dt=new Date(when(d)+'T12:00:00');
+    const lead=meet?`<div class="lr-date" style="background:${col}" aria-hidden="true"><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><b>${dt.getDate()}</b><i>${dt.getFullYear()}</i></div>`
+      :`<div class="lr-ico" style="background:${col}" aria-hidden="true">${ICON[d.type]||'DOC'}</div>`;
+    const tags=d.programs.map(p=>`<button type="button" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
+      +d.committees.map(c=>`<button type="button" class="cm" style="--c:${D.commColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by committee: ${esc(c)}">${esc(c)}</button>`).join('');
+    const dateTxt=meet?(d.meeting_date?'Meeting '+fmt(d.meeting_date):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
+    return `<li class="lr">${lead}<div><p class="lr-kind" style="color:${col}">${D.labels[d.type]}</p><h3><a href="${d.link}" target="_blank" rel="noopener">${hi(d.title)}<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+      <div class="lr-meta"><span>${dateTxt}</span>${tags}</div>${d.newer?`<p class="lr-newer">A newer edition is available: ${esc(pretty(d.newer))}</p>`:''}</div><span class="lr-open" aria-hidden="true">View ${ARW}</span></li>`;
+  }
+  function chips(){
+    const c=[]; if(S.q) c.push(['q','','“'+S.q+'”']); if(S.type) c.push(['type','',D.labels[S.type]]);
+    S.prog.forEach(v=>c.push(['prog',v,v])); S.comm.forEach(v=>c.push(['comm',v,v]));
+    if(S.y1||S.y2) c.push(['yr','',(S.y1||'Any')+' to '+(S.y2||'now')]); if(S.old) c.push(['old','','Replaced editions']);
+    $('lchips').innerHTML=c.map(([k,v,l])=>`<li><button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} ${X}</button></li>`).join('')+(c.length>1?'<li><button type="button" class="clear" data-k="all">Clear all</button></li>':'');
+    const n=S.prog.size+S.comm.size+(S.y1||S.y2?1:0)+(S.old?1:0); $('lf-n').textContent=n?'('+n+')':'';
+  }
+  function sync(){ const u=new URLSearchParams(); if(S.q)u.set('q',S.q); if(S.type)u.set('type',S.type); S.prog.forEach(v=>u.append('program',v)); S.comm.forEach(v=>u.append('committee',v)); if(S.y1)u.set('from',S.y1); if(S.y2)u.set('to',S.y2);
+    history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')); }
+  function run(){
+    let r=docs.filter(d=>match(d));
+    r.sort(S.sort==='az'?(a,b)=>a.title.localeCompare(b.title):S.sort==='old'?(a,b)=>a.date.localeCompare(b.date):(a,b)=>b.date.localeCompare(a.date));  // by date posted, so a meeting scheduled far ahead does not sit on top
+    list.innerHTML=r.slice(0,S.shown).map(row).join('');
+    $('lcount').innerHTML=r.length?`Showing <b>${Math.min(S.shown,r.length)}</b> of <b>${r.length}</b> ${r.length===1?'document':'documents'}`:'';
+    $('lempty').hidden=!!r.length; $('lmore').hidden=r.length<=S.shown;
+    document.querySelectorAll('.lib-tabs button').forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.type===S.type)); const n=docs.filter(d=>(!b.dataset.type||d.type===b.dataset.type)&&match(d,'type')).length; b.querySelector('.n').textContent=n; });
+    fp._count(); fc._count(); $('old-n').textContent=docs.filter(d=>d.newer).length;
+    $('lq-x').hidden=!S.q; chips(); sync();
+  }
+  let t; q.value=S.q; q.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ S.q=q.value.trim(); S.shown=PAGE; run(); },120); });
+  $('lq-x').addEventListener('click',()=>{ q.value=''; S.q=''; run(); q.focus(); });
+  document.querySelectorAll('.lib-pop button').forEach(b=>b.addEventListener('click',()=>{ q.value=b.dataset.q; S.q=b.dataset.q; S.shown=PAGE; run(); }));
+  document.querySelector('.lib-tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.type=b.dataset.type; S.shown=PAGE; run(); });
+  ['y1','y2'].forEach(k=>{ $(k).value=S[k]; $(k).addEventListener('change',()=>{ S[k]=$(k).value; S.shown=PAGE; run(); }); });
+  $('f-old').addEventListener('change',e=>{ S.old=e.target.checked; run(); });
+  $('lsort').addEventListener('change',e=>{ S.sort=e.target.value; run(); });
+  $('lmore-btn').addEventListener('click',()=>{ const first=S.shown; S.shown+=PAGE; run(); const a=list.children[first]?.querySelector('a'); if(a) a.focus(); });
+  const box=k=>k==='prog'?fp:fc;
+  list.addEventListener('click',e=>{ const b=e.target.closest('button[data-f]'); if(!b) return; const set=b.dataset.f==='prog'?S.prog:S.comm; set.add(b.dataset.v);
+    const cb=box(b.dataset.f).querySelector(`input[value="${CSS.escape(b.dataset.v)}"]`); if(cb){ cb.checked=true; cb.closest('label').hidden=false; } S.shown=PAGE; run(); });
+  $('lchips').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k, v=b.dataset.v;
+    const unck=(f,val)=>{ const cb=box(f).querySelector(`input[value="${CSS.escape(val)}"]`); if(cb) cb.checked=false; };
+    if(k==='q'||k==='all'){ S.q=''; q.value=''; } if(k==='type'||k==='all') S.type='';
+    if(k==='prog'){ S.prog.delete(v); unck('prog',v); } if(k==='comm'){ S.comm.delete(v); unck('comm',v); }
+    if(k==='all'){ S.prog.forEach(x=>unck('prog',x)); S.comm.forEach(x=>unck('comm',x)); S.prog.clear(); S.comm.clear(); }
+    if(k==='yr'||k==='all'){ S.y1=S.y2=''; $('y1').value=$('y2').value=''; } if(k==='old'||k==='all'){ S.old=false; $('f-old').checked=false; }
+    S.shown=PAGE; run(); q.focus(); });
+  const fb=document.querySelector('.lib-filter-btn'); const panel=o=>{ fb.setAttribute('aria-expanded',o); $('lib-rail').classList.toggle('open',o); };
+  fb.addEventListener('click',()=>panel(fb.getAttribute('aria-expanded')!=='true'));
+  $('lib-done').addEventListener('click',()=>{ panel(false); $('lcount').scrollIntoView({block:'start'}); fb.focus({preventScroll:true}); });
+  run();
+})();</script>"""
+(OUT/'documents.html').write_text(page('Document Library | TBRPC Concept B', f'Concept B, Document Library: every entry from the live tbrpc.org library ({len(LIB["documents"])} items, exported {LIB["exported"]}), sorted into types, programs, and committees. Titles open the live entry. Modeled on nasa.gov/missions search and filters.', LIB_CSS, LIB_PAGE + LIB_SCRIPT, 'tools', [(t, h, t == 'Plans, Documents and Reports') for t, h, _ in TOOLS_SUB]))
+print('built document library concept')
+
 # ============================================================ NEWSLETTERS, MEDIA, BRAND, ACCESSIBILITY, PRIVACY
 NEWSL=f"""
   {page_head('Newsletters','Four newsletters, each on its own schedule. Subscribe to any of them or read past issues here.',("News and Events","news.html"),("Newsletters",None))}
