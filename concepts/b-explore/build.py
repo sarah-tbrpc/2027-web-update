@@ -1875,7 +1875,7 @@ TOOLS_CSS = r"""
   .tcard .thumb{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:var(--night)}
   .tcard img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
   .tcard:hover img{transform:scale(1.04)}
-  .tcard .badge{position:absolute;left:.6rem;top:.6rem;background:rgba(255,255,255,.92);color:var(--night);font-size:.75rem;font-weight:800;padding:.2rem .5rem;border-radius:3px;letter-spacing:.03em}
+  .tcard .badge{position:absolute;left:.6rem;top:.6rem;background:rgba(255,255,255,.92);color:var(--night);font-size:.75rem;font-weight:800;padding:.2rem .5rem;border-radius:3px;letter-spacing:.03em;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
   .tcard h3{font-size:1.1rem;margin-top:.7rem}
   .tcard h3 a{color:var(--ink);text-decoration:none}
   .tcard h3 a::after{content:"";position:absolute;inset:0}
@@ -1981,7 +1981,7 @@ PROJ_CSS = r"""
   .pcard[hidden]{display:none}
   .pcard .thumb{position:relative;aspect-ratio:16/9;background:var(--night)}
   .pcard img{width:100%;height:100%;object-fit:cover}
-  .pcard .st{position:absolute;left:.6rem;top:.6rem;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;background:#fff;color:var(--night)}
+  .pcard .st{position:absolute;left:.6rem;top:.6rem;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;background:#fff;color:var(--night);display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
   .pcard .st.active{background:var(--sun);color:var(--ink)}
   .pcard .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
   .pcard .kind{color:var(--teal)}
@@ -4350,7 +4350,7 @@ CAM_CSS = r"""
   .cam h3 a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
   .cam h3 a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
   .cam h3 svg{width:14px;height:14px;opacity:.7}
-  .cam .badge{position:absolute;left:.6rem;top:.6rem;background:#E3A538;color:#15262C;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .5rem;border-radius:2px}
+  .cam .badge{position:absolute;left:.6rem;top:.6rem;background:#E3A538;color:#15262C;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .5rem;border-radius:2px;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
   .cam .stamp{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:3px;font-variant-numeric:tabular-nums}
   .cam .body{padding:.9rem 1.1rem 1.1rem}
   .cam h3{font-size:1.05rem}
@@ -4467,7 +4467,8 @@ LIB_CSS = GEN_CSS + r"""
   .lf-card:hover{border-color:var(--teal)}
   .lf-thumb{position:relative;aspect-ratio:16/9;background:var(--night);overflow:hidden}
   .lf-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-  .lf-type{position:absolute;left:.6rem;top:.6rem;background:#fff;color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px}
+  .lf-type{position:absolute;left:.6rem;top:.6rem;background:#fff;color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
+  @supports (text-box:trim-both cap alphabetic){.tcard .badge,.pcard .st,.cam .badge,.lf-type{text-box:trim-both cap alphabetic;padding:.42rem .55rem}}
   .lf-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
   .lf-body h3{font-size:1.05rem;line-height:1.3}
   .lf-body h3 a{color:var(--ink);text-decoration:none}

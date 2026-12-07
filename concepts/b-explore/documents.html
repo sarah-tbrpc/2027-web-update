@@ -474,7 +474,8 @@
   .lf-card:hover{border-color:var(--teal)}
   .lf-thumb{position:relative;aspect-ratio:16/9;background:var(--night);overflow:hidden}
   .lf-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-  .lf-type{position:absolute;left:.6rem;top:.6rem;background:#fff;color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px}
+  .lf-type{position:absolute;left:.6rem;top:.6rem;background:#fff;color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
+  @supports (text-box:trim-both cap alphabetic){.tcard .badge,.pcard .st,.cam .badge,.lf-type{text-box:trim-both cap alphabetic;padding:.42rem .55rem}}
   .lf-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
   .lf-body h3{font-size:1.05rem;line-height:1.3}
   .lf-body h3 a{color:var(--ink);text-decoration:none}
