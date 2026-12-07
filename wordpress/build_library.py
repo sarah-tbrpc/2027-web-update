@@ -121,7 +121,7 @@ CSS = r"""
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
-#tbx-library h2{display:inline-block;font:900 clamp(28px,2.6vw,36px)/1.2 var(--serif);color:var(--hd)!important;padding-bottom:1px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
+#tbx-library h2{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;padding-bottom:1px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
 #tbx-library .tl-feat[hidden]{display:none}
 #tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:2.5rem;align-items:start;margin-bottom:.4rem}
 #tbx-library .tl-feat{display:flex;flex-direction:column;gap:.45rem}
@@ -260,6 +260,7 @@ CSS = r"""
   #tbx-library .tl-help ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:540px){
+  #tbx-library h2{font-size:28px}
   #tbx-library .tl-card.has-img{flex-direction:row}
   #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 96px;aspect-ratio:auto;min-height:96px}
   #tbx-library .tl-card.has-img .tl-thumb .k,#tbx-library .tl-card p{display:none}
