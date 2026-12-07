@@ -63,9 +63,19 @@ CONFIG = {
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
     # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
     'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/08/Initiatives-Plan.png', 'center 12%', 1.3],
-                 ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
-                 ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for and responds to hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
+                 ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
+                 ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
                  ['Data Center White Paper, 2026', 'Guidance for local governments weighing data center proposals.', 'https://tbrpc.org/wp-content/uploads/2026/08/Data-center-scaled-e1786035133430-768x488.jpg', 'center']],
+    # older edition -> newer edition (the older one shows a note with an Open It link to the newer one)
+    'superseded': {'TBRPC Initiatives Plan 2019-2024': 'TBRPC Initiatives Plan 2025-2029', 'TBRPC Strategic Policy Plan': 'TBRPC Initiatives Plan 2025-2029',
+                   'TBRPC Regulatory Plan, 2022-2023': 'TBRPC Regulatory Plan, 2024-2025', 'TBRPC Regulatory Plan, 2023-2024': 'TBRPC Regulatory Plan, 2024-2025',
+                   'FY2026 Stormwater Education Funding Application Materials': 'FY2027 Stormwater Education Funding Application Materials',
+                   'FY2025 Stormwater Education Application': 'FY2027 Stormwater Education Funding Application Materials',
+                   'FY2024 Stormwater Education Application': 'FY2027 Stormwater Education Funding Application Materials',
+                   'FY2025 Stormwater Funding NOFO': 'FY2027 Stormwater Education Funding Application Materials',
+                   'Stormwater Funding RFP 2024': 'FY2027 Stormwater Education Funding Application Materials',
+                   'LEPC HAZMAT Plan': '2025 Hazardous Materials Emergency Plan',
+                   '2023 Hazardous Materials Emergency Plan': '2025 Hazardous Materials Emergency Plan'},
     # Area filter: Regional or a county. A document is Regional unless a tag or its title names
     # a county or a city in it (a Tampa study files under Hillsborough County).
     # Staff can set it with doc tags: "Regional", a county ("Pasco County"), or a city ("Largo").
@@ -102,25 +112,26 @@ CSS = r"""
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--n);letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:var(--n);margin:0 0 1.1rem}
-#tbx-library .tl-feat{padding-bottom:3rem}
+#tbx-library .tl-feat{padding-bottom:2.25rem}
 #tbx-library .tl-feat[hidden]{display:none}
-#tbx-library .tl-feat ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+#tbx-library .tl-feat ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 #tbx-library .tl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff;overflow:hidden}
 #tbx-library .tl-card:hover{border-color:var(--t);border-top-color:var(--c)}
 #tbx-library .tl-card.has-img{border-top:1px solid var(--line)}
 #tbx-library .tl-card.has-img:hover{border-color:var(--t)}
-#tbx-library .tl-thumb{position:relative;aspect-ratio:16/9;background:var(--n);overflow:hidden}
+#tbx-library .tl-thumb{position:relative;aspect-ratio:2.4/1;background:var(--n);overflow:hidden}
 #tbx-library .tl-thumb img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0!important;margin:0!important}
 #tbx-library .tl-thumb .k{position:absolute;left:.6rem;top:.6rem;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;background:#fff;color:var(--n);border-radius:3px;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
 @supports (text-box:trim-both cap alphabetic){#tbx-library .tl-thumb .k{text-box:trim-both cap alphabetic;padding:.42rem .55rem}}
-#tbx-library .tl-cb{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.2rem 1.2rem;flex:1}
+#tbx-library .tl-cb{display:flex;flex-direction:column;gap:.3rem;padding:.8rem 1rem .9rem;flex:1}
+#tbx-library .tl-cb .k2{display:none}
 #tbx-library .tl-card .k{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-#tbx-library .tl-card h3{font:700 1.08rem/1.3 var(--sans)}
+#tbx-library .tl-card h3{font:700 1rem/1.3 var(--sans)}
 #tbx-library .tl-card h3 a{color:var(--ink);text-decoration:none}
 #tbx-library .tl-card h3 a::after{content:"";position:absolute;inset:0}
 #tbx-library .tl-card:hover h3 a{text-decoration:underline}
-#tbx-library .tl-card p{color:var(--ink2);font-size:.92rem;line-height:1.4!important;margin:0!important}
-#tbx-library .tl-card .d{margin-top:auto;padding-top:.3rem;font-size:.85rem}
+#tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-browse{border-top:1px solid var(--line);padding:2.5rem 0 3rem}
 #tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:760px;height:58px;padding:0 .4rem 0 1.2rem;border:2px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
@@ -156,8 +167,19 @@ CSS = r"""
 #tbx-library .tl-bar{scroll-margin-top:90px}
 #tbx-library .tl-count b{color:var(--n)}
 #tbx-library .tl-sort{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--ink2)}
-#tbx-library .tl-sort select{width:auto;min-width:11rem;cursor:pointer}
 #tbx-library .tl-sort label{margin:0;font:inherit;color:inherit;cursor:pointer}
+/* sort dropdown: the same custom dropdown as the rest of the site */
+#tbx-library .dd-sel{position:relative;display:inline-block;vertical-align:top}
+#tbx-library button.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:46px;padding:.4rem .9rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:500 .95rem var(--sans);text-align:left;white-space:nowrap}
+#tbx-library button.dd-btn:hover{border-color:var(--t)}
+#tbx-library button.dd-btn::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+#tbx-library button.dd-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+#tbx-library .dd-list{position:absolute;top:calc(100% + 4px);right:0;min-width:100%;z-index:60;list-style:none;margin:0;padding:.3rem 0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px rgba(14,34,41,.18)}
+#tbx-library .dd-list[hidden]{display:none}
+#tbx-library .dd-list:focus{outline:none}
+#tbx-library .dd-list li{margin:0;padding:.55rem .9rem;cursor:pointer;color:var(--ink);white-space:nowrap;font-size:.95rem;list-style:none}
+#tbx-library .dd-list li[aria-selected="true"]{font-weight:700;color:var(--n)}
+#tbx-library .dd-list li.on{background:var(--mist)}
 #tbx-library select:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 #tbx-library .tl-sub{margin:.7rem 0 .35rem;font-size:.8rem;font-weight:700;color:var(--ink2)}
 #tbx-library .tl-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
@@ -177,6 +199,9 @@ CSS = r"""
 #tbx-library .lr h3{font:700 1.08rem/1.35 var(--sans)}
 #tbx-library .lr h3 a{color:var(--ink);text-decoration:none}
 #tbx-library .lr h3 a::after{content:"";position:absolute;inset:0}
+#tbx-library .lr-new{margin-top:.45rem;font-size:.88rem;color:#8A5A00;font-weight:600}
+#tbx-library .lr-new a{position:relative;z-index:1;margin-left:.35rem;color:var(--t);font-weight:700;text-decoration:underline;white-space:nowrap}
+#tbx-library .lr-new a svg{width:.8em;height:.8em;margin-left:.2rem;vertical-align:-.05em}
 #tbx-library .lr:hover h3 a{text-decoration:underline;color:var(--t)}
 #tbx-library .lr mark{background:#FCE7B4;color:inherit;padding:0 .05em}
 #tbx-library .lr-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.45rem;font-size:.85rem;color:var(--ink2)}
@@ -207,7 +232,13 @@ CSS = r"""
   #tbx-library .tl-help ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:540px){
-  #tbx-library .tl-feat ol{grid-template-columns:minmax(0,1fr)}
+  #tbx-library .tl-feat ol{grid-template-columns:minmax(0,1fr);gap:.75rem}
+  #tbx-library .tl-card.has-img{flex-direction:row}
+  #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 96px;aspect-ratio:auto;min-height:96px}
+  #tbx-library .tl-card.has-img .tl-thumb .k,#tbx-library .tl-card p{display:none}
+  #tbx-library .tl-cb .k2{display:block;font-size:.68rem}
+  #tbx-library .tl-cb{padding:.7rem .85rem;gap:.2rem}
+  #tbx-library .tl-card h3{font-size:.95rem}
   #tbx-library .lr{grid-template-columns:48px minmax(0,1fr);gap:.8rem}
   #tbx-library .lr-ico{width:42px;height:50px}
   #tbx-library .lr-date{width:48px}
@@ -249,7 +280,7 @@ HTML = f"""<div id="tbx-library">
         <button type="button" class="btn dark tl-done" id="tl-done">Show Results</button>
       </div>
       <div>
-        <div class="tl-bar"><p class="tl-count" id="tl-count" aria-live="polite" tabindex="-1"></p><div class="tl-sort"><label for="tl-sort">Sort by</label><select id="tl-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div></div>
+        <div class="tl-bar"><p class="tl-count" id="tl-count" aria-live="polite" tabindex="-1"></p><div class="tl-sort"><span id="tl-sort-l">Sort by</span><div class="dd-sel"><button type="button" class="dd-btn" id="tl-sort" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tl-sort-l tl-sort"><span>Newest first</span></button><ul class="dd-list" id="tl-sort-list" role="listbox" tabindex="-1" aria-labelledby="tl-sort-l" hidden><li role="option" id="tl-so-new" data-v="new" aria-selected="true">Newest first</li><li role="option" id="tl-so-old" data-v="old" aria-selected="false">Oldest first</li><li role="option" id="tl-so-az" data-v="az" aria-selected="false">Title A–Z</li></ul></div></div></div>
         <ul class="tl-chips" id="tl-chips" aria-label="Active filters"></ul>
         <p class="tl-load" id="tl-load">Loading documents…</p>
         <ol class="tl-list" id="tl-list"></ol>
@@ -266,14 +297,14 @@ const C=__CONFIG__;
 // the REST address of whatever WordPress site the widget is on (live or staging); the GitHub preview reads tbrpc.org
 const wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 const API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
-const KEY='tbx-lib-v3', $=id=>document.getElementById(id), PAGE=25;
+const KEY='tbx-lib-v4', $=id=>document.getElementById(id), PAGE=25;
 const TYPE={}; C.types.forEach(([k,l,c,i])=>TYPE[k]={label:l,color:c,icon:i});
 const typeByLabel={}; C.types.forEach(([k,l])=>{ typeByLabel[l.toLowerCase()]=k; typeByLabel[k.toLowerCase()]=k; });
 const MONTHS='January|February|March|April|May|June|July|August|September|October|November|December';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dec=s=>{ const t=document.createElement('textarea'); t.innerHTML=s; return t.value; };
 const clean=t=>dec(t).replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim().replace(/,? TBRPC,? (\d{4})$/,', $1').replace(/,? TBRPC$/,'');
-const pretty=s=>s.replace(/(\d{4})-(\d{4})/g,'$1–$2').replace(/ - /g,' – ');
+const pretty=s=>s.replace(/(\d{4})-(\d{4})/g,'$1\u2060–\u2060$2').replace(/ - /g,' – ');
 const re=p=>new RegExp(p,'i');
 const mdate=t=>{ const m=t.match(new RegExp('('+MONTHS+')\\.? (\\d{1,2}),? (\\d{4})')); if(!m) return ''; const d=new Date(m[1]+' '+m[2]+', '+m[3]+' 12:00'); return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 function classify(raw,tags,cats){
@@ -289,7 +320,7 @@ function classify(raw,tags,cats){
   if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
   return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
-    url:raw.download_url||raw.link,page:raw.link,featured:tn.includes('Most Requested')};
+    url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
 }
 async function getAll(){
   const j=async u=>{ const r=await fetch(API+u,{credentials:'same-origin'}); if(!r.ok) throw new Error(r.status); return [await r.json(),r]; };
@@ -318,13 +349,15 @@ const ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M
 const X='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.8"/></svg>';
 const NT='<span class="vh"> (opens in a new tab)</span>';
 const hi=s=>{ let h=esc(pretty(s)); words().forEach(w=>{ h=h.replace(new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); }); return h; };
+function newerNote(t){ const n=docs.find(x=>x.title===t);
+  return `<p class="lr-new">A newer edition is available: ${esc(pretty(t))}.${n?`<a href="${esc(n.url)}" target="_blank" rel="noopener">Open It${ARW}<span class="vh"> (${esc(pretty(t))}, opens in a new tab)</span></a>`:''}</p>`; }
 function row(d){
   const m=d.type==='Meeting Materials', col=m?(C.committeeColor[d.committees[0]]||'#185568'):TYPE[d.type].color, dt=new Date(when(d)+'T12:00:00');
   const lead=m?`<div class="lr-date" style="background:${col}" aria-hidden="true"><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><b>${dt.getDate()}</b><i>${dt.getFullYear()}</i></div>`:`<div class="lr-ico" style="background:${col}" aria-hidden="true">${TYPE[d.type].icon}</div>`;
   const tags=d.programs.map(p=>`<button type="button" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
     +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by committee: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
-  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div></div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
+  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
 let fp,fc,fa;
 const isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
@@ -364,7 +397,7 @@ function render(){
   let feat=docs.filter(d=>d.featured).slice(0,4).map(d=>[d,'']);
   if(!feat.length) feat=C.featured.map(([t,b,img,pos,z])=>[docs.find(d=>d.title===t),b,img,pos,z]).filter(([d])=>d);
   $('tl-feat-list').innerHTML=feat.map(([d,b,img,pos,z])=>{ const k=`<span class="k">${TYPE[d.type].label}</span>`;
-    return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?'':k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
+    return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?k.replace('class="k"','class="k k2"'):k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
   $('tl-feat').hidden=!feat.length;
   // ?tag= links from elsewhere on the site
   const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'CEDS Committee'};
@@ -379,7 +412,22 @@ q.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ S.q=q.val
 $('tl-qx').onclick=()=>{ q.value=''; S.q=''; run(); q.focus(); };
 R.querySelectorAll('.tl-pop button').forEach(b=>b.onclick=()=>{ q.value=b.dataset.q; S.q=b.dataset.q; S.shown=PAGE; run(); });
 $('tl-tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; S.type=b.dataset.type; S.shown=PAGE; run(); };
-$('tl-sort').onchange=e=>{ S.sort=e.target.value; run(); };
+// sort dropdown: button + listbox, keyboard and mouse
+{ const btn=$('tl-sort'), list=$('tl-sort-list'), items=[...list.children]; let act=0;
+  const hi=i=>{ act=(i+items.length)%items.length; items.forEach((li,j)=>li.classList.toggle('on',j===act)); list.setAttribute('aria-activedescendant',items[act].id); };
+  const open=()=>{ list.hidden=false; btn.setAttribute('aria-expanded','true'); hi(items.findIndex(li=>li.dataset.v===S.sort)); list.focus({preventScroll:true}); };
+  const close=f=>{ list.hidden=true; btn.setAttribute('aria-expanded','false'); if(f) btn.focus({preventScroll:true}); };
+  const pick=i=>{ const li=items[i]; items.forEach(x=>x.setAttribute('aria-selected',String(x===li))); btn.firstChild.textContent=li.textContent; close(true); if(S.sort!==li.dataset.v){ S.sort=li.dataset.v; run(); } };
+  btn.onclick=()=>list.hidden?open():close(true);
+  btn.onkeydown=e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); open(); } };
+  list.onkeydown=e=>{ const k=e.key; if(k==='ArrowDown'){ e.preventDefault(); hi(act+1); } else if(k==='ArrowUp'){ e.preventDefault(); hi(act-1); }
+    else if(k==='Home'){ e.preventDefault(); hi(0); } else if(k==='End'){ e.preventDefault(); hi(items.length-1); }
+    else if(k==='Enter'||k===' '){ e.preventDefault(); pick(act); } else if(k==='Escape'){ e.preventDefault(); close(true); } else if(k==='Tab') close(false); };
+  items.forEach((li,i)=>{ li.onclick=()=>pick(i); li.onmousemove=()=>hi(i); });
+  document.addEventListener('click',e=>{ if(!list.hidden&&!e.target.closest('#tbx-library .dd-sel')) close(false); });
+  // wide enough for the longest option, so the box never changes size
+  const cs=getComputedStyle(btn), cx=document.createElement('canvas').getContext('2d'); cx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  btn.parentNode.style.width=Math.ceil(Math.max(...items.map(li=>cx.measureText(li.textContent).width))+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+3+12+9+4)+'px'; }
 $('tl-moreb').onclick=()=>{ const f=S.shown; S.shown+=PAGE; run(); const a=$('tl-list').children[f]; if(a) a.querySelector('a').focus(); };
 const box=k=>k==='prog'?fp:k==='area'?fa:fc, unck=(f,v)=>{ const cb=box(f).querySelector(`input[value="${CSS.escape(v)}"]`); if(cb) cb.checked=false; };
 $('tl-list').onclick=e=>{ const b=e.target.closest('button[data-f]'); if(!b) return; (b.dataset.f==='prog'?S.prog:S.comm).add(b.dataset.v);
