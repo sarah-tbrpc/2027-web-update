@@ -228,6 +228,17 @@ CSS = r"""
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
+# "Can’t Find What You Need?" section, hidden for now; set True to bring it back
+SHOW_HELP = False
+HELP = f"""  <section class="tl-help" aria-labelledby="tl-help-h"><h2 id="tl-help-h">Can’t Find What You Need?</h2>
+    <ul>
+      <li><h3>Need Another Format?</h3><p>Ask for any document in large print, plain text, an accessible PDF, or another language.</p><a href="mailto:{FOOTER['email']}?subject=Accessible%20document%20request">Request an Accessible Version</a></li>
+      <li><h3>Looking for Older Records?</h3><p>Documents not listed here are available under Florida’s public records law. Call {FOOTER['phone']} or email us.</p><a href="mailto:{FOOTER['email']}?subject=Public%20records%20request">Make a Public Records Request</a></li>
+      <li><h3>Hear About New Documents</h3><p>Sign up for TBRPC newsletters to hear about new plans, reports, and meetings.</p><a href="{NEWSLETTER}" target="_blank" rel="noopener">Sign Up for Newsletters<span class="vh"> (opens in a new tab)</span></a></li>
+    </ul>
+  </section>
+"""
+
 HTML = f"""<div id="tbx-library">
   <div class="tl-head">
     <h1>Document Library</h1>
@@ -256,14 +267,7 @@ HTML = f"""<div id="tbx-library">
       </div>
     </div>
   </section>
-  <section class="tl-help" aria-labelledby="tl-help-h"><h2 id="tl-help-h">Can’t Find What You Need?</h2>
-    <ul>
-      <li><h3>Need Another Format?</h3><p>Ask for any document in large print, plain text, an accessible PDF, or another language.</p><a href="mailto:{FOOTER['email']}?subject=Accessible%20document%20request">Request an Accessible Version</a></li>
-      <li><h3>Looking for Older Records?</h3><p>Documents not listed here are available under Florida’s public records law. Call {FOOTER['phone']} or email us.</p><a href="mailto:{FOOTER['email']}?subject=Public%20records%20request">Make a Public Records Request</a></li>
-      <li><h3>Hear About New Documents</h3><p>Sign up for TBRPC newsletters to hear about new plans, reports, and meetings.</p><a href="{NEWSLETTER}" target="_blank" rel="noopener">Sign Up for Newsletters<span class="vh"> (opens in a new tab)</span></a></li>
-    </ul>
-  </section>
-</div>"""
+{HELP if SHOW_HELP else ""}</div>"""
 
 JS = r"""(()=>{
 const R=document.getElementById('tbx-library'); if(!R||R.dataset.ready) return; R.dataset.ready='1';
