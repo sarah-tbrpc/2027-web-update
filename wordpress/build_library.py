@@ -68,10 +68,11 @@ CONFIG = {
                    'Stormwater Funding RFP 2024': 'FY2027 Stormwater Education Funding Application Materials',
                    'LEPC HAZMAT Plan': '2025 Hazardous Materials Emergency Plan',
                    '2023 Hazardous Materials Emergency Plan': '2025 Hazardous Materials Emergency Plan'},
-    'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.'],
-                 ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.'],
-                 ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for and responds to hazardous materials releases.'],
-                 ['Data Center White Paper, 2026', 'Guidance for local governments weighing data center proposals.']],
+    # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
+    'featured': [['TBRPC Initiatives Plan 2025-2029', 'The Council’s five-year plan: mission, vision, values, and priorities.', 'https://tbrpc.org/wp-content/uploads/2026/08/Initiatives-Plan.png', 'center 12%', 1.3],
+                 ['Tampa Bay Comprehensive Economic Development Strategy (CEDS)', 'The region’s economic development strategy, kept current with the CEDS Committee.', 'https://tbrpc.org/wp-content/uploads/2026/11/Tampa-Plant-Park-768x512.jpeg', 'center'],
+                 ['2025 Hazardous Materials Emergency Plan', 'How the region prepares for and responds to hazardous materials releases.', 'https://tbrpc.org/wp-content/uploads/2023/10/HMEP-768x266.jpg', '30% center'],
+                 ['Data Center White Paper, 2026', 'Guidance for local governments weighing data center proposals.', 'https://tbrpc.org/wp-content/uploads/2026/08/Data-center-scaled-e1786035133430-768x488.jpg', 'center']],
     'popular': ['CEDS', 'Hurricane', 'Sea Level Rise', 'Stormwater', 'Economic Impact', 'Pasco'],
 }
 
@@ -96,8 +97,15 @@ CSS = r"""
 #tbx-library .tl-feat{padding-bottom:3rem}
 #tbx-library .tl-feat[hidden]{display:none}
 #tbx-library .tl-feat ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
-#tbx-library .tl-card{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff}
+#tbx-library .tl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff;overflow:hidden}
 #tbx-library .tl-card:hover{border-color:var(--t);border-top-color:var(--c)}
+#tbx-library .tl-card.has-img{border-top:1px solid var(--line)}
+#tbx-library .tl-card.has-img:hover{border-color:var(--t)}
+#tbx-library .tl-thumb{position:relative;aspect-ratio:16/9;background:var(--n);overflow:hidden}
+#tbx-library .tl-thumb img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0!important;margin:0!important}
+#tbx-library .tl-thumb .k{position:absolute;left:.6rem;top:.6rem;display:inline-flex;align-items:center;line-height:1;padding:.38rem .55rem .32rem;background:#fff;color:var(--n);border-radius:3px;box-shadow:0 1px 2px rgba(14,34,41,.28),0 3px 10px rgba(14,34,41,.22)}
+@supports (text-box:trim-both cap alphabetic){#tbx-library .tl-thumb .k{text-box:trim-both cap alphabetic;padding:.42rem .55rem}}
+#tbx-library .tl-cb{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.2rem 1.2rem;flex:1}
 #tbx-library .tl-card .k{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
 #tbx-library .tl-card h3{font:700 1.08rem/1.3 var(--sans)}
 #tbx-library .tl-card h3 a{color:var(--ink);text-decoration:none}
@@ -342,8 +350,9 @@ function render(){
   $('tl-tabs').innerHTML='<button type="button" data-type="" aria-pressed="true">All <span class="n"></span></button>'+C.types.filter(([k])=>docs.some(d=>d.type===k)).map(([k,l])=>`<button type="button" data-type="${k}" aria-pressed="false">${l} <span class="n"></span></button>`).join('');
   // featured: documents tagged "Most Requested", otherwise the list in the settings above
   let feat=docs.filter(d=>d.featured).slice(0,4).map(d=>[d,'']);
-  if(!feat.length) feat=C.featured.map(([t,b])=>[docs.find(d=>d.title===t),b]).filter(([d])=>d);
-  $('tl-feat-list').innerHTML=feat.map(([d,b])=>`<li class="tl-card" style="--c:${TYPE[d.type].color}"><span class="k">${TYPE[d.type].label}</span><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></li>`).join('');
+  if(!feat.length) feat=C.featured.map(([t,b,img,pos,z])=>[docs.find(d=>d.title===t),b,img,pos,z]).filter(([d])=>d);
+  $('tl-feat-list').innerHTML=feat.map(([d,b,img,pos,z])=>{ const k=`<span class="k">${TYPE[d.type].label}</span>`;
+    return `<li class="tl-card${img?' has-img':''}" style="--c:${TYPE[d.type].color}">${img?`<div class="tl-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" style="object-position:${pos||'center'}${z?`;transform:scale(${z});transform-origin:center top`:''}">${k}</div>`:''}<div class="tl-cb">${img?'':k}<h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(pretty(d.title))}${NT}</a></h3>${b?`<p>${esc(b)}</p>`:''}<span class="d">Published ${new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div></li>`; }).join('');
   $('tl-feat').hidden=!feat.length;
   const years=[...new Set(docs.map(yr))].sort();
   $('tl-y1').innerHTML='<option value="">Any</option>'+years.map(y=>`<option>${y}</option>`).join(''); $('tl-y2').innerHTML='<option value="">Any</option>'+years.slice().reverse().map(y=>`<option>${y}</option>`).join('');
