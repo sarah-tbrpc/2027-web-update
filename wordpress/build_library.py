@@ -180,7 +180,9 @@ CSS = r"""
 #tbx-library .tl-search button[hidden]{display:none}
 #tbx-library .tl-pop{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;margin:0 0 1.5rem;font-size:.82rem;color:var(--ink2)}
 #tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
-#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1.5rem}
+#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--tp) transparent;margin:0 0 1.5rem;padding-bottom:.35rem}
+#tbx-library .tl-tabs button{flex:none}
+#tbx-library .tl-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 #tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap}
 #tbx-library .tl-tabs button:hover{border-color:var(--t)}
 #tbx-library .tl-tabs .n{font-weight:500;color:var(--ink2);font-size:.78rem}
@@ -480,6 +482,7 @@ const q=$('tl-q'); q.value=S.q; let tm;
 q.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ S.q=q.value.trim(); S.shown=PAGE; run(); },120); });
 $('tl-qx').onclick=()=>{ q.value=''; S.q=''; run(); q.focus(); };
 R.querySelectorAll('.tl-pop button').forEach(b=>b.onclick=()=>{ q.value=b.dataset.q; S.q=b.dataset.q; S.shown=PAGE; run(); });
+{ const t=$('tl-tabs'), fade=()=>t.classList.toggle('more',t.scrollLeft+t.clientWidth<t.scrollWidth-4); t.addEventListener('scroll',fade,{passive:true}); addEventListener('resize',fade); new MutationObserver(fade).observe(t,{childList:true}); }
 $('tl-tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; S.type=b.dataset.type; S.shown=PAGE; run(); };
 // sort dropdown: button + listbox, keyboard and mouse
 { const btn=$('tl-sort'), list=$('tl-sort-list'), items=[...list.children]; let act=0;
