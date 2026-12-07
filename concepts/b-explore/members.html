@@ -593,7 +593,7 @@
   .dd-btn:focus-visible{outline:none;box-shadow:var(--focus)}
   .dd-btn::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
   .dd-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
-  .dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd-btn span{min-width:0;overflow-wrap:anywhere;line-height:1.3}
   .dd-list{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;max-height:min(320px,60vh);overflow:auto;z-index:60;list-style:none;margin:0;padding:.3rem 0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px rgba(14,34,41,.18)}
   .dd-list[hidden]{display:none}
   .dd-list li{padding:.55rem .9rem;cursor:pointer;color:var(--ink);white-space:nowrap}
@@ -916,6 +916,10 @@
       sel.classList.add('dd-native'); sel.tabIndex=-1; sel.setAttribute('aria-hidden','true');
       sel.parentNode.insertBefore(wrap,sel); wrap.append(btn,list,sel);
       sel.addEventListener('change',sync); document.addEventListener('click',e=>{ if(!wrap.contains(e.target)&&!list.hidden) close(false); setTimeout(sync); });
+      // never cut off an option: the box is at least as wide as its longest option, its padding, and the arrow
+      if(wrap.style.width!=='100%'){ const cs=getComputedStyle(btn), cx=(window._ddc=window._ddc||document.createElement('canvas').getContext('2d')); cx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        const need=Math.ceil(Math.max(...[...sel.options].map(o=>cx.measureText(o.textContent).width))+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)*2+parseFloat(cs.columnGap||12)+9+2);
+        wrap.style.width=Math.max(Math.round(r.width)||0,need)+'px'; }
       sync(); }); ddN=n; };
   initDropdowns();
   // Section strip: fade the edge while more items are hidden, and bring the current item into view.
