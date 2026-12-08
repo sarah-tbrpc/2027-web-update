@@ -27,7 +27,6 @@ CFG = {
         ['Emergency Management', [421, 99]],
         ['Environmental Planning', [422, 97]],
         ['Economic Development', [420, 98]],
-        ['Technical Assistance', [424, 101]],
     ],
     # Place names that put a project in a county; three or more counties, or none, means Multiple Counties
     'counties': {
@@ -107,7 +106,7 @@ PIN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 
 JS = r'''
 (function(){
 var R=document.getElementById('tbx-proj'); if(!R||R.dataset.on) return; R.dataset.on=1;
-var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v5', PAGE=24, shown=PAGE;
+var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v6', PAGE=24, shown=PAGE;
 var wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 var API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
 var $=function(s){ return R.querySelector(s); };
