@@ -132,7 +132,7 @@ CSS = r"""
 #tbx-library .tl-intro{grid-area:intro}
 #tbx-library .tl-intro .tl-search{margin-bottom:0}
 /* Popular sits under Most Requested, level with the search bar */
-#tbx-library .tl-top .tl-pop{grid-area:feat;align-self:end;min-height:44px;margin:0}
+#tbx-library .tl-top .tl-pop{grid-area:feat;align-self:end;min-height:38px;margin:0}
 #tbx-library .tl-top .tl-feat{grid-area:feat;margin:0}
 #tbx-library .tl-feat{position:relative;margin-bottom:1.5rem}
 #tbx-library .tl-fin{display:flex;flex-direction:column;gap:.45rem}
@@ -176,14 +176,14 @@ CSS = r"""
 #tbx-library .tl-card p{color:var(--ink2);font-size:.88rem;line-height:1.4!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tbx-library .tl-card .d{margin-top:auto;padding-top:.15rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-browse{padding:0}
-#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:560px;height:44px;padding:0 .3rem 0 1rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
+#tbx-library .tl-search{display:flex;align-items:center;gap:.5rem;max-width:560px;height:38px;padding:0 .25rem 0 .9rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;margin:0 0 1.1rem}
 #tbx-library .tl-search:focus-within{box-shadow:var(--focus)}
-#tbx-library .tl-search svg{width:17px;height:17px;flex:none;color:var(--ink2)}
-#tbx-library .tl-search input{flex:1;min-width:0;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:500 .95rem var(--sans)!important;color:var(--ink)!important;outline:none!important}
+#tbx-library .tl-search svg{width:16px;height:16px;flex:none;color:var(--ink2)}
+#tbx-library .tl-search input{flex:1;min-width:0;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:500 .92rem var(--sans)!important;color:var(--ink)!important;outline:none!important}
 #tbx-library .tl-search input::placeholder{color:#6B7C82;opacity:1}
 #tbx-library .tl-search input::-webkit-search-cancel-button,#tbx-library .tl-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 #tbx-library .tl-search input:focus::placeholder{color:transparent}
-#tbx-library .tl-search button{padding:.35rem .8rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
+#tbx-library .tl-search button{padding:.2rem .75rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
 #tbx-library .tl-search button[hidden]{display:none}
 #tbx-library .tl-pop button[hidden]{display:none}
 #tbx-library .tl-pop{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;align-items:center;gap:.25rem .45rem;margin:0 0 1.5rem;font-size:.8rem;color:var(--ink2)}
@@ -212,7 +212,7 @@ CSS = r"""
 #tbx-library label.ck .n{margin-left:auto;padding-left:.5rem;color:var(--ink2);font-size:.85rem}
 #tbx-library label.ck.zero{color:#8a9a9f}
 #tbx-library .sw{width:10px;height:10px;border-radius:2px;flex:none;margin-top:.3rem}
-#tbx-library select{width:100%;min-width:0;min-height:44px;padding:.3rem 2rem .3rem .7rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%2315262C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center/11px!important;-webkit-appearance:none;appearance:none;font:500 .95rem var(--sans)!important;color:var(--ink)!important;box-shadow:none}
+#tbx-library select{width:100%;min-width:0;min-height:44px;padding:.3rem 2rem .3rem .7rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%2315262C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center/11px!important;-webkit-appearance:none;appearance:none;font:500 .92rem var(--sans)!important;color:var(--ink)!important;box-shadow:none}
 #tbx-library .more{color:var(--t);font-weight:600;font-size:.9rem;text-decoration:underline;padding:.2rem 0}
 #tbx-library .tl-fbtn,#tbx-library .btn.tl-done{display:none}
 #tbx-library .tl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;margin:0 0 .9rem}
