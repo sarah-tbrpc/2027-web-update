@@ -90,10 +90,21 @@
 #tbx-library .tl-pop::-webkit-scrollbar{display:none}
 #tbx-library .tl-pop>*{flex:none}
 #tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.8rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem 0}
-#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin:0 0 1.5rem;padding-bottom:.35rem}
-#tbx-library .tl-tabs:hover{scrollbar-color:#E3EBED transparent}
+/* type row: one line, no scroll bar (it shifted the row on hover); arrows and edge fades show there is more */
+#tbx-library .tl-tabw{position:relative;margin:0 0 1.5rem}
+#tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:2px 0}
+#tbx-library .tl-tabs::-webkit-scrollbar{display:none}
+#tbx-library .tl-tarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--n);box-shadow:0 2px 8px rgba(14,34,41,.12)}
+#tbx-library .tl-tarr:hover{border-color:var(--t)}
+#tbx-library .tl-tarr svg{width:13px;height:13px}
+#tbx-library .tl-tarr.prev{left:0}
+#tbx-library .tl-tarr.next{right:0}
+#tbx-library .tl-tarr[hidden]{display:none}
+@media (hover:none){#tbx-library .tl-tarr{display:none}}
 #tbx-library .tl-tabs button{flex:none}
-#tbx-library .tl-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+#tbx-library .tl-tabs.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+#tbx-library .tl-tabs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
+#tbx-library .tl-tabs.fr.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 #tbx-library .tl-tabs button{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap}
 #tbx-library .tl-tabs button:hover{border-color:var(--t)}
 #tbx-library .tl-tabs .n{font-weight:500;color:var(--ink2);font-size:.78rem}
@@ -231,7 +242,7 @@
       <div class="tl-fh"><p class="tl-fk" id="tl-feat-h">Most Requested</p><div class="tl-fnav"><button type="button" id="tl-fprev" aria-label="Previous document"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="tl-fpos" aria-live="polite"></span><button type="button" id="tl-fnext" aria-label="Next document"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <ol id="tl-feat-list"></ol>
     </div></aside></div>
-    <div class="tl-tabs" id="tl-tabs" role="group" aria-label="Document type"></div>
+    <div class="tl-tabw"><button type="button" class="tl-tarr prev" id="tl-tprev" aria-label="Scroll types left" tabindex="-1" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="tl-tabs" id="tl-tabs" role="group" aria-label="Document type"></div><button type="button" class="tl-tarr next" id="tl-tnext" aria-label="Scroll types right" tabindex="-1" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button type="button" class="tl-fbtn" aria-expanded="false" aria-controls="tl-rail">Filters <span id="tl-fn"></span></button>
     <div class="tl-main">
       <div class="tl-rail" id="tl-rail">
@@ -394,7 +405,8 @@ railTop(); addEventListener('resize',railTop); if(window.ResizeObserver) new Res
 const popFit=()=>{ const P=R.querySelector('.tl-pop'), bs=[...P.querySelectorAll('button')]; bs.forEach(b=>b.hidden=false); const r=P.getBoundingClientRect().right; let cut=false; bs.forEach(b=>{ if(cut||b.getBoundingClientRect().right>r+1){ b.hidden=true; cut=true; } }); };
 popFit(); addEventListener('resize',popFit); if(document.fonts) document.fonts.ready.then(popFit);
 R.querySelectorAll('.tl-pop button').forEach(b=>b.onclick=()=>{ if(b.dataset.prog){ const v=b.dataset.prog; S.prog.add(v); const cb=fp.querySelector(`input[value="${CSS.escape(v)}"]`); if(cb) cb.checked=true; } else { q.value=b.dataset.q; S.q=b.dataset.q; } S.shown=PAGE; run(); });
-{ const t=$('tl-tabs'), fade=()=>t.classList.toggle('more',t.scrollLeft+t.clientWidth<t.scrollWidth-4); t.addEventListener('scroll',fade,{passive:true}); addEventListener('resize',fade); new MutationObserver(fade).observe(t,{childList:true}); }
+{ const t=$('tl-tabs'), fade=()=>{ const r=t.scrollLeft+t.clientWidth<t.scrollWidth-4, l=t.scrollLeft>4; t.classList.toggle('fr',r); t.classList.toggle('fl',l); $('tl-tnext').hidden=!r; $('tl-tprev').hidden=!l; };
+  $('tl-tnext').onclick=()=>t.scrollBy({left:t.clientWidth*.7,behavior:'smooth'}); $('tl-tprev').onclick=()=>t.scrollBy({left:-t.clientWidth*.7,behavior:'smooth'}); t.addEventListener('scroll',fade,{passive:true}); addEventListener('resize',fade); new MutationObserver(fade).observe(t,{childList:true}); }
 $('tl-tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; S.type=b.dataset.type; S.shown=PAGE; run(); };
 // sort dropdown: button + listbox, keyboard and mouse
 { const btn=$('tl-sort'), list=$('tl-sort-list'), items=[...list.children]; let act=0;
