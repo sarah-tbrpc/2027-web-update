@@ -32,7 +32,8 @@ CONFIG = {
     # live document tags -> filters
     'programTags': {'Economic Development': 'Economic Development', 'Emergency Preparedness': 'Emergency Management',
                     'Environmental Planning': 'Environmental Planning', 'Resiliency Planning': 'Resiliency Planning',
-                    'Technical Assistance': 'Technical Assistance', 'Stormwater Funding': 'Environmental Planning',
+                    'Technical Assistance': 'Technical Assistance', 'Civic Technology': 'Technical Assistance',
+                    'Geographic Information Systems': 'Technical Assistance', 'GIS': 'Technical Assistance', 'Stormwater Funding': 'Environmental Planning',
                     'Clean Air Tampa Bay': 'Environmental Planning'},
     'committeeTags': {'Tampa Bay Regional Planning Council': 'Council', 'Agency on Bay and Coastal Management': 'Agency on Bay and Coastal Management',
                       'Tampa Bay Local Emergency Planning Committee': 'Local Emergency Planning Committee',

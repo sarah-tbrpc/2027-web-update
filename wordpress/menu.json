@@ -49,8 +49,7 @@
         "Emergency Management",
         "Environmental Planning",
         "Economic Development",
-        "Civic Technology",
-        "Geographic Information Systems"
+        "Technical Assistance"
       ]
     },
     {
@@ -101,20 +100,23 @@
       ]
     },
     {
-      "key": "civictech",
-      "label": "Civic Technology",
+      "key": "technical",
+      "label": "Technical Assistance",
       "url": "#",
       "links": [
-        "Planning and Design Visualization"
-      ]
-    },
-    {
-      "key": "gis",
-      "label": "Geographic Information Systems",
-      "url": "#",
-      "links": [
-        "GeoHub - GIS Data",
-        "Resilience Roadmap"
+        [
+          "Civic Technology",
+          [
+            "Planning and Design Visualization"
+          ]
+        ],
+        [
+          "Geographic Information Systems",
+          [
+            "GeoHub - GIS Data",
+            "Resilience Roadmap"
+          ]
+        ]
       ]
     },
     {
@@ -213,7 +215,8 @@
     "Future of the Region Awards": "/events/for/",
     "Subscribe to Our Email Lists": "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988",
     "News and Events": "/news/",
-    "Resources": "/document-library/"
+    "Resources": "/document-library/",
+    "Technical Assistance": "/about/services/technical-assistance/"
   },
   "languages": [
     {

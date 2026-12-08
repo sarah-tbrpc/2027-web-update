@@ -12,7 +12,7 @@ The Document Library page pulls every entry from **Documents** (Document Library
 4. **Category:** pick one.
    - **Meeting Materials:** agendas, minutes, and packets. These show under the Meeting Materials tab.
    - **Document Library:** plans, reports, guides, and everything else.
-5. **Tags:** add the program and committee tags already in use (for example, Economic Development, Tampa Bay Local Emergency Planning Committee). These drive the Program and Committee filters.
+5. **Tags:** add the program and committee tags already in use (for example, Economic Development, Tampa Bay Local Emergency Planning Committee). These drive the Program and Committee filters. For Civic Technology or GIS work, tag it **Civic Technology** or **Geographic Information Systems**; both count under the Technical Assistance program.
 6. **Publish.** New visitors see it right away. Returning visitors see it within about 10 minutes.
 
 ## Optional

@@ -81,7 +81,10 @@ def header(embed):
     for s in S:
         k = s['key']; su = '#' if s.get('no_page') else u(s['label'], s.get('url'))
         tabs += f'<li role="presentation"{" class=grp" if s.get("group") else ""}><button type="button" role="tab" id="tbx-t-{k}" aria-controls="tbx-p-{k}" aria-selected="false" tabindex="-1" data-href="{su}">{t(s["label"])}</button></li>'
-        lis = ''.join(f'<li>{a(l, inner=t(l) + ARROW)}</li>' for l in s['links'])
+        # a link can be [parent, [children]]: the parent shows as a sub-heading link with its children indented under it
+        lis = ''.join(f'<li>{a(l, inner=t(l) + ARROW)}</li>' if isinstance(l, str) else
+                      f'<li class="p-parent">{a(l[0], inner=t(l[0]) + ARROW)}</li>' + ''.join(f'<li class="p-child">{a(c, inner=t(c) + ARROW)}</li>' for c in l[1])
+                      for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
           <button type="button" class="back">All Sections</button>
           <div class="panel-grid"><div>{title(s, su, "p-title")}<ul class="p-links">{lis}</ul></div><div class="tbx-feed" data-key="{k}"></div></div>
@@ -154,6 +157,10 @@ RESET_CSS = '''#tbx-header{font-weight:400;font-style:normal;letter-spacing:norm
 #tbx-header nav{margin:0}
 '''
 EXTRA_CSS = '''
+#tbx-header .p-links li.p-parent>a{font-weight:700!important}
+#tbx-header .p-links li.p-child>a{padding-left:1.25rem!important;font-size:.94em!important}
+#tbx-header .p-links li.p-child>a::before{content:"";position:absolute;left:.35rem;top:50%;width:.45rem;height:1.5px;background:var(--sun);opacity:.8}
+#tbx-header .p-links li.p-child>a{position:relative}
 /* Standalone wrapper: base type and the transparent homepage variant */
 #tbx-header{position:sticky;top:0;z-index:999;font-family:var(--sans);font-size:16px;line-height:1.5;color:#fff;-webkit-font-smoothing:antialiased;text-align:left}
 #tbx-header *,#tbx-header *::before,#tbx-header *::after{box-sizing:border-box}
