@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Request Technical Assistance page for tbrpc.org (Gravity Forms + two Elementor HTML widgets).
+
+Writes:
+  dist/request-assistance-form.json   import in Forms > Import/Export > Import Forms
+  dist/request-assistance-top.html    HTML widget above the form: breadcrumb, title, intro, and the form's styling
+  dist/request-assistance-side.html   HTML widget beside the form: How It Works card and links
+
+Page layout in Elementor (no banner, like the Document Library):
+  [ HTML widget: request-assistance-top.html                        ]
+  [ Shortcode widget: [gravityform id="N" title="false" description="false" ajax="true"] | HTML widget: request-assistance-side.html ]
+"""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+LEDE = ('Member governments and public agencies can contract directly with the Council for planning support '
+        'without a procurement process. Start here, and a planner will call you within two business days.')
+NOTE = 'Nonprofits and businesses can also contract with the Council at standard rates using this form.'
+CONFIRM = ('<h2>Thank You. We Have Your Request.</h2><p>A planner will call you within two business days to talk through '
+           'the work. A copy of your request has been sent to {Email:4}.</p>')
+HELP = ['Planning or policy', 'Economic or fiscal analysis', 'Vulnerability assessment', 'GIS or mapping',
+        '3D, AR, or visualization', 'Grant writing', 'Emergency exercise', 'Public engagement', 'Not sure yet']
+WHEN = ['Exploring, no deadline', 'Within 3 months', 'Within 1 month', 'Urgent']
+BUDGET = ['Not sure', 'Under $10,000', '$10,000 to $50,000', '$50,000 to $150,000', 'Over $150,000']
+STEPS = [('You describe the need.', 'A sentence or a page.'),
+         ('We scope the work.', 'A short call, then a written estimate at member rates.'),
+         ('You approve a work order.', 'Your manager or board signs; no RFP.'),
+         ('Work begins.', 'Most projects start within a month.')]
+LINKS = [('All Services', '/about/services/'), ('Past Projects', '/projects/')]
+
+
+def field(id, type, label, span=12, required=False, **kw):
+    f = {'type': type, 'id': id, 'label': label, 'adminLabel': '', 'isRequired': required, 'size': 'large',
+         'errorMessage': '', 'visibility': 'visible', 'inputs': None, 'formId': 0, 'description': '',
+         'allowsPrepopulate': False, 'inputMask': False, 'inputMaskValue': '', 'inputType': '', 'labelPlacement': '',
+         'descriptionPlacement': '', 'subLabelPlacement': '', 'placeholder': '', 'cssClass': '', 'inputName': '',
+         'noDuplicates': False, 'defaultValue': '', 'choices': '', 'conditionalLogic': '', 'productField': '',
+         'layoutGridColumnSpan': span, 'enableEnhancedUI': 0, 'fields': ''}
+    f.update(kw)
+    return f
+
+
+def choices(items, selected=None):
+    return [{'text': t, 'value': t, 'isSelected': t == selected, 'price': ''} for t in items]
+
+
+def form():
+    fields = [
+        field(1, 'text', 'Your name', 6, True),
+        field(2, 'text', 'Title', 6),
+        field(3, 'text', 'Government or agency', 6, True),
+        field(4, 'email', 'Email', 6, True),
+        field(5, 'phone', 'Phone', 6, phoneFormat='standard'),
+        field(6, 'select', 'When do you need it?', 6, choices=choices(WHEN, WHEN[0])),
+        field(7, 'checkbox', 'What kind of help?', 12, cssClass='tbx-ra-help',
+              choices=choices(HELP), inputs=[{'id': f'7.{i + 1}', 'label': t, 'name': ''} for i, t in enumerate(HELP)]),
+        field(8, 'textarea', 'Tell us about the project', 12, True,
+              placeholder='What decision are you trying to make and what would help you make it?'),
+        field(9, 'select', 'Budget range (optional)', 6, choices=choices(BUDGET, BUDGET[0])),
+        field(10, 'text', 'Funding source (optional)', 6, placeholder='General fund, grant, CDBG-DR...'),
+    ]
+    staff = {'id': 'tbxrastaff0001', 'name': 'Staff: New Request', 'isActive': True, 'event': 'form_submission',
+             'toType': 'email', 'to': '{admin_email}', 'bcc': '', 'from': '{admin_email}', 'fromName': 'TBRPC Website',
+             'replyTo': '{Email:4}', 'subject': 'Technical Assistance Request: {Government or agency:3}',
+             'message': '{all_fields}', 'disableAutoformat': False, 'routing': None}
+    requester = {'id': 'tbxrareply0001', 'name': 'Requester: Copy of Request', 'isActive': True,
+                 'event': 'form_submission', 'toType': 'field', 'toField': '4', 'to': '4', 'bcc': '',
+                 'from': '{admin_email}', 'fromName': 'Tampa Bay Regional Planning Council', 'replyTo': '',
+                 'subject': 'We Received Your Technical Assistance Request',
+                 'message': '<p>Thank you for contacting the Tampa Bay Regional Planning Council. A planner will call you '
+                            'within two business days.</p><p>Here is a copy of your request:</p>{all_fields}',
+                 'disableAutoformat': False, 'routing': None}
+    conf = {'id': 'tbxraconf0001', 'name': 'Default Confirmation', 'isDefault': True, 'type': 'message',
+            'message': CONFIRM, 'url': '', 'pageId': '', 'queryString': '', 'disableAutoformat': False}
+    f = {'title': 'Request Technical Assistance', 'description': '', 'labelPlacement': 'top_label',
+         'descriptionPlacement': 'below', 'subLabelPlacement': 'below', 'cssClass': 'tbx-ra',
+         'button': {'type': 'text', 'text': 'Send Request', 'imageUrl': '', 'conditionalLogic': None},
+         'fields': fields, 'version': '2.8.0', 'id': 0, 'is_active': '1', 'is_trash': '0',
+         'markupVersion': 2, 'requiredIndicator': 'text', 'customRequiredIndicator': '(Required)',
+         'validationSummary': True, 'enableHoneypot': True, 'enableAnimation': False, 'save': {'enabled': False},
+         'limitEntries': False, 'scheduleForm': False, 'requireLogin': False,
+         'notifications': {staff['id']: staff, requester['id']: requester},
+         'confirmations': {conf['id']: conf}}
+    return {'0': f, 'version': '2.8.0'}
+
+
+CSS = '''
+.tbx-ra-top{--n:#0E2229;--hd:#18596B;--ink:#1F2D33;--ink2:#4A5A60;--sun:#E59642;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);max-width:1221px;margin:0 auto}
+.tbx-ra-top nav ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1.25rem;padding:0;font-size:.9rem;color:var(--ink2)}
+.tbx-ra-top nav li+li::before{content:"\\203A";margin-right:.4rem;color:#8A979C}
+.tbx-ra-top nav a{color:var(--hd);text-decoration:underline;text-underline-offset:3px}
+.tbx-ra-top h1{font:900 clamp(34px,4.2vw,54px)/1.08 "Merriweather",Georgia,serif;color:var(--hd);margin:0 0 .9rem;letter-spacing:normal}
+.tbx-ra-top p{font-size:1.1rem;line-height:1.6;color:var(--ink2);max-width:46em;margin:0 0 2rem}
+
+/* Gravity Forms: the form's CSS class is tbx-ra, so its wrapper is .tbx-ra_wrapper */
+.tbx-ra_wrapper{--n:#0E2229;--t:#18596B;--line:#C9D5D9;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif!important;color:var(--ink)}
+.tbx-ra_wrapper .gform_fields{row-gap:1.25rem!important;column-gap:1.5rem!important}
+.tbx-ra_wrapper .gfield_label,.tbx-ra_wrapper legend.gfield_label{font:700 .92rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 .45rem!important;padding:0!important}
+.tbx-ra_wrapper .gfield_required{font-weight:500;color:var(--ink2)!important;font-size:.8rem}
+.tbx-ra_wrapper input[type=text],.tbx-ra_wrapper input[type=email],.tbx-ra_wrapper input[type=tel],.tbx-ra_wrapper select,.tbx-ra_wrapper textarea{width:100%!important;min-height:46px;padding:.6rem .85rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background:#fff!important;font:500 1rem "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;box-shadow:none!important}
+.tbx-ra_wrapper textarea{min-height:120px;height:120px!important;line-height:1.5}
+.tbx-ra_wrapper input:focus,.tbx-ra_wrapper select:focus,.tbx-ra_wrapper textarea:focus{border-color:var(--t)!important;outline:3px solid rgba(24,89,107,.18)!important;outline-offset:0}
+.tbx-ra_wrapper ::placeholder{color:#7A8A90!important;opacity:1}
+.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1.25rem}
+.tbx-ra_wrapper .gchoice{display:flex!important;align-items:center;gap:.55rem;margin:0!important}
+.tbx-ra_wrapper .gchoice input[type=checkbox]{width:20px!important;height:20px!important;margin:0!important;accent-color:var(--t);flex:none}
+.tbx-ra_wrapper .gchoice label{font:500 .95rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0!important;max-width:none!important}
+.tbx-ra_wrapper .gform_footer{margin-top:1.25rem!important;padding:0!important}
+.tbx-ra_wrapper .gform_button,.tbx-ra_wrapper input[type=submit]{display:inline-flex;align-items:center;min-height:46px;padding:0 1.5rem!important;border:0!important;border-radius:999px!important;background:var(--n)!important;color:#fff!important;font:700 1rem "Public Sans",system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
+.tbx-ra_wrapper .gform_button:hover{background:var(--t)!important}
+.tbx-ra_wrapper .gform_validation_errors{border-radius:8px!important}
+.tbx-ra_wrapper .gform_confirmation_message h2{font:800 1.5rem/1.3 "Merriweather",Georgia,serif;color:var(--t);margin:0 0 .5rem}
+@media (max-width:767px){.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:768px) and (max-width:1100px){.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{grid-template-columns:repeat(2,minmax(0,1fr))}}
+'''
+
+SIDE_CSS = '''
+.tbx-ra-side{--n:#0E2229;--t:#18596B;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif;background:#EEF4F5;border-radius:10px;padding:1.4rem 1.4rem 1.5rem;color:var(--ink)}
+.tbx-ra-side h2{font:800 1.1rem/1.3 "Merriweather",Georgia,serif;color:var(--n);margin:0 0 1rem}
+.tbx-ra-side ol{list-style:none;margin:0 0 1.25rem;padding:0;counter-reset:s}
+.tbx-ra-side li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #D3E0E3;margin:0}
+.tbx-ra-side li:first-child{border-top:0;padding-top:0}
+.tbx-ra-side li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--n);color:#fff;font:700 .85rem/1 "Public Sans",system-ui,sans-serif}
+.tbx-ra-side b{display:block;font-weight:700;color:var(--n)}
+.tbx-ra-side span{color:var(--ink2);font-size:.93rem;line-height:1.45}
+.tbx-ra-side .lk{display:grid;gap:.6rem}
+.tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font-weight:700;text-decoration:none!important;background:#fff}
+.tbx-ra-side .lk a:hover{background:var(--n);color:#fff!important}
+.tbx-ra-side .note{margin:1.1rem 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}
+'''
+
+
+def main():
+    d = os.path.join(HERE, 'dist'); os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'request-assistance-form.json'), 'w') as f:
+        json.dump(form(), f, indent=1, ensure_ascii=False)
+    top = (f'<!-- TBRPC Request Technical Assistance: top. Generated by wordpress/build_request_assistance.py -->\n'
+           f'<style>{CSS.strip()}</style>\n<div class="tbx-ra-top">'
+           f'<nav aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/about/services/">Services</a></li>'
+           f'<li aria-current="page">Request Technical Assistance</li></ol></nav>'
+           f'<h1>Request Technical Assistance</h1><p>{LEDE}</p></div>\n')
+    steps = ''.join(f'<li><div><b>{a}</b><span>{b}</span></div></li>' for a, b in STEPS)
+    links = ''.join(f'<a href="{u}">{t}</a>' for t, u in LINKS)
+    side = (f'<!-- TBRPC Request Technical Assistance: How It Works card. Generated by wordpress/build_request_assistance.py -->\n'
+            f'<style>{SIDE_CSS.strip()}</style>\n<aside class="tbx-ra-side" aria-labelledby="tbx-ra-how">'
+            f'<h2 id="tbx-ra-how">How It Works</h2><ol>{steps}</ol><div class="lk">{links}</div><p class="note">{NOTE}</p></aside>\n')
+    for n, s in [('request-assistance-top.html', top), ('request-assistance-side.html', side)]:
+        with open(os.path.join(d, n), 'w') as f:
+            f.write(s)
+    print('built request-assistance-form.json, request-assistance-top.html, request-assistance-side.html')
+
+
+if __name__ == '__main__':
+    main()
