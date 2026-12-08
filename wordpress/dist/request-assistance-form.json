@@ -528,7 +528,7 @@
     "fromName": "Tampa Bay Regional Planning Council",
     "replyTo": "",
     "subject": "We Received Your Technical Assistance Request",
-    "message": "<p>Thank you for contacting the Tampa Bay Regional Planning Council. A planner will call you within two business days.</p><p>Here is a copy of your request:</p>{all_fields}",
+    "message": "<p>Thank you for contacting the Tampa Bay Regional Planning Council. A planner will follow up to talk through the work.</p><p>Here is a copy of your request:</p>{all_fields}",
     "disableAutoformat": false,
     "routing": null
    }
@@ -539,7 +539,7 @@
     "name": "Default Confirmation",
     "isDefault": true,
     "type": "message",
-    "message": "<h2>Thank You. We Have Your Request.</h2><p>A planner will call you within two business days to talk through the work. A copy of your request has been sent to {Email:4}.</p>",
+    "message": "<h2>Thank You. We Have Your Request.</h2><p>A planner will follow up to talk through the work. A copy of your request has been sent to {Email:4}.</p>",
     "url": "",
     "pageId": "",
     "queryString": "",
