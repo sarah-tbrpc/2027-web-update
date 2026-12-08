@@ -83,7 +83,7 @@ def header(embed):
         tabs += f'<li role="presentation"{" class=grp" if s.get("group") else ""}><button type="button" role="tab" id="tbx-t-{k}" aria-controls="tbx-p-{k}" aria-selected="false" tabindex="-1" data-href="{su}">{t(s["label"])}</button></li>'
         # a link can be [parent, [children]]: the parent shows as a sub-heading link with its children indented under it
         CTA = set(M.get('cta_links', []))
-        lis = ''.join((f'<li class="p-cta" data-short="{html.escape(M.get("cta_short", {}).get(l, l))}">{a(l, inner=t(l) + ARROW)}</li>' if l in CTA else f'<li>{a(l, inner=t(l) + ARROW)}</li>') if isinstance(l, str) else
+        lis = ''.join((f'<li class="p-cta" data-short="{html.escape(M.get("cta_short", {}).get(l, l))}"{" data-home" if M.get("cta_home", {}).get(l) == k else ""}>{a(l, inner=t(l) + ARROW)}</li>' if l in CTA else f'<li>{a(l, inner=t(l) + ARROW)}</li>') if isinstance(l, str) else
                       f'<li class="p-parent">{a(l[0], inner=t(l[0]) + ARROW)}</li>' + ''.join(f'<li class="p-child">{a(c, inner=t(c) + ARROW)}</li>' for c in l[1])
                       for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
@@ -408,7 +408,7 @@ JS = r'''(function(){
         /* a link with ?query (e.g. /document-library/?type=meetings) is current only when the page has those values too, and then beats the plain link */
         var qs=c.a?(c.a.getAttribute('href').split('?')[1]||'').split('#')[0]:'', qb=0;
         if(qs){ if(pv) return; var have=new URLSearchParams(location.search), ok=true; new URLSearchParams(qs).forEach(function(v,k){ if(have.get(k)!==v) ok=false; }); if(!ok) return; qb=1e3; }
-        var score=(exact?1e6:0)+qb+c.p.length+(c.a?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
+        var away=c.a&&c.a.parentElement.classList.contains('p-cta')&&!c.a.parentElement.hasAttribute('data-home'); var score=(exact?1e6:0)+qb+c.p.length+(c.a&&!away?1:0)-(away?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
     if(!best) return;
     best.as.forEach(function(a){ var pc=a.parentElement.classList.contains('p-cta'), li=el('li',pc?'cta':null), x=el('a',null,pc&&a.parentElement.dataset.short||a.textContent.trim()); if(pc) x.setAttribute('aria-label',a.textContent.trim()); x.href=a.getAttribute('href'); if(a.target){ x.target=a.target; x.rel='noopener'; } if(a===best.cur) x.setAttribute('aria-current','page'); li.appendChild(x); ul.appendChild(li); });
     sn.hidden=false; sn.classList.add('scroll-strip');

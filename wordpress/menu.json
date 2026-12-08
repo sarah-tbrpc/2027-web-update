@@ -23,7 +23,8 @@
         "Staff Directory",
         "Careers",
         "RFPs",
-        "Contact"
+        "Contact",
+        "Request Technical Assistance"
       ]
     },
     {
@@ -297,5 +298,8 @@
   ],
   "cta_short": {
     "Request Technical Assistance": "Request Assistance"
+  },
+  "cta_home": {
+    "Request Technical Assistance": "services"
   }
 }
