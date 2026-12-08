@@ -159,7 +159,7 @@ function render(push){
 function boot(data){
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
-  var CO=Object.keys(C.counties).concat(['Tampa Bay Region']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
+  var CO=['Tampa Bay Region'].concat(Object.keys(C.counties)).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
