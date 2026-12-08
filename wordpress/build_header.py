@@ -159,7 +159,8 @@ RESET_CSS = '''#tbx-header{font-weight:400;font-style:normal;letter-spacing:norm
 '''
 EXTRA_CSS = '''
 /* Call-to-action link (menu.json cta_links): a sun-colored button at the end of its section's list and tab strip */
-#tbx-header .p-links li.p-cta{border:0!important;margin-top:1.1rem}
+#tbx-header .p-links:has(>li.p-cta){display:flex;flex-direction:column}
+#tbx-header .p-links li.p-cta{border:0!important;margin-top:1.1rem;order:1;align-self:flex-start}
 #tbx-header .p-links li.p-cta>a{display:inline-flex!important;width:auto!important;gap:.6rem;align-items:center;padding:.6rem 1.15rem!important;border-radius:999px;background:var(--sun);color:#0E2229!important;font-weight:700!important;border:0!important}
 #tbx-header .p-links li.p-cta>a:hover,#tbx-header .p-links li.p-cta>a:focus-visible{background:#fff;color:#0E2229!important}
 #tbx-header .p-links li.p-cta>a svg{color:#0E2229!important}

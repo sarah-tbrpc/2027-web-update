@@ -28,6 +28,21 @@
       ]
     },
     {
+      "key": "services",
+      "label": "Services",
+      "url": "#",
+      "links": [
+        "Projects",
+        "Resiliency Planning",
+        "Emergency Management",
+        "Environmental Planning",
+        "Economic Development",
+        "Civic Technology",
+        "Geographic Information Systems",
+        "Request Assistance"
+      ]
+    },
+    {
       "key": "boards",
       "label": "Boards and Committees",
       "url": "#",
@@ -40,21 +55,6 @@
         "Courtney Campbell Scenic Highway Corridor Advisory Committee"
       ],
       "no_page": true
-    },
-    {
-      "key": "services",
-      "label": "Services",
-      "url": "#",
-      "links": [
-        "Resiliency Planning",
-        "Emergency Management",
-        "Environmental Planning",
-        "Economic Development",
-        "Civic Technology",
-        "Geographic Information Systems",
-        "Projects",
-        "Request Assistance"
-      ]
     },
     {
       "key": "resiliency",
