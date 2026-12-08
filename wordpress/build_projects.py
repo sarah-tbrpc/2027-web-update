@@ -22,7 +22,7 @@ CFG = {
     # Program tags, in the order a card picks its label (the first one a post has wins)
     'programs': [
         ['Civic Technology', [461]],
-        ['GIS', [433]],
+        ['Geographic Information Systems', [433]],
         ['Resiliency Planning', [423, 96]],
         ['Emergency Management', [421, 99]],
         ['Environmental Planning', [422, 97]],
@@ -107,7 +107,7 @@ PIN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 
 JS = r'''
 (function(){
 var R=document.getElementById('tbx-proj'); if(!R||R.dataset.on) return; R.dataset.on=1;
-var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v4', PAGE=24, shown=PAGE;
+var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v5', PAGE=24, shown=PAGE;
 var wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 var API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
 var $=function(s){ return R.querySelector(s); };
@@ -134,7 +134,8 @@ function load(){
   });
 }
 var D=[];
-function opts(sel,vals,all){ var cur=sel.value; sel.innerHTML='<option value="">'+all+'</option>'+vals.map(function(v){ return '<option>'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'; }).join(''); if(vals.indexOf(cur)>-1) sel.value=cur; }
+function opts(sel,vals,all){ var cur=sel.value, h='<option value="">'+all+'</option>'+vals.map(function(v){ return '<option>'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'; }).join('');
+  /* only rebuild a list that changed: rebuilding closes a dropdown someone has open */ if(sel.dataset.h===h) return; sel.dataset.h=h; sel.innerHTML=h; if(vals.indexOf(cur)>-1) sel.value=cur; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function card(d){
   return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'+
@@ -158,6 +159,7 @@ function render(push){
   if(push!==false){ var u=new URL(location.href); ['q','program','county','year'].forEach(function(k){ if(S[k]) u.searchParams.set(k,S[k]); else u.searchParams.delete(k); }); history.replaceState(null,'',u); }
 }
 function boot(data){
+  var ae=document.activeElement; if(ae&&ae.tagName==='SELECT'&&R.contains(ae)){ ae.addEventListener('blur',function(){ boot(data); },{once:true}); return; }
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
   var CO=['Multiple Counties'].concat(Object.keys(C.counties)).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
