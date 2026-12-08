@@ -101,7 +101,7 @@ CONFIG = {
 CSS = r"""
 #tbx-library{--hd:#18596B;--n:#0E2229;--t:#185568;--tl:#5C9DA5;--tp:#A9CBD1;--ink:#15262C;--ink2:#4A5C62;--line:#D7E2E5;--mist:#F1F6F7;--sun:#E3A538;
   --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;--serif:"Merriweather",Georgia,serif;--focus:0 0 0 3px #fff,0 0 0 6px #E3A538;
-  font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;--px:clamp(14px,3vw,40px);width:100%;max-width:1440px;margin:0 auto;padding:0 var(--px);box-sizing:border-box;text-align:left}
+  font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;--px:clamp(14px,3vw,40px);width:100%;max-width:1221px;margin:0 auto;padding:0 var(--px);box-sizing:border-box;text-align:left}
 #tbx-library *,#tbx-library *::before,#tbx-library *::after{box-sizing:border-box}
 #tbx-library button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--sans)}
 #tbx-library button:focus-visible,#tbx-library a:focus-visible,#tbx-library select:focus-visible,#tbx-library input:focus-visible{outline:none!important;box-shadow:var(--focus)!important;border-radius:6px}
@@ -114,7 +114,10 @@ CSS = r"""
 #tbx-library.no-head{padding-top:clamp(2rem,4vw,3rem)}
 /* inside an Elementor HTML widget the page section already adds space and side margins */
 .elementor-widget-html #tbx-library.no-head{padding-top:0}
-/* up to 1440px wide with its own side margins, so the Elementor section can be Full Width with no padding */
+/* 1221px wide like the Meeting Materials Library; side margins only when the screen is narrower */
+@media (min-width:1300px){#tbx-library{--px:0px}}
+/* inside an Elementor HTML widget the page container sets the width and side margins, as on the Meeting Materials Library */
+.elementor-widget-html #tbx-library{--px:0px}
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
