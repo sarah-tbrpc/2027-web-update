@@ -183,7 +183,7 @@ def page():
 <h1>Projects</h1>
 <p class="pj-lede">{LEDE}</p>
 <div class="pj-filters" role="search">
-<div class="pj-q"><label for="pj-q">Search Projects</label><input id="pj-q" type="search" placeholder="Trails, vulnerability, Clearwater..." autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="pj-q"><label for="pj-q">Search Projects</label><input id="pj-q" type="search" placeholder="Search by project name or topic" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 {sel("pj-prog", "Program", "All Programs")}{sel("pj-county", "Area", "All Areas")}{sel("pj-year", "Year", "All Years")}
 </div>
 <div class="pj-bar"><span class="pj-count" aria-live="polite">Loading projects...</span><button type="button" class="pj-clear" hidden>Clear Filters</button></div>
