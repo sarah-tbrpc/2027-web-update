@@ -198,7 +198,7 @@
     "Tampa Bay Regional Planning Council": "/about/council-leadership/",
     "Courtney Campbell Scenic Highway Corridor Advisory Committee": "/scenic/",
     "Document Library": "/document-library/",
-    "Meeting Materials Library": "/meeting-materials-library/",
+    "Meeting Materials Library": "/document-library/?type=meetings",
     "Data Center Resource Hub": "/data-centers/",
     "Disaster Recovery Hub": "https://www.notion.so/tbrpc/Disaster-Recovery-Hub-1ca69bc7b16680dbbe35f9d4660a5cc9",
     "GeoHub - GIS Data": "https://opendata-tbrpc.hub.arcgis.com/",

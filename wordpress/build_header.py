@@ -392,7 +392,10 @@ JS = r'''(function(){
     tabs.forEach(function(t){ var p=panel(t), as=[].slice.call(p.querySelectorAll('.p-links a')); if(!as.length) return;
       var cand=as.map(function(a){ return {a:a,p:nn(a.getAttribute('href'))}; }); cand.push({a:null,p:nn(t.dataset.href||'#')});
       cand.forEach(function(c){ if(!c.p||c.p==='/') return; var exact=c.p===here, pre=here.indexOf(c.p+'/')===0; if(!exact&&!pre) return;
-        var score=(exact?1e6:0)+c.p.length+(c.a?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
+        /* a link with ?query (e.g. /document-library/?type=meetings) is current only when the page has those values too, and then beats the plain link */
+        var qs=c.a?(c.a.getAttribute('href').split('?')[1]||'').split('#')[0]:'', qb=0;
+        if(qs){ if(pv) return; var have=new URLSearchParams(location.search), ok=true; new URLSearchParams(qs).forEach(function(v,k){ if(have.get(k)!==v) ok=false; }); if(!ok) return; qb=1e3; }
+        var score=(exact?1e6:0)+qb+c.p.length+(c.a?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
     if(!best) return;
     best.as.forEach(function(a){ var li=el('li'), x=el('a',null,a.textContent.trim()); x.href=a.getAttribute('href'); if(a.target){ x.target=a.target; x.rel='noopener'; } if(a===best.cur) x.setAttribute('aria-current','page'); li.appendChild(x); ul.appendChild(li); });
     sn.hidden=false; sn.classList.add('scroll-strip');
