@@ -100,7 +100,7 @@ CSS = '''
 .tbx-ra_wrapper .gfield--width-half{grid-column:span 6}
 .tbx-ra_wrapper fieldset.gfield{border:0!important;padding:0!important;margin:0!important}
 .tbx-ra_wrapper .gform_validation_container,.tbx-ra_wrapper .gfield--type-honeypot,.tbx-ra_wrapper .gform_hidden{display:none!important;position:absolute!important;left:-9000px!important}
-.tbx-ra_wrapper .gfield_required{margin-left:.3rem}
+.tbx-ra_wrapper .gfield_required{margin:0 0 0 .35rem!important;padding:0!important;font-style:normal!important;font-weight:500!important;font-size:.8rem!important;color:var(--ink2)!important}
 .tbx-ra_wrapper .gfield_description{font-size:.85rem;color:var(--ink2);margin-top:.35rem}
 @media (max-width:640px){.tbx-ra_wrapper .gfield--width-half{grid-column:span 12}}
 .tbx-ra_wrapper .gfield_label,.tbx-ra_wrapper legend.gfield_label{font:700 .92rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 .45rem!important;padding:0!important}
@@ -116,8 +116,9 @@ CSS = '''
 .tbx-ra_wrapper .ginput_container_consent{display:flex!important;align-items:flex-start;gap:.6rem}
 .tbx-ra_wrapper .ginput_container_consent input[type=checkbox]{width:20px!important;height:20px!important;margin:.15rem 0 0!important;flex:none;accent-color:var(--t)}
 .tbx-ra_wrapper .ginput_container_consent label{font:400 .95rem/1.45 "Public Sans",system-ui,sans-serif!important;color:var(--ink2)!important;margin:0!important;padding:0!important;max-width:none!important}
-.tbx-ra_wrapper .gform_footer{margin-top:1.25rem!important;padding:0!important}
-.tbx-ra_wrapper .gform_button,.tbx-ra_wrapper input[type=submit]{display:inline-flex;align-items:center;min-height:46px;padding:0 1.5rem!important;border:0!important;border-radius:999px!important;background:var(--n)!important;color:#fff!important;font:700 1rem "Public Sans",system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
+.tbx-ra_wrapper{margin-bottom:clamp(3rem,6vw,5rem)!important}
+.tbx-ra_wrapper .gform_footer{margin:1.75rem 0 0!important;padding:0!important}
+.tbx-ra_wrapper .gform_button,.tbx-ra_wrapper input[type=submit]{display:inline-flex;align-items:center;min-height:46px;padding:0 1.5rem!important;border:0!important;border-radius:999px!important;background:var(--n)!important;color:#fff!important;font:700 1rem "Public Sans",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;box-shadow:none!important}
 .tbx-ra_wrapper .gform_button:hover{background:var(--t)!important}
 .tbx-ra_wrapper .gform_validation_errors{border-radius:8px!important}
 .tbx-ra_wrapper .gform_confirmation_message h2{font:800 1.5rem/1.3 "Merriweather",Georgia,serif;color:var(--t);margin:0 0 .5rem}
