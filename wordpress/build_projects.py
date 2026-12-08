@@ -38,7 +38,7 @@ CFG = {
 }
 
 LEDE = ('Studies, plans, and tools the Council has produced for member governments and partners. '
-        'Search by name, or narrow by program, county, and year.')
+        'Search by name, or narrow by program, area, and year.')
 
 CSS = r'''
 #tbx-proj{--n:#0E2229;--hd:#18596B;--t:#18596B;--ink:#1F2D33;--ink2:#4A5A60;--line:#D6E1E4;--sun:#E59642;--soft:#F3F7F8;
@@ -159,7 +159,7 @@ function boot(data){
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
   var CO=Object.keys(C.counties).concat(['Region-wide']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
-  opts(sp,P,'All Programs'); opts(sc,CO,'All Counties'); opts(sy,Y,'All Years');
+  opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
   render(false);
 }
@@ -184,7 +184,7 @@ def page():
 <p class="pj-lede">{LEDE}</p>
 <div class="pj-filters" role="search">
 <div class="pj-q"><label for="pj-q">Search Projects</label><input id="pj-q" type="search" placeholder="Trails, vulnerability, Clearwater..." autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-{sel("pj-prog", "Program", "All Programs")}{sel("pj-county", "County", "All Counties")}{sel("pj-year", "Year", "All Years")}
+{sel("pj-prog", "Program", "All Programs")}{sel("pj-county", "Area", "All Areas")}{sel("pj-year", "Year", "All Years")}
 </div>
 <div class="pj-bar"><span class="pj-count" aria-live="polite">Loading projects...</span><button type="button" class="pj-clear" hidden>Clear Filters</button></div>
 <ul class="pj-grid">{skel}</ul>
