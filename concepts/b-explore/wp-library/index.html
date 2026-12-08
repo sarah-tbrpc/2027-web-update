@@ -28,10 +28,11 @@
 #tbx-library .tl-crumbs li+li::before{content:"\203A";margin:0 .55rem;opacity:.7;font-size:1.15em;line-height:1}
 #tbx-library .tl-crumbs a{color:var(--n);text-decoration:underline;text-underline-offset:3px}
 #tbx-library .tl-feat[hidden]{display:none}
-#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"intro feat" "pop .";gap:.9rem 2.5rem;align-items:stretch;margin-bottom:1.5rem}
+#tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"intro feat";gap:.9rem 2.5rem;align-items:stretch;margin-bottom:1.5rem}
 #tbx-library .tl-intro{grid-area:intro}
 #tbx-library .tl-intro .tl-search{margin-bottom:0}
-#tbx-library .tl-top .tl-pop{grid-area:pop;margin:0}
+/* Popular sits under Most Requested, level with the search bar */
+#tbx-library .tl-top .tl-pop{grid-area:feat;align-self:end;min-height:44px;margin:0}
 #tbx-library .tl-top .tl-feat{grid-area:feat;margin:0}
 #tbx-library .tl-feat{position:relative;margin-bottom:1.5rem}
 #tbx-library .tl-fin{display:flex;flex-direction:column;gap:.45rem}
@@ -85,10 +86,10 @@
 #tbx-library .tl-search button{padding:.35rem .8rem;border-radius:999px;color:var(--ink2);font-weight:600;font-size:.95rem}
 #tbx-library .tl-search button[hidden]{display:none}
 #tbx-library .tl-pop button[hidden]{display:none}
-#tbx-library .tl-pop{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;align-items:center;gap:.25rem .55rem;margin:0 0 1.5rem;font-size:.82rem;color:var(--ink2)}
+#tbx-library .tl-pop{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;align-items:center;gap:.25rem .45rem;margin:0 0 1.5rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-pop::-webkit-scrollbar{display:none}
 #tbx-library .tl-pop>*{flex:none}
-#tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem .1rem}
+#tbx-library .tl-pop button{color:var(--t);font-weight:600;font-size:.8rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem 0}
 #tbx-library .tl-tabs{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin:0 0 1.5rem;padding-bottom:.35rem}
 #tbx-library .tl-tabs:hover{scrollbar-color:#E3EBED transparent}
 #tbx-library .tl-tabs button{flex:none}
@@ -185,7 +186,7 @@
   #tbx-library .tl-feat .tl-card p{-webkit-line-clamp:2}}
 @media (max-width:900px){
   #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "pop" "feat";gap:0;margin-bottom:1.5rem}
-  #tbx-library .tl-top .tl-pop{margin:.8rem 0 1.5rem}
+  #tbx-library .tl-top .tl-pop{grid-area:pop;align-self:auto;min-height:0;margin:.8rem 0 1.5rem}
   #tbx-library .tl-feat .tl-thumb{flex:0 0 88px;min-height:96px}
   #tbx-library .tl-feat{margin-bottom:0}
   /* type goes in the text, not over the small photo */
