@@ -391,7 +391,7 @@ const C=__CONFIG__;
 // the REST address of whatever WordPress site the widget is on (live or staging); the GitHub preview reads tbrpc.org
 const wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 const API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
-const KEY='tbx-lib-v4', $=id=>document.getElementById(id), PAGE=25;
+const KEY='tbx-lib-v5', $=id=>document.getElementById(id), PAGE=25;
 const TYPE={}; C.types.forEach(([k,l,c,i])=>TYPE[k]={label:l,color:c,icon:i});
 const typeByLabel={}; C.types.forEach(([k,l])=>{ typeByLabel[l.toLowerCase()]=k; typeByLabel[k.toLowerCase()]=k; });
 const MONTHS='January|February|March|April|May|June|July|August|September|October|November|December';
