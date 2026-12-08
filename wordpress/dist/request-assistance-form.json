@@ -78,7 +78,7 @@
    {
     "type": "text",
     "id": 3,
-    "label": "Government or agency",
+    "label": "Government, Agency, or Organization",
     "adminLabel": "",
     "isRequired": true,
     "size": "large",
@@ -510,7 +510,7 @@
     "from": "{admin_email}",
     "fromName": "TBRPC Website",
     "replyTo": "{Email:4}",
-    "subject": "Technical Assistance Request: {Government or agency:3}",
+    "subject": "Technical Assistance Request: {Government, Agency, or Organization:3}",
     "message": "{all_fields}",
     "disableAutoformat": false,
     "routing": null

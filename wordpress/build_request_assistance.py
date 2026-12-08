@@ -49,7 +49,7 @@ def form():
     fields = [
         field(1, 'text', 'Your name', 6, True),
         field(2, 'text', 'Title', 6),
-        field(3, 'text', 'Government or agency', 6, True),
+        field(3, 'text', 'Government, Agency, or Organization', 6, True),
         field(4, 'email', 'Email', 6, True),
         field(5, 'phone', 'Phone', 6, phoneFormat='standard'),
         field(6, 'select', 'When do you need it?', 6, choices=choices(WHEN, WHEN[0])),
@@ -62,7 +62,7 @@ def form():
     ]
     staff = {'id': 'tbxrastaff0001', 'name': 'Staff: New Request', 'isActive': True, 'event': 'form_submission',
              'toType': 'email', 'to': '{admin_email}', 'bcc': '', 'from': '{admin_email}', 'fromName': 'TBRPC Website',
-             'replyTo': '{Email:4}', 'subject': 'Technical Assistance Request: {Government or agency:3}',
+             'replyTo': '{Email:4}', 'subject': 'Technical Assistance Request: {Government, Agency, or Organization:3}',
              'message': '{all_fields}', 'disableAutoformat': False, 'routing': None}
     requester = {'id': 'tbxrareply0001', 'name': 'Requester: Copy of Request', 'isActive': True,
                  'event': 'form_submission', 'toType': 'field', 'toField': '4', 'to': '4', 'bcc': '',
@@ -95,7 +95,14 @@ CSS = '''
 
 /* Gravity Forms: the form's CSS class is tbx-ra, so its wrapper is .tbx-ra_wrapper */
 .tbx-ra_wrapper{--n:#0E2229;--t:#18596B;--line:#C9D5D9;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif!important;color:var(--ink)}
-.tbx-ra_wrapper .gform_fields{row-gap:1.25rem!important;column-gap:1.5rem!important}
+.tbx-ra_wrapper .gform_fields{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;row-gap:1.25rem!important;column-gap:1.5rem!important;list-style:none;margin:0!important;padding:0!important}
+.tbx-ra_wrapper .gfield{grid-column:span 12;margin:0!important;padding:0!important;border:0!important;min-width:0}
+.tbx-ra_wrapper .gfield--width-half{grid-column:span 6}
+.tbx-ra_wrapper fieldset.gfield{border:0!important;padding:0!important;margin:0!important}
+.tbx-ra_wrapper .gform_validation_container,.tbx-ra_wrapper .gfield--type-honeypot,.tbx-ra_wrapper .gform_hidden{display:none!important;position:absolute!important;left:-9000px!important}
+.tbx-ra_wrapper .gfield_required{margin-left:.3rem}
+.tbx-ra_wrapper .gfield_description{font-size:.85rem;color:var(--ink2);margin-top:.35rem}
+@media (max-width:640px){.tbx-ra_wrapper .gfield--width-half{grid-column:span 12}}
 .tbx-ra_wrapper .gfield_label,.tbx-ra_wrapper legend.gfield_label{font:700 .92rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 .45rem!important;padding:0!important}
 .tbx-ra_wrapper .gfield_required{font-weight:500;color:var(--ink2)!important;font-size:.8rem}
 .tbx-ra_wrapper input[type=text],.tbx-ra_wrapper input[type=email],.tbx-ra_wrapper input[type=tel],.tbx-ra_wrapper select,.tbx-ra_wrapper textarea{width:100%!important;min-height:46px;padding:.6rem .85rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background:#fff!important;font:500 1rem "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;box-shadow:none!important}
