@@ -190,7 +190,7 @@ def page():
 <ul class="pj-grid">{skel}</ul>
 <p class="pj-empty" hidden>No projects match. Try fewer words or clear the filters.</p>
 <div class="pj-more" hidden><button type="button">Show More</button></div>
-<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Member governments and partners can request planning, analysis, mapping, and visualization support.</p></div><a href="/about/services/request-technical-assistance/">Request Technical Assistance <span aria-hidden="true">&rarr;</span></a></aside>
+<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Member governments and partners can request planning, analysis, mapping, and visualization support.</p></div><a href="/about/services/request-technical-assistance/">Request Assistance <span aria-hidden="true">&rarr;</span></a></aside>
 </div>'''
 
 

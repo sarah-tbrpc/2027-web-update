@@ -24,7 +24,7 @@
         "Careers",
         "RFPs",
         "Contact",
-        "Request Technical Assistance"
+        "Request Assistance"
       ]
     },
     {
@@ -52,7 +52,7 @@
         "Economic Development",
         "Civic Technology",
         "Geographic Information Systems",
-        "Request Technical Assistance"
+        "Request Assistance"
       ]
     },
     {
@@ -216,7 +216,7 @@
     "Subscribe to Our Email Lists": "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988",
     "News and Events": "/news/",
     "Resources": "/document-library/",
-    "Request Technical Assistance": "/about/services/request-technical-assistance/"
+    "Request Assistance": "/about/services/request-technical-assistance/"
   },
   "languages": [
     {
@@ -294,12 +294,10 @@
     }
   },
   "cta_links": [
-    "Request Technical Assistance"
+    "Request Assistance"
   ],
-  "cta_short": {
-    "Request Technical Assistance": "Request Assistance"
-  },
+  "cta_short": {},
   "cta_home": {
-    "Request Technical Assistance": "services"
+    "Request Assistance": "services"
   }
 }
