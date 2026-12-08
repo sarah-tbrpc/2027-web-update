@@ -508,9 +508,12 @@ function render(){
   let sx=null; $('tl-feat-list').ontouchstart=e=>{ sx=e.touches[0].clientX; }; $('tl-feat-list').ontouchend=e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(fi+(dx<0?1:-1)); sx=null; };
   if(slides.length) show(0);
   // ?tag= links from elsewhere on the site
-  const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'Comprehensive Economic Development Strategy (CEDS) Committee'};
-  const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag, all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
-    if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=tag; $('tl-q').value=S.q; }
+  const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'Comprehensive Economic Development Strategy (CEDS) Committee',
+    /* old Document Library Pro tag slugs, so /document-tag/<slug>/ can redirect to ?tag=<slug> */
+    'tampa-bay-regional-planning-council':'Council',tbrpc:'Council','courtney-campbell':'Courtney Campbell Scenic Highway','stormwater-committee':'Stormwater Education and Training Committee',
+    tbrrc:'Regional Resiliency Coalition','coalition-workgroups':'Regional Resiliency Coalition','emergency-preparedness':'Emergency Management'};
+  const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag.replace(/-/g,' '), all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
+    if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=t; $('tl-q').value=S.q; }
   fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm,C.committeeColor); facet(fa,'areas','area',S.area,null,true);
   run();
 }
