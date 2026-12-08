@@ -29,7 +29,7 @@ CFG = {
         ['Economic Development', [420, 98]],
         ['Technical Assistance', [424, 101]],
     ],
-    # Place names that put a project in a county; three or more counties means Regional
+    # Place names that put a project in a county; three or more counties, or none, means Tampa Bay Region
     'counties': {
         'Citrus': ['citrus'], 'Hernando': ['hernando', 'brooksville'], 'Hillsborough': ['hillsborough'],
         'Manatee': ['manatee', 'bradenton'], 'Pasco': ['pasco', 'port richey', 'suncoast parkway'],
@@ -61,9 +61,11 @@ CSS = r'''
 #tbx-proj .pj-q{position:relative}
 #tbx-proj .pj-q input{padding-left:2.4rem}
 #tbx-proj .pj-q svg{position:absolute;left:.85rem;bottom:13px;width:16px;height:16px;color:var(--ink2);pointer-events:none}
+#tbx-proj select{-webkit-appearance:none;appearance:none;padding-right:2.3rem;line-height:39px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%231F2D33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;background-size:12px;transition:none}
+#tbx-proj select:hover{border-color:#9DB4BA}
 #tbx-proj input:focus,#tbx-proj select:focus{border-color:var(--t);outline:3px solid rgba(24,89,107,.18);outline-offset:0}
 #tbx-proj .pj-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;font-size:.92rem;color:var(--ink2)}
-#tbx-proj .pj-bar button{background:none;border:0;padding:0;font:600 .9rem var(--sans);color:var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#tbx-proj .pj-bar button{background:none!important;border:0;padding:0;text-transform:none!important;letter-spacing:0!important;font:600 .9rem var(--sans);color:var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #tbx-proj .pj-bar button[hidden]{display:none}
 #tbx-proj .pj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;list-style:none;margin:0;padding:0}
 #tbx-proj .pj-grid>li{margin:0;padding:0;min-width:0}
@@ -84,7 +86,7 @@ CSS = r'''
 #tbx-proj .pj-skel i{display:block;height:.8rem;border-radius:4px;margin:.35rem 0}
 @keyframes pjs{to{background-position:-200% 0}}
 #tbx-proj .pj-more{display:flex;justify-content:center;margin:1.5rem 0 0}
-#tbx-proj .pj-more button{min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n);cursor:pointer}
+#tbx-proj .pj-more button{text-transform:none!important;letter-spacing:0!important;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n);cursor:pointer}
 #tbx-proj .pj-more button:hover{background:var(--n);color:#fff}
 #tbx-proj .pj-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin:2.75rem 0 0;padding:1.4rem 1.6rem;border-radius:12px;background:#EEF4F5}
 #tbx-proj .pj-cta h2{font:800 1.3rem/1.3 var(--serif)!important;color:var(--n)!important;margin:0 0 .2rem!important;padding:0!important}
@@ -104,14 +106,14 @@ PIN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 
 JS = r'''
 (function(){
 var R=document.getElementById('tbx-proj'); if(!R||R.dataset.on) return; R.dataset.on=1;
-var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v2', PAGE=24, shown=PAGE;
+var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v3', PAGE=24, shown=PAGE;
 var wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 var API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
 var $=function(s){ return R.querySelector(s); };
 var q=$('#pj-q'), sp=$('#pj-prog'), sc=$('#pj-county'), sy=$('#pj-year'), grid=$('.pj-grid'), count=$('.pj-count'), clr=$('.pj-clear'), more=$('.pj-more');
 var PIN=R.getAttribute('data-pin');
 function txt(h){ var d=document.createElement('textarea'); d.innerHTML=String(h||'').replace(/<[^>]+>/g,' '); return d.value.replace(/\s+/g,' ').trim(); }
-function county(s){ s=s.toLowerCase(); var hit=Object.keys(C.counties).filter(function(k){ return C.counties[k].some(function(w){ return s.indexOf(w)>-1; }); }); return hit.length&&hit.length<3?hit:['Regional']; }
+function county(s){ s=s.toLowerCase(); var hit=Object.keys(C.counties).filter(function(k){ return C.counties[k].some(function(w){ return s.indexOf(w)>-1; }); }); return hit.length&&hit.length<3?hit:['Tampa Bay Region']; }
 function shape(posts,media){
   return posts.map(function(p){
     var t=txt(p.title.rendered), ex=txt(p.excerpt.rendered).replace(/\s*(\[(…|&hellip;|\.\.\.)\]|Read More.*)$/i,'');
@@ -157,7 +159,7 @@ function render(push){
 function boot(data){
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
-  var CO=Object.keys(C.counties).concat(['Regional']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
+  var CO=Object.keys(C.counties).concat(['Tampa Bay Region']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
