@@ -136,11 +136,9 @@ CSS = r"""
 #tbx-library .tl-feat{position:relative;margin-bottom:1.5rem}
 #tbx-library .tl-fin{display:flex;flex-direction:column;gap:.45rem}
 /* desktop: the card fills the space beside the search and never makes the row taller */
-@media (min-width:901px){#tbx-library .tl-fin{position:absolute;inset:0}
-  #tbx-library .tl-feat ol{flex:1;min-height:0}
-  #tbx-library .tl-feat .tl-card{height:100%}}
+@media (min-width:901px){#tbx-library .tl-fin{position:absolute;inset:0 0 auto 0}}
 #tbx-library .tl-fh{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-#tbx-library .tl-fk{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n)}
+#tbx-library .tl-fk{font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
 #tbx-library .tl-fnav{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--ink2)}
 #tbx-library .tl-fnav button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--n)}
 #tbx-library .tl-fnav button:hover{border-color:var(--t)}
@@ -148,12 +146,15 @@ CSS = r"""
 #tbx-library .tl-fnav[hidden]{display:none}
 #tbx-library .tl-feat ol{list-style:none;display:grid}
 #tbx-library .tl-feat .tl-card.has-img{flex-direction:row}
-#tbx-library .tl-feat .tl-thumb{flex:0 0 44%;aspect-ratio:auto;min-height:120px}
+#tbx-library .tl-feat .tl-card{background:#F7FAFB;border-color:#E3EBED;box-shadow:none}
+#tbx-library .tl-feat .tl-thumb{flex:0 0 96px;aspect-ratio:auto;min-height:108px}
+#tbx-library .tl-feat .tl-thumb .k{display:none}
+#tbx-library .tl-feat .tl-cb .k2{display:block;font-size:.66rem}
 #tbx-library .tl-feat .tl-thumb .k{font-size:.62rem;left:.45rem;top:.45rem}
-#tbx-library .tl-feat .tl-cb{padding:.8rem .95rem .85rem;gap:.3rem;min-width:0}
-#tbx-library .tl-feat .tl-card h3{font-size:.98rem}
-#tbx-library .tl-feat .tl-card p{font-size:.84rem;-webkit-line-clamp:3}
-#tbx-library .tl-feat .tl-card .d{font-size:.76rem}
+#tbx-library .tl-feat .tl-cb{padding:.65rem .85rem;gap:.2rem;min-width:0}
+#tbx-library .tl-feat .tl-card h3{font-size:.92rem}
+#tbx-library .tl-feat .tl-card p{font-size:.8rem;-webkit-line-clamp:2}
+#tbx-library .tl-feat .tl-card .d{font-size:.72rem}
 #tbx-library .tl-feat li{grid-area:1/1}
 #tbx-library .tl-feat li[hidden]{display:flex!important;visibility:hidden}
 #tbx-library .tl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:#fff;overflow:hidden}
@@ -282,7 +283,7 @@ CSS = r"""
 @media (max-width:900px){
   #tbx-library .tl-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "pop" "feat";gap:0;margin-bottom:1.5rem}
   #tbx-library .tl-top .tl-pop{margin:.8rem 0 1.5rem}
-  #tbx-library .tl-feat .tl-thumb{flex:0 0 110px;min-height:100px}
+  #tbx-library .tl-feat .tl-thumb{flex:0 0 88px;min-height:96px}
   #tbx-library .tl-feat{margin-bottom:0}
   /* type goes in the text, not over the small photo */
   #tbx-library .tl-feat .tl-thumb .k{display:none}
