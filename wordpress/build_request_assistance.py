@@ -14,8 +14,8 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-LEDE = ('Member governments and public agencies can contract directly with the Council for planning support '
-        'without a procurement process. Start here, and a planner will follow up to talk through the work.')
+LEDE = ('Member governments and public agencies can contract directly with the Council for planning support, '
+        'with a simpler process than a typical procurement. Start here, and a planner will follow up to talk through the work.')
 NOTE = 'Nonprofits and businesses can also contract with the Council at standard rates using this form.'
 CONFIRM = ('<h2>Thank You. We Have Your Request.</h2><p>A planner will follow up to talk through '
            'the work. A copy of your request has been sent to {Email:4}.</p>')
@@ -25,7 +25,7 @@ WHEN = ['Exploring, no deadline', 'Within 3 months', 'Within 1 month', 'Urgent']
 BUDGET = ['Not sure', 'Under $10,000', '$10,000 to $50,000', '$50,000 to $150,000', 'Over $150,000']
 STEPS = [('You describe the need.', 'A sentence or a page.'),
          ('We scope the work.', 'A short call, then a written estimate at member rates.'),
-         ('You approve a work order.', 'Your manager or board signs; no RFP.'),
+         ('You approve a work order.', 'Your manager or board signs off.'),
          ('Work begins.', 'We set the schedule together.')]
 LINKS = [('All Services', '/about/services/'), ('Past Projects', '/projects/')]
 
