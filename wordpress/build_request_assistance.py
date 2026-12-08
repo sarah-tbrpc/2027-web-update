@@ -103,6 +103,7 @@ CSS = '''
 .tbx-ra_wrapper .gfield_required{margin:0 0 0 .35rem!important;padding:0!important;font-style:normal!important;font-weight:500!important;font-size:.8rem!important;color:var(--ink2)!important}
 .tbx-ra_wrapper .gfield_description{font-size:.85rem;color:var(--ink2);margin-top:.35rem}
 @media (max-width:640px){.tbx-ra_wrapper .gfield--width-half{grid-column:span 12}}
+@media (max-width:767px){.tbx-ra-top{padding-left:20px;padding-right:20px}.tbx-ra_wrapper{padding-left:20px!important;padding-right:20px!important;margin-bottom:2.5rem!important}}
 .tbx-ra_wrapper .gfield_label,.tbx-ra_wrapper legend.gfield_label{gap:0!important;column-gap:0!important;font:700 .92rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 .45rem!important;padding:0!important}
 .tbx-ra_wrapper .gfield_required{font-weight:500;color:var(--ink2)!important;font-size:.8rem}
 .tbx-ra_wrapper input[type=text],.tbx-ra_wrapper input[type=email],.tbx-ra_wrapper input[type=tel],.tbx-ra_wrapper select,.tbx-ra_wrapper textarea{width:100%!important;min-height:46px;padding:.6rem .85rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background-color:#fff!important;font:500 1rem "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;box-shadow:none!important}
@@ -138,6 +139,7 @@ SIDE_CSS = '''
 .tbx-ra-side .lk{display:grid;gap:.6rem}
 .tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font:700 .95rem/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none!important;background:#fff}
 .tbx-ra-side .lk a:hover{background:var(--n);color:#fff!important}
+@media (max-width:767px){.tbx-ra-side{margin:0 20px 3rem}}
 .tbx-ra-side .note{margin:1.1rem 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}
 '''
 
