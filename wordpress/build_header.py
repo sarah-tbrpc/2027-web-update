@@ -163,10 +163,9 @@ EXTRA_CSS = '''
 #tbx-header .p-links li.p-cta>a{display:inline-flex!important;width:auto!important;gap:.6rem;align-items:center;padding:.6rem 1.15rem!important;border-radius:999px;background:var(--sun);color:#0E2229!important;font-weight:700!important;border:0!important}
 #tbx-header .p-links li.p-cta>a:hover,#tbx-header .p-links li.p-cta>a:focus-visible{background:#fff;color:#0E2229!important}
 #tbx-header .p-links li.p-cta>a svg{color:#0E2229!important}
-#tbx-header .subnav li.cta{padding-left:.5rem;display:flex;align-items:center}
-#tbx-header .subnav li.cta>a{background:var(--sun);color:#0E2229!important;border-radius:999px;border-bottom:0!important;padding:.32rem .95rem!important;font-weight:700;margin:.2rem 0;white-space:nowrap}
-#tbx-header .subnav li.cta>a:hover{background:#0E2229;color:#fff!important}
-#tbx-header .subnav li.cta>a[aria-current]{box-shadow:inset 0 0 0 2px #0E2229}
+#tbx-header .subnav li.cta>a{font-weight:800}
+#tbx-header .subnav li.cta>a::after{content:"\\2192";display:inline-block;margin-left:.4rem;color:#D9822B;font-weight:700;transition:transform .15s}
+#tbx-header .subnav li.cta>a:hover::after{transform:translateX(3px)}
 #tbx-header .p-links li.p-parent>a{font-weight:700!important}
 #tbx-header .p-links li.p-child>a{padding-left:1.25rem!important;font-size:.94em!important}
 #tbx-header .p-links li.p-child>a::before{content:"";position:absolute;left:.35rem;top:50%;width:.45rem;height:1.5px;background:var(--sun);opacity:.8}

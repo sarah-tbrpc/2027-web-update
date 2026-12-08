@@ -96,7 +96,7 @@ CSS = '''
 
 /* Gravity Forms: the form's CSS class is tbx-ra, so its wrapper is .tbx-ra_wrapper */
 .tbx-ra_wrapper{--n:#0E2229;--t:#18596B;--line:#C9D5D9;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif!important;color:var(--ink)}
-.tbx-ra_wrapper .gform_fields{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;row-gap:1.25rem!important;column-gap:1.5rem!important;list-style:none;margin:0!important;padding:0!important}
+.tbx-ra_wrapper .gform_fields{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;row-gap:1.5rem!important;column-gap:1.5rem!important;list-style:none;margin:0!important;padding:0!important}
 .tbx-ra_wrapper .gfield{grid-column:span 12;margin:0!important;padding:0!important;border:0!important;min-width:0}
 .tbx-ra_wrapper .gfield--width-half{grid-column:span 6}
 .tbx-ra_wrapper fieldset.gfield{border:0!important;padding:0!important;margin:0!important}
@@ -114,6 +114,9 @@ CSS = '''
 .tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.5rem}
 .tbx-ra_wrapper .gchoice{display:flex!important;align-items:center;gap:0!important;margin:0!important}
 .tbx-ra_wrapper .gchoice input[type=checkbox]{width:20px!important;height:20px!important;margin:0 .6rem 0 0!important;accent-color:var(--t);flex:none}
+.tbx-ra_wrapper fieldset.gfield>legend.gfield_label{float:left;width:100%;margin-bottom:.6rem!important}
+.tbx-ra_wrapper fieldset.gfield>legend+*{clear:both}
+.tbx-ra_wrapper .ginput_container_checkbox{padding-bottom:.35rem}
 .tbx-ra_wrapper .gfield_radio{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;gap:.6rem 2rem;min-height:46px}
 .tbx-ra_wrapper .gfield_radio .gchoice{width:auto!important;flex:none}
 .tbx-ra_wrapper .gchoice input[type=radio]{width:20px!important;height:20px!important;margin:0 .6rem 0 0!important;accent-color:var(--t);flex:none}
