@@ -153,7 +153,7 @@ function boot(data){
 }
 var cache=null; try{ cache=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
 if(cache&&cache.d) boot(cache.d);
-if(!cache||Date.now()-cache.t>36e5) load().then(function(d){ var changed=!cache||JSON.stringify(d)!==JSON.stringify(cache.d); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d})); }catch(e){} if(changed) boot(d); })
+load().then(function(d){ var changed=!cache||JSON.stringify(d)!==JSON.stringify(cache.d); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d})); }catch(e){} if(changed) boot(d); })
   .catch(function(){ if(!cache){ grid.innerHTML=''; count.textContent=''; var e=$('.pj-empty'); e.hidden=false; e.innerHTML='Projects could not be loaded. <a href="/category/recent-projects/">See all projects</a>.'; } });
 var tm; q.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(function(){ shown=PAGE; render(); },150); });
 [sp,sc,sy].forEach(function(s){ s.addEventListener('change',function(){ shown=PAGE; render(); }); });
