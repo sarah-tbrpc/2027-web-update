@@ -15,10 +15,10 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 LEDE = ('Member governments and public agencies can contract directly with the Council for planning support, '
-        'with a simpler process than a typical procurement. Start here, and a planner will follow up to talk through the work.')
+        'with a simpler process than a typical procurement. Submit a request below, and Council staff will contact you to discuss your project.')
 NOTE = 'Nonprofits and businesses can also contract with the Council at standard rates using this form.'
-CONFIRM = ('<h2>Thank You. We Have Your Request.</h2><p>A planner will follow up to talk through '
-           'the work. A copy of your request has been sent to {Email:4}.</p>')
+CONFIRM = ('<h2>Thank You. We Have Your Request.</h2><p>Council staff will contact you to discuss '
+           'your project. A copy of your request has been sent to {Email:4}.</p>')
 HELP = ['Planning or policy', 'Economic or fiscal analysis', 'Vulnerability assessment', 'GIS or mapping',
         '3D, AR, or visualization', 'Grant writing', 'Emergency exercise', 'Public engagement', 'Not sure yet']
 WHEN = ['Exploring, no deadline', 'Within 3 months', 'Within 1 month', 'Urgent']
@@ -68,8 +68,8 @@ def form():
                  'event': 'form_submission', 'toType': 'field', 'toField': '4', 'to': '4', 'bcc': '',
                  'from': '{admin_email}', 'fromName': 'Tampa Bay Regional Planning Council', 'replyTo': '',
                  'subject': 'We Received Your Technical Assistance Request',
-                 'message': '<p>Thank you for contacting the Tampa Bay Regional Planning Council. A planner will follow up '
-                            'to talk through the work.</p><p>Here is a copy of your request:</p>{all_fields}',
+                 'message': '<p>Thank you for contacting the Tampa Bay Regional Planning Council. Council staff will contact you '
+                            'to discuss your project.</p><p>Here is a copy of your request:</p>{all_fields}',
                  'disableAutoformat': False, 'routing': None}
     conf = {'id': 'tbxraconf0001', 'name': 'Default Confirmation', 'isDefault': True, 'type': 'message',
             'message': CONFIRM, 'url': '', 'pageId': '', 'queryString': '', 'disableAutoformat': False}
