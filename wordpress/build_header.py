@@ -82,7 +82,8 @@ def header(embed):
         k = s['key']; su = '#' if s.get('no_page') else u(s['label'], s.get('url'))
         tabs += f'<li role="presentation"{" class=grp" if s.get("group") else ""}><button type="button" role="tab" id="tbx-t-{k}" aria-controls="tbx-p-{k}" aria-selected="false" tabindex="-1" data-href="{su}">{t(s["label"])}</button></li>'
         # a link can be [parent, [children]]: the parent shows as a sub-heading link with its children indented under it
-        lis = ''.join(f'<li>{a(l, inner=t(l) + ARROW)}</li>' if isinstance(l, str) else
+        CTA = set(M.get('cta_links', []))
+        lis = ''.join((f'<li class="p-cta" data-short="{html.escape(M.get("cta_short", {}).get(l, l))}">{a(l, inner=t(l) + ARROW)}</li>' if l in CTA else f'<li>{a(l, inner=t(l) + ARROW)}</li>') if isinstance(l, str) else
                       f'<li class="p-parent">{a(l[0], inner=t(l[0]) + ARROW)}</li>' + ''.join(f'<li class="p-child">{a(c, inner=t(c) + ARROW)}</li>' for c in l[1])
                       for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
@@ -157,6 +158,15 @@ RESET_CSS = '''#tbx-header{font-weight:400;font-style:normal;letter-spacing:norm
 #tbx-header nav{margin:0}
 '''
 EXTRA_CSS = '''
+/* Call-to-action link (menu.json cta_links): a sun-colored button at the end of its section's list and tab strip */
+#tbx-header .p-links li.p-cta{border:0!important;margin-top:1.1rem}
+#tbx-header .p-links li.p-cta>a{display:inline-flex!important;width:auto!important;gap:.6rem;align-items:center;padding:.6rem 1.15rem!important;border-radius:999px;background:var(--sun);color:#0E2229!important;font-weight:700!important;border:0!important}
+#tbx-header .p-links li.p-cta>a:hover,#tbx-header .p-links li.p-cta>a:focus-visible{background:#fff;color:#0E2229!important}
+#tbx-header .p-links li.p-cta>a svg{color:#0E2229!important}
+#tbx-header .subnav li.cta{padding-left:.5rem;display:flex;align-items:center}
+#tbx-header .subnav li.cta>a{background:var(--sun);color:#0E2229!important;border-radius:999px;border-bottom:0!important;padding:.32rem .95rem!important;font-weight:700;margin:.2rem 0;white-space:nowrap}
+#tbx-header .subnav li.cta>a:hover{background:#0E2229;color:#fff!important}
+#tbx-header .subnav li.cta>a[aria-current]{box-shadow:inset 0 0 0 2px #0E2229}
 #tbx-header .p-links li.p-parent>a{font-weight:700!important}
 #tbx-header .p-links li.p-child>a{padding-left:1.25rem!important;font-size:.94em!important}
 #tbx-header .p-links li.p-child>a::before{content:"";position:absolute;left:.35rem;top:50%;width:.45rem;height:1.5px;background:var(--sun);opacity:.8}
@@ -404,7 +414,7 @@ JS = r'''(function(){
         if(qs){ if(pv) return; var have=new URLSearchParams(location.search), ok=true; new URLSearchParams(qs).forEach(function(v,k){ if(have.get(k)!==v) ok=false; }); if(!ok) return; qb=1e3; }
         var score=(exact?1e6:0)+qb+c.p.length+(c.a?1:0); if(!best||score>best.score) best={score:score,as:as,cur:c.a}; }); });
     if(!best) return;
-    best.as.forEach(function(a){ var li=el('li'), x=el('a',null,a.textContent.trim()); x.href=a.getAttribute('href'); if(a.target){ x.target=a.target; x.rel='noopener'; } if(a===best.cur) x.setAttribute('aria-current','page'); li.appendChild(x); ul.appendChild(li); });
+    best.as.forEach(function(a){ var pc=a.parentElement.classList.contains('p-cta'), li=el('li',pc?'cta':null), x=el('a',null,pc&&a.parentElement.dataset.short||a.textContent.trim()); if(pc) x.setAttribute('aria-label',a.textContent.trim()); x.href=a.getAttribute('href'); if(a.target){ x.target=a.target; x.rel='noopener'; } if(a===best.cur) x.setAttribute('aria-current','page'); li.appendChild(x); ul.appendChild(li); });
     sn.hidden=false; sn.classList.add('scroll-strip');
     function mk(dir,label){ var b=el('button','strip-arrow '+dir); b.type='button'; b.setAttribute('aria-label',label); b.tabIndex=-1;
       b.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(dir==='prev'?'M8.25 1.5L3.75 6l4.5 4.5':'M3.75 1.5L8.25 6l-4.5 4.5')+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>';

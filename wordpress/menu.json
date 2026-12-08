@@ -49,7 +49,9 @@
         "Emergency Management",
         "Environmental Planning",
         "Economic Development",
-        "Technical Assistance"
+        "Civic Technology",
+        "Geographic Information Systems",
+        "Request Technical Assistance"
       ]
     },
     {
@@ -100,23 +102,20 @@
       ]
     },
     {
-      "key": "technical",
-      "label": "Technical Assistance",
+      "key": "civictech",
+      "label": "Civic Technology",
       "url": "#",
       "links": [
-        [
-          "Civic Technology",
-          [
-            "Planning and Design Visualization"
-          ]
-        ],
-        [
-          "Geographic Information Systems",
-          [
-            "GeoHub - GIS Data",
-            "Resilience Roadmap"
-          ]
-        ]
+        "Planning and Design Visualization"
+      ]
+    },
+    {
+      "key": "gis",
+      "label": "Geographic Information Systems",
+      "url": "#",
+      "links": [
+        "GeoHub - GIS Data",
+        "Resilience Roadmap"
       ]
     },
     {
@@ -216,7 +215,7 @@
     "Subscribe to Our Email Lists": "https://visitor.r20.constantcontact.com/d.jsp?llr=6spvu5bab&p=oi&m=6spvu5bab&sit=vbnccthcb&f=65483342-421f-4b59-a439-a60a925fd988",
     "News and Events": "/news/",
     "Resources": "/document-library/",
-    "Technical Assistance": "/about/services/technical-assistance/"
+    "Request Technical Assistance": "/about/services/request-technical-assistance/"
   },
   "languages": [
     {
@@ -292,5 +291,11 @@
         "Featured"
       ]
     }
+  },
+  "cta_links": [
+    "Request Technical Assistance"
+  ],
+  "cta_short": {
+    "Request Technical Assistance": "Request Assistance"
   }
 }
