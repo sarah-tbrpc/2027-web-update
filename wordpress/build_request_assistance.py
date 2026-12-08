@@ -91,7 +91,7 @@ CSS = '''
 .tbx-ra-top nav li+li::before{content:"\\203A";margin-right:.4rem;color:#8A979C}
 .tbx-ra-top nav a{color:var(--hd);text-decoration:underline;text-underline-offset:3px}
 .tbx-ra-top h1{font:900 clamp(34px,4.2vw,54px)/1.08 "Merriweather",Georgia,serif;color:var(--hd);margin:0 0 .9rem;letter-spacing:normal}
-.tbx-ra-top p{font-size:1.1rem;line-height:1.6;color:var(--ink2);max-width:46em;margin:0 0 2rem}
+.tbx-ra-top p{font-size:1.1rem;line-height:1.6;color:var(--ink2);max-width:none!important;margin:0 0 2rem}
 
 /* Gravity Forms: the form's CSS class is tbx-ra, so its wrapper is .tbx-ra_wrapper */
 .tbx-ra_wrapper{--n:#0E2229;--t:#18596B;--line:#C9D5D9;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif!important;color:var(--ink)}
