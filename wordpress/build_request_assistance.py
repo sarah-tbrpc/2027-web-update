@@ -128,15 +128,15 @@ CSS = '''
 
 SIDE_CSS = '''
 .tbx-ra-side{--n:#0E2229;--t:#18596B;--ink:#1F2D33;--ink2:#4A5A60;font-family:"Public Sans",system-ui,sans-serif;background:#EEF4F5;border-radius:10px;padding:1.4rem 1.4rem 1.5rem;color:var(--ink)}
-.tbx-ra-side h2{font:800 1.1rem/1.3 "Merriweather",Georgia,serif;color:var(--n);margin:0 0 1rem}
+.tbx-ra-side h2{font:800 1.5rem/1.25 "Merriweather",Georgia,serif!important;color:var(--n)!important;margin:0 0 1.15rem!important;padding:0!important;text-transform:none!important}
 .tbx-ra-side ol{list-style:none;margin:0 0 1.25rem;padding:0;counter-reset:s}
 .tbx-ra-side li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #D3E0E3;margin:0}
 .tbx-ra-side li:first-child{border-top:0;padding-top:0}
 .tbx-ra-side li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--n);color:#fff;font:700 .85rem/1 "Public Sans",system-ui,sans-serif}
-.tbx-ra-side b{display:block;font-weight:700;color:var(--n)}
-.tbx-ra-side span{color:var(--ink2);font-size:.93rem;line-height:1.45}
+.tbx-ra-side b{display:block;font:700 1rem/1.35 "Public Sans",system-ui,sans-serif;color:var(--n);margin-bottom:.15rem}
+.tbx-ra-side span{display:block;color:var(--ink2);font-size:.9rem;line-height:1.45}
 .tbx-ra-side .lk{display:grid;gap:.6rem}
-.tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font-weight:700;text-decoration:none!important;background:#fff}
+.tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font:700 .95rem/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none!important;background:#fff}
 .tbx-ra-side .lk a:hover{background:var(--n);color:#fff!important}
 .tbx-ra-side .note{margin:1.1rem 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}
 '''
