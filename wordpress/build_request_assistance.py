@@ -26,7 +26,7 @@ BUDGET = ['Not sure', 'Under $10,000', '$10,000 to $50,000', '$50,000 to $150,00
 STEPS = [('You describe the need.', 'A sentence or a page.'),
          ('We scope the work.', 'A short call, then a written estimate at member rates.'),
          ('You approve a work order.', 'Your manager or board signs; no RFP.'),
-         ('Work begins.', 'Most projects start within a month.')]
+         ('Work begins.', 'We set the schedule together.')]
 LINKS = [('All Services', '/about/services/'), ('Past Projects', '/projects/')]
 
 
