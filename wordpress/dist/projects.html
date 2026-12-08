@@ -74,14 +74,14 @@
 </div>
 <script>(function(){
 var R=document.getElementById('tbx-proj'); if(!R||R.dataset.on) return; R.dataset.on=1;
-var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v3', PAGE=24, shown=PAGE;
+var C=JSON.parse(R.getAttribute('data-cfg')), KEY='tbx-proj-v4', PAGE=24, shown=PAGE;
 var wpApi=document.querySelector('link[rel="https://api.w.org/"]');
 var API=wpApi?wpApi.href.replace(/\/?$/,'/')+'wp/v2/':'https://tbrpc.org/wp-json/wp/v2/';
 var $=function(s){ return R.querySelector(s); };
 var q=$('#pj-q'), sp=$('#pj-prog'), sc=$('#pj-county'), sy=$('#pj-year'), grid=$('.pj-grid'), count=$('.pj-count'), clr=$('.pj-clear'), more=$('.pj-more');
 var PIN=R.getAttribute('data-pin');
 function txt(h){ var d=document.createElement('textarea'); d.innerHTML=String(h||'').replace(/<[^>]+>/g,' '); return d.value.replace(/\s+/g,' ').trim(); }
-function county(s){ s=s.toLowerCase(); var hit=Object.keys(C.counties).filter(function(k){ return C.counties[k].some(function(w){ return s.indexOf(w)>-1; }); }); return hit.length&&hit.length<3?hit:['Tampa Bay Region']; }
+function county(s){ s=s.toLowerCase(); var hit=Object.keys(C.counties).filter(function(k){ return C.counties[k].some(function(w){ return s.indexOf(w)>-1; }); }); return hit.length&&hit.length<3?hit:['Multiple Counties']; }
 function shape(posts,media){
   return posts.map(function(p){
     var t=txt(p.title.rendered), ex=txt(p.excerpt.rendered).replace(/\s*(\[(…|&hellip;|\.\.\.)\]|Read More.*)$/i,'');
@@ -127,7 +127,7 @@ function render(push){
 function boot(data){
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
-  var CO=['Tampa Bay Region'].concat(Object.keys(C.counties)).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
+  var CO=['Multiple Counties'].concat(Object.keys(C.counties)).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
