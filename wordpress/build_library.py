@@ -121,7 +121,11 @@ CSS = r"""
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.25rem}
-#tbx-library h2{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;padding-bottom:5px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
+#tbx-library h2,#tbx-library h1.tl-title{display:inline-block;font:900 36px/1.2 var(--serif);color:var(--hd)!important;letter-spacing:normal;padding-bottom:5px;border-bottom:4px solid #E59642;margin:0 0 1.1rem}
+#tbx-library .tl-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0 0 1.25rem;padding:0;font-size:.9rem;color:var(--ink2)}
+#tbx-library .tl-crumbs li{margin:0;display:flex;align-items:center}
+#tbx-library .tl-crumbs li+li::before{content:"\203A";margin:0 .55rem;opacity:.7;font-size:1.15em;line-height:1}
+#tbx-library .tl-crumbs a{color:var(--n);text-decoration:underline;text-underline-offset:3px}
 #tbx-library .tl-feat[hidden]{display:none}
 #tbx-library .tl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"intro feat" "pop .";gap:.9rem 2.5rem;align-items:stretch;margin-bottom:1.5rem}
 #tbx-library .tl-intro{grid-area:intro}
@@ -295,7 +299,7 @@ CSS = r"""
   #tbx-library .tl-pop button{padding:.15rem .1rem}
   #tbx-library .tl-feat .tl-cb{padding:.6rem .75rem;gap:.15rem}
   #tbx-library .tl-feat .tl-card h3{font-size:.9rem}
-  #tbx-library h2{font-size:28px}
+  #tbx-library h2,#tbx-library h1.tl-title{font-size:28px}
   #tbx-library .tl-card.has-img{flex-direction:row}
   #tbx-library .tl-card.has-img .tl-thumb{flex:0 0 76px;aspect-ratio:auto;min-height:76px}
   #tbx-library .tl-card.has-img .tl-thumb .k,#tbx-library .tl-card p{display:none}
@@ -328,15 +332,23 @@ HELP = f"""  <section class="tl-help" aria-labelledby="tl-help-h"><h2 id="tl-hel
 
 # Title and intro, off because the page banner already says "Document Library"; set True to show them
 SHOW_HEAD = False
+# No photo banner on the page: the widget shows a breadcrumb and the page title "Document Library".
+# Set False if the page keeps its banner (then the heading reads "Browse the Library").
+NO_BANNER = True
+CRUMBS = [['Home', '/'], ['Document Library', '']]
 HEAD = """  <div class="tl-head">
     <h1>Document Library</h1>
     <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and area.</p>
   </div>
 """
 
+CRUMB_HTML = '<nav class="tl-crumbs" aria-label="Breadcrumb"><ol>' + ''.join(
+    f'<li><a href="{u}">{t}</a></li>' if u else f'<li aria-current="page">{t}</li>' for t, u in CRUMBS) + '</ol></nav>'
+TITLE = (CRUMB_HTML + '<h1 class="tl-title" id="tl-browse-h">Document Library</h1>') if NO_BANNER else '<h2 class="tl-title" id="tl-browse-h">Browse the Library</h2>'
+
 HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
 {HEAD if SHOW_HEAD else ''}  <section class="tl-browse" aria-labelledby="tl-browse-h">
-    <div class="tl-top"><div class="tl-intro"><h2 id="tl-browse-h">Browse the Library</h2>
+    <div class="tl-top"><div class="tl-intro">{TITLE}
     <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, committee, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
     </div>
