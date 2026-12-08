@@ -45,6 +45,7 @@
 #tbx-proj .pj-skel i{display:block;height:.8rem;border-radius:4px;margin:.35rem 0}
 @keyframes pjs{to{background-position:-200% 0}}
 #tbx-proj .pj-more{display:flex;justify-content:center;margin:1.5rem 0 0}
+#tbx-proj [hidden]{display:none!important}
 #tbx-proj .pj-more button{text-transform:none!important;letter-spacing:0!important;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n);cursor:pointer}
 #tbx-proj .pj-more button:hover{background:var(--n);color:#fff}
 #tbx-proj .pj-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin:2.75rem 0 0;padding:1.4rem 1.6rem;border-radius:12px;background:#EEF4F5}
@@ -121,7 +122,7 @@ function render(push){
   clr.hidden=!(S.q||S.program||S.county||S.year);
   grid.innerHTML=L.length?L.slice(0,shown).map(card).join(''):'';
   var e=$('.pj-empty'); if(e) e.hidden=!!L.length;
-  more.hidden=L.length<=shown; more.querySelector('button').textContent='Show '+Math.min(PAGE,L.length-shown)+' More';
+  more.hidden=L.length<=shown; if(!more.hidden) more.querySelector('button').textContent='Show '+Math.min(PAGE,L.length-shown)+' More';
   if(push!==false){ var u=new URL(location.href); ['q','program','county','year'].forEach(function(k){ if(S[k]) u.searchParams.set(k,S[k]); else u.searchParams.delete(k); }); history.replaceState(null,'',u); }
 }
 function boot(data){
