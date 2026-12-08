@@ -106,6 +106,9 @@ CSS = '''
 .tbx-ra_wrapper .gchoice{display:flex!important;align-items:center;gap:.55rem;margin:0!important}
 .tbx-ra_wrapper .gchoice input[type=checkbox]{width:20px!important;height:20px!important;margin:0!important;accent-color:var(--t);flex:none}
 .tbx-ra_wrapper .gchoice label{font:500 .95rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0!important;max-width:none!important}
+.tbx-ra_wrapper .ginput_container_consent{display:flex!important;align-items:flex-start;gap:.6rem}
+.tbx-ra_wrapper .ginput_container_consent input[type=checkbox]{width:20px!important;height:20px!important;margin:.15rem 0 0!important;flex:none;accent-color:var(--t)}
+.tbx-ra_wrapper .ginput_container_consent label{font:400 .95rem/1.45 "Public Sans",system-ui,sans-serif!important;color:var(--ink2)!important;margin:0!important;padding:0!important;max-width:none!important}
 .tbx-ra_wrapper .gform_footer{margin-top:1.25rem!important;padding:0!important}
 .tbx-ra_wrapper .gform_button,.tbx-ra_wrapper input[type=submit]{display:inline-flex;align-items:center;min-height:46px;padding:0 1.5rem!important;border:0!important;border-radius:999px!important;background:var(--n)!important;color:#fff!important;font:700 1rem "Public Sans",system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
 .tbx-ra_wrapper .gform_button:hover{background:var(--t)!important}

@@ -1,0 +1,5 @@
+/* Gravity Forms consent checkbox: box and sentence side by side, matching the site's body text.
+   Paste into Elementor: Site Settings > Custom CSS. Applies to every Gravity Form on the site. */
+.ginput_container_consent{display:flex!important;align-items:flex-start;gap:.6rem}
+.ginput_container_consent input[type=checkbox]{width:20px!important;height:20px!important;margin:.15rem 0 0!important;flex:none;accent-color:#18596B}
+.ginput_container_consent label.gfield_consent_label{font:400 .95rem/1.45 "Public Sans",system-ui,sans-serif!important;color:#4A5A60!important;margin:0!important;padding:0!important;max-width:none!important}
