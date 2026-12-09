@@ -1213,7 +1213,7 @@ def page(title, note, body_css, body, current='', subnav_items=None):
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 {header(current, subnav_items)}
-<main id="main"{"" if "Homepage" in title else ' class="narrow-page"'}>
+<main id="main"{"" if ("Homepage" in title or 'class="wrap doc' in body) else ' class="narrow-page"'}>
 {body}
 </main>
 {footer()}
@@ -3955,7 +3955,7 @@ def sub_page(key, d, src_title, slug, tab):
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
-    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + NARROW_CSS + CW_CSS + VAL_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
+    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + NARROW_CSS + CW_CSS + VAL_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), body + EMAIL_BAND, '', prog_sub(d['title'])))
 
 # ============================================================ COMMITTEE PAGES
 COMMITTEES = {
@@ -4243,7 +4243,6 @@ def committee_page(key,d):
     hero=body[:body.index('</section>')+len('</section>')].lstrip()
     body=hero+committee_doc(key, d, past)
     # every committee page uses the same 1140px column as the ABCM Strategic Plan page
-    body = f'<div class="narrow-page">{body}</div>'
     css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
     css += CW_CSS + VAL_CSS
     if key=='abcm':

@@ -190,5 +190,656 @@
     "from businesses and agencies along the route"
    ]
   ]
+ },
+ "sub:economy/edd": {
+  "title": "What the Economic Development District Is Worth",
+  "lede": "Federal economic development dollars go to places that can show a regional plan. The district and its strategy are what make Tampa Bay projects eligible.",
+  "members": "A route to matching federal funds for job-creating projects, letters confirming consistency with the regional strategy, and a lower administrative cost for every grant application.",
+  "public": "Roads, water lines, workforce programs, and business recovery projects paid for with federal dollars that would otherwise go to other regions.",
+  "region": "Six counties presenting one strategy instead of competing against each other, kept current every year instead of the required five.",
+  "proof": [
+   [
+    "Since 2003",
+    "federally designated district"
+   ],
+   [
+    "6 counties",
+    "and all their cities covered"
+   ],
+   [
+    "Every year",
+    "CEDS update, beyond the 5-year federal rule"
+   ]
+  ]
+ },
+ "sub:economy/impact-analysis": {
+  "title": "What Independent Economic Analysis Is Worth",
+  "lede": "Big decisions go better when everyone starts from numbers they trust. The Council offers professional economic and fiscal modeling at low cost, from a neutral public source.",
+  "members": "IMPLAN and REMI modeling at a fraction of consulting rates, for new businesses, relocations, transportation projects, and policy decisions.",
+  "public": "Clear estimates of what a project means for jobs and tax revenue, so public money goes to the projects that pay off.",
+  "region": "A neutral analyst trusted by local governments, the state, chambers, and policy groups alike, which helps decisions move forward instead of stalling over whose numbers are right.",
+  "proof": [
+   [
+    "Since 1999",
+    "economic and fiscal impact analysis"
+   ],
+   [
+    "IMPLAN & REMI",
+    "professional models"
+   ],
+   [
+    "Low cost",
+    "for members and partners"
+   ]
+  ]
+ },
+ "sub:economy/business-continuity": {
+  "title": "What Business Recovery Support Is Worth",
+  "lede": "Many small businesses that close after a disaster never reopen. Help in the first weeks and months keeps jobs and local tax base in the community.",
+  "members": "A recovery grants coordinator who knows the federal and state programs, helping local governments and economic development groups find and use recovery money.",
+  "public": "Businesses that reopen sooner, jobs that come back faster, and practical preparedness advice for small business owners.",
+  "region": "A faster economic recovery across county lines, and less money left unclaimed because no one knew where to apply.",
+  "proof": [
+   [
+    "EDA-funded",
+    "recovery grants coordinator"
+   ],
+   [
+    "Project Phoenix",
+    "business recovery exercise"
+   ],
+   [
+    "1 hub",
+    "for recovery resources and contacts"
+   ]
+  ]
+ },
+ "sub:economy/data-centers": {
+  "title": "What Shared Research on Data Centers Is Worth",
+  "lede": "Data center proposals raise hard questions about water, power, noise, heat, and tax revenue. Researching them once for the whole region saves every county from starting over.",
+  "members": "Ready-to-use research, sample ordinances, and policy guidance while a moratorium is in place, without paying for a separate study.",
+  "public": "Decisions about large facilities made with clear information about water, noise, heat, and community benefits.",
+  "region": "Consistent, well-informed policies across the region, so no community is caught unprepared or played against its neighbors.",
+  "proof": [
+   [
+    "2026",
+    "hub launched"
+   ],
+   [
+    "1 debrief",
+    "on impacts, mitigation, and policy"
+   ],
+   [
+    "Regional",
+    "inventory of existing data centers"
+   ]
+  ]
+ },
+ "sub:economy/prosperity-committee": {
+  "title": "What a Regional Prosperity Committee Is Worth",
+  "lede": "The region's economic strategy only matters if it turns into action. This committee keeps partners working on the same priorities.",
+  "members": "A seat at the table where regional economic priorities and eligibility for federal funding are set.",
+  "public": "Attention to the problems residents feel, such as housing costs and workforce shortages, at a regional scale.",
+  "region": "Economic development partners aligned on shared goals instead of working in parallel, which is hard to measure but shows up in results.",
+  "proof": [
+   [
+    "CEDS",
+    "the strategy the committee carries out"
+   ],
+   [
+    "2026",
+    "committee meetings on workforce constraints"
+   ],
+   [
+    "Initiatives Plan",
+    "2025–2029 priority"
+   ]
+  ]
+ },
+ "sub:civictech/visualization": {
+  "title": "What Seeing a Plan First Is Worth",
+  "lede": "A realistic 3D view can settle questions that hours of public comment cannot. Seeing a project before it is built prevents surprises and costly redesigns.",
+  "members": "3D models, renderings, flythroughs, and flood visualization at member cost, without hiring a specialized firm for each project.",
+  "public": "Plans residents can actually picture, including what flood water would look like on their own streets.",
+  "region": "Better informed decisions and more public trust in the plans that shape the region.",
+  "proof": [
+   [
+    "3D, AR, and VR",
+    "visualization services"
+   ],
+   [
+    "Flood",
+    "visualization in realistic settings"
+   ],
+   [
+    "Before & after",
+    "images for phasing and plans"
+   ]
+  ]
+ },
+ "sub:civictech/storymaps": {
+  "title": "What Telling the Story Well Is Worth",
+  "lede": "Good data does little if no one can understand it. StoryMaps and resource hubs put complex topics in plain view.",
+  "members": "Custom StoryMaps, hubs, and web apps that explain plans and data to residents and officials, built by staff who know the region.",
+  "public": "One trusted place to learn about topics like red tide, hurricanes, shorelines, and flooding.",
+  "region": "A better informed public and shared understanding of regional challenges, which makes cooperation easier.",
+  "proof": [
+   [
+    "4 hubs",
+    "data centers, shorelines, red tide, and hurricanes"
+   ],
+   [
+    "StoryMaps",
+    "on seagrass, flooding, and the Council"
+   ],
+   [
+    "Built for partners",
+    "including a neighboring regional council"
+   ]
+  ]
+ },
+ "sub:civictech/drones": {
+  "title": "What a Regional Drone Program Could Be Worth",
+  "lede": "Aerial imagery helps with planning, inspections, and storm damage assessment, but few small governments can run their own drone program.",
+  "members": "Shared access to drone imagery and expertise without buying equipment, training pilots, and managing compliance alone.",
+  "public": "Faster damage assessments after storms and better information for local projects.",
+  "region": "Equipment and expertise shared across communities instead of duplicated in each one.",
+  "proof": [
+   [
+    "Initiatives Plan",
+    "2025–2029 expansion"
+   ],
+   [
+    "GIS Group",
+    "discussed regional drone programs in 2025"
+   ],
+   [
+    "Coming soon",
+    "services and timing to be posted"
+   ]
+  ]
+ },
+ "sub:civictech/survey": {
+  "title": "Why Your Answers Matter",
+  "lede": "The Civic Tech Program is built around what member governments actually need. Survey responses decide which tools and trainings come first.",
+  "members": "Services and trainings shaped by your community's needs, not a one-size-fits-all menu.",
+  "public": "Better maps, dashboards, and public information from local governments that have the right tools.",
+  "region": "Shared tools and training that help every community, large or small, use data and technology well.",
+  "proof": [
+   [
+    "2025",
+    "Civic Tech Program announced"
+   ],
+   [
+    "Maps, apps, and training",
+    "on the menu"
+   ],
+   [
+    "Your input",
+    "sets the priorities"
+   ]
+  ]
+ },
+ "sub:maps/geohub": {
+  "title": "What Shared Regional Data Is Worth",
+  "lede": "When every city collects the same data alone, the region pays for it many times. The GeoHub makes regional data free to everyone.",
+  "members": "Free regional GIS data and tools to download before starting a new analysis or paying for data.",
+  "public": "Open maps and data for residents, students, businesses, and reporters.",
+  "region": "One consistent set of regional data, so partners spend their time on solutions instead of reconciling numbers.",
+  "proof": [
+   [
+    "Free",
+    "to explore and download"
+   ],
+   [
+    "TBRIC",
+    "flood data for local governments"
+   ],
+   [
+    "Growing",
+    "new data, StoryMaps, and tools"
+   ]
+  ]
+ },
+ "sub:maps/web-maps": {
+  "title": "What Putting Analysis in Front of People Is Worth",
+  "lede": "Analysis locked in a report helps few people. Web maps and dashboards let anyone explore the findings.",
+  "members": "Interactive maps and dashboards for Council programs, and help using regional flood tools in vulnerability assessments.",
+  "public": "Maps anyone can open in a web browser to see how the region and the bay are changing.",
+  "region": "Award-winning regional mapping that raises the standard for everyone who uses it.",
+  "proof": [
+   [
+    "2024",
+    "Esri Special Achievement in GIS Award, with Halff"
+   ],
+   [
+    "TBRIC",
+    "flood tools and best practices"
+   ],
+   [
+    "StoryMaps",
+    "on seagrass and regional topics"
+   ]
+  ]
+ },
+ "sub:maps/indicators": {
+  "title": "What One Set of Regional Numbers Is Worth",
+  "lede": "Plans, grant applications, and news stories are stronger when they start from the same figures. Regional Indicators gathers them in one place.",
+  "members": "Current figures for grant applications and reports, each with its source, without pulling data from a dozen agencies.",
+  "public": "An honest, sourced picture of how the region is doing.",
+  "region": "Shared facts that let partners measure progress on the same terms.",
+  "proof": [
+   [
+    "Federal & state",
+    "sources pulled on a schedule"
+   ],
+   [
+    "Every figure",
+    "shows its source"
+   ],
+   [
+    "CEDS-aligned",
+    "indicator groups"
+   ]
+  ]
+ },
+ "sub:maps/gis-group": {
+  "title": "What a Regional GIS Network Is Worth",
+  "lede": "GIS staff in small cities often work alone. A regional group connects them to peers, agencies, and universities.",
+  "members": "Quarterly access to state and federal agencies, universities, and peers, and a place to solve data gaps together.",
+  "public": "Better local maps and services from staff who share methods and data.",
+  "region": "Fewer duplicated datasets, shared standards, and a stronger regional GIS workforce.",
+  "proof": [
+   [
+    "Quarterly",
+    "online meetings"
+   ],
+   [
+    "Free",
+    "for member government staff"
+   ],
+   [
+    "State, federal & university",
+    "presenters"
+   ]
+  ]
+ },
+ "sub:maps/roadmap": {
+  "title": "What a Regional Project Inventory Is Worth",
+  "lede": "Knowing what neighbors are already building helps every community avoid gaps and duplication.",
+  "members": "A map of resiliency projects across the region to find partners, compare approaches, and strengthen grant applications.",
+  "public": "A transparent view of the projects underway to protect communities from flooding and heat.",
+  "region": "A shared picture of regional progress that helps target money where the gaps are.",
+  "proof": [
+   [
+    "7 counties",
+    "in the Coalition boundary"
+   ],
+   [
+    "6 topics",
+    "from flooding to economic development"
+   ],
+   [
+    "Open",
+    "anyone can add a project"
+   ]
+  ]
+ },
+ "sub:maps/dri": {
+  "title": "What Easy Answers on DRIs Are Worth",
+  "lede": "Questions about Developments of Regional Impact still come up in property sales and permitting. A public map answers many of them in minutes.",
+  "members": "Fewer staff hours spent answering DRI questions, with a map layer anyone can check first.",
+  "public": "A quick way to see whether a property lies inside a DRI before calling an agency.",
+  "region": "Institutional knowledge from decades of regional review, kept available and accurate.",
+  "proof": [
+   [
+    "GeoHub",
+    "DRI boundaries layer"
+   ],
+   [
+    "Free",
+    "to view and download"
+   ],
+   [
+    "Guidance",
+    "on development orders and state records"
+   ]
+  ]
+ },
+ "sub:resiliency/coalition": {
+  "title": "What the Resiliency Coalition Is Worth",
+  "lede": "Flooding and heat do not stop at city limits. The Coalition lets local governments plan with the same data and the same goals.",
+  "members": "Free membership, shared plans and model ordinances, and work groups that turn ideas into fundable projects.",
+  "public": "Communities better protected from flooding and heat, with less money spent on projects that work against each other.",
+  "region": "Partnership across 7 counties and more than 100 partners, the kind of trust that cannot be bought quickly when a crisis arrives.",
+  "proof": [
+   [
+    "7 counties",
+    "and 26 municipalities"
+   ],
+   [
+    "100+",
+    "private partners"
+   ],
+   [
+    "Since 2018",
+    "coordinating across county lines"
+   ]
+  ]
+ },
+ "sub:resiliency/action-plan": {
+  "title": "What a Regional Resiliency Plan Is Worth",
+  "lede": "A shared plan lets every community start from tested goals instead of writing its own from scratch.",
+  "members": "11 goals and dozens of ready-made actions to adopt, plus a model shoreline ordinance, with no obligation.",
+  "public": "Consistent, proven approaches to protecting homes, roads, and shorelines.",
+  "region": "One direction for the whole region, aligned with federal goals, which strengthens every funding request.",
+  "proof": [
+   [
+    "11 goals",
+    "with objectives and actions"
+   ],
+   [
+    "2022",
+    "approved by the Council"
+   ],
+   [
+    "10 workshops",
+    "shaped the plan"
+   ]
+  ]
+ },
+ "sub:resiliency/coastal-master-plan": {
+  "title": "What a Coastal Master Plan Is Worth",
+  "lede": "Flood efforts today are often fragmented. A regional plan sets priorities so money goes to the projects that protect the most people.",
+  "members": "A prioritized list of flood projects and a funding roadmap to support local grant applications.",
+  "public": "Flood protection and restoration focused where communities are most vulnerable.",
+  "region": "A long-term framework that replaces piecemeal projects with a coordinated strategy.",
+  "proof": [
+   [
+    "2,200+ sq. mi.",
+    "plan area"
+   ],
+   [
+    "4 years",
+    "grant-funded planning"
+   ],
+   [
+    "2025",
+    "kick-off workshop"
+   ]
+  ]
+ },
+ "sub:resiliency/vulnerability": {
+  "title": "What a Vulnerability Assessment Is Worth",
+  "lede": "A completed assessment is the key that unlocks state adaptation funding. The Council helps communities get one done right.",
+  "members": "Assessments that meet Florida law and make a community eligible for Resilient Florida grants, plus help applying.",
+  "public": "Critical facilities like roads, water plants, and fire stations protected before the next flood.",
+  "region": "Consistent assessments across the region that make shared projects easier to plan and fund.",
+  "proof": [
+   [
+    "s. 380.093",
+    "Florida Statutes compliance"
+   ],
+   [
+    "Resilient Florida",
+    "grant eligibility"
+   ],
+   [
+    "2025",
+    "assessments completed for Hernando and Citrus"
+   ]
+  ]
+ },
+ "sub:resiliency/military": {
+  "title": "What Protecting MacDill Is Worth",
+  "lede": "MacDill Air Force Base is a major employer and national asset. Its resilience depends on the community around it.",
+  "members": "35 strategies for emergency management, connectivity, and access, funded by a federal grant rather than local dollars.",
+  "public": "Safer roads, utilities, and services shared by the base and the neighborhoods around it.",
+  "region": "A stronger case to keep and grow the base and its economic contribution to the region.",
+  "proof": [
+   [
+    "$570,000",
+    "Department of Defense grant"
+   ],
+   [
+    "35",
+    "strategies"
+   ],
+   [
+    "2024",
+    "review completed"
+   ]
+  ]
+ },
+ "sub:resiliency/summit": {
+  "title": "What the Resiliency Summit Is Worth",
+  "lede": "Ideas spread fastest when people working on the same problems meet in one place.",
+  "members": "Two days of practical sessions, peer connections, and lessons local staff can put to work right away.",
+  "public": "Better local programs shaped by proven practices from across the region.",
+  "region": "A yearly gathering that builds the relationships regional cooperation depends on.",
+  "proof": [
+   [
+    "7th",
+    "summit in 2027"
+   ],
+   [
+    "2 days",
+    "each spring"
+   ],
+   [
+    "Since 2020",
+    "bringing the region together"
+   ]
+  ]
+ },
+ "sub:emergency/preparedness": {
+  "title": "What Regional Preparedness Is Worth",
+  "lede": "Every dollar spent preparing for a disaster saves far more in response and recovery. The Council helps the whole region prepare at once.",
+  "members": "Regional catastrophic and evacuation planning, plus planning guides for participating counties, produced once for many.",
+  "public": "Evacuation maps and preparedness guides in English and Spanish, so families know their zone and their plan.",
+  "region": "Coordinated planning that holds up when every county is hit at the same time.",
+  "proof": [
+   [
+    "Since 1978",
+    "supporting emergency management"
+   ],
+   [
+    "30+ years",
+    "of disaster planning guides"
+   ],
+   [
+    "English & Spanish",
+    "guides"
+   ]
+  ]
+ },
+ "sub:emergency/phoenix": {
+  "title": "What Practicing for the Worst Is Worth",
+  "lede": "The time to learn how recovery works is before a Category 5 storm, not after.",
+  "members": "A ready-made recovery exercise, training materials, and facilitators for county tabletop sessions.",
+  "public": "Small businesses that know how to reopen, protect workers, and find help after a storm.",
+  "region": "Emergency managers and businesses who have already worked through recovery together.",
+  "proof": [
+   [
+    "Category 5",
+    "worst-case scenario"
+   ],
+   [
+    "4 modules",
+    "from one day to one year after"
+   ],
+   [
+    "Since 2020",
+    "Project Phoenix 2.0 trainings"
+   ]
+  ]
+ },
+ "sub:emergency/mitigation": {
+  "title": "What Hazard Mitigation Is Worth",
+  "lede": "Mitigation reduces losses before disasters happen and keeps communities eligible for federal funding.",
+  "members": "Help with Local Mitigation Strategies and Community Rating System recertification, which can lower flood insurance premiums.",
+  "public": "Fewer losses from storms and floods, and potential flood insurance savings through the CRS.",
+  "region": "Shared methods and a network of mitigation professionals working from the same playbook.",
+  "proof": [
+   [
+    "LMS",
+    "federally required plan updates"
+   ],
+   [
+    "CRS",
+    "recertification and cycle visits"
+   ],
+   [
+    "Regional",
+    "mitigation working group"
+   ]
+  ]
+ },
+ "sub:emergency/lepc": {
+  "title": "What Hazardous Materials Planning Is Worth",
+  "lede": "Chemical incidents are rare but can be catastrophic. Planning and practice make the response faster and safer.",
+  "members": "A regional hazmat plan, annual exercises, and federal grants for responder training.",
+  "public": "Right-to-know information about hazardous materials stored nearby, and responders who have practiced together.",
+  "region": "Facilities, responders, and officials who already know each other when something goes wrong.",
+  "proof": [
+   [
+    "Since 1988",
+    "Council-facilitated LEPC"
+   ],
+   [
+    "6 counties",
+    "covered"
+   ],
+   [
+    "Annual",
+    "hazmat exercises"
+   ]
+  ]
+ },
+ "sub:emergency/hurricane-hub": {
+  "title": "What One Hurricane Resource Is Worth",
+  "lede": "When a storm approaches, people need trusted answers fast. The hub puts them in one place.",
+  "members": "One regional page that points residents to each county's official sources.",
+  "public": "Storm tracking, evacuation guides, and checklists for families, pets, and businesses.",
+  "region": "Consistent, accurate information across county lines when it matters most.",
+  "proof": [
+   [
+    "6 counties",
+    "linked in one place"
+   ],
+   [
+    "June to November",
+    "hurricane season coverage"
+   ],
+   [
+    "Checklists",
+    "for families, pets, and businesses"
+   ]
+  ]
+ },
+ "sub:emergency/recovery-hub": {
+  "title": "What Recovery Support Is Worth",
+  "lede": "Recovery money is complicated and spread across many agencies. Knowing where to look speeds everything up.",
+  "members": "A recovery grants coordinator, program contacts, and debriefs that turn lessons into better plans.",
+  "public": "Faster rebuilding of homes, businesses, and public facilities after a disaster.",
+  "region": "More recovery dollars reaching the region and less left unclaimed.",
+  "proof": [
+   [
+    "1 hub",
+    "recovery guidance and contacts"
+   ],
+   [
+    "Grants coordinator",
+    "for the region"
+   ],
+   [
+    "Debriefs",
+    "after each disaster"
+   ]
+  ]
+ },
+ "sub:environment/stormwater-grants": {
+  "title": "What Stormwater Education Funding Is Worth",
+  "lede": "Stormwater runoff is one of the largest sources of pollution to Tampa Bay. Teaching people how to prevent it is one of the cheapest ways to keep the bay clean.",
+  "members": "State funding for local outreach that also helps meet stormwater permit requirements.",
+  "public": "Cleaner water in neighborhoods and the bay, and hands-on programs for children and families.",
+  "region": "Pollution prevented at the source, which costs far less than cleaning it up later.",
+  "proof": [
+   [
+    "$15,000",
+    "maximum award per project in FY 2027"
+   ],
+   [
+    "3 counties",
+    "Pinellas, Hillsborough, and Pasco"
+   ],
+   [
+    "FDOT",
+    "funded"
+   ]
+  ]
+ },
+ "sub:environment/stormwater-committee": {
+  "title": "What a Regional Stormwater Committee Is Worth",
+  "lede": "Every local government must educate the public about stormwater to meet its permit. Sharing what works saves each one time and money.",
+  "members": "Best practices for NPDES permit requirements and ready-made Stormwater Stewardship Month materials.",
+  "public": "Consistent messages about keeping pollution out of storm drains, wherever residents live.",
+  "region": "Coordinated education that protects drinking water and the bay at low cost.",
+  "proof": [
+   [
+    "Quarterly",
+    "online meetings"
+   ],
+   [
+    "NPDES",
+    "permit best practices"
+   ],
+   [
+    "Every May",
+    "Stormwater Stewardship Month"
+   ]
+  ]
+ },
+ "sub:environment/bay-soundings": {
+  "title": "What Independent Bay Reporting Is Worth",
+  "lede": "People protect what they understand. Bay Soundings explains the science and the stakes in plain language.",
+  "members": "Coverage that shares local successes and helps explain local programs to the public.",
+  "public": "Free, objective reporting on the bay, its watershed, and the region's natural resources.",
+  "region": "A long-running public record of the bay's challenges and recovery.",
+  "proof": [
+   [
+    "24th year",
+    "of publication"
+   ],
+   [
+    "Quarterly",
+    "journal"
+   ],
+   [
+    "Free",
+    "online at baysoundings.com"
+   ]
+  ]
+ },
+ "sub:environment/clean-air": {
+  "title": "What Regional Climate Action Planning Is Worth",
+  "lede": "A regional plan brings federal implementation funding within reach and makes cleaner air achievable across county lines.",
+  "members": "A regional greenhouse gas inventory and action plan that support local grant applications, without each community paying for its own.",
+  "public": "Cleaner air and attention to the communities most affected by pollution.",
+  "region": "The region's first greenhouse gas assessment and a shared path to reduce emissions.",
+  "proof": [
+   [
+    "$1 million",
+    "EPA planning grant"
+   ],
+   [
+    "4 counties",
+    "Hernando, Hillsborough, Pasco, and Pinellas"
+   ],
+   [
+    "2024",
+    "first regional greenhouse gas assessment"
+   ]
+  ]
  }
 }
