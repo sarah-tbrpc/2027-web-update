@@ -216,7 +216,7 @@ def page():
 <ul class="pj-grid">{skel}</ul>
 <p class="pj-empty" hidden>No projects match. Try fewer words or clear the filters.</p>
 <div class="pj-more" hidden><button type="button">Show More</button></div>
-<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Council staff work with local governments, agencies, and community partners on projects of every size. Depending on the project, that can mean planning and analysis, help identifying grants and other funding, or bringing the right partners to the table. Tell us what you need and we will help you find the next step.</p></div><a href="/about/services/request-technical-assistance/">Request Assistance <span aria-hidden="true">&rarr;</span></a></aside>
+<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Council staff work with local governments, agencies, and community partners on projects of every size. That can mean planning and analysis, help identifying grants and other funding, or bringing the right partners to the table. Tell us what you need and we will help you find the next step.</p></div><a href="/about/services/request-technical-assistance/">Request Assistance <span aria-hidden="true">&rarr;</span></a></aside>
 </div>'''
 
 
