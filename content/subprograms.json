@@ -1378,7 +1378,7 @@
   ],
   "cta": {
    "text": "Agency Meetings and Members",
-   "href": "committee-abcm.html"
+   "href": "program-environment-abcm.html"
   },
   "related_links": [
    {
@@ -1407,7 +1407,7 @@
    "concepts/b-explore/build.py PROGRAMS['environment'] and SUB_TABS['environment']"
   ],
   "unverified": [
-   "The prototype committee page (committee-abcm.html) lists the chair as 'Name to be confirmed'. The live ABCM page names Barbara Sheen Todd (gubernatorial appointee) as chair and Largo Mayor Woody Brown as vice chair, but in the same sentence still calls the body 'the ABM'. Staff should confirm these officers are current.",
+   "The prototype committee page (program-environment-abcm.html) lists the chair as 'Name to be confirmed'. The live ABCM page names Barbara Sheen Todd (gubernatorial appointee) as chair and Largo Mayor Woody Brown as vice chair, but in the same sentence still calls the body 'the ABM'. Staff should confirm these officers are current.",
    "tbrpc.org does not say when the Agency on Bay Management became the Agency on Bay and Coastal Management. Meeting materials switch from 'ABM' (March 14, 2024) to 'ABCM' (June 13, 2024), which suggests 2024, but the page gives no year. The staff directory still says 'Agency on Bay Management'.",
    "The prototype committee data says meetings are on the 'second Thursday of each month'. The live site says 'second Thursday of most months', which this page uses.",
    "Tab label changed from 'ABCM' to 'Bay Management' to match SUB_TABS in build.py."
@@ -1534,7 +1534,7 @@
    },
    {
     "text": "Agency on Bay and Coastal Management",
-    "href": "committee-abcm.html"
+    "href": "program-environment-abcm.html"
    }
   ],
   "related_projects": [],
