@@ -467,6 +467,9 @@
   .dark-band p{color:#D5E4E8}
   .dark-band a{color:#fff}.dark-band a.btn-sun{color:var(--ink)}
 
+  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -878,7 +881,7 @@
 </header>
 <nav class="subnav" aria-label="Section"><ul><li><a href="governance.html">Governance</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="members.html">Our Members</a></li><li><a href="membership.html">Membership Benefits</a></li><li><a href="committee-council.html" aria-current="page">Council Meetings</a></li><li><a href="meeting-materials.html">Agendas & Materials</a></li><li><a href="attend.html">How to Attend</a></li><li><a href="budget.html">Budget</a></li><li><a href="civil-rights.html">Civil Rights</a></li></ul></nav>
 <main id="main">
-
+<div class="narrow-page">
   <section class="page-hero" aria-labelledby="ch"><img src="img/council.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html" style="color:var(--teal)">Governance</a> <span class="sep" aria-hidden="true">›</span> Council Meetings</p><h1 id="ch">Tampa Bay Regional Planning Council</h1><p>The governing body of the agency. Members meet in public six times a year.</p></div></section>
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
@@ -894,7 +897,7 @@
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
   </div>
-
+</div>
 </main>
 <footer>
   <div class="wrap wide">
