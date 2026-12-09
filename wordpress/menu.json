@@ -18,33 +18,13 @@
       "url": "#",
       "links": [
         "Who We Are",
-        "What We Do",
+        "Member Services",
         "Council Leadership",
         "Staff Directory",
         "Careers",
         "RFPs",
         "Request Assistance",
         "Contact"
-      ]
-    },
-    {
-      "key": "services",
-      "label": "Services",
-      "url": "#",
-      "links": [
-        "Recent Projects",
-        "Resiliency Planning",
-        "Emergency Management",
-        "Environmental Planning",
-        "Economic Development",
-        [
-          "Data & Technology",
-          [
-            "Civic Technology",
-            "Geographic Information Systems"
-          ]
-        ],
-        "Request Assistance"
       ]
     },
     {
@@ -72,7 +52,8 @@
         "Regional Resiliency Action Plan (RRAP)",
         "Clean Air Tampa Bay Climate Action Planning",
         "Military Installation Resilience Review",
-        "Tampa Bay Coastal Master Plan"
+        "Tampa Bay Coastal Master Plan",
+        "Request Assistance"
       ]
     },
     {
@@ -83,7 +64,8 @@
         "Disaster Preparedness and Recovery",
         "Project Phoenix Hurricane Simulation",
         "Hazard Mitigation and Vulnerability Assessments",
-        "Tampa Bay Local Emergency Planning Committee"
+        "Tampa Bay Local Emergency Planning Committee",
+        "Request Assistance"
       ]
     },
     {
@@ -96,7 +78,8 @@
         "Stormwater Management Public Education and Training Committee",
         "Bay Soundings Science and Nature News Journal",
         "Clean Air Tampa Bay Climate Action Planning",
-        "Tampa Bay Coastal Master Plan"
+        "Tampa Bay Coastal Master Plan",
+        "Request Assistance"
       ]
     },
     {
@@ -105,7 +88,8 @@
       "url": "#",
       "links": [
         "Economic Development District (CEDS and EDA)",
-        "Economic and Fiscal Impact Analysis"
+        "Economic and Fiscal Impact Analysis",
+        "Request Assistance"
       ]
     },
     {
@@ -126,7 +110,8 @@
             "GeoHub - GIS Data",
             "Resilience Roadmap"
           ]
-        ]
+        ],
+        "Request Assistance"
       ]
     },
     {
@@ -178,7 +163,7 @@
     "_note": "Label -> live address, from the live header on December 4, 2026. Site pages are relative so the block also works on staging.",
     "About": "/about/",
     "Who We Are": "/about/",
-    "What We Do": "/about/services/",
+    "Member Services": "/about/services/",
     "Council Leadership": "/about/council-leadership/",
     "Staff Directory": "/about/staff-directory/",
     "Careers": "/about/careers/",
@@ -270,15 +255,13 @@
     },
     "everything": [
       "news",
-      "about",
-      "services"
+      "about"
     ],
     "posts_only": [
       "resources"
     ],
     "meetings_only": [
       "about",
-      "services",
       "boards"
     ],
     "concept_keys": {
@@ -310,6 +293,6 @@
   ],
   "cta_short": {},
   "cta_home": {
-    "Request Assistance": "services"
+    "Request Assistance": "about"
   }
 }
