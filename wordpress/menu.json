@@ -22,7 +22,7 @@
         "Council Leadership",
         "Staff Directory",
         "Careers",
-        "RFPs",
+        "Requests for Proposals",
         "Request Assistance",
         "Contact"
       ]
@@ -167,7 +167,7 @@
     "Council Leadership": "/about/council-leadership/",
     "Staff Directory": "/about/staff-directory/",
     "Careers": "/about/careers/",
-    "RFPs": "/about/rfp/",
+    "Requests for Proposals": "/about/rfp/",
     "Contact": "/contact/",
     "Services": "/about/services/",
     "Civic Technology": "/about/services/civic-technology/",
