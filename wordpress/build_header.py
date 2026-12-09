@@ -165,8 +165,8 @@ EXTRA_CSS = '''
 #tbx-header .p-links li.p-cta>a:hover,#tbx-header .p-links li.p-cta>a:focus-visible{background:#fff;color:#0E2229!important}
 #tbx-header .p-links li.p-cta>a svg{color:#0E2229!important}
 /* when Updates stacks under the links, the button sits midway: same space above it as the gap below it */
-@media (max-width:1300px){#tbx-header .p-links li.p-cta{margin-top:clamp(2.5rem,4vw,5rem)}}
-@media (max-width:900px){#tbx-header .p-links li.p-cta{margin-top:1.5rem}}
+@media (max-width:1300px){#tbx-header .panel-grid:has(li.p-cta){row-gap:1.75rem}#tbx-header .p-links li.p-cta{margin-top:1.75rem}}
+@media (max-width:900px){#tbx-header .panel-grid:has(li.p-cta){row-gap:1.25rem}#tbx-header .p-links li.p-cta{margin-top:1.25rem}}
 #tbx-header .p-links li.p-parent>a{font-weight:700!important}
 #tbx-header .p-links li.p-parent>span{display:block;padding:.55rem 0 .2rem;font-weight:700;color:#fff;opacity:.85}
 #tbx-header .p-links li.p-child>a{padding-left:1.25rem!important;font-size:.94em!important}
