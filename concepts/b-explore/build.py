@@ -3903,7 +3903,7 @@ COMMITTEES = {
  'abcm': dict(evname='ABCM Meeting', lede="The Council's natural resources committee and the region's forum on Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
    purpose="A forum for open discussion of issues facing the Tampa Bay estuary and a voice for the protection, restoration, and wise use of the bay. Instituted in 1985 as the first management entity for Tampa Bay, it is recognized for its part in establishing the statewide Surface Water Improvement and Management (SWIM) Program and the National Estuary Programs for Tampa Bay and Sarasota Bay.",
    members="Members represent recreational and commercial fisheries, industry, regulatory agencies, academic and scientific institutions, legislators, and local, regional, state, and federal governments. Formerly the Agency on Bay Management, it took its current name when it expanded to include Hernando and Citrus counties, the Sarasota Bay Estuary Program, and many Gulf beaches.",
-   chair=('Barbara Sheen Todd','Gubernatorial Appointee'), vice=('Woody Brown','Mayor of Largo'),
+   video=('o-jagPmozBM','Agency on Bay and Coastal Management: 40 Years of Stewardship'), chair=('Barbara Sheen Todd','Gubernatorial Appointee'), vice=('Woody Brown','Mayor of Largo'),
    extra=[('Committees','The Agency meets on the second Thursday of most months, usually alternating between full Agency meetings and committee meetings.<ul class="b"><li><b>Legislative Review Committee:</b> tracks state and federal legislation on bay management and drafts new legislation for approval by the Agency and the Council.</li><li><b>Natural Resources and Environmental Impact Review Committee:</b> reviews significant projects affecting the bay and prepares formal comments to the Council or permitting agencies.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
    work=[('river.jpg','Strategic Plan','ABCM Strategic Plan','Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.','abcm-strategic-plan.html','View the Plan'),
          ('s2s/costs.jpg','Outreach','Septic to Sewer Graphics','A flyer and social media graphics members can share with homeowners.','abcm-strategic-plan.html#graphics','See the Graphics'),
@@ -3949,26 +3949,44 @@ def work_html(d):
     if not w: return ''
     cards=''.join(f'<li><a href="{h}"><img src="img/{img}" alt="" width="900" height="506" loading="lazy"><span class="k">{k}</span><b>{t}</b><span class="x">{x}</span><span class="go">{cta}{SVG_ARROW}</span></a></li>' for img,k,t,x,h,cta in w)
     return f'<section class="cw" aria-labelledby="cw-h"><div class="wrap"><h2 id="cw-h">{d["short"]} Activities</h2><ul class="cw-cards">{cards}</ul></div></section>'
+def video_html(d):
+    v=d.get('video')
+    if not v: return ''
+    vid,t=v
+    return f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{t}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{t} <a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></figcaption></figure>'
+CW_CSS += """
+  .cvid{margin:1.75rem 0 .5rem}
+  .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
+  .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cvid figcaption{margin-top:.6rem;font-size:.92rem;color:var(--ink-2)}
+  .cvid figcaption a{margin-left:.4rem;font-weight:700}
+"""
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
     past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in (d.get('past') or [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')]))
     body=f"""
   <section class="page-hero" aria-labelledby="ch"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Governance","governance.html"),("Council Meetings",None)) if key=='council' else crumbs(("Home","index.html"),("Committees","governance.html#committees"),(d['short'],None))}<h1 id="ch">{d['title']}</h1><p>{d['lede']}</p></div></section>
-  {work_html(d)}
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>{d['purpose']}</p>
+      {video_html(d)}
       <h2>Membership</h2><p>{d['members']}</p>
       {''.join(f'<h2>{h}</h2><p>{x}</p>' if not x.lstrip().startswith('<') else f'<h2>{h}</h2>{x}' for h,x in d.get('extra',[]))}
-      <h2>Meetings</h2><p>{d['when'].rstrip('.')}. {d['where']}. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
-      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>
-      <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
       <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd>{f'<dt>Vice Chair</dt><dd>{d["vice"][0]}, {d["vice"][1]}</dd>' if d.get('vice') else ''}<dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
+  </div>
+  {work_html(d)}
+  <div class="wrap two-col" style="padding-top:3rem;padding-bottom:4rem">
+    <div class="prose">
+      <h2 style="margin-top:0">Meetings</h2><p>{d['when'].rstrip('.')}. {d['where']}. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
+      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>
+      <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
+    </div>
+    <div aria-hidden="true"></div>
   </div>
 """
     # every committee page uses the same 1140px column as the ABCM Strategic Plan page

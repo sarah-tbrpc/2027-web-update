@@ -485,6 +485,12 @@
   @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
 
+  .cvid{margin:1.75rem 0 .5rem}
+  .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
+  .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cvid figcaption{margin-top:.6rem;font-size:.92rem;color:var(--ink-2)}
+  .cvid figcaption a{margin-left:.4rem;font-weight:700}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -898,21 +904,27 @@
 <main id="main">
 <div class="narrow-page">
   <section class="page-hero" aria-labelledby="ch"><img src="img/council.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html" style="color:var(--teal)">Governance</a> <span class="sep" aria-hidden="true">›</span> Council Meetings</p><h1 id="ch">Tampa Bay Regional Planning Council</h1><p>The governing body of the agency. Members meet in public six times a year.</p></div></section>
-  
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees, and three ex officio members meet in public six times a year and take regional positions on issues before the state and federal government.</p>
+      
       <h2>Membership</h2><p>Members are appointed by their county or city commission. The Governor appoints three citizen members. Ex officio members represent the Southwest Florida Water Management District, the Florida Department of Transportation, and the Florida Department of Environmental Protection.</p>
       
-      <h2>Meetings</h2><p>Second Monday of February, April, June, August, October, and December, 10:00&nbsp;a.m. Council Chambers, Pinellas Park and online. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
-      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0"><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Oct</span><b>12</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Aug</span><b>10</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Jun</span><b>8</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li></ul>
-      <p style="margin-top:1rem"><a href="videos.html">All Council meeting recordings</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">December 14, 2026 · 10:00&nbsp;a.m.</b><br>Council Chambers and Online (Zoom)</p><a class="btn btn-dark" href="event.html">Agenda &amp; Join Link</a>
       <hr><dl><dt>Established</dt><dd>1962</dd><dt>Chair</dt><dd>Name to be confirmed, Chair</dd><dt>Staff contact</dt><dd>Wren Krahl, CP-PHR<br>Executive Director · ext. 22<br><a href="tel:+17275705151">727-570-5151</a></dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
+  </div>
+  
+  <div class="wrap two-col" style="padding-top:3rem;padding-bottom:4rem">
+    <div class="prose">
+      <h2 style="margin-top:0">Meetings</h2><p>Second Monday of February, April, June, August, October, and December, 10:00&nbsp;a.m. Council Chambers, Pinellas Park and online. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
+      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0"><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Oct</span><b>12</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Aug</span><b>10</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li><li class="evrow evpast" data-type="Meeting"><div class="d past"><span>Jun</span><b>8</b></div><div><h3><a href="event.html">Council Meeting</a></h3><p class="meta">Approved minutes and recording posted</p></div><div class="acts"><a href="recording.html">Recording</a><a href="meeting-materials.html">Materials</a></div></li></ul>
+      <p style="margin-top:1rem"><a href="videos.html">All Council meeting recordings</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
+    </div>
+    <div aria-hidden="true"></div>
   </div>
 </div>
 </main>
