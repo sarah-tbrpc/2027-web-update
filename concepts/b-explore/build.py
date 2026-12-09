@@ -3902,7 +3902,13 @@ COMMITTEES = {
    purpose="A forum for open discussion of issues facing the Tampa Bay estuary and a voice for the protection, restoration, and wise use of the bay. Instituted in 1985 as the first management entity for Tampa Bay, it is recognized for its part in establishing the statewide Surface Water Improvement and Management (SWIM) Program and the National Estuary Programs for Tampa Bay and Sarasota Bay.",
    members="Members represent recreational and commercial fisheries, industry, regulatory agencies, academic and scientific institutions, legislators, and local, regional, state, and federal governments. Formerly the Agency on Bay Management, it took its current name when it expanded to include Hernando and Citrus counties, the Sarasota Bay Estuary Program, and many Gulf beaches.",
    video=('o-jagPmozBM','Agency on Bay and Coastal Management: 40 Years of Stewardship'), chair=('Barbara Sheen Todd','Gubernatorial Appointee'), vice=('Woody Brown','Mayor of Largo'),
-   extra=[('Subcommittees','Full Agency meetings usually alternate with meetings of its two subcommittees:<ul class="b"><li><b>Legislative Review Committee:</b> tracks state and federal legislation on bay management and drafts new legislation for approval by the Agency and the Council.</li><li><b>Natural Resources and Environmental Impact Review Committee:</b> reviews significant projects affecting the bay and prepares formal comments to the Council or permitting agencies.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
+   extra=[('Subcommittees','Full Agency meetings usually alternate with meetings of its two subcommittees.<ul class="b"><li><b>Legislative Review Committee (LRC):</b> monitors state and federal legislation on Tampa Bay management issues and drafts new bay management legislation for approval by the Agency and the Council and sponsorship by key legislative leaders.</li><li><b>Natural Resources &amp; Environmental Impact Review (NR/EIR) Committee:</b> reviews significant developments and other projects involving Tampa Bay for environmental impacts and prepares formal comments to the Council or permitting agencies on mitigation and restoration. It also monitors and evaluates long-term issues affecting the management of Tampa Bay through proactive planning.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
+   docs=[('Organizational Statement','https://tampabayplanning.sharepoint.com/:b:/s/Public/EePmd1inFUhPqTcv90PTBL4BFGvaOY1mo_MVtjakqRuztg?e=ZTm7HH','PDF'),('Operating Procedures','https://tampabayplanning.sharepoint.com/:b:/s/Public/EVGHK7RT-LNMqQYbpiG8AuQBwl1bNzw79XC-PQzrQWQ1dg?e=Fnw5Lr','PDF'),('2026 ABCM Strategic Plan','https://tampabayplanning.sharepoint.com/:b:/s/Public/IQDs5JV1ZFauRrbcP42Y95QGAUU7fsywM6sGC6ErMCFGKzM?e=fBNvSV','PDF')],
+   reps=['Gubernatorial Appointee: Barbara Sheen Todd, Chair','Mayor: Woody Brown, Vice Chair'],
+   orgs=['Audubon Florida', 'Black & Veatch', 'Citrus County', 'City of Clearwater', 'City of St. Petersburg', 'City of Tampa', 'Eckerd College', 'Environmental Protection Commission of Hillsborough County', 'Florida Department of Environmental Protection', 'Florida Department of Transportation', 'Florida Fish and Wildlife Conservation Commission', 'Friends of the Hillsborough River', 'Gulfstream Natural Gas', 'Hernando County', 'Hillsborough County', 'Hillsborough County City-County Planning Commission', 'Joe Island Clams', 'MacDill Air Force Base', 'Manatee County', 'Manatee Port Authority', 'Mosaic Company', 'Natural Resources Conservation Service', 'NOAA National Marine Fisheries Service', 'Pasco County', 'Pinellas County', 'Port of St. Petersburg', 'Port Tampa Bay', 'Sarasota Bay Estuary Program', 'Sierra Club', 'Southwest Florida Water Management District', 'Tampa Bay Conservancy', 'Tampa Bay Estuary Program', 'Tampa Bay Pilots Association', 'Tampa Bay Watch', 'Tampa Bay Water', 'Tampa Bay Waterkeeper', 'Tampa Electric Company', 'UF IFAS/FL Sea Grant', 'US Army Corps of Engineers', 'US Fish and Wildlife Service', 'US Geological Survey', 'USF College of Marine Science/PORTS'],
+   signup='https://visitor.r20.constantcontact.com/manage/optin?v=001JXuPjrD-WUuC3Qyz0pbLOPAnPPlMWoikdwCD2rHbvaAvEhzbWudDUBJF2DZf7s5Eqc7_oUA_WSW9ZdXN6bs7UKLDKANjEaxjsqoQ3VvcnEQIfBEdunTqQKgnRqVH2QTDRj93rD4xAX7jTf7GICw99F6aWl9tqWpF',
+   series='https://tbrpc.org/series/agency-on-bay-management-meeting/',
+   materials=[('Septic to Sewer: Flyer and Social Media Graphics', 'https://tbrpc.org/document-library/?q=septic+to+sewer'), ('ABCM Meeting – December 10, 2026', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/IgCq4bFAfid4QpKGpzyinXs6AV4IawrdUuC8mkaWbKvYZtE?e=CMkPSj'), ('Legislative Review Committee – October 13, 2026', 'https://tampabayplanning.sharepoint.com/:b:/s/Public/IQC54L7HLyzHRZpFlXTdm5jSAYeNPwcZJEGcZQmf-4BqSrE?e=Lie4uT'), ('ABCM Meeting – September 10, 2026', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/IgDecpMOPKdjS5jhsY7vFpi0AZOSXilh74Vr3PS3eCscITI?e=aBjSP6'), ('ABCM Meeting – June 11, 2026', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/IgDDdJaAmK9OQp0IuS-nyOclATLy_4MOdiKk1Wfpi7ITZIE?e=XaLph0'), ('Legislative Review Committee', 'https://tampabayplanning.sharepoint.com/:w:/s/Public/IQB6zgoBy1MdR6gJp4_02k0PAfjDJ7lvT0YVWpeUTQL6TYk?e=jbEJ7a'), ('ABCM LRC Meeting – March 24, 2026', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/IgCkl9kybxeaSosE-Qd0tLkiAXqr8XryhHwkNPu3enV6-7Q?e=lhqfPv'), ('ABCM Meeting – March 12, 2026', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/IgABO8GG554MQJ5N2fqpopeTAaR5mcxXmyvtoMcEfFk4Z34?e=pEDMZu'), ('ABCM Meeting – December 11, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EhABERgnEexKiPR_OfXEL1cBrNjFQ6vigB7U_YLxXEH2BA?e=EvONeY'), ('ABCM NR/EIR Meeting – November 5, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Em4CL08XTzVMvvu0OrR8QKEBuyGwUxTtu-_AVYEUZ7ieyw?e=9ns93g'), ('ABCM Meeting – September 11, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/ErbY_BCybbtMjidjC0thYRgBAhs2R7Zbr3yzK0HCtuRH4A?e=ZMyhHj'), ('ABCM Meeting – June 12, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EvA6up-hPjtCuJYDYNC56rMB3Y_jE5SgXyF_JRBbeXfwfQ?e=BjD5ea'), ('ABCM LRC Meeting – April 8, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EiFrzmzt6mNIpcb8J7R2SNQBb85EO84p9jbc58hLP6B0Dw'), ('ABCM Meeting – March 13, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Ei-al5QN5tJApPGCIzZ_JfsBueeu2ZMRwOnfI6ubgci7dQ?e=uoMVai'), ('ABCM NR/EIR Meeting – February 19, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EltsnLHc_jdAlnu8z2yNccgBd01vonkU0Vn3KVT61Cnmog?e=mCcmOr'), ('ABCM LRC Meeting – January 14, 2025', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EsSTuVseCDlIllfQwNlrkdIB4aYgiId1NDsR1xpzDYp6yA?e=VoC5gC'), ('ABCM NR/EIR Meeting – October 2, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/El2u8TqWH7tOni_n-jch7ZEBKSxG6wH5D14PmDg6wHv-MA?e=dh4wET'), ('ABCM Meeting – September 12, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Eh6q9wBtBzlMqq2UFwa89xkBZIDfTNHnVhfH3i7eL6PeXQ?e=oNGxDb'), ('ABCM Meeting – June 13, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Ejiv8QqTRNJBkqtduOJ6vAQBLeI83o0rAr67HgAPhf4llA?e=HcPyWR'), ('ABM Meeting – March 14, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/ElP1tCXhA0FLlJ-X-TtPS6MBX5icmYjwEVmz3Gc-NtZOXA?e=QWcIbv'), ('ABM LRC Meeting – February 29, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EnVhuQkHGhBLo0AyL_zIBXsBIPXYzFZJraAfL84EOdLLWw?e=Div9c1'), ('ABM LRC Meeting – January 11, 2024', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EuMX6WPYoKdMtYLQpmuWGcYBk0FdxKaaNVhYA5NuWsIxDw?e=t2alzh'), ('ABM Meeting – December 14, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EoMy_tjJZhhDlb7za3K6NlMBPMm1DMGwAgfFTH5aCnmMUQ?e=TrF7ev'), ('ABM NR/EIR Meeting – November 1, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EjT2K5d7_FdLkVFAEHp7HIEBTjGOwyyi0fTk5zcfKf-4Ig?e=ZR1ZCn'), ('ABM Meeting – September 14, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EhpE1mZXX9dEptIUirupfkABigQEUCzjuHMQV7XquaSxRQ?e=gRszUw'), ('ABM NR/EIR Meeting – August 16, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Erx8oYKOoV9Lr_6vk0G6DVYBiFOqFHt9Dd15q1pagdTH7g?e=zXiuxp'), ('ABM Meeting – June 8, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EnvykHTNw9lBj4lmipnOpIMBM_rc51808aCNDiCpWXyprw?e=Bbu8ww'), ('Artificial Turf Resources', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Etw0jyPf3FFOjY7iUNS8cNABQgGgkB_z7qmtlya68Sw3EQ?e=cYMd8o'), ('ABM NR/EIR Meeting – March 29, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Ek2BEh3QHoFIiN46A_qXglEBXV2O5M-j2Ibfs_Sa8cKhIQ?e=EfiQ60'), ('ABM Meeting – March 9, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/Eo43z8gbnNNHpqOhSbEPO98BmGpyE0cFswqtQ5wZvV8VSw?e=4NVpUI'), ('ABM LRC Meeting – February 16, 2023', 'https://tampabayplanning.sharepoint.com/:f:/s/Public/EnLfIeJpILdAgp5z7knMMLYB3GBxZNjAxa0X7QK-tKZmCA?e=ER31hX')],
    work=[('river.jpg','Strategic Plan','ABCM Strategic Plan','Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.','abcm-strategic-plan.html','View the Plan'),
          ('s2s/costs.jpg','Outreach','Septic to Sewer Graphics','A flyer and social media graphics members can share with homeowners.','abcm-strategic-plan.html#graphics','See the Graphics'),
          ('seagrass.jpg','Resources','Resource Library','Tools, homeowner guides, research, and news, searchable by theme and type.','abcm-strategic-plan.html#lib','Browse Resources'),
@@ -3967,6 +3973,71 @@ CW_CSS += """
   .cvid figcaption{margin-top:.6rem;font-size:.92rem;color:var(--ink-2)}
   .cvid figcaption a{margin-left:.4rem;font-weight:700}
 """
+def docs_html(d):
+    dd=d.get('docs')
+    if not dd: return ''
+    items=''.join(f'<li><a href="{u}"><span>{t}</span><small>{k}</small></a></li>' for t,u,k in dd)
+    return f'<div class="prose"><h2>Governing Documents</h2><ul class="c-docs">{items}</ul><p class="c-note">The plan’s goals, resources, and graphics are also on the <a href="abcm-strategic-plan.html">Strategic Plan page</a>.</p></div>'
+def orgs_html(d):
+    o=d.get('orgs')
+    if not o: return ''
+    reps=''.join(f'<li>{r}</li>' for r in d.get('reps',[]))
+    return f'<div class="wrap c-orgs"><details><summary><span>Member Organizations</span><small>{len(o)} organizations</small></summary><div class="c-orgs-b"><h3>Council Representation</h3><ul class="c-reps">{reps}</ul><h3>Member Organizations</h3><ul class="c-cols">{"".join(f"<li>{x}</li>" for x in o)}</ul></div></details></div>'
+def materials_html(d):
+    import re as _re
+    rows=[]
+    for n,u in d['materials']:
+        m=_re.match(r'(.*?)\s+–\s+(\w+ \d+, (\d{4}))$',n)
+        t,dt,yr=(m.group(1),m.group(2),m.group(3)) if m else (n,'',None)
+        kind='Resource' if 'Meeting' not in t and 'Committee' not in t else 'LRC' if ('LRC' in t or 'Legislative' in t) else 'NR/EIR' if 'NR/EIR' in t else 'Full Agency'
+        if yr is None: yr = rows[-1][0] if rows else '2026'
+        rows.append((yr,t,dt,kind,u))
+    def li(r):
+        yr,t,dt,kind,u=r
+        a=f'<a href="{u}">{"View Materials" if kind!="Resource" else "Open"}</a>' if u else '<span class="c-tbd">Link coming</span>'
+        return f'<li><span class="c-k c-k-{ {'LRC':'legi','NR/EIR':'nrei','Resource':'reso'}.get(kind,'full') }">{kind}</span><span class="c-t">{t}{f"<small>{dt}</small>" if dt else ""}</span>{a}</li>'
+    recent=[r for r in rows if r[0]=='2026']
+    older=[r for r in rows if r not in recent]
+    yrs=sorted({r[0] for r in older},reverse=True)
+    older_html=''.join(f'<h3>{y}</h3><ul class="c-mat">{"".join(li(r) for r in older if r[0]==y)}</ul>' for y in yrs)
+    return f'<h2>Meeting Materials &amp; Resources</h2><ul class="c-mat">{"".join(li(r) for r in recent)}</ul><details class="c-more"><summary>Earlier Meetings, {yrs[-1]} to {yrs[0]} ({len(older)})</summary>{older_html}</details>'
+CW_CSS += """
+  .c-docs{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+  .c-docs a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--night);font-weight:700;background:#fff}
+  .c-docs a:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(14,34,41,.08)}
+  .c-docs small{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--teal);background:var(--mist);padding:.15rem .5rem;border-radius:4px}
+  .c-note{font-size:.95rem;color:var(--ink-2);margin-top:1rem}
+  .c-orgs{padding-top:2rem}
+  .c-orgs details{border:1px solid var(--line);border-radius:10px;background:#fff}
+  .c-orgs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;font:700 1.25rem var(--serif,Merriweather,serif);color:var(--night)}
+  .c-orgs summary::-webkit-details-marker{display:none}
+  .c-orgs summary small{font:600 .9rem var(--sans);color:var(--ink-2)}
+  .c-orgs summary::after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--teal)}
+  .c-orgs details[open] summary::after{content:"\\2212"}
+  .c-orgs-b{padding:0 1.4rem 1.4rem}
+  .c-orgs-b h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin:1rem 0 .5rem}
+  .c-reps,.c-cols{list-style:none;margin:0;padding:0}
+  .c-cols{columns:3 240px;column-gap:2rem}
+  .c-reps li,.c-cols li{padding:.3rem 0;break-inside:avoid;line-height:1.4}
+  .c-mat{list-style:none;margin:0;padding:0}
+  .c-mat li{display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .c-t{font-weight:700;color:var(--night)}
+  .c-t small{display:block;font-weight:400;color:var(--ink-2);font-size:.9rem}
+  .c-k{justify-self:start;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .55rem;border-radius:4px;background:var(--mist);color:var(--teal)}
+  .c-k-legi{background:#FBEFD5;color:#7A5300}
+  .c-k-nrei{background:#E3F1E6;color:#2F6B3B}
+  .c-k-reso{background:#EEE;color:#444}
+  .c-mat a{font-weight:700;white-space:nowrap}
+  .c-tbd{font-size:.9rem;color:var(--ink-2)}
+  .c-meet .prose{max-width:none}
+  .c-meet .prose>p{max-width:72ch}
+  .c-meet .c-mat li{max-width:none}
+  .prose .c-mat,.prose .c-docs,.c-orgs .c-cols,.c-orgs .c-reps{padding-left:0}
+  .c-more{margin-top:1rem}
+  .c-more summary{cursor:pointer;font-weight:700;color:var(--teal);padding:.5rem 0}
+  .c-more h3{margin:1.25rem 0 .25rem;font-size:1.05rem}
+  @media (max-width:600px){.c-mat li{grid-template-columns:minmax(0,1fr) auto;row-gap:.35rem}.c-mat .c-k{grid-column:1/-1}}
+"""
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
     past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in (d.get('past') or [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')]))
@@ -3976,24 +4047,24 @@ def committee_page(key,d):
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>{d['purpose']}</p>
       {video_html(d)}
-      {'' if d.get('extra') else f"<h2>Membership</h2><p>{d['members']}</p>"}
+      <h2>Membership</h2><p>{d['members']}</p>
     </div>
     <div class="c-side">
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
       <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd>{f'<dt>Vice Chair</dt><dd>{d["vice"][0]}, {d["vice"][1]}</dd>' if d.get('vice') else ''}<dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
-      <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
+      <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>{f'<p style="margin:.9rem 0 0"><a href="{d["signup"]}">Get ABCM meeting notices by email</a></p>' if d.get('signup') else ''}
     </aside>
-      {(lambda o: f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Technical Services</h2><ul class="sub-offer">{"".join(f"<li>{x}</li>" for x in o)}</ul></section>' if o else '')(SUBCONTENT.get(('environment',key),{}).get('offerings') if key=='abcm' else None)}
+      {(lambda o: f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Member Benefits</h2><ul class="sub-offer">{"".join(f"<li>{x}</li>" for x in o)}</ul></section>' if o else '')([x for x in SUBCONTENT.get(('environment',key),{}).get('offerings',[]) if 'Committee' not in x] if key=='abcm' else None)}
     </div>
   </div>
-  {f'<div class="wrap c-pair"><div class="prose"><h2>Membership</h2><p>{d["members"]}</p></div>' + ''.join(f'<div class="prose"><h2>{h}</h2>{x if x.lstrip().startswith("<") else "<p>"+x.replace("<ul","</p><ul",1)+("" if "<ul" in x else "</p>")}</div>' for h,x in d['extra']) + '</div>' if d.get('extra') else ''}
+  {f'<div class="wrap c-pair">' + ''.join(f'<div class="prose"><h2>{h}</h2>{x if x.lstrip().startswith("<") else "<p>"+x.replace("<ul","</p><ul",1)+("" if "<ul" in x else "</p>")}</div>' for h,x in d['extra']) + docs_html(d) + '</div>' if d.get('extra') else ''}{orgs_html(d)}
   {work_html(d)}
-  <div class="wrap two-col" style="padding-top:3rem;padding-bottom:4rem">
+  <div class="wrap {'c-meet' if d.get('materials') else 'two-col'}" style="padding-top:3rem;padding-bottom:4rem">
     <div class="prose">
       <h2 style="margin-top:0">Meetings</h2><p>{d['when'].rstrip('.')}. {d['where']}. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
-      <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>
-      <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
+      {materials_html(d) if d.get('materials') else f'<h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>'}
+      <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a>{f' · <a href="{d["series"]}">All upcoming ABCM meetings</a>' if d.get('series') else ''}</p>
     </div>
     <div aria-hidden="true"></div>
   </div>
