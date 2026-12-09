@@ -5187,6 +5187,16 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-count{margin:0 0 1.25rem;color:var(--ink-2);font-size:.95rem}
   .sp-none{padding:1.25rem;border-radius:8px;background:var(--mist)}
   .sp-clear{font:inherit;font-weight:700;color:var(--teal);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+  .sp-gx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.25rem;align-items:start}
+  .sp-gx a{display:block;text-decoration:none;color:var(--night);font-weight:700;font-size:.92rem}
+  .sp-gx img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(14,34,41,.08);transition:transform .2s,box-shadow .2s}
+  .sp-gx a:hover img{transform:translateY(-2px);box-shadow:0 10px 24px rgba(14,34,41,.16)}
+  .sp-gx a span{display:block;margin-top:.5rem}
+  .sp-soc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .sp-gx-foot{display:flex;align-items:center;gap:1rem 1.25rem;flex-wrap:wrap;margin-top:1.5rem}
+  .sp-gx-foot span{color:var(--ink-2);font-size:.95rem}
+  @media (max-width:800px){.sp-gx{grid-template-columns:1fr}.sp-flyer{max-width:420px}}
+  @media (max-width:460px){.sp-soc{grid-template-columns:1fr}}
   .sp-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
   .sp-filter button{font:inherit;font-size:.92rem;font-weight:600;padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--night);cursor:pointer}
   .sp-filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
@@ -5232,7 +5242,7 @@ SP_THEMES = [
     ('Policies', [TBD])], '#lib'),
   ('standing-water.jpg', 'Theme 2', 'Septic to Sewer', 'Help communities weigh, plan, and pay for septic-to-sewer conversion where it matters most.',
    [('Goals', ['Goal 1: (draft wording from the strategic plan)', TBD]),
-    ('Educational Materials', ['<a href="#graphics">TBRPC septic-to-sewer graphics</a>', '<a href="#lib-septic-ed">EPA SepticSmart materials</a>', '<a href="#lib-research">Homeowner perceptions research</a>']),
+    ('Educational Materials', ['<a href="#graphics">Septic to Sewer flyer and social media graphics</a>', '<a href="#lib-septic-ed">EPA SepticSmart materials</a>', '<a href="#lib-research">Homeowner perceptions research</a>']),
     ('Tools', ['<a href="#lib-tools">UF Septic to Sewer Conversion Optimizer</a>', '<a href="#lib-tools">UF Regional Vulnerability Assessment</a>']),
     ('Policies', [TBD])], '#lib'),
   ('seagrass.jpg', 'Theme 3', 'Theme to Be Named', 'Placeholder for the plan’s third theme, such as habitat, shorelines, or resilience.',
@@ -5287,12 +5297,13 @@ ABCM_SP_BODY = f"""
       <li><b>45%</b><span>Parcels in Hernando County on septic; 35% in Citrus County</span><small>WTSP 10 Investigates</small></li>
       <li><b>$7,500 to $40,000</b><span>Cost to convert one home from septic to sewer</span><small>House Prices and Septic Tanks, Miami-Dade study</small></li>
     </ul></div></section>
-  <section class="sp-sec" id="graphics" aria-labelledby="gx-h"><div class="wrap"><h2 id="gx-h">Educational Graphics</h2><p class="sp-sub">Graphics made by Council staff, free for members to share on websites, in newsletters, and on social media.</p>
-    <ul class="sp-gfx">
-      <li>{_gfx_svg}<b>Septic to Sewer Graphic 1</b><span>Council staff graphic goes here, with a download link.</span></li>
-      <li>{_gfx_svg}<b>Septic to Sewer Graphic 2</b><span>Council staff graphic goes here, with a download link.</span></li>
-      <li>{_gfx_svg}<b>Septic to Sewer Graphic 3</b><span>Council staff graphic goes here, with a download link.</span></li>
-    </ul></div></section>
+  <section class="sp-sec" id="graphics" aria-labelledby="gx-h"><div class="wrap"><h2 id="gx-h">Septic to Sewer Graphics</h2><p class="sp-sub">A flyer and five social media graphics on why homeowners switch from septic to sewer, made by Council staff. Free for members to share on websites, in newsletters, and on social media.</p>
+    <div class="sp-gx">
+      <a class="sp-flyer" href="https://tbrpc.org/document-library/?q=septic+to+sewer"><img src="img/s2s/flyer.jpg" alt="Flyer: Why switch from septic to sewer? Five benefits: long-term cost savings, increased property value, lower health risks and better water quality, greater flexibility for usage and improvements, and enhanced flood resilience." width="720" height="932" loading="lazy"><span>Flyer: Why Switch From Septic to Sewer?</span></a>
+      <ul class="sp-soc"><li><a href="https://tbrpc.org/document-library/?q=septic+to+sewer"><img src="img/s2s/costs.jpg" alt="Why switch from septic to sewer? Long-term cost savings: a sewer connection eliminates septic maintenance costs such as tank pumping, enzyme treatments, and emergency repairs." width="900" height="530" loading="lazy"><span>Long-Term Cost Savings</span></a></li><li><a href="https://tbrpc.org/document-library/?q=septic+to+sewer"><img src="img/s2s/home-value.jpg" alt="Why switch from septic to sewer? Increased property value: homes on public sewer typically sell for 2% to 11% more than comparable homes on septic." width="900" height="530" loading="lazy"><span>Increased Property Value</span></a></li><li><a href="https://tbrpc.org/document-library/?q=septic+to+sewer"><img src="img/s2s/health.jpg" alt="Why switch from septic to sewer? Lower health risks and better water quality: failed or aging septic systems can cause backups and release untreated wastewater." width="900" height="530" loading="lazy"><span>Lower Health Risks</span></a></li><li><a href="https://tbrpc.org/document-library/?q=septic+to+sewer"><img src="img/s2s/resilience.jpg" alt="Why switch from septic to sewer? Enhanced flood resilience: central sewer systems keep working through heavy rain and flooding that can overwhelm septic systems." width="900" height="530" loading="lazy"><span>Enhanced Flood Resilience</span></a></li></ul>
+    </div>
+    <div class="sp-gx-foot"><a class="btn btn-dark" href="https://tbrpc.org/document-library/?q=septic+to+sewer">Download All Graphics</a><span>Flyer and 5 social media graphics in the Document Library, including the Greater Property Flexibility graphic.</span></div>
+  </div></section>
   <section class="sp-sec" id="lib" aria-labelledby="lib-h"><div class="wrap"><h2 id="lib-h">Resource Library</h2><p class="sp-sub">One place for tools, homeowner materials, research, and news, labeled by the plan theme each supports.</p>
     <div class="sp-tools"><div class="sp-search"><label for="sp-q">Search the Library</label><input id="sp-q" type="search" placeholder="Search by title, topic, or source" autocomplete="off"></div><div class="sp-sel"><label for="sp-th">Theme</label><select id="sp-th"><option value="">All Themes</option><option value="water quality">Water Quality</option><option value="septic to sewer">Septic to Sewer</option></select></div></div>
     <div class="sp-filter" role="group" aria-label="Filter resources by type"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="tool" aria-pressed="false">Tools</button><button type="button" data-f="education" aria-pressed="false">Education</button><button type="button" data-f="guide" aria-pressed="false">Guides</button><button type="button" data-f="research" aria-pressed="false">Research</button><button type="button" data-f="news" aria-pressed="false">News</button></div>
