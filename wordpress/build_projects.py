@@ -216,7 +216,7 @@ def page():
 <ul class="pj-grid">{skel}</ul>
 <p class="pj-empty" hidden>No projects match. Try fewer words or clear the filters.</p>
 <div class="pj-more" hidden><button type="button">Show More</button></div>
-<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Member governments and partners can request planning, analysis, mapping, and visualization support.</p></div><a href="/about/services/request-technical-assistance/">Request Assistance <span aria-hidden="true">&rarr;</span></a></aside>
+<aside class="pj-cta"><div><h2>Have a Project in Mind?</h2><p>Whatever you are working on, from a first idea to a funded project, Council staff can help. Local governments, agencies, nonprofits, and businesses can reach planners, economists, emergency managers, GIS analysts, and more. Tell us what you need and we will connect you with the right people.</p></div><a href="/about/services/request-technical-assistance/">Request Assistance <span aria-hidden="true">&rarr;</span></a></aside>
 </div>'''
 
 
