@@ -19,7 +19,7 @@ ROOT = os.path.dirname(HERE)
 
 CFG = {
     'category': 123,                          # Recent Projects
-    # Status: a post tagged with one of these tags gets a badge on its picture and shows under that tab.
+    # Status: a post tagged with one of these tags shows under that tab; Active and Upcoming also get a badge on the picture.
     # Staff create the tags once (Posts > Tags) with exactly these slugs; untagged projects get no badge.
     'status': [['Active', 'active-project'], ['Completed', 'completed-project'], ['Upcoming', 'upcoming-project']],
     # Program tags, in the order a card picks its label (the first one a post has wins)
@@ -152,7 +152,7 @@ function opts(sel,vals,all){ var cur=sel.value, h='<option value="">'+all+'</opt
   /* only rebuild a list that changed: rebuilding closes a dropdown someone has open */ if(sel.dataset.h===h) return; sel.dataset.h=h; sel.innerHTML=h; if(vals.indexOf(cur)>-1) sel.value=cur; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function card(d){
-  return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+(d.st?'<span class="pj-st pj-st-'+d.st.toLowerCase()+'">'+esc(d.st)+'</span>':'')+'</div>'+
+  return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+(d.st&&d.st!=='Completed'?'<span class="pj-st pj-st-'+d.st.toLowerCase()+'">'+esc(d.st)+'</span>':'')+'</div>'+
     '<div class="pj-body"><span class="pj-k">'+esc((d.pr[0]||'Project')+' · '+d.y)+'</span><h2>'+esc(d.t)+'</h2>'+
     '<span class="pj-co">'+PIN+esc(d.co.join(', '))+'</span></div></a></li>';
 }
