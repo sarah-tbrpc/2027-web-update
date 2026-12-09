@@ -3899,7 +3899,10 @@ COMMITTEES = {
  'abcm': dict(evname='ABCM Meeting', lede="The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
    purpose="A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources and a voice for their protection, restoration, and wise use. Instituted in 1985 as the first management entity for Tampa Bay.",
    members="An association of representatives from the recreational, industrial, regulatory, academic, and scientific sectors and from local, regional, state, and federal governments. Membership is open to organizations with a stake in the bay.",
-   chair=('Name to be confirmed','Chair'), staff=('Alana Todd','Principal Environmental Planner · ext. 40')),
+   chair=('Name to be confirmed','Chair'), staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
+   work=[('river.jpg','Strategic Plan','ABCM Strategic Plan','Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.','abcm-strategic-plan.html','View the Plan'),
+         ('s2s/costs.jpg','Outreach','Septic to Sewer Graphics','A flyer and social media graphics members can share with homeowners.','abcm-strategic-plan.html#graphics','See the Graphics'),
+         ('seagrass.jpg','Resources','Resource Library','Tools, homeowner guides, research, and news, searchable by theme and type.','abcm-strategic-plan.html#lib','Browse Resources')]),
  'coalition': dict(evname='Resiliency Coalition Meeting', lede='Local governments and partners planning together for sea level rise and extreme weather.', sub='Resiliency Coalition', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Coalition meeting recordings', title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online (Zoom)',
    purpose="Convenes local governments to coordinate their efforts and enhance their abilities to prepare, adapt, and mitigate for the effects of sea level rise and extreme weather in their communities and across the region. As of 2025, 7 counties, 26 municipalities, and more than 100 private-sector organizations have joined.",
    members="Counties and municipalities join by resolution; membership is free. Private-sector and institutional partners join as supporting members. Work groups on resilient infrastructure and stormwater, natural systems, social resilience, and the Coastal Master Plan meet between quarterly meetings.",
@@ -3919,11 +3922,33 @@ COMMITTEES = {
 }
 COM_SUB_ALL=[('ABCM','committee-abcm.html'),('Strategic Plan','abcm-strategic-plan.html'),('Resiliency Coalition','committee-coalition.html'),('LEPC','committee-lepc.html'),('Stormwater','committee-stormwater.html'),('Scenic Highway','committee-scenic.html'),('Meeting Recordings','videos.html')]
 def com_sub(cur): return [(t,h,t==cur) for t,h in COM_SUB_ALL]
+CW_CSS = r"""
+  .cw{padding-top:3rem}
+  .cw h2{margin:0 0 1.1rem;color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem)}
+  .cw-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .cw-cards a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:box-shadow .2s,transform .2s}
+  .cw-cards a:hover{box-shadow:0 10px 26px rgba(14,34,41,.14);transform:translateY(-2px)}
+  .cw-cards img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .cw-cards .k{display:block;margin:1rem 1.15rem .25rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  .cw-cards b{display:block;margin:0 1.15rem .35rem;font-size:1.2rem;color:var(--night);line-height:1.3}
+  .cw-cards .x{display:block;margin:0 1.15rem;font-size:.95rem;line-height:1.5;color:var(--ink-2);flex:1}
+  .cw-cards .go{display:inline-flex;align-items:center;gap:.4rem;margin:.9rem 1.15rem 1.15rem;font-weight:700;color:var(--teal)}
+  .cw-cards .go svg{width:14px;height:14px}
+  .cw-cards a:hover .go{text-decoration:underline}
+  @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
+"""
+def work_html(d):
+    w=d.get('work')
+    if not w: return ''
+    cards=''.join(f'<li><a href="{h}"><img src="img/{img}" alt="" width="900" height="506" loading="lazy"><span class="k">{k}</span><b>{t}</b><span class="x">{x}</span><span class="go">{cta}{SVG_ARROW}</span></a></li>' for img,k,t,x,h,cta in w)
+    return f'<section class="cw" aria-labelledby="cw-h"><div class="wrap"><h2 id="cw-h">{d["short"]} Activities</h2><ul class="cw-cards">{cards}</ul></div></section>'
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
     past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in (d.get('past') or [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')]))
     body=f"""
   <section class="page-hero" aria-labelledby="ch"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Governance","governance.html"),("Council Meetings",None)) if key=='council' else crumbs(("Home","index.html"),("Committees","governance.html#committees"),(d['short'],None))}<h1 id="ch">{d['title']}</h1><p>{d['lede']}</p></div></section>
+  {work_html(d)}
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>{d['purpose']}</p>
@@ -3942,6 +3967,7 @@ def committee_page(key,d):
     # every committee page uses the same 1140px column as the ABCM Strategic Plan page
     body = f'<div class="narrow-page">{body}</div>'
     css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
+    css += CW_CSS
     (OUT/f'committee-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, committee page for {d['short']}. Purpose and membership from the Initiatives Plan and live site; dates, chairs, and staff to be confirmed.", css, body, '', gov_sub('Council Meetings') if key=='council' else com_sub(d['sub']) if d['short'] not in ('The Coalition',) else com_sub('Resiliency Coalition')))
 for k,d in COMMITTEES.items(): committee_page(k,d)
 print('built 6 committee pages')

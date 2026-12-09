@@ -470,6 +470,21 @@
   .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
   .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}
 
+  .cw{padding-top:3rem}
+  .cw h2{margin:0 0 1.1rem;color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem)}
+  .cw-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .cw-cards a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:box-shadow .2s,transform .2s}
+  .cw-cards a:hover{box-shadow:0 10px 26px rgba(14,34,41,.14);transform:translateY(-2px)}
+  .cw-cards img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .cw-cards .k{display:block;margin:1rem 1.15rem .25rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  .cw-cards b{display:block;margin:0 1.15rem .35rem;font-size:1.2rem;color:var(--night);line-height:1.3}
+  .cw-cards .x{display:block;margin:0 1.15rem;font-size:.95rem;line-height:1.5;color:var(--ink-2);flex:1}
+  .cw-cards .go{display:inline-flex;align-items:center;gap:.4rem;margin:.9rem 1.15rem 1.15rem;font-weight:700;color:var(--teal)}
+  .cw-cards .go svg{width:14px;height:14px}
+  .cw-cards a:hover .go{text-decoration:underline}
+  @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -883,6 +898,7 @@
 <main id="main">
 <div class="narrow-page">
   <section class="page-hero" aria-labelledby="ch"><img src="img/tarpon.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html#committees" style="color:var(--teal)">Committees</a> <span class="sep" aria-hidden="true">›</span> ABCM</p><h1 id="ch">Agency on Bay and Coastal Management</h1><p>The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.</p></div></section>
+  <section class="cw" aria-labelledby="cw-h"><div class="wrap"><h2 id="cw-h">ABCM Activities</h2><ul class="cw-cards"><li><a href="abcm-strategic-plan.html"><img src="img/river.jpg" alt="" width="900" height="506" loading="lazy"><span class="k">Strategic Plan</span><b>ABCM Strategic Plan</b><span class="x">Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.</span><span class="go">View the Plan<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="abcm-strategic-plan.html#graphics"><img src="img/s2s/costs.jpg" alt="" width="900" height="506" loading="lazy"><span class="k">Outreach</span><b>Septic to Sewer Graphics</b><span class="x">A flyer and social media graphics members can share with homeowners.</span><span class="go">See the Graphics<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="abcm-strategic-plan.html#lib"><img src="img/seagrass.jpg" alt="" width="900" height="506" loading="lazy"><span class="k">Resources</span><b>Resource Library</b><span class="x">Tools, homeowner guides, research, and news, searchable by theme and type.</span><span class="go">Browse Resources<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul></div></section>
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources and a voice for their protection, restoration, and wise use. Instituted in 1985 as the first management entity for Tampa Bay.</p>
