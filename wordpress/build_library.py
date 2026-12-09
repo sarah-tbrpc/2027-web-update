@@ -117,8 +117,10 @@ CSS = r"""
 .elementor-widget-html #tbx-library.no-head{padding-top:0}
 /* 1221px wide like the Meeting Materials Library; side margins only when the screen is narrower */
 @media (min-width:1300px){#tbx-library{--px:0px}}
-/* inside an Elementor HTML widget the page container sets the width and side margins: the library fills it edge to edge */
-.elementor-widget-html #tbx-library{--px:0px;max-width:none}
+/* inside an Elementor HTML widget: same side margins as the Projects widget, so the pages line up with each other and the header */
+.elementor-widget-html #tbx-library{--px:20px;max-width:none}
+@media(min-width:768px){.elementor-widget-html #tbx-library{--px:5vw}}
+@media(min-width:1240px){.elementor-widget-html #tbx-library{--px:0px}}
 #tbx-library h1{font:900 clamp(2.4rem,5vw,4rem)/1.08 var(--serif);color:var(--hd)!important;letter-spacing:-.01em}
 #tbx-library .tl-lede{color:var(--ink2);max-width:46em;font-size:1.1rem;margin-top:.75rem}
 #tbx-library .tl-lede2{font-size:1rem;margin:0 0 1.6rem}
