@@ -5132,3 +5132,167 @@ for slug, d in PROJECTS_RES.items():
     (OUT/f'project-{slug}.html').write_text(page(f"{title} | Projects | TBRPC Concept B", f"Concept B, project page researched from tbrpc.org and fact-checked; open questions for staff are listed in the build notes.", PROJ_PAGE_CSS, body, '', PROJ_SUB))
     n_proj += 1
 print(f'built {n_proj} project pages')
+
+# ============================================================ ABCM STRATEGIC PLAN (draft mock-up for ABCM review)
+ABCM_SP_CSS = GEN_CSS + r"""
+  .sp-draft{background:#FFF6E8;border-bottom:1px solid #F1D3A8;color:#5A3B12;font-size:.92rem}
+  .sp-draft .wrap{padding-top:.7rem;padding-bottom:.7rem}
+  .sp-plan{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;padding-top:3rem;padding-bottom:1rem}
+  .sp-cover{aspect-ratio:8.5/11;border-radius:6px;background:linear-gradient(160deg,var(--night) 0%,#1B5468 62%,#2C7C8C 100%);color:#fff;padding:1.3rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 34px rgba(14,34,41,.28);position:relative;overflow:hidden}
+  .sp-cover::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-18%;height:46%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.18),transparent 65%),repeating-linear-gradient(170deg,rgba(255,255,255,.12) 0 2px,transparent 2px 14px)}
+  .sp-cover small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+  .sp-cover b{font-family:var(--serif,Merriweather,Georgia,serif);font-size:1.45rem;line-height:1.15}
+  .sp-cover span{font-size:.8rem;opacity:.9;position:relative;z-index:1}
+  .sp-plan h2{margin:0 0 .6rem;color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem)}
+  .sp-plan p{font-size:1.1rem;line-height:1.65;margin:0 0 1.25rem;max-width:62ch}
+  .sp-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+  .sp-sec{padding-top:3rem;padding-bottom:1rem}
+  .sp-sec>.wrap>h2,.sp-h{color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 .4rem}
+  .sp-sub{color:var(--ink-2);margin:0 0 1.5rem;max-width:70ch}
+  .sp-themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;align-items:start}
+  .sp-theme{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .sp-theme img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .sp-theme .tb{padding:1.1rem 1.2rem 1.2rem}
+  .sp-theme .kind{display:block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:.3rem}
+  .sp-theme h3{margin:0 0 .45rem;font-size:1.3rem;color:var(--night)}
+  .sp-theme p{margin:0 0 .9rem;color:var(--ink-2);font-size:.97rem;line-height:1.55}
+  .sp-acc{border-top:1px solid var(--line)}
+  .sp-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem 0;font-weight:700;color:var(--night)}
+  .sp-acc summary::-webkit-details-marker{display:none}
+  .sp-acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;flex:none}
+  .sp-acc[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+  .sp-acc ul{list-style:none;margin:0 0 .9rem;padding:0}
+  .sp-acc li{padding:.3rem 0;font-size:.95rem;line-height:1.45}
+  .sp-acc li a{font-weight:600}
+  .sp-acc .tbd{color:var(--ink-2);font-style:italic}
+  .sp-theme .more{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;margin-top:.4rem}
+  .sp-theme .more svg{width:14px;height:14px}
+  .sp-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .sp-stats li{background:var(--mist);border-radius:10px;padding:1.1rem 1.15rem}
+  .sp-stats b{display:block;font-family:var(--serif,Merriweather,Georgia,serif);font-size:clamp(1.6rem,3vw,2.1rem);color:var(--night);line-height:1.1;margin-bottom:.35rem}
+  .sp-stats span{display:block;font-size:.93rem;line-height:1.45}
+  .sp-stats small{display:block;margin-top:.45rem;font-size:.78rem;color:var(--ink-2)}
+  .sp-gfx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .sp-gfx li{border:2px dashed #B9CCD1;border-radius:10px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.25rem;color:var(--ink-2);background:#FAFCFC}
+  .sp-gfx svg{width:42px;height:42px;color:var(--teal);margin-bottom:.75rem}
+  .sp-gfx b{color:var(--night);font-size:1.02rem;margin-bottom:.3rem}
+  .sp-gfx span{font-size:.88rem;line-height:1.45}
+  .sp-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
+  .sp-filter button{font:inherit;font-size:.92rem;font-weight:600;padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--night);cursor:pointer}
+  .sp-filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+  .sp-group{margin:0 0 2.25rem}
+  .sp-group h3{font-size:1.2rem;color:var(--night);margin:0 0 .3rem}
+  .sp-group>p{margin:0 0 .75rem;color:var(--ink-2);font-size:.95rem;max-width:75ch}
+  .sp-res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .sp-res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .sp-res a.t{font-weight:700;font-size:1.03rem;line-height:1.35}
+  .sp-res .src{display:block;font-size:.85rem;color:var(--ink-2);margin-top:.2rem}
+  .sp-res p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55;max-width:80ch}
+  .sp-res ul.pts{margin:.5rem 0 0 1.1rem;padding:0;font-size:.93rem;line-height:1.5;list-style:disc}
+  .sp-res ul.pts li{display:list-item;padding:.1rem 0;border:0}
+  .sp-tags{display:flex;gap:.35rem;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end}
+  .sp-tags span{font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;background:var(--mist);color:var(--teal);white-space:nowrap}
+  .sp-tags span.es{background:#FFF1DE;color:#7A4A0C}
+  .sp-ask{background:var(--night);color:#fff;border-radius:12px;padding:clamp(1.5rem,3vw,2.25rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin:2rem 0 4rem}
+  .sp-ask h2{color:#fff;margin:0 0 .5rem;font-size:clamp(1.35rem,2.4vw,1.7rem)}
+  .sp-ask ul{margin:.5rem 0 0 1.1rem;padding:0;line-height:1.6}
+  .sp-ask .btn{background:var(--sun);color:var(--night);border-color:var(--sun)}
+  .sp-faq{columns:2;column-gap:2rem}
+  .sp-faq details{break-inside:avoid;border-bottom:1px solid var(--line);padding:.2rem 0}
+  .sp-faq summary{cursor:pointer;font-weight:700;color:var(--night);padding:.65rem 0;line-height:1.4}
+  .sp-faq details p{margin:0 0 .9rem;font-size:.96rem;line-height:1.6;color:var(--ink)}
+  .sp-ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .sp-ag a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:92px;padding:1rem;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--night);text-decoration:none;line-height:1.35;background:#fff}
+  .sp-ag a:hover{border-color:var(--teal);color:var(--teal)}
+  @media (max-width:800px){.sp-faq{columns:1}.sp-ag{grid-template-columns:1fr 1fr}}
+  @media (max-width:1000px){.sp-themes{grid-template-columns:1fr 1fr}.sp-stats{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){.sp-plan{grid-template-columns:1fr}.sp-cover{max-width:200px}.sp-themes,.sp-gfx{grid-template-columns:1fr}.sp-gfx li{aspect-ratio:auto;min-height:180px}.sp-res li{grid-template-columns:1fr}.sp-tags{justify-content:flex-start}.sp-ask{grid-template-columns:1fr}}
+  @media (max-width:460px){.sp-stats{grid-template-columns:1fr}}
+"""
+def _sp_acc(label, items, open_=False):
+    lis = ''.join(f'<li>{x}</li>' for x in items)
+    return f'<details class="sp-acc"{" open" if open_ else ""}><summary>{label}</summary><ul>{lis}</ul></details>'
+TBD = '<span class="tbd">Added as the plan is written</span>'
+SP_THEMES = [
+  ('river.jpg', 'Theme 1', 'Water Quality', 'Reduce nutrient and bacteria loads reaching Tampa Bay and its tributaries.',
+   [('Goals', ['Goal 1: (draft wording from the strategic plan)', 'Goal 2: ' + TBD]),
+    ('Educational Materials', ['<a href="#lib-septic-ed">Septic system care for homeowners</a>', TBD]),
+    ('Policies', [TBD])], '#lib'),
+  ('standing-water.jpg', 'Theme 2', 'Septic to Sewer', 'Help communities weigh, plan, and pay for septic-to-sewer conversion where it matters most.',
+   [('Goals', ['Goal 1: (draft wording from the strategic plan)', TBD]),
+    ('Educational Materials', ['<a href="#graphics">TBRPC septic-to-sewer graphics</a>', '<a href="#lib-septic-ed">EPA SepticSmart materials</a>', '<a href="#lib-research">Homeowner perceptions research</a>']),
+    ('Tools', ['<a href="#lib-tools">UF Septic to Sewer Conversion Optimizer</a>', '<a href="#lib-tools">UF Regional Vulnerability Assessment</a>']),
+    ('Policies', [TBD])], '#lib'),
+  ('seagrass.jpg', 'Theme 3', 'Theme to Be Named', 'Placeholder for the plan’s third theme, such as habitat, shorelines, or resilience.',
+   [('Goals', [TBD]), ('Educational Materials', [TBD]), ('Policies', [TBD])], '#lib'),
+]
+def _sp_theme(img, k, t, d, accs, href):
+    return (f'<li class="sp-theme"><img src="img/{img}" alt="" width="900" height="506" loading="lazy"><div class="tb"><span class="kind">{k}</span><h3>{t}</h3><p>{d}</p>'
+            + ''.join(_sp_acc(a, it, i == 0) for i, (a, it) in enumerate(accs))
+            + f'<a class="more" href="{href}">{t} Resources {SVG_ARROW}</a></div></li>')
+def _sp_res(title, href, src, text='', tags=(), pts=(), es=None):
+    tg = ''.join(f'<span>{x}</span>' for x in tags) + (f'<span class="es">En Español</span>' if es else '')
+    extra = (f'<p>{text}</p>' if text else '') + (('<ul class="pts">' + ''.join(f'<li>{p}</li>' for p in pts) + '</ul>') if pts else '') + (f'<p><a href="{es}">Spanish edition: Sistema de tratamiento de aguas residuales en sitio, Guía del usuario</a></p>' if es else '')
+    return f'<li data-type="{" ".join(x.lower() for x in tags)}"><div><a class="t" href="{href}">{title}</a><span class="src">{src}</span>{extra}</div><div class="sp-tags">{tg}</div></li>'
+EPA = 'https://www.epa.gov/septic/septicsmart-education-materials'
+SP_GROUPS = [
+ ('lib-tools', 'Planning Tools', 'Free tools from the University of Florida for deciding where conversion helps most.', [
+   _sp_res('Septic to Sewer Conversion Optimization Tool', 'https://ccs.eng.ufl.edu/what-we-do/products/septic-to-sewer-conversion-optimizer-tool/', 'UF Center for Coastal Solutions', 'Ranks neighborhoods for conversion to get the most water quality benefit for the cost. To be presented at an upcoming ABCM meeting.', ('Tool', 'Septic to Sewer')),
+   _sp_res('Regional Vulnerability Assessment', 'https://ccs.eng.ufl.edu/tool-helps-measure-climate-changes-impact-on-septic-systems/', 'UF Center for Coastal Solutions', 'Maps where septic systems are likely to fail from storm surge, rising groundwater, and sea level rise.', ('Tool', 'Septic to Sewer'))]),
+ ('lib-septic-ed', 'Septic Care for Homeowners', 'Materials written for homeowners, free to download, print, and share. Many are available in English and Spanish, and some can be customized with a local government’s name.', [
+   _sp_res('SepticSmart Education Materials', EPA, 'U.S. Environmental Protection Agency', 'Quick tip videos, tip sheets, brochures, posters, mailers, materials for tribal communities, community case studies, and links to outside resources.', ('Education', 'Water Quality'), pts=(f'<a href="{EPA}#quicktipvideos">Quick Tip Videos</a> · <a href="{EPA}#quicktips">Quick Tips</a> · <a href="{EPA}#brochures">Brochures</a> · <a href="{EPA}#posters">Posters</a> · <a href="{EPA}#mailers">Mailers</a>', f'<a href="{EPA}#tribes">For Tribal Communities</a> · <a href="{EPA}#casestudies">Community Case Studies</a> · <a href="{EPA}#external">External Resources</a>')),
+   _sp_res('Webinars About Decentralized Wastewater Treatment', 'https://www.epa.gov/septic/webinars-about-decentralized-wastewater-treatment', 'U.S. Environmental Protection Agency', 'Recorded webinars for practitioners and local staff.', ('Webinar', 'Water Quality')),
+   _sp_res('Onsite Wastewater Treatment System: User Guide', 'https://www.nowra.org/Customer-Content/www/CMS/files/OWTS_Final_Septic_System_Users_Guide2.pdf', 'Rural Community Assistance Partnership and National Onsite Wastewater Recycling Association', 'A 36-page guide to how septic systems work, how to run them well, and how to prevent costly repairs and water contamination.', ('Guide', 'Water Quality'), es='https://www.nowra.org/Customer-Content/www/CMS/files/OWTS_Final_Septic_System_Users_Guide_es-US_FINAL__1_.pdf'),
+   _sp_res('Maintain Your Septic System to Protect Well Water', 'https://ossf.tamu.edu/files/2023/01/SC-015-6.16-Maintain-your-Septic-system-to-protect-well-water.pdf', 'Texas A&amp;M AgriLife Extension', 'An 8-page guide to how septic problems affect nearby wells, and how design, installation, and upkeep protect well water.', ('Guide', 'Water Quality')),
+   _sp_res('Septic Resources for Homeowners', 'https://www.nowra.org/resources/septic-resources-for-homeowners/', 'National Onsite Wastewater Recycling Association', 'NOWRA’s collection of homeowner materials.', ('Education', 'Water Quality')),
+   _sp_res('DecentralizedWastewater.org Resource Library', 'https://documents.decentralizedwastewater.org/', 'DecentralizedWastewater.org', 'A searchable library of homeowner and practitioner materials.', ('Library', 'Water Quality'))]),
+ ('lib-research', 'Research and Reports', 'Studies on costs, property values, and what motivates homeowners to connect.', [
+   _sp_res('Flushing Out Homeowner Perceptions to Improve Voluntary Septic to Sewer Conversion With Social Marketing', 'https://repository.library.noaa.gov/view/noaa/71463/noaa_71463_DS1.pdf', 'NOAA Institutional Repository', 'Homeowners valued personal gains most, such as less maintenance, higher property values, health, and freed-up yard space, over the environmental benefits governments usually promote.', ('Research', 'Septic to Sewer')),
+   _sp_res('Septic to Sewer: Informational Needs and Perceptions of Florida Residents', 'https://programs.ifas.ufl.edu/media/programsifasufledu/septic-systems/docs/S2S-Issue-Guide_All-FL_Digital.pdf', 'UF/IFAS', 'An illustrated issue guide summarizing a statewide survey.', ('Graphic', 'Septic to Sewer')),
+   _sp_res('House Prices and Septic Tanks: Evidence From Miami-Dade County', 'https://www.researchgate.net/profile/Zhenguo-Lin-2/publication/395481586_House_prices_and_septic_tanks_Evidence_from_Miami-Dade_county/links/68c8411da14ac57c39a82e23/House-prices-and-septic-tanks-Evidence-from-Miami-Dade-county.pdf', 'Peer-reviewed article', '', ('Research', 'Septic to Sewer'), pts=('Florida has an estimated 2.7 million septic systems; Miami-Dade estimates 56% of its systems are periodically compromised.', 'Septic costs about $10,000 to $20,000 to install and $250 to $500 to service every 3 to 5 years, compared with a median sewer fee of $3,432 over five years (2023).', 'Conversion runs $7,500 to $40,000 per home. Counting sea level rise and pollution costs, septic can cost more than sewer.', 'Environmental risk lowers property values.')),
+   _sp_res('Septic vs. Sewer: A Cost Comparison for Communities in Sarasota County, Florida', 'https://cpb-us-e1.wpmucdn.com/you.stonybrook.edu/dist/1/1046/files/2017/03/SepticvsSewers_WEFTEC_03-27k8ii8.pdf', 'WEFTEC, 2003', 'An early Florida cost comparison, useful for context.', ('Research', 'Septic to Sewer')),
+   _sp_res('Factors in Homeowners’ Willingness to Adopt Nitrogen-Reducing Innovative/Alternative Septic Systems', 'https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1069599/full', 'Frontiers in Marine Science, 2023', 'What leads homeowners to upgrade to nitrogen-reducing septic systems where sewer is not an option.', ('Research', 'Water Quality')),
+   _sp_res('Why Maintain Your Septic System', 'https://www.epa.gov/septic/why-maintain-your-septic-system', 'U.S. Environmental Protection Agency', 'Tanks can last 50 years, but pumps need replacing every 10 to 20 years and drainfields can fail after 25 to 30. Replacing a failed system or drainfield costs $5,000 to $15,000.', ('Guide', 'Water Quality'))]),
+ ('lib-news', 'In the News', 'Local reporting on septic and well water problems.', [
+   _sp_res('‘Heads, You’re Probably OK. Tails, You Get Sick’: University Area Battles Unsafe Water From Wells, Septic Tanks', 'https://www.wtsp.com/article/news/investigations/10-investigates/tampa-university-area-wells-septic-brown-water-underbounding/67-41c1a457-878d-48e2-bfbf-80ff00949191', '10 Tampa Bay (WTSP)', 'Reports that 45% of parcels in Hernando County and 35% in Citrus County use septic.', ('News', 'Septic to Sewer'))]),
+]
+_gfx_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>'
+_filters = ['All', 'Tool', 'Education', 'Guide', 'Research', 'News']
+ABCM_SP_BODY = f"""
+  <div class="sp-draft" role="note"><div class="wrap"><b>Draft mock-up for ABCM review.</b> Goals, theme names, and graphics are placeholders. Resource links are real.</div></div>
+  <section class="page-hero" aria-labelledby="sp-h" style="min-height:min(42vh,380px)"><img src="img/tarpon.jpg" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Committees","governance.html#committees"),("ABCM","committee-abcm.html"),("Strategic Plan",None))}<h1 id="sp-h">ABCM Strategic Plan</h1><p>Shared goals for Tampa Bay’s water, coast, and communities, with the tools and materials to reach them.</p></div></section>
+  <div class="wrap sp-plan">
+    <div class="sp-cover" aria-hidden="true"><small>Agency on Bay and Coastal Management</small><b>Strategic Plan</b><span>2027 to 2031 · Draft</span></div>
+    <div><h2>About the Plan</h2><p>The Agency on Bay and Coastal Management’s strategic plan sets regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay. This page collects the plan, its goals, and the resources members can use to act on them.</p>
+      <div class="sp-btns"><a class="btn btn-dark" href="#">Read the Plan</a><a class="btn btn-outline" href="committee-abcm.html">About ABCM</a></div></div>
+  </div>
+  <section class="sp-sec" aria-labelledby="th-h"><div class="wrap"><h2 id="th-h">Plan Themes</h2><p class="sp-sub">Each theme lists its goals, then educational materials and policies that support them. Sections fill in as the plan is written.</p>
+    <ul class="sp-themes">{''.join(_sp_theme(*t) for t in SP_THEMES)}</ul></div></section>
+  <section class="sp-sec" aria-labelledby="num-h"><div class="wrap"><h2 id="num-h">Septic to Sewer by the Numbers</h2><p class="sp-sub">Figures from the research in the resource library below.</p>
+    <ul class="sp-stats">
+      <li><b>2.7 million</b><span>Estimated septic systems in Florida</span><small>House Prices and Septic Tanks, Miami-Dade study</small></li>
+      <li><b>42%</b><span>Share of nitrate pollution in freshwater springs from septic tanks</span><small>Southwest Florida Water Management District, via WTSP</small></li>
+      <li><b>45%</b><span>Parcels in Hernando County on septic; 35% in Citrus County</span><small>WTSP 10 Investigates</small></li>
+      <li><b>$7,500 to $40,000</b><span>Cost to convert one home from septic to sewer</span><small>House Prices and Septic Tanks, Miami-Dade study</small></li>
+    </ul></div></section>
+  <section class="sp-sec" id="graphics" aria-labelledby="gx-h"><div class="wrap"><h2 id="gx-h">Educational Graphics</h2><p class="sp-sub">Graphics made by Council staff, free for members to share on websites, in newsletters, and on social media.</p>
+    <ul class="sp-gfx">
+      <li>{_gfx_svg}<b>Septic to Sewer Graphic 1</b><span>Council staff graphic goes here, with a download link.</span></li>
+      <li>{_gfx_svg}<b>Septic to Sewer Graphic 2</b><span>Council staff graphic goes here, with a download link.</span></li>
+      <li>{_gfx_svg}<b>Septic to Sewer Graphic 3</b><span>Council staff graphic goes here, with a download link.</span></li>
+    </ul></div></section>
+  <section class="sp-sec" id="lib" aria-labelledby="lib-h"><div class="wrap"><h2 id="lib-h">Resource Library</h2><p class="sp-sub">One place for tools, homeowner materials, research, and news, labeled by the plan theme each supports.</p>
+    <div class="sp-filter" role="group" aria-label="Filter resources by type">{''.join(f'<button type="button" data-f="{f.lower()}" aria-pressed="{str(f=="All").lower()}">{f if f in ("All","News","Research","Education") else f + "s"}</button>' for f in _filters)}</div>
+    {''.join(f'<div class="sp-group" id="{gid}"><h3>{gt}</h3><p>{gd}</p><ul class="sp-res">{"".join(items)}</ul></div>' for gid, gt, gd, items in SP_GROUPS)}
+  </div></section>
+  <section class="sp-sec" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Frequently Asked Questions</h2><p class="sp-sub">Plain answers for homeowners, drawn from the resources on this page.</p><div class="sp-faq"><details><summary>How often does a septic tank need to be pumped?</summary><p>Most household systems should be inspected and pumped every 3 to 5 years. Service typically costs $250 to $500.</p></details><details><summary>How long does a septic system last?</summary><p>The tank can last about 50 years. Pumps usually need replacing every 10 to 20 years, and drainfields can start failing after 25 to 30 years, depending on materials.</p></details><details><summary>What does it cost to replace a failed system?</summary><p>The EPA estimates $5,000 to $15,000 to replace a failed system or drainfield.</p></details><details><summary>What does it cost to connect to sewer?</summary><p>Converting one home from septic to sewer ranges from about $7,500 to $40,000, depending on location and local programs.</p></details><details><summary>Why does septic matter for Tampa Bay?</summary><p>Failing or poorly maintained systems can send nutrients and bacteria into groundwater, springs, and the bay, contributing to algae blooms and unsafe water. Sea level rise and rising groundwater make coastal systems more likely to fail.</p></details><details><summary>What motivates homeowners to convert?</summary><p>Research for Florida found homeowners respond most to personal benefits, such as less maintenance, higher property values, health, and more usable yard space.</p></details><details><summary>Is there help paying for conversion?</summary><p><span class="tbd">Local and state funding programs will be listed here.</span></p></details><details><summary>Who do I call about my septic system?</summary><p><span class="tbd">County contacts will be listed here.</span></p></details></div></div></section>
+  <section class="sp-sec" aria-labelledby="ag-h"><div class="wrap"><h2 id="ag-h">Related Agencies</h2><ul class="sp-ag"><li><a href="https://ccs.eng.ufl.edu/">UF Center for Coastal Solutions</a></li><li><a href="https://programs.ifas.ufl.edu/septic-systems/">UF/IFAS</a></li><li><a href="https://www.epa.gov/septic">U.S. EPA SepticSmart</a></li><li><a href="https://floridadep.gov/water/onsite-sewage">Florida Department of Environmental Protection</a></li><li><a href="https://www.swfwmd.state.fl.us/">Southwest Florida Water Management District</a></li><li><a href="https://www.nowra.org/">National Onsite Wastewater Recycling Association</a></li><li><a href="https://tbep.org/">Tampa Bay Estuary Program</a></li></ul></div></section>
+  <div class="wrap"><div class="sp-ask"><div><h2>Help Shape This Page</h2><p>We are asking ABCM members:</p><ul><li>Would this page be useful to you and your agency?</li><li>What resources would you want to see added?</li><li>Should resources sit under each theme, in one library, or both?</li></ul></div><a class="btn" href="contact.html">Share Feedback</a></div></div>
+  <script>
+  (function(){{var bs=document.querySelectorAll('.sp-filter button'),gs=document.querySelectorAll('.sp-group');
+  bs.forEach(function(b){{b.addEventListener('click',function(){{var f=b.dataset.f;bs.forEach(function(x){{x.setAttribute('aria-pressed',String(x===b));}});
+  gs.forEach(function(g){{var n=0;g.querySelectorAll('.sp-res>li').forEach(function(li){{var ok=f==='all'||(' '+li.dataset.type+' ').indexOf(' '+f+' ')>-1||(f==='education'&&/webinar|library|graphic/.test(li.dataset.type));li.hidden=!ok;if(ok)n++;}});g.hidden=!n;}});}});}});}})();
+  </script>
+"""
+(OUT/'abcm-strategic-plan.html').write_text(page("ABCM Strategic Plan | TBRPC Concept B", "Concept B, draft mock-up of an ABCM Strategic Plan page for committee feedback. Resource links from staff; goals, theme names, and graphics are placeholders.", ABCM_SP_CSS, ABCM_SP_BODY, '', com_sub('ABCM')))
+print('built abcm-strategic-plan.html')
