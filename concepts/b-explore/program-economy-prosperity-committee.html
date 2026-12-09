@@ -561,6 +561,11 @@
   @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
 
+  .c-side{display:flex;flex-direction:column;gap:1.25rem;align-self:start}
+  .c-side .side-box{position:static}
+  .c-side .help-box{margin:0;max-width:none}
+  .c-side .help-box .sub-offer{grid-template-columns:1fr}
+  @media (max-width:860px){.two-col>.c-side{order:-1}}
   .c-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;padding-top:2.5rem}
   .c-pair h2{margin-top:0}
   @media (max-width:860px){.c-pair{grid-template-columns:1fr}}

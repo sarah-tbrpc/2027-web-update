@@ -485,6 +485,11 @@
   @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
 
+  .c-side{display:flex;flex-direction:column;gap:1.25rem;align-self:start}
+  .c-side .side-box{position:static}
+  .c-side .help-box{margin:0;max-width:none}
+  .c-side .help-box .sub-offer{grid-template-columns:1fr}
+  @media (max-width:860px){.two-col>.c-side{order:-1}}
   .c-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;padding-top:2.5rem}
   .c-pair h2{margin-top:0}
   @media (max-width:860px){.c-pair{grid-template-columns:1fr}}
@@ -917,11 +922,14 @@
       
       <h2>Membership</h2><p>An alliance of volunteers representing local businesses and government agencies along the corridor.</p>
     </div>
+    <div class="c-side">
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">To be announced</b><br>Online and on the causeway</p><a class="btn btn-dark" href="event.html">Agenda &amp; Join Link</a>
       <hr><dl><dt>Established</dt><dd>2005</dd><dt>Chair</dt><dd>Name to be confirmed, Chair</dd><dt>Staff contact</dt><dd>Cara Woods Serra, AICP, CFM<br>Planning Director · ext. 28<br><a href="tel:+17275705151">727-570-5151</a></dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
+      
+    </div>
   </div>
   
   

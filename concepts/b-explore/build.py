@@ -3877,7 +3877,7 @@ def sub_page(key, d, src_title, slug, tab):
     cta = c.get('cta') or ({'text': f'Go to {src_title}', 'href': sub[3]} if sub and sub[3] not in ('#', '') and not sub[3].startswith('program-') else None)
     rel = [(x['text'], x['href']) for x in c.get('related_links', [])]
     projs = [x for x in d['projects'] if x[2] in set(c.get('related_projects', []))]
-    offer_html = f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">How We Can Help</h2><ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul></section>' if offer else ''
+    offer_html = f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Technical Services</h2><ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul></section>' if offer else ''
     cta_html = '<div class="sub-cta">' + (f'<a class="btn btn-dark" href="{cta["href"]}">{cta["text"]}</a>' if cta else '') + '<a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div>'
     proj_html = f'<section class="band" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Related Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{"".join(card3(i,k2,t,x,m,"project.html") for i,k2,t,x,m in projs)}</ul></div></section>' if projs else '<div style="padding-bottom:4rem"></div>'
     body = f"""
@@ -3953,6 +3953,11 @@ def video_html(d):
     vid,t=v
     return f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{t}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{t} <a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></figcaption></figure>'
 CW_CSS += """
+  .c-side{display:flex;flex-direction:column;gap:1.25rem;align-self:start}
+  .c-side .side-box{position:static}
+  .c-side .help-box{margin:0;max-width:none}
+  .c-side .help-box .sub-offer{grid-template-columns:1fr}
+  @media (max-width:860px){.two-col>.c-side{order:-1}}
   .c-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;padding-top:2.5rem}
   .c-pair h2{margin-top:0}
   @media (max-width:860px){.c-pair{grid-template-columns:1fr}}
@@ -3973,11 +3978,14 @@ def committee_page(key,d):
       {video_html(d)}
       {'' if d.get('extra') else f"<h2>Membership</h2><p>{d['members']}</p>"}
     </div>
+    <div class="c-side">
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
       <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd>{f'<dt>Vice Chair</dt><dd>{d["vice"][0]}, {d["vice"][1]}</dd>' if d.get('vice') else ''}<dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
+      {(lambda o: f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Technical Services</h2><ul class="sub-offer">{"".join(f"<li>{x}</li>" for x in o)}</ul></section>' if o else '')(SUBCONTENT.get(('environment',key),{}).get('offerings') if key=='abcm' else None)}
+    </div>
   </div>
   {f'<div class="wrap c-pair"><div class="prose"><h2>Membership</h2><p>{d["members"]}</p></div>' + ''.join(f'<div class="prose"><h2>{h}</h2>{x if x.lstrip().startswith("<") else "<p>"+x.replace("<ul","</p><ul",1)+("" if "<ul" in x else "</p>")}</div>' for h,x in d['extra']) + '</div>' if d.get('extra') else ''}
   {work_html(d)}

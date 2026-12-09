@@ -485,6 +485,11 @@
   @media (max-width:900px){.cw-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.cw-cards{grid-template-columns:1fr}}
 
+  .c-side{display:flex;flex-direction:column;gap:1.25rem;align-self:start}
+  .c-side .side-box{position:static}
+  .c-side .help-box{margin:0;max-width:none}
+  .c-side .help-box .sub-offer{grid-template-columns:1fr}
+  @media (max-width:860px){.two-col>.c-side{order:-1}}
   .c-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;padding-top:2.5rem}
   .c-pair h2{margin-top:0}
   @media (max-width:860px){.c-pair{grid-template-columns:1fr}}
@@ -917,11 +922,14 @@
       
       <h2>Membership</h2><p>Counties and municipalities join by resolution; membership is free. Private-sector and institutional partners join as supporting members. Work groups on resilient infrastructure and stormwater, natural systems, social resilience, and the Coastal Master Plan meet between quarterly meetings.</p>
     </div>
+    <div class="c-side">
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">January 21, 2027 · 10:00&nbsp;a.m.</b><br>Council Chambers and Online (Zoom)</p><a class="btn btn-dark" href="event.html">Agenda &amp; Join Link</a>
       <hr><dl><dt>Established</dt><dd>2018</dd><dt>Chair</dt><dd>Name to be confirmed, Chair</dd><dt>Staff contact</dt><dd>Amy Bidwell<br>Manager of Resiliency and Emergency Management<br><a href="tel:+17275705151">727-570-5151</a></dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
+      
+    </div>
   </div>
   
   
