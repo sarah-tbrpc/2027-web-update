@@ -546,6 +546,47 @@
   .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
   .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}
 
+  .val{background:var(--mist);padding:3.5rem 0}
+  .val-eye{margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+  .val h2{margin:0 0 .75rem;color:var(--night);font-size:clamp(1.6rem,2.8vw,2.2rem)}
+  .val-lede{margin:0 0 2rem;max-width:68ch;font-size:1.1rem;line-height:1.6}
+  .val-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-cards li{background:#fff;border-radius:10px;padding:1.35rem 1.4rem;border-top:4px solid var(--sun)}
+  .val-cards h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--night)}
+  .val-cards p{margin:0;line-height:1.55;color:var(--ink-2)}
+  .val-list{list-style:none;margin:1.25rem 0 0!important;padding:0!important;display:grid;gap:.75rem}
+  .val-list li{background:var(--mist);border-left:4px solid var(--sun);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:0}
+  .val-list h3{margin:0 0 .3rem!important;font-size:1rem!important;color:var(--night)}
+  .val-list p{margin:0!important;font-size:1rem!important;line-height:1.55;color:var(--ink-2)}
+  .val-proof{list-style:none;margin:1.75rem 0 0!important;padding:1.5rem 0 0!important;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-proof li{margin:0}
+  .val-proof b{display:block;font:900 clamp(1.3rem,2.2vw,1.75rem)/1.15 Merriweather,serif;color:var(--teal)}
+  .val-proof span{display:block;margin-top:.3rem;font-size:.92rem!important;line-height:1.4;color:var(--ink-2)}
+  .val-more{margin:1.5rem 0 0!important;font-weight:700}
+  @media (max-width:860px){.val-cards,.val-proof{grid-template-columns:1fr}}
+  .doc-sec .cvid{margin:1.25rem 0 0;max-width:440px}
+  .doc-sec .cw-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+  @media (max-width:600px){.doc-sec .cw-cards{grid-template-columns:1fr}}
+  .doc-aside .ab-links{font-size:.95rem;line-height:1.9;margin:.75rem 0 0}
+  .doc-aside dl{margin:.25rem 0 0}
+  .doc-aside dt{font-weight:700;color:var(--night);font-size:.92rem;margin-top:.6rem}
+  .doc-aside dd{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .doc-aside hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+  .doc-aside .contact{background:none;padding:0;margin:0}
+  .doc-aside .contact .who{display:block}
+  .doc-aside .contact .who .av{margin-bottom:.6rem}
+  .doc-aside .contact .who span{display:block}
+  .doc-aside .contact a[href^=mailto]{display:inline-block;word-break:break-all}
+  .doc-aside .rel{margin-top:1.25rem}
+  .doc-sec .sub-offer{margin:.5rem 0 1rem;padding:0}
+  .doc-sec .sub-cta{margin-top:1.5rem}
+  .doc-sec .ab-subs,.doc-sec .ab-docs{grid-template-columns:1fr;padding:0}
+  .doc-sec .c-orgs{padding-top:1.5rem;width:auto}
+  .doc-sec .c-cols{columns:2 220px}
+  .doc-sec .c-mat,.doc-sec .c-docs{padding-left:0}
+  .doc-sec .c-mat li{max-width:none}
+  .doc-sec .evrow{max-width:none}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -967,6 +1008,7 @@
     <div class="prose"><p>Civic Technology is the Council's visualization studio. It builds 3D flythroughs, augmented reality experiences, StoryMaps, and the Project Phoenix hurricane simulation so residents and officials can see how a plan or a storm would affect their streets.</p><p>Under the Initiatives Plan the program is adding a menu of 3D and AR services for member governments, a Regional Geospatial Technologies work group, a drone program, and quarterly newsletters on tools and workflows.</p><p><a class="btn btn-dark" href="request-assistance.html">Request Technical Assistance</a></p></div>
     <div class="sub-side"><div class="contact"><div class="who"><img class="av" src="img/staff/sarah-vitale.jpg" alt="" width="56" height="56"><div><b>Sarah Vitale, AICP</b><span>Director of Civic Technology</span><span><a href="tel:+17275705151">727-570-5151</a> ext. 27 · <a href="mailto:sarah@tbrpc.org">sarah@tbrpc.org</a></span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div><div class="rel"><h2>Related</h2><ul><li><a href="program-emergency-phoenix.html">Project Phoenix<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="program-economy-data-centers.html">Data Center Resource Hub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div></div>
   </div>
+  <section class="val" aria-labelledby="val-h"><div class="wrap"><p class="val-eye">Why It Matters</p><h2 id="val-h">The Value of Seeing a Plan Before It Is Built</h2><p class="val-lede">People support what they understand. 3D models, augmented reality, and StoryMaps help residents and officials see the same future before money is spent.</p><ul class="val-cards"><li><h3>For Member Governments</h3><p>Visualization and engagement tools at member cost that would otherwise require a specialized firm for each project.</p></li><li><h3>For Residents</h3><p>Clearer public meetings, and plans residents can explore on their own time.</p></li><li><h3>For the Region</h3><p>Better decisions, fewer surprises, and fewer costly redesigns after a project is approved. Confidence and trust are hard to price but easy to lose.</p></li></ul><ul class="val-proof"><li><b>3D &amp; AR</b><span>visualization for plans and storm scenarios</span></li><li><b>StoryMaps</b><span>and resource hubs for the public</span></li><li><b>Drone</b><span>imagery for planning and recovery</span></li></ul><p class="val-more"><a href="membership.html">How Council membership pays off</a></p></div></section>
   <section class="band" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Recent Projects</h2><a href="projects.html">All Civic Technology Projects</a></div><ul class="cards3"><li><img src="img/clearwater.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">3D · AR</span><h3><a href="project.html">Visualizing Downtown Clearwater</a></h3><p>Flythrough and on-site augmented reality for the downtown redevelopment plan.</p><span class="meta">2026</span></div></li><li><img src="img/cover-hub.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">StoryMap</span><h3><a href="project.html">Southwest Florida Resiliency Hub</a></h3><p>StoryMaps and open data for the Southwest Florida Regional Planning Council.</p><span class="meta">2026</span></div></li><li><img src="img/skyline.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Animation</span><h3><a href="project-clearwater-us-19-corridor-animations.html">Clearwater US 19 Corridor Animations</a></h3><p>Animated concepts for the corridor.</p><span class="meta">2023</span></div></li><li><img src="img/pier.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Concept</span><h3><a href="project-new-port-richey-master-plan-visioning.html">New Port Richey Conceptual Master Plan and Main Street Visioning</a></h3><p>Downtown concepts and community visioning.</p><span class="meta">2021</span></div></li><li><img src="img/datacenter.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Plan</span><h3><a href="project-largo-medical-arts-district-plan.html">Largo Medical Arts District Strategic Plan</a></h3><p>A strategic plan for the district.</p><span class="meta">2022</span></div></li><li><img src="img/seagrass.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">3D</span><h3><a href="project-3d-sea-level-rise-models.html">3D Sea Level Rise Models</a></h3><p>Projected water on real streets.</p><span class="meta">2020</span></div></li></ul></div></section>
   <section class="band" style="padding-top:0" aria-label="News and meetings"><div class="wrap two-col" style="grid-template-columns:1fr 1fr">
     <div><div class="sec-head"><h2>Latest News</h2><a href="news.html">All News</a></div><ul class="news-list"><li><time datetime="2026-09-29">September 29, 2026</time><h3><a href="article.html">Visualizing Downtown Clearwater: 3D Flythrough &amp; Augmented Reality</a></h3></li><li><time datetime="2026-09-29">September 29, 2026</time><h3><a href="article.html">Southwest Florida Resiliency Hub: Resilient Futures &amp; StoryMaps</a></h3></li><li><time datetime="2026-04-09">April 9, 2026</time><h3><a href="article.html">Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning</a></h3></li></ul></div>

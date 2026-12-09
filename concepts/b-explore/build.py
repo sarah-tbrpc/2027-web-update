@@ -3671,6 +3671,70 @@ SUB_RELATED = {
 import json as _json
 _SUBFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'subprograms.json'
 SUBCONTENT = {tuple(k.split('/')): v for k, v in (_json.loads(_SUBFILE.read_text()).items() if _SUBFILE.exists() else [])}
+_VALFILE = pathlib.Path(__file__).resolve().parents[2]/'content'/'value.json'
+VALUE = _json.loads(_VALFILE.read_text()) if _VALFILE.exists() else {}
+def _val(key):
+    v = VALUE.get(key)
+    return VALUE.get(v) if isinstance(v, str) else v
+def value_key(*keys):
+    return next((k for k in keys if _val(k)), None)
+def _val_parts(v):
+    cards = ''.join(f'<li><h3>{h}</h3><p>{v[k]}</p></li>' for h, k in [('For Member Governments', 'members'), ('For Residents', 'public'), ('For the Region', 'region')])
+    proof = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in v.get('proof', []))
+    return cards, (f'<ul class="val-proof">{proof}</ul>' if proof else '')
+VAL_MORE = '<p class="val-more"><a href="membership.html">How Council membership pays off</a></p>'
+def value_band(key):
+    v = _val(key)
+    if not v: return ''
+    cards, proof = _val_parts(v)
+    return f'<section class="val" aria-labelledby="val-h"><div class="wrap"><p class="val-eye">Why It Matters</p><h2 id="val-h">{v["title"]}</h2><p class="val-lede">{v["lede"]}</p><ul class="val-cards">{cards}</ul>{proof}{VAL_MORE}</div></section>'
+def value_doc(key, media=''):
+    v = _val(key)
+    if not v: return ''
+    cards, proof = _val_parts(v)
+    return f'<p class="doc-lead">{v["title"]}</p><p>{v["lede"]}</p>{media}<ul class="val-list">{cards}</ul>{proof}{VAL_MORE}'
+VAL_CSS = '''
+  .val{background:var(--mist);padding:3.5rem 0}
+  .val-eye{margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+  .val h2{margin:0 0 .75rem;color:var(--night);font-size:clamp(1.6rem,2.8vw,2.2rem)}
+  .val-lede{margin:0 0 2rem;max-width:68ch;font-size:1.1rem;line-height:1.6}
+  .val-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-cards li{background:#fff;border-radius:10px;padding:1.35rem 1.4rem;border-top:4px solid var(--sun)}
+  .val-cards h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--night)}
+  .val-cards p{margin:0;line-height:1.55;color:var(--ink-2)}
+  .val-list{list-style:none;margin:1.25rem 0 0!important;padding:0!important;display:grid;gap:.75rem}
+  .val-list li{background:var(--mist);border-left:4px solid var(--sun);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:0}
+  .val-list h3{margin:0 0 .3rem!important;font-size:1rem!important;color:var(--night)}
+  .val-list p{margin:0!important;font-size:1rem!important;line-height:1.55;color:var(--ink-2)}
+  .val-proof{list-style:none;margin:1.75rem 0 0!important;padding:1.5rem 0 0!important;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-proof li{margin:0}
+  .val-proof b{display:block;font:900 clamp(1.3rem,2.2vw,1.75rem)/1.15 Merriweather,serif;color:var(--teal)}
+  .val-proof span{display:block;margin-top:.3rem;font-size:.92rem!important;line-height:1.4;color:var(--ink-2)}
+  .val-more{margin:1.5rem 0 0!important;font-weight:700}
+  @media (max-width:860px){.val-cards,.val-proof{grid-template-columns:1fr}}
+  .doc-sec .cvid{margin:1.25rem 0 0;max-width:440px}
+  .doc-sec .cw-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+  @media (max-width:600px){.doc-sec .cw-cards{grid-template-columns:1fr}}
+  .doc-aside .ab-links{font-size:.95rem;line-height:1.9;margin:.75rem 0 0}
+  .doc-aside dl{margin:.25rem 0 0}
+  .doc-aside dt{font-weight:700;color:var(--night);font-size:.92rem;margin-top:.6rem}
+  .doc-aside dd{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .doc-aside hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+  .doc-aside .contact{background:none;padding:0;margin:0}
+  .doc-aside .contact .who{display:block}
+  .doc-aside .contact .who .av{margin-bottom:.6rem}
+  .doc-aside .contact .who span{display:block}
+  .doc-aside .contact a[href^=mailto]{display:inline-block;word-break:break-all}
+  .doc-aside .rel{margin-top:1.25rem}
+  .doc-sec .sub-offer{margin:.5rem 0 1rem;padding:0}
+  .doc-sec .sub-cta{margin-top:1.5rem}
+  .doc-sec .ab-subs,.doc-sec .ab-docs{grid-template-columns:1fr;padding:0}
+  .doc-sec .c-orgs{padding-top:1.5rem;width:auto}
+  .doc-sec .c-cols{columns:2 220px}
+  .doc-sec .c-mat,.doc-sec .c-docs{padding-left:0}
+  .doc-sec .c-mat li{max-width:none}
+  .doc-sec .evrow{max-width:none}
+'''
 CUR = ' aria-current="page"'
 def ptabs(key, d, cur_slug=None):
     items = [('Overview', f'program-{key}.html', cur_slug is None)] + [(tab, sub_href(key, slug), slug == cur_slug) for _t, slug, tab in SUB_TABS[key]]
@@ -3700,13 +3764,14 @@ def program_page(key,d):
     <div class="prose">{para(*d['body'])}<p><a class="btn btn-dark" href="request-assistance.html">Request Technical Assistance</a></p></div>
     <div class="sub-side">{contact_box(d)}{rel_box("Related", SUB_RELATED.get(key, []))}</div>
   </div>
+  {value_band('program:'+key)}
   <section class="band" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Recent Projects</h2><a href="projects.html">All {d['title']} Projects</a></div><ul class="cards3">{projs}</ul></div></section>
   <section class="band" style="padding-top:0" aria-label="News and meetings"><div class="wrap two-col" style="grid-template-columns:1fr 1fr">
     <div><div class="sec-head"><h2>Latest News</h2><a href="news.html">All News</a></div><ul class="news-list">{news}</ul></div>
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0">{meets}</ul></div>
   </div></section>
 """
-    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS, f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
+    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS + VAL_CSS, f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
 for k,d in PROGRAMS.items(): program_page(k,d)
 print('built 6 program pages')
 
@@ -3880,17 +3945,17 @@ def sub_page(key, d, src_title, slug, tab):
     offer_html = f'<section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Technical Services</h2><ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul></section>' if offer else ''
     cta_html = '<div class="sub-cta">' + (f'<a class="btn btn-dark" href="{cta["href"]}">{cta["text"]}</a>' if cta else '') + '<a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div>'
     proj_html = f'<section class="band" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head"><h2 id="pr-h">Related Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{"".join(card3(i,k2,t,x,m,"project.html") for i,k2,t,x,m in projs)}</ul></div></section>' if projs else '<div style="padding-bottom:4rem"></div>'
+    secs = [('about', 'About', para(*paras) + cta_html)]
+    if offer: secs.append(('services', 'Technical Services', f'<ul class="sub-offer">{"".join(f"<li>{o}</li>" for o in offer)}</ul>'))
+    vk = value_key(f'sub:{key}/{slug}', f'program:{key}')
+    if vk: secs.append(('value', 'Why It Matters', value_doc(vk)))
     body = f"""
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("What We Do","services.html"),(d['title'],f"program-{key}.html"),(title,None))}<h1 id="ph">{title}</h1><p>{lede}</p>{ptabs(key,d,slug)}</div></section>
-  <div class="wrap lead-row">
-    <div class="prose">{para(*paras)}{cta_html}</div>
-    <div class="sub-side">{contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"])))}{rel_box("Related", rel)}{offer_html}</div>
-  </div>
-  {work_html(COMMITTEES['abcm']) if (key, slug) == ('environment', 'abcm') else ''}
+  {doc_layout(secs, contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"]))) + rel_box("Related", rel))}
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
-    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + NARROW_CSS + CW_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
+    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + NARROW_CSS + CW_CSS + VAL_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
 
 # ============================================================ COMMITTEE PAGES
 COMMITTEES = {
@@ -4105,6 +4170,45 @@ CW_CSS += """
   .ab-docs{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:860px){.ab-why-g,.ab-subs,.ab-docs{grid-template-columns:1fr}.ab-why-g{gap:1.75rem}}
 """
+def _next_box(d):
+    cn, ct = d['chair']; sn, st = d['staff']
+    links = ''.join(f'<a href="{u}">{t}</a><br>' for t, u in [('All upcoming meetings', d.get('series')), ('Get meeting notices by email', d.get('signup'))] if u)
+    vice = f'<dt>Vice Chair</dt><dd>{d["vice"][0]}, {d["vice"][1]}</dd>' if d.get('vice') else ''
+    return (f'<h2>Next Meeting</h2><p><b style="color:var(--night)">{d["next_date"]}</b><br>{d["next_where"]}</p>'
+            f'<a class="btn btn-dark" href="event.html">Agenda & Join Link</a>'
+            + (f'<p class="ab-links">{links}</p>' if links else '')
+            + f'<hr><dl><dt>Chair</dt><dd>{cn}, {ct}</dd>{vice}<dt>Staff Contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>'
+            + '<hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>')
+def _cards(d):
+    m = _re.search(r'<ul class="cw-cards">.*?</ul>', work_html(d), _re.S)
+    return m.group(0) if m else ''
+def committee_doc(key, d, past):
+    meet = (f'<p>{d["when"].rstrip(".")}. {d["where"]}. All meetings are open to the public; agendas post seven days ahead. <a href="attend.html">How to attend</a>.</p>')
+    more = f'<p style="margin-top:1rem"><a href="videos.html">All {d["rec"]}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>'
+    if key == 'abcm':
+        subs = [('Legislative Review Committee', 'LRC', 'Monitors state and federal legislation on Tampa Bay management issues and drafts new bay management legislation for approval by the Agency and the Council and sponsorship by key legislative leaders.'),
+                ('Natural Resources & Environmental Impact Review Committee', 'NR/EIR', 'Reviews significant developments and other projects involving Tampa Bay for environmental impacts and prepares formal comments to the Council or permitting agencies on mitigation and restoration. Also monitors long-term issues affecting the bay through proactive planning.')]
+        vid, vt = d['video']
+        media = f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{vt}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{vt} <a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></figcaption></figure>'
+        how = ('<p>Full Agency meetings usually alternate with meetings of its two subcommittees.</p>'
+               + '<ul class="ab-subs">' + ''.join(f'<li><span class="c-k {"c-k-legi" if ab == "LRC" else "c-k-nrei"}">{ab}</span><h3>{n}</h3><p>{x}</p></li>' for n, ab, x in subs) + '</ul>'
+               + '<h3>Governing Documents</h3><ul class="c-docs ab-docs">' + ''.join(f'<li><a href="{u}"><span>{t}</span><small>{k}</small></a></li>' for t, u, k in d['docs']) + '</ul>'
+               + orgs_html(d))
+        mats = materials_html(d).replace('<h2>Meeting Materials &amp; Resources</h2>', '<h3>Materials &amp; Resources</h3>')
+        secs = [('about', 'About the Agency', f'<p>{d["purpose"]}</p><p>{d["members"]}</p>'),
+                ('value', 'Why It Matters', value_doc('sub:environment/abcm', media)),
+                ('activities', 'ABCM Activities', _cards(d)),
+                ('how', 'How the Agency Works', how),
+                ('meetings', 'Meetings & Materials', meet + mats + more)]
+    else:
+        secs = [('about', 'Purpose', f'<p>{d["purpose"]}</p>')]
+        vk = value_key(f'committee:{key}')
+        if vk: secs.append(('value', 'Why It Matters', value_doc(vk)))
+        secs.append(('membership', 'Membership', f'<p>{d["members"]}</p>'))
+        if d.get('work'): secs.append(('activities', f'{d["short"]} Activities', _cards(d)))
+        secs.append(('meetings', 'Meetings', meet + f'<h3>Recent Meetings</h3><ul style="list-style:none;padding:0;margin:0">{past}</ul>' + more))
+    return doc_layout(secs, _next_box(d))
+
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
     past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in (d.get('past') or [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')]))
@@ -4136,13 +4240,12 @@ def committee_page(key,d):
     <div aria-hidden="true"></div>
   </div>
 """
-    if key=='abcm':
-        hero=body[:body.index('</section>')+len('</section>')].lstrip()
-        body=abcm_body(d, hero)
+    hero=body[:body.index('</section>')+len('</section>')].lstrip()
+    body=hero+committee_doc(key, d, past)
     # every committee page uses the same 1140px column as the ABCM Strategic Plan page
     body = f'<div class="narrow-page">{body}</div>'
     css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
-    css += CW_CSS
+    css += CW_CSS + VAL_CSS
     if key=='abcm':
         # one page for ABCM: it is a Council committee and part of Environmental Planning
         u='program-environment-abcm.html'

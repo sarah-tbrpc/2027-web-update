@@ -636,6 +636,47 @@
   .ab-docs{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:860px){.ab-why-g,.ab-subs,.ab-docs{grid-template-columns:1fr}.ab-why-g{gap:1.75rem}}
 
+  .val{background:var(--mist);padding:3.5rem 0}
+  .val-eye{margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+  .val h2{margin:0 0 .75rem;color:var(--night);font-size:clamp(1.6rem,2.8vw,2.2rem)}
+  .val-lede{margin:0 0 2rem;max-width:68ch;font-size:1.1rem;line-height:1.6}
+  .val-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-cards li{background:#fff;border-radius:10px;padding:1.35rem 1.4rem;border-top:4px solid var(--sun)}
+  .val-cards h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--night)}
+  .val-cards p{margin:0;line-height:1.55;color:var(--ink-2)}
+  .val-list{list-style:none;margin:1.25rem 0 0!important;padding:0!important;display:grid;gap:.75rem}
+  .val-list li{background:var(--mist);border-left:4px solid var(--sun);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:0}
+  .val-list h3{margin:0 0 .3rem!important;font-size:1rem!important;color:var(--night)}
+  .val-list p{margin:0!important;font-size:1rem!important;line-height:1.55;color:var(--ink-2)}
+  .val-proof{list-style:none;margin:1.75rem 0 0!important;padding:1.5rem 0 0!important;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .val-proof li{margin:0}
+  .val-proof b{display:block;font:900 clamp(1.3rem,2.2vw,1.75rem)/1.15 Merriweather,serif;color:var(--teal)}
+  .val-proof span{display:block;margin-top:.3rem;font-size:.92rem!important;line-height:1.4;color:var(--ink-2)}
+  .val-more{margin:1.5rem 0 0!important;font-weight:700}
+  @media (max-width:860px){.val-cards,.val-proof{grid-template-columns:1fr}}
+  .doc-sec .cvid{margin:1.25rem 0 0;max-width:440px}
+  .doc-sec .cw-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+  @media (max-width:600px){.doc-sec .cw-cards{grid-template-columns:1fr}}
+  .doc-aside .ab-links{font-size:.95rem;line-height:1.9;margin:.75rem 0 0}
+  .doc-aside dl{margin:.25rem 0 0}
+  .doc-aside dt{font-weight:700;color:var(--night);font-size:.92rem;margin-top:.6rem}
+  .doc-aside dd{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .doc-aside hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+  .doc-aside .contact{background:none;padding:0;margin:0}
+  .doc-aside .contact .who{display:block}
+  .doc-aside .contact .who .av{margin-bottom:.6rem}
+  .doc-aside .contact .who span{display:block}
+  .doc-aside .contact a[href^=mailto]{display:inline-block;word-break:break-all}
+  .doc-aside .rel{margin-top:1.25rem}
+  .doc-sec .sub-offer{margin:.5rem 0 1rem;padding:0}
+  .doc-sec .sub-cta{margin-top:1.5rem}
+  .doc-sec .ab-subs,.doc-sec .ab-docs{grid-template-columns:1fr;padding:0}
+  .doc-sec .c-orgs{padding-top:1.5rem;width:auto}
+  .doc-sec .c-cols{columns:2 220px}
+  .doc-sec .c-mat,.doc-sec .c-docs{padding-left:0}
+  .doc-sec .c-mat li{max-width:none}
+  .doc-sec .evrow{max-width:none}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -1053,11 +1094,26 @@
 <main id="main" class="narrow-page">
 <div class="narrow-page">
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/map.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">What We Do</a> <span class="sep" aria-hidden="true">›</span> <a href="program-maps.html" style="color:var(--teal)">Maps &amp; Data</a> <span class="sep" aria-hidden="true">›</span> Regional Indicators</p><h1 id="ph">Regional Indicators</h1><p>Regional Indicators track how the Tampa Bay region is doing, using data pulled on a schedule from the agencies that publish it.</p><nav class="ptabs" aria-label="Maps and Data sections"><ul><li><a href="program-maps.html">Overview</a></li><li><a href="program-maps-geohub.html">Regional GeoHub</a></li><li><a href="program-maps-web-maps.html">Web Maps</a></li><li><a href="program-maps-indicators.html" aria-current="page">Regional Indicators</a></li><li><a href="program-maps-gis-group.html">GIS Data Group</a></li><li><a href="program-maps-roadmap.html">Resilience Roadmap</a></li><li><a href="program-maps-dri.html">DRI Boundaries</a></li></ul></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script></div></section>
-  <div class="wrap lead-row">
-    <div class="prose"><p>Regional Indicators gives member governments, partners, and residents one shared set of figures about the Tampa Bay region, so plans, grant applications, and reports can start from the same numbers. It is part of the Regional Information Center, which the Council's Initiatives Plan 2025–2029 names as a Priority 3 initiative.</p><p>Each indicator is pulled automatically from its source on a set schedule. Sources include the U.S. Census Bureau, the Bureau of Labor Statistics, the Bureau of Economic Analysis, NOAA, OpenFEMA, EPA AirNow, and FloridaCommerce, plus partner datasets such as the Tampa Bay Partnership's State of the Region, cited with its published methodology. Every figure shows its source. If a source is unavailable, the last good value stays on the page with its date.</p><p>Indicator groups are mapped to the goals of the region's Comprehensive Economic Development Strategy (CEDS), so the annual report to the U.S. Economic Development Administration can be drawn from this page. A disaster recovery group tracks FEMA obligations after the 2024 storms. To suggest an indicator or ask about a figure, contact the program staff listed on this page.</p><div class="sub-cta"><a class="btn btn-dark" href="vital-signs.html">View Regional Indicators</a><a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div></div>
-    <div class="sub-side"><div class="contact"><div class="who"><img class="av" src="img/staff/ashley-mott.jpg" alt="" width="56" height="56"><div><b>Ashley Mott, GISP</b><span>GIS Director</span><span><a href="tel:+17275705151">727-570-5151</a> ext. 70 · <a href="mailto:ashley@tbrpc.org">ashley@tbrpc.org</a></span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div><div class="rel"><h2>Related</h2><ul><li><a href="information-center.html">Regional Information Center<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="program-economy.html">Economic Development<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="documents.html">Plans, Documents &amp; Reports<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div><section class="help-box" aria-labelledby="help-h"><h2 id="help-h">Technical Services</h2><ul class="sub-offer"><li>Indicators pulled from federal, state, and partner sources</li><li>The source of every figure</li><li>The last good value and its date when a source is unavailable</li><li>Indicator groups aligned with CEDS goals</li><li>Tracking of FEMA recovery obligations after the 2024 storms</li></ul></section></div>
-  </div>
-  
+  <div class="wrap doc"><nav class="doc-toc" aria-label="On this page"><p class="doc-toc-h">On This Page</p><button type="button" class="doc-toc-btn" aria-expanded="false" aria-controls="doc-toc-list">On This Page</button><ul id="doc-toc-list"><li><a href="#about">About</a></li><li><a href="#services">Technical Services</a></li><li><a href="#value">Why It Matters</a></li></ul></nav><div class="doc-body"><section class="doc-sec" id="about" aria-labelledby="about-h"><h2 id="about-h">About</h2><p>Regional Indicators gives member governments, partners, and residents one shared set of figures about the Tampa Bay region, so plans, grant applications, and reports can start from the same numbers. It is part of the Regional Information Center, which the Council's Initiatives Plan 2025–2029 names as a Priority 3 initiative.</p><p>Each indicator is pulled automatically from its source on a set schedule. Sources include the U.S. Census Bureau, the Bureau of Labor Statistics, the Bureau of Economic Analysis, NOAA, OpenFEMA, EPA AirNow, and FloridaCommerce, plus partner datasets such as the Tampa Bay Partnership's State of the Region, cited with its published methodology. Every figure shows its source. If a source is unavailable, the last good value stays on the page with its date.</p><p>Indicator groups are mapped to the goals of the region's Comprehensive Economic Development Strategy (CEDS), so the annual report to the U.S. Economic Development Administration can be drawn from this page. A disaster recovery group tracks FEMA obligations after the 2024 storms. To suggest an indicator or ask about a figure, contact the program staff listed on this page.</p><div class="sub-cta"><a class="btn btn-dark" href="vital-signs.html">View Regional Indicators</a><a class="btn btn-outline" href="request-assistance.html">Request Technical Assistance</a></div></section><section class="doc-sec" id="services" aria-labelledby="services-h"><h2 id="services-h">Technical Services</h2><ul class="sub-offer"><li>Indicators pulled from federal, state, and partner sources</li><li>The source of every figure</li><li>The last good value and its date when a source is unavailable</li><li>Indicator groups aligned with CEDS goals</li><li>Tracking of FEMA recovery obligations after the 2024 storms</li></ul></section><section class="doc-sec" id="value" aria-labelledby="value-h"><h2 id="value-h">Why It Matters</h2><p class="doc-lead">The Value of Shared Regional Data</p><p>When every city collects the same data alone, the region pays for it many times. Shared data is collected once and used everywhere.</p><ul class="val-list"><li><h3>For Member Governments</h3><p>Free regional GIS layers, web maps, and custom data pulls for grant applications and comprehensive plan updates.</p></li><li><h3>For Residents</h3><p>Open maps and indicators that show how the region is changing, available to residents, students, businesses, and reporters.</p></li><li><h3>For the Region</h3><p>One consistent picture of the region, so partners argue about solutions instead of whose numbers are right.</p></li></ul><ul class="val-proof"><li><b>GeoHub</b><span>free regional data for anyone</span></li><li><b>Indicators</b><span>tracking how the region is changing</span></li><li><b>GIS Group</b><span>data managers sharing methods and tools</span></li></ul><p class="val-more"><a href="membership.html">How Council membership pays off</a></p></section></div><aside class="doc-aside"><div class="contact"><div class="who"><img class="av" src="img/staff/ashley-mott.jpg" alt="" width="56" height="56"><div><b>Ashley Mott, GISP</b><span>GIS Director</span><span><a href="tel:+17275705151">727-570-5151</a> ext. 70 · <a href="mailto:ashley@tbrpc.org">ashley@tbrpc.org</a></span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div><div class="rel"><h2>Related</h2><ul><li><a href="information-center.html">Regional Information Center<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="program-economy.html">Economic Development<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="documents.html">Plans, Documents &amp; Reports<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div></aside></div><script>(()=>{
+  const nav=document.querySelector('.doc-toc'); if(!nav) return;
+  const links=[...nav.querySelectorAll('ul a')], secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+  const btn=nav.querySelector('.doc-toc-btn'); nav.classList.add('js');
+  btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true')));
+  // a clicked link stays current until the reader scrolls on their own
+  let pin=-1; const unpin=()=>{ pin=-1; };
+  links.forEach((a,j)=>a.addEventListener('click',()=>{ pin=j; set(j); if(getComputedStyle(btn).display!=='none') btn.setAttribute('aria-expanded','false'); }));
+  ['wheel','touchmove','keydown','mousedown'].forEach(t=>addEventListener(t,e=>{ if(!nav.contains(e.target)) unpin(); },{passive:true}));
+  const set=i=>links.forEach((l,j)=>{ if(j===i) l.setAttribute('aria-current','location'); else l.removeAttribute('aria-current'); });
+  // the line a heading must pass moves from 30% of the window to its bottom over the last screen of scrolling,
+  // so short sections near the end still become current in turn
+  const upd=()=>{ if(!nav.isConnected){ removeEventListener('scroll',upd); return; } if(pin>=0){ set(pin); return; }
+    const h=innerHeight, max=document.documentElement.scrollHeight-h, left=max-scrollY, f=Math.max(0,Math.min(1,1-left/Math.max(1,Math.min(h,max)))), line=h*0.3+f*(h*0.7-2);
+    let i=0; secs.forEach((s,j)=>{ if(s&&s.getBoundingClientRect().top<=line) i=j; }); set(i); };
+  const hs=links.findIndex(a=>a.getAttribute('href')===location.hash); if(hs>=0) pin=hs;
+  const sync=()=>{ if(!nav.isConnected) return; pin=links.findIndex(a=>a.getAttribute('href')===location.hash); upd(); };
+  addEventListener('popstate',sync); addEventListener('hashchange',sync);
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); addEventListener('load',upd); upd();
+})();</script>
   
   <div style="padding-bottom:4rem"></div>
 </div>

@@ -1,0 +1,194 @@
+{
+ "program:resiliency": {
+  "title": "The Value of Planning Together for Sea Level Rise",
+  "lede": "Water does not stop at city limits. When neighbors plan for flooding with the same data and the same targets, each project protects more people for the money spent.",
+  "members": "Vulnerability assessments, adaptation plans, and grant applications that qualify local projects for state and federal resilience funding, without each city hiring its own consultant team.",
+  "public": "Roads, drainage, and shorelines designed for the water levels residents will actually face, so tax dollars are not spent twice rebuilding the same street.",
+  "region": "One shared sea level rise projection and one action plan, so a seawall in one city does not push water into the next. Agreement like that is hard to price, and costly to lose.",
+  "proof": [
+   [
+    "7 counties",
+    "and 26 cities in the Resiliency Coalition"
+   ],
+   [
+    "100+",
+    "private and nonprofit partners"
+   ],
+   [
+    "1",
+    "shared regional sea level rise recommendation"
+   ]
+  ]
+ },
+ "program:emergency": {
+  "title": "The Value of Preparing as One Region",
+  "lede": "Hurricanes, hazardous materials releases, and long recoveries test every local government at once. Plans and relationships built in calm weather are what hold up in a storm.",
+  "members": "Hazard mitigation plans and vulnerability assessments that keep members eligible for FEMA mitigation funding, plus exercises that test plans before a real storm does.",
+  "public": "Faster, better coordinated response and recovery, and right-to-know information about the hazardous materials stored near homes and schools.",
+  "region": "Emergency managers, hospitals, utilities, and businesses who already know each other when a disaster hits. Trust built before a storm saves time, money, and lives after it.",
+  "proof": [
+   [
+    "Since 1978",
+    "planning with county emergency managers"
+   ],
+   [
+    "Project Phoenix",
+    "regional hurricane exercise"
+   ],
+   [
+    "LEPC",
+    "hazardous materials planning for the region"
+   ]
+  ]
+ },
+ "program:environment": {
+  "title": "The Value of a Healthy Tampa Bay",
+  "lede": "The bay supports jobs, property values, fishing, tourism, and quality of life across the region. Much of that value never shows up on an invoice, which makes it easy to overlook until it is lost.",
+  "members": "A forum to resolve bay issues before they become permit fights, stormwater education funding for local programs, and science translated for decision makers.",
+  "public": "Cleaner water, healthier fisheries and seagrass, and plain-language science through Bay Soundings and public outreach.",
+  "region": "Decades of cooperation behind Tampa Bay's recovery, from cleaner water to returning seagrass. Restoration like that protects value worth far more than it costs.",
+  "proof": [
+   [
+    "Since 1985",
+    "the region's forum on Tampa Bay"
+   ],
+   [
+    "SWIM",
+    "statewide program the Agency helped establish"
+   ],
+   [
+    "2",
+    "National Estuary Programs, for Tampa Bay and Sarasota Bay"
+   ]
+  ]
+ },
+ "program:economy": {
+  "title": "The Value of a Regional Economic Strategy",
+  "lede": "Federal economic development dollars follow regions that plan together. A current strategy and a trusted analyst keep Tampa Bay ready when funding opens.",
+  "members": "Eligibility for U.S. Economic Development Administration funding through the regional strategy, plus economic and fiscal impact analysis at member cost.",
+  "public": "Jobs, infrastructure, and recovery projects funded with federal dollars that would otherwise go to other regions.",
+  "region": "Neutral, consistent economic numbers that every partner can rely on, and a shared plan that keeps cities from competing against each other for the same projects.",
+  "proof": [
+   [
+    "EDD",
+    "federally designated Economic Development District"
+   ],
+   [
+    "3",
+    "EDA disaster supplemental grants awarded in the region in 2026"
+   ],
+   [
+    "CEDS",
+    "regional strategy updated with partners every five years"
+   ]
+  ]
+ },
+ "program:civictech": {
+  "title": "The Value of Seeing a Plan Before It Is Built",
+  "lede": "People support what they understand. 3D models, augmented reality, and StoryMaps help residents and officials see the same future before money is spent.",
+  "members": "Visualization and engagement tools at member cost that would otherwise require a specialized firm for each project.",
+  "public": "Clearer public meetings, and plans residents can explore on their own time.",
+  "region": "Better decisions, fewer surprises, and fewer costly redesigns after a project is approved. Confidence and trust are hard to price but easy to lose.",
+  "proof": [
+   [
+    "3D and AR",
+    "visualization for plans and storm scenarios"
+   ],
+   [
+    "StoryMaps",
+    "and resource hubs for the public"
+   ],
+   [
+    "Drone",
+    "imagery for planning and recovery"
+   ]
+  ]
+ },
+ "program:maps": {
+  "title": "The Value of Shared Regional Data",
+  "lede": "When every city collects the same data alone, the region pays for it many times. Shared data is collected once and used everywhere.",
+  "members": "Free regional GIS layers, web maps, and custom data pulls for grant applications and comprehensive plan updates.",
+  "public": "Open maps and indicators that show how the region is changing, available to residents, students, businesses, and reporters.",
+  "region": "One consistent picture of the region, so partners argue about solutions instead of whose numbers are right.",
+  "proof": [
+   [
+    "GeoHub",
+    "free regional data for anyone"
+   ],
+   [
+    "Indicators",
+    "tracking how the region is changing"
+   ],
+   [
+    "GIS Group",
+    "data managers sharing methods and tools"
+   ]
+  ]
+ },
+ "sub:environment/abcm": {
+  "title": "What ABCM Is Worth to the Region",
+  "lede": "Few places bring fishers, ports, utilities, scientists, regulators, and local governments to one table about the bay. That forum costs little to run, and its value shows up in what does not go wrong.",
+  "members": "Early, informal review of projects and legislation affecting the bay, a direct line to scientists and agencies, and a shared strategic plan to point to in grant applications.",
+  "public": "A public meeting where anyone can hear how decisions about Tampa Bay are made, and a voice for protecting the water, fisheries, and shorelines residents use.",
+  "region": "Decades of cooperation behind the bay's recovery: conflicts settled early instead of in court, and work that helped create the statewide SWIM program and two National Estuary Programs.",
+  "proof": [
+   [
+    "Since 1985",
+    "the region's forum on Tampa Bay"
+   ],
+   [
+    "42",
+    "member organizations at one table"
+   ],
+   [
+    "SWIM",
+    "and 2 National Estuary Programs it helped establish"
+   ]
+  ]
+ },
+ "committee:council": {
+  "title": "The Value of a Regional Council",
+  "lede": "Many of the region's toughest problems, like storms, transportation, water, and jobs, cross city and county lines. The Council is where elected officials from across Tampa Bay solve them together.",
+  "members": "A vote on regional decisions, a shared staff of planners, emergency managers, economists, and GIS analysts, and a stronger voice with the state and federal government.",
+  "public": "Public meetings where regional decisions are made in the open, and plans that make local tax dollars go further.",
+  "region": "A neutral place to work things out before they become conflicts, and the relationships that let the region act quickly when a crisis hits.",
+  "proof": [
+   [
+    "Since 1962",
+    "serving the Tampa Bay region"
+   ],
+   [
+    "6 counties",
+    "and their cities working together"
+   ],
+   [
+    "1 table",
+    "for regional decisions"
+   ]
+  ]
+ },
+ "committee:coalition": "program:resiliency",
+ "committee:lepc": "program:emergency",
+ "committee:stormwater": "program:environment",
+ "committee:scenic": {
+  "title": "The Value of the Scenic Highway",
+  "lede": "The Courtney Campbell Causeway is a commute, a trail, and one of the region's best views of the bay. Stewardship keeps it that way.",
+  "members": "A coordinated voice for the corridor with FDOT and a path to scenic highway funding and recognition.",
+  "public": "A safer, more enjoyable trail and causeway for walking, biking, fishing, and commuting.",
+  "region": "Protected views and visitor experience that support tourism and quality of life, values that are real even when they do not appear on a balance sheet.",
+  "proof": [
+   [
+    "Scenic Highway",
+    "state designation for the causeway"
+   ],
+   [
+    "Tampa to Clearwater",
+    "the corridor the committee stewards"
+   ],
+   [
+    "Volunteers",
+    "from businesses and agencies along the route"
+   ]
+  ]
+ }
+}
