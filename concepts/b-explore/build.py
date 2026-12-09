@@ -5135,6 +5135,7 @@ print(f'built {n_proj} project pages')
 
 # ============================================================ ABCM STRATEGIC PLAN (draft mock-up for ABCM review)
 ABCM_SP_CSS = GEN_CSS + r"""
+  .sp-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
   .sp-draft{background:#FFF6E8;border-bottom:1px solid #F1D3A8;color:#5A3B12;font-size:.92rem}
   .sp-draft .wrap{padding-top:.7rem;padding-bottom:.7rem}
   .sp-plan{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;padding-top:3rem;padding-bottom:1rem}
@@ -5144,11 +5145,11 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-cover b{font-family:var(--serif,Merriweather,Georgia,serif);font-size:1.45rem;line-height:1.15}
   .sp-cover span{font-size:.8rem;opacity:.9;position:relative;z-index:1}
   .sp-plan h2{margin:0 0 .6rem;color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem)}
-  .sp-plan p{font-size:1.1rem;line-height:1.65;margin:0 0 1.25rem;max-width:62ch}
+  .sp-plan p{font-size:1.1rem;line-height:1.65;margin:0 0 1.25rem}
   .sp-btns{display:flex;gap:.75rem;flex-wrap:wrap}
   .sp-sec{padding-top:3rem;padding-bottom:1rem}
   .sp-sec>.wrap>h2,.sp-h{color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 .4rem}
-  .sp-sub{color:var(--ink-2);margin:0 0 1.5rem;max-width:70ch}
+  .sp-sub{color:var(--ink-2);margin:0 0 1.5rem}
   .sp-themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;align-items:start}
   .sp-theme{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
   .sp-theme img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -5177,7 +5178,7 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-gfx svg{width:42px;height:42px;color:var(--teal);margin-bottom:.75rem}
   .sp-gfx b{color:var(--night);font-size:1.02rem;margin-bottom:.3rem}
   .sp-gfx span{font-size:.88rem;line-height:1.45}
-  .sp-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;margin:0 0 1rem;max-width:860px}
+  .sp-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;margin:0 0 1rem}
   .sp-tools label{display:block;font-weight:700;font-size:.9rem;color:var(--night);margin-bottom:.35rem}
   .sp-tools input,.sp-tools select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:8px;padding:0 .9rem;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
   .sp-search input{padding-left:2.5rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318596B' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") no-repeat .85rem center/18px}
@@ -5191,12 +5192,12 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
   .sp-group{margin:0 0 2.25rem}
   .sp-group h3{font-size:1.2rem;color:var(--night);margin:0 0 .3rem}
-  .sp-group>p{margin:0 0 .75rem;color:var(--ink-2);font-size:.95rem;max-width:75ch}
+  .sp-group>p{margin:0 0 .75rem;color:var(--ink-2);font-size:.95rem}
   .sp-res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .sp-res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line)}
   .sp-res a.t{font-weight:700;font-size:1.03rem;line-height:1.35}
   .sp-res .src{display:block;font-size:.85rem;color:var(--ink-2);margin-top:.2rem}
-  .sp-res p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55;max-width:80ch}
+  .sp-res p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
   .sp-res ul.pts{margin:.5rem 0 0 1.1rem;padding:0;font-size:.93rem;line-height:1.5;list-style:disc}
   .sp-res ul.pts li{display:list-item;padding:.1rem 0;border:0}
   .sp-tags{display:flex;gap:.35rem;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end}
@@ -5270,6 +5271,7 @@ SP_GROUPS = [
 _gfx_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>'
 _filters = ['All', 'Tool', 'Education', 'Guide', 'Research', 'News']
 ABCM_SP_BODY = f"""
+  <div class="sp-page">
   <section class="page-hero" aria-labelledby="sp-h" style="min-height:min(42vh,380px)"><img src="img/tarpon.jpg" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Committees","governance.html#committees"),("ABCM","committee-abcm.html"),("Strategic Plan",None))}<h1 id="sp-h">ABCM Strategic Plan</h1><p>Shared goals for Tampa Bay’s water, coast, and communities, with the tools and materials to reach them.</p></div></section>
   <div class="wrap sp-plan">
     <div class="sp-cover" aria-hidden="true"><small>Agency on Bay and Coastal Management</small><b>Strategic Plan</b><span>2027 to 2031 · Draft</span></div>
@@ -5298,7 +5300,7 @@ ABCM_SP_BODY = f"""
     {''.join(f'<div class="sp-group" id="{gid}"><h3>{gt}</h3><p>{gd}</p><ul class="sp-res">{"".join(items)}</ul></div>' for gid, gt, gd, items in SP_GROUPS)}
   </div></section>
   <section class="sp-sec" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Frequently Asked Questions</h2><p class="sp-sub">Plain answers for homeowners, drawn from the resources on this page.</p><div class="sp-faq"><details><summary>How often does a septic tank need to be pumped?</summary><p>Most household systems should be inspected and pumped every 3 to 5 years. Service typically costs $250 to $500.</p></details><details><summary>How long does a septic system last?</summary><p>The tank can last about 50 years. Pumps usually need replacing every 10 to 20 years, and drainfields can start failing after 25 to 30 years, depending on materials.</p></details><details><summary>What does it cost to replace a failed system?</summary><p>The EPA estimates $5,000 to $15,000 to replace a failed system or drainfield.</p></details><details><summary>What does it cost to connect to sewer?</summary><p>Converting one home from septic to sewer ranges from about $7,500 to $40,000, depending on location and local programs.</p></details><details><summary>Why does septic matter for Tampa Bay?</summary><p>Failing or poorly maintained systems can send nutrients and bacteria into groundwater, springs, and the bay, contributing to algae blooms and unsafe water. Sea level rise and rising groundwater make coastal systems more likely to fail.</p></details><details><summary>What motivates homeowners to convert?</summary><p>Research for Florida found homeowners respond most to personal benefits, such as less maintenance, higher property values, health, and more usable yard space.</p></details><details><summary>Is there help paying for conversion?</summary><p><span class="tbd">Local and state funding programs will be listed here.</span></p></details><details><summary>Who do I call about my septic system?</summary><p><span class="tbd">County contacts will be listed here.</span></p></details></div></div></section>
-  <section class="sp-sec" aria-labelledby="ag-h"><div class="wrap"><h2 id="ag-h">Related Agencies</h2><ul class="sp-ag"><li><a href="https://ccs.eng.ufl.edu/"><img src="https://ccs.eng.ufl.edu/wp-content/themes/ufl-main-uni-child/img/UF_Monogram_Orange.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>UF Center for Coastal Solutions</span></a></li><li><a href="https://programs.ifas.ufl.edu/septic-systems/"><img src="img/logos/uf-ifas.png" alt="" loading="lazy"><span>UF/IFAS</span></a></li><li><a href="https://www.epa.gov/septic" class="nologo"><span class="mono" aria-hidden="true">EPA</span><span>U.S. EPA SepticSmart</span></a></li><li><a href="https://floridadep.gov/water/onsite-sewage"><img src="img/logos/fdep.png" alt="" loading="lazy"><span>Florida Department of Environmental Protection</span></a></li><li><a href="https://www.swfwmd.state.fl.us/"><img src="https://www.swfwmd.state.fl.us/themes/custom/swfwmd_theme/images/logo-wm.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>Southwest Florida Water Management District</span></a></li><li><a href="https://www.nowra.org/"><img src="https://www.nowra.org/images/logo.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>National Onsite Wastewater Recycling Association</span></a></li><li><a href="https://tbep.org/"><img src="img/logos/tbep.png" alt="" loading="lazy"><span>Tampa Bay Estuary Program</span></a></li><li><a href="https://www.noaa.gov/"><img src="img/logos/noaa.png" alt="" loading="lazy"><span>NOAA</span></a></li></ul></div></section>
+  <section class="sp-sec" aria-labelledby="ag-h"><div class="wrap"><h2 id="ag-h">Related Agencies</h2><ul class="sp-ag"><li><a href="https://ccs.eng.ufl.edu/"><img src="https://ccs.eng.ufl.edu/wp-content/themes/ufl-main-uni-child/img/UF_Monogram_Orange.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>UF Center for Coastal Solutions</span></a></li><li><a href="https://programs.ifas.ufl.edu/septic-systems/"><img src="img/logos/uf-ifas.png" alt="" loading="lazy"><span>UF/IFAS</span></a></li><li><a href="https://www.epa.gov/septic"><img src="https://www.epa.gov/system/files/styles/large/private/images/2026-02/septicsmart-week-seal-2026.png?itok=LbCXp7tN" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>U.S. EPA SepticSmart</span></a></li><li><a href="https://floridadep.gov/water/onsite-sewage"><img src="img/logos/fdep.png" alt="" loading="lazy"><span>Florida Department of Environmental Protection</span></a></li><li><a href="https://www.swfwmd.state.fl.us/"><img src="https://www.swfwmd.state.fl.us/sites/default/files/medias/images/swfwmd-web-2026-transparent-bkg.gif" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>Southwest Florida Water Management District</span></a></li><li><a href="https://www.nowra.org/"><img src="https://www.nowra.org/images/logo.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>National Onsite Wastewater Recycling Association</span></a></li><li><a href="https://tbep.org/"><img src="img/logos/tbep.png" alt="" loading="lazy"><span>Tampa Bay Estuary Program</span></a></li><li><a href="https://www.noaa.gov/"><img src="img/logos/noaa.png" alt="" loading="lazy"><span>NOAA</span></a></li></ul></div></section>
   <div class="wrap"><div class="sp-ask"><div><h2>Help Shape This Page</h2><p>We are asking ABCM members:</p><ul><li>Would this page be useful to you and your agency?</li><li>What resources would you want to see added?</li><li>Should resources sit under each theme, in one library, or both?</li></ul></div><a class="btn" href="contact.html">Share Feedback</a></div></div>
   <script>
   (function(){{var R=document.getElementById('lib'),q=R.querySelector('#sp-q'),th=R.querySelector('#sp-th'),bs=R.querySelectorAll('.sp-filter button'),gs=R.querySelectorAll('.sp-group'),cnt=R.querySelector('.sp-count'),none=R.querySelector('.sp-none'),f='all',tot=R.querySelectorAll('.sp-res>li').length;
