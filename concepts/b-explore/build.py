@@ -5177,7 +5177,16 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-gfx svg{width:42px;height:42px;color:var(--teal);margin-bottom:.75rem}
   .sp-gfx b{color:var(--night);font-size:1.02rem;margin-bottom:.3rem}
   .sp-gfx span{font-size:.88rem;line-height:1.45}
-  .sp-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
+  .sp-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;margin:0 0 1rem;max-width:860px}
+  .sp-tools label{display:block;font-weight:700;font-size:.9rem;color:var(--night);margin-bottom:.35rem}
+  .sp-tools input,.sp-tools select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:8px;padding:0 .9rem;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+  .sp-search input{padding-left:2.5rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318596B' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") no-repeat .85rem center/18px}
+  .sp-tools input:focus,.sp-tools select:focus{outline:3px solid rgba(24,89,107,.25);border-color:var(--teal)}
+  .sp-res li[hidden],.sp-group[hidden],.sp-none[hidden]{display:none!important}
+  .sp-count{margin:0 0 1.25rem;color:var(--ink-2);font-size:.95rem}
+  .sp-none{padding:1.25rem;border-radius:8px;background:var(--mist)}
+  .sp-clear{font:inherit;font-weight:700;color:var(--teal);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+  .sp-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
   .sp-filter button{font:inherit;font-size:.92rem;font-weight:600;padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--night);cursor:pointer}
   .sp-filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
   .sp-group{margin:0 0 2.25rem}
@@ -5202,11 +5211,13 @@ ABCM_SP_CSS = GEN_CSS + r"""
   .sp-faq summary{cursor:pointer;font-weight:700;color:var(--night);padding:.65rem 0;line-height:1.4}
   .sp-faq details p{margin:0 0 .9rem;font-size:.96rem;line-height:1.6;color:var(--ink)}
   .sp-ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-  .sp-ag a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:92px;padding:1rem;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--night);text-decoration:none;line-height:1.35;background:#fff}
+  .sp-ag a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;min-height:170px;padding:1.1rem;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:.9rem;color:var(--night);text-decoration:none;line-height:1.35;background:#fff}
+  .sp-ag img{max-width:78%;max-height:84px;width:auto;height:auto;object-fit:contain}
+  .sp-ag .mono{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--mist);color:var(--teal);font:800 .95rem/1 var(--serif,Merriweather,Georgia,serif);letter-spacing:.02em}
   .sp-ag a:hover{border-color:var(--teal);color:var(--teal)}
   @media (max-width:800px){.sp-faq{columns:1}.sp-ag{grid-template-columns:1fr 1fr}}
   @media (max-width:1000px){.sp-themes{grid-template-columns:1fr 1fr}.sp-stats{grid-template-columns:1fr 1fr}}
-  @media (max-width:700px){.sp-plan{grid-template-columns:1fr}.sp-cover{max-width:200px}.sp-themes,.sp-gfx{grid-template-columns:1fr}.sp-gfx li{aspect-ratio:auto;min-height:180px}.sp-res li{grid-template-columns:1fr}.sp-tags{justify-content:flex-start}.sp-ask{grid-template-columns:1fr}}
+  @media (max-width:700px){.sp-tools{grid-template-columns:1fr}.sp-plan{grid-template-columns:1fr}.sp-cover{max-width:200px}.sp-themes,.sp-gfx{grid-template-columns:1fr}.sp-gfx li{aspect-ratio:auto;min-height:180px}.sp-res li{grid-template-columns:1fr}.sp-tags{justify-content:flex-start}.sp-ask{grid-template-columns:1fr}}
   @media (max-width:460px){.sp-stats{grid-template-columns:1fr}}
 """
 def _sp_acc(label, items, open_=False):
@@ -5233,7 +5244,7 @@ def _sp_theme(img, k, t, d, accs, href):
 def _sp_res(title, href, src, text='', tags=(), pts=(), es=None):
     tg = ''.join(f'<span>{x}</span>' for x in tags) + (f'<span class="es">En Español</span>' if es else '')
     extra = (f'<p>{text}</p>' if text else '') + (('<ul class="pts">' + ''.join(f'<li>{p}</li>' for p in pts) + '</ul>') if pts else '') + (f'<p><a href="{es}">Spanish edition: Sistema de tratamiento de aguas residuales en sitio, Guía del usuario</a></p>' if es else '')
-    return f'<li data-type="{" ".join(x.lower() for x in tags)}"><div><a class="t" href="{href}">{title}</a><span class="src">{src}</span>{extra}</div><div class="sp-tags">{tg}</div></li>'
+    return f'<li data-type="{tags[0].lower()}" data-theme="{tags[1].lower() if len(tags)>1 else ""}"><div><a class="t" href="{href}">{title}</a><span class="src">{src}</span>{extra}</div><div class="sp-tags">{tg}</div></li>'
 EPA = 'https://www.epa.gov/septic/septicsmart-education-materials'
 SP_GROUPS = [
  ('lib-tools', 'Planning Tools', 'Free tools from the University of Florida for deciding where conversion helps most.', [
@@ -5259,7 +5270,6 @@ SP_GROUPS = [
 _gfx_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>'
 _filters = ['All', 'Tool', 'Education', 'Guide', 'Research', 'News']
 ABCM_SP_BODY = f"""
-  <div class="sp-draft" role="note"><div class="wrap"><b>Draft mock-up for ABCM review.</b> Goals, theme names, and graphics are placeholders. Resource links are real.</div></div>
   <section class="page-hero" aria-labelledby="sp-h" style="min-height:min(42vh,380px)"><img src="img/tarpon.jpg" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Committees","governance.html#committees"),("ABCM","committee-abcm.html"),("Strategic Plan",None))}<h1 id="sp-h">ABCM Strategic Plan</h1><p>Shared goals for Tampa Bay’s water, coast, and communities, with the tools and materials to reach them.</p></div></section>
   <div class="wrap sp-plan">
     <div class="sp-cover" aria-hidden="true"><small>Agency on Bay and Coastal Management</small><b>Strategic Plan</b><span>2027 to 2031 · Draft</span></div>
@@ -5282,16 +5292,23 @@ ABCM_SP_BODY = f"""
       <li>{_gfx_svg}<b>Septic to Sewer Graphic 3</b><span>Council staff graphic goes here, with a download link.</span></li>
     </ul></div></section>
   <section class="sp-sec" id="lib" aria-labelledby="lib-h"><div class="wrap"><h2 id="lib-h">Resource Library</h2><p class="sp-sub">One place for tools, homeowner materials, research, and news, labeled by the plan theme each supports.</p>
-    <div class="sp-filter" role="group" aria-label="Filter resources by type">{''.join(f'<button type="button" data-f="{f.lower()}" aria-pressed="{str(f=="All").lower()}">{f if f in ("All","News","Research","Education") else f + "s"}</button>' for f in _filters)}</div>
+    <div class="sp-tools"><div class="sp-search"><label for="sp-q">Search the Library</label><input id="sp-q" type="search" placeholder="Search by title, topic, or source" autocomplete="off"></div><div class="sp-sel"><label for="sp-th">Theme</label><select id="sp-th"><option value="">All Themes</option><option value="water quality">Water Quality</option><option value="septic to sewer">Septic to Sewer</option></select></div></div>
+    <div class="sp-filter" role="group" aria-label="Filter resources by type"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="tool" aria-pressed="false">Tools</button><button type="button" data-f="education" aria-pressed="false">Education</button><button type="button" data-f="guide" aria-pressed="false">Guides</button><button type="button" data-f="research" aria-pressed="false">Research</button><button type="button" data-f="news" aria-pressed="false">News</button></div>
+    <p class="sp-count" aria-live="polite"></p><p class="sp-none" hidden>No resources match. <button type="button" class="sp-clear">Clear filters</button></p>
     {''.join(f'<div class="sp-group" id="{gid}"><h3>{gt}</h3><p>{gd}</p><ul class="sp-res">{"".join(items)}</ul></div>' for gid, gt, gd, items in SP_GROUPS)}
   </div></section>
   <section class="sp-sec" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Frequently Asked Questions</h2><p class="sp-sub">Plain answers for homeowners, drawn from the resources on this page.</p><div class="sp-faq"><details><summary>How often does a septic tank need to be pumped?</summary><p>Most household systems should be inspected and pumped every 3 to 5 years. Service typically costs $250 to $500.</p></details><details><summary>How long does a septic system last?</summary><p>The tank can last about 50 years. Pumps usually need replacing every 10 to 20 years, and drainfields can start failing after 25 to 30 years, depending on materials.</p></details><details><summary>What does it cost to replace a failed system?</summary><p>The EPA estimates $5,000 to $15,000 to replace a failed system or drainfield.</p></details><details><summary>What does it cost to connect to sewer?</summary><p>Converting one home from septic to sewer ranges from about $7,500 to $40,000, depending on location and local programs.</p></details><details><summary>Why does septic matter for Tampa Bay?</summary><p>Failing or poorly maintained systems can send nutrients and bacteria into groundwater, springs, and the bay, contributing to algae blooms and unsafe water. Sea level rise and rising groundwater make coastal systems more likely to fail.</p></details><details><summary>What motivates homeowners to convert?</summary><p>Research for Florida found homeowners respond most to personal benefits, such as less maintenance, higher property values, health, and more usable yard space.</p></details><details><summary>Is there help paying for conversion?</summary><p><span class="tbd">Local and state funding programs will be listed here.</span></p></details><details><summary>Who do I call about my septic system?</summary><p><span class="tbd">County contacts will be listed here.</span></p></details></div></div></section>
-  <section class="sp-sec" aria-labelledby="ag-h"><div class="wrap"><h2 id="ag-h">Related Agencies</h2><ul class="sp-ag"><li><a href="https://ccs.eng.ufl.edu/">UF Center for Coastal Solutions</a></li><li><a href="https://programs.ifas.ufl.edu/septic-systems/">UF/IFAS</a></li><li><a href="https://www.epa.gov/septic">U.S. EPA SepticSmart</a></li><li><a href="https://floridadep.gov/water/onsite-sewage">Florida Department of Environmental Protection</a></li><li><a href="https://www.swfwmd.state.fl.us/">Southwest Florida Water Management District</a></li><li><a href="https://www.nowra.org/">National Onsite Wastewater Recycling Association</a></li><li><a href="https://tbep.org/">Tampa Bay Estuary Program</a></li></ul></div></section>
+  <section class="sp-sec" aria-labelledby="ag-h"><div class="wrap"><h2 id="ag-h">Related Agencies</h2><ul class="sp-ag"><li><a href="https://ccs.eng.ufl.edu/" class="nologo"><span class="mono" aria-hidden="true">CCS</span><span>UF Center for Coastal Solutions</span></a></li><li><a href="https://programs.ifas.ufl.edu/septic-systems/"><img src="img/logos/uf-ifas.png" alt="" loading="lazy"><span>UF/IFAS</span></a></li><li><a href="https://www.epa.gov/septic" class="nologo"><span class="mono" aria-hidden="true">EPA</span><span>U.S. EPA SepticSmart</span></a></li><li><a href="https://floridadep.gov/water/onsite-sewage"><img src="img/logos/fdep.png" alt="" loading="lazy"><span>Florida Department of Environmental Protection</span></a></li><li><a href="https://www.swfwmd.state.fl.us/" class="nologo"><span class="mono" aria-hidden="true">SWFWMD</span><span>Southwest Florida Water Management District</span></a></li><li><a href="https://www.nowra.org/" class="nologo"><span class="mono" aria-hidden="true">NOWRA</span><span>National Onsite Wastewater Recycling Association</span></a></li><li><a href="https://tbep.org/"><img src="img/logos/tbep.png" alt="" loading="lazy"><span>Tampa Bay Estuary Program</span></a></li><li><a href="https://www.noaa.gov/"><img src="img/logos/noaa.png" alt="" loading="lazy"><span>NOAA</span></a></li></ul></div></section>
   <div class="wrap"><div class="sp-ask"><div><h2>Help Shape This Page</h2><p>We are asking ABCM members:</p><ul><li>Would this page be useful to you and your agency?</li><li>What resources would you want to see added?</li><li>Should resources sit under each theme, in one library, or both?</li></ul></div><a class="btn" href="contact.html">Share Feedback</a></div></div>
   <script>
-  (function(){{var bs=document.querySelectorAll('.sp-filter button'),gs=document.querySelectorAll('.sp-group');
-  bs.forEach(function(b){{b.addEventListener('click',function(){{var f=b.dataset.f;bs.forEach(function(x){{x.setAttribute('aria-pressed',String(x===b));}});
-  gs.forEach(function(g){{var n=0;g.querySelectorAll('.sp-res>li').forEach(function(li){{var ok=f==='all'||(' '+li.dataset.type+' ').indexOf(' '+f+' ')>-1||(f==='education'&&/webinar|library|graphic/.test(li.dataset.type));li.hidden=!ok;if(ok)n++;}});g.hidden=!n;}});}});}});}})();
+  (function(){{var R=document.getElementById('lib'),q=R.querySelector('#sp-q'),th=R.querySelector('#sp-th'),bs=R.querySelectorAll('.sp-filter button'),gs=R.querySelectorAll('.sp-group'),cnt=R.querySelector('.sp-count'),none=R.querySelector('.sp-none'),f='all',tot=R.querySelectorAll('.sp-res>li').length;
+  function run(){{var w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),t=th.value,n=0;
+    gs.forEach(function(g){{var k=0;g.querySelectorAll('.sp-res>li').forEach(function(li){{var ty=li.dataset.type,txt=(li.textContent+' '+[].map.call(li.querySelectorAll('a'),function(a){{return a.hostname;}}).join(' ')).toLowerCase();
+      var ok=(f==='all'||ty===f||(f==='education'&&/webinar|library|graphic/.test(ty)))&&(!t||li.dataset.theme===t)&&w.every(function(x){{return txt.indexOf(x)>-1;}});li.hidden=!ok;if(ok)k++;}});g.hidden=!k;n+=k;}});
+    cnt.textContent=(n===tot?'All ':'')+n+' resource'+(n===1?'':'s')+(n===tot?'':' of '+tot);none.hidden=!!n;}}
+  bs.forEach(function(b){{b.addEventListener('click',function(){{f=b.dataset.f;bs.forEach(function(x){{x.setAttribute('aria-pressed',String(x===b));}});run();}});}});
+  q.addEventListener('input',run);th.addEventListener('change',run);
+  R.querySelector('.sp-clear').addEventListener('click',function(){{q.value='';th.value='';f='all';bs.forEach(function(x){{x.setAttribute('aria-pressed',String(x.dataset.f==='all'));}});run();q.focus();}});run();}})();
   </script>
 """
 (OUT/'abcm-strategic-plan.html').write_text(page("ABCM Strategic Plan | TBRPC Concept B", "Concept B, draft mock-up of an ABCM Strategic Plan page for committee feedback. Resource links from staff; goals, theme names, and graphics are placeholders.", ABCM_SP_CSS, ABCM_SP_BODY, '', com_sub('ABCM')))
