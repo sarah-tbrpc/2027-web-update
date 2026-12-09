@@ -3030,7 +3030,8 @@ SERVICES = f"""
   </div></section>
 """
 SV_SUB = [('All Services','services.html',True),('Resiliency Planning','#',False),('Emergency Management','#',False),('Environmental Planning','#',False),('Economic Development','#',False),('Civic Technology','tools.html',False),('Maps and Data','#',False),('Projects','projects.html',False)]
-(OUT/'services.html').write_text(page('Services | TBRPC Concept B', 'Concept B, Services page: modeled on centralina.org/services. Service list drawn from the live Services page; tools and process details to be confirmed.', SV_CSS, SERVICES, '', SV_SUB))
+NARROW_CSS = '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
+(OUT/'services.html').write_text(page('Services | TBRPC Concept B', 'Concept B, Services page: modeled on centralina.org/services. Service list drawn from the live Services page; tools and process details to be confirmed.', SV_CSS + NARROW_CSS, f'<div class="narrow-page">{SERVICES}</div>', '', SV_SUB))
 print('built meeting-space + membership + services')
 
 # ============================================================ VITAL SIGNS
@@ -3584,6 +3585,8 @@ PROG_CSS = GEN_CSS + r"""
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
   .sub-side{display:grid;gap:1.25rem}
+  .sub-side .help-box{margin:0;max-width:none}
+  .sub-side .help-box .sub-offer{grid-template-columns:1fr}
   .rel{border-top:3px solid var(--sun);padding-top:.9rem}
   .rel h2{font-size:1.05rem;font-family:var(--sans);font-weight:800;color:var(--night);margin:0 0 .35rem}
   .rel ul{list-style:none;margin:0;padding:0}
@@ -3653,7 +3656,8 @@ SUB_TABS = {
  'civictech': [('Planning and Design Visualization','visualization','Design Visualization'),('StoryMaps and Resource Hubs','storymaps','StoryMaps and Hubs'),('Drone Program','drones','Drone Program'),('Civic Tech Survey','survey','Civic Tech Survey')],
  'maps': [('Regional GeoHub','geohub','Regional GeoHub'),('Web Maps and StoryMaps','web-maps','Web Maps'),('Regional Indicators','indicators','Regional Indicators'),('Tampa Bay Regional GIS Data and Technology Group','gis-group','GIS Data Group'),('Resilience Roadmap','roadmap','Resilience Roadmap'),('DRI Boundaries','dri','DRI Boundaries')],
 }
-def sub_href(key, slug): return f'program-{key}-{slug}.html'
+MERGED_SUBS = {}  # sub-programs whose page is a committee page
+def sub_href(key, slug): return MERGED_SUBS.get((key, slug)) or f'program-{key}-{slug}.html'
 SUB_RELATED = {
  'environment': [('Tampa Bay Coastal Master Plan', sub_href('resiliency','coastal-master-plan'))],
  'economy': [('Regional Indicators', sub_href('maps','indicators'))],
@@ -3701,7 +3705,7 @@ def program_page(key,d):
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0">{meets}</ul></div>
   </div></section>
 """
-    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS, body + EMAIL_BAND, '', prog_sub(d['title'])))
+    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS, f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
 for k,d in PROGRAMS.items(): program_page(k,d)
 print('built 6 program pages')
 
@@ -3862,6 +3866,10 @@ CEDS_CSS = r"""
   .imp-note{margin:1.5rem 0 0;font-size:.85rem;color:#A9C2C8}
 """
 def sub_page(key, d, src_title, slug, tab):
+    if (key, slug) in MERGED_SUBS:
+        u = MERGED_SUBS[(key, slug)]
+        (OUT/f'program-{key}-{slug}.html').write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}"></head><body><p>This page has moved to <a href="{u}">{src_title}</a>.</p></body></html>')
+        return
     sub = next((x for x in d['subs'] if x[1] == src_title), None)
     c = SUBCONTENT.get((key, slug), {})
     title = c.get('title') or src_title
@@ -3877,18 +3885,14 @@ def sub_page(key, d, src_title, slug, tab):
     body = f"""
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("What We Do","services.html"),(d['title'],f"program-{key}.html"),(title,None))}<h1 id="ph">{title}</h1><p>{lede}</p>{ptabs(key,d,slug)}</div></section>
   <div class="wrap lead-row">
-    <div class="prose">{offer_html}{para(*paras)}{cta_html}</div>
-    <div class="sub-side">{contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"])))}{rel_box("Related", rel)}</div>
+    <div class="prose">{para(*paras)}{cta_html}</div>
+    <div class="sub-side">{contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"])))}{rel_box("Related", rel)}{offer_html}</div>
   </div>
+  {work_html(COMMITTEES['abcm']) if (key, slug) == ('environment', 'abcm') else ''}
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
-    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), body + EMAIL_BAND, '', prog_sub(d['title'])))
-n_sub = 0
-for k, d in PROGRAMS.items():
-    for src_title, slug, tab in SUB_TABS[k]:
-        sub_page(k, d, src_title, slug, tab); n_sub += 1
-print(f'built {n_sub} sub-program pages')
+    (OUT/sub_href(key, slug)).write_text(page(f"{title} | {d['title']} | TBRPC Concept B", f"Concept B, {d['title']} sub-program page ({tab}). Content drawn from tbrpc.org and the Initiatives Plan; items needing staff review are listed in the build notes.", PROG_CSS + NARROW_CSS + CW_CSS + (CEDS_CSS if (key, slug) == ('economy', 'edd') else ''), f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
 
 # ============================================================ COMMITTEE PAGES
 COMMITTEES = {
@@ -3896,13 +3900,15 @@ COMMITTEES = {
    purpose="The governing body of the agency. Elected officials appointed by six counties and 23 municipalities, three gubernatorial appointees, and three ex officio members meet in public six times a year and take regional positions on issues before the state and federal government.",
    members="Members are appointed by their county or city commission. The Governor appoints three citizen members. Ex officio members represent the Southwest Florida Water Management District, the Florida Department of Transportation, and the Florida Department of Environmental Protection.",
    chair=('Name to be confirmed','Chair'), staff=('Wren Krahl, CP-PHR','Executive Director · ext. 22')),
- 'abcm': dict(evname='ABCM Meeting', lede="The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
-   purpose="A broad-based forum for open discussion of the issues involving the Tampa Bay region's natural resources and a voice for their protection, restoration, and wise use. Instituted in 1985 as the first management entity for Tampa Bay.",
-   members="An association of representatives from the recreational, industrial, regulatory, academic, and scientific sectors and from local, regional, state, and federal governments. Membership is open to organizations with a stake in the bay.",
-   chair=('Name to be confirmed','Chair'), staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
+ 'abcm': dict(evname='ABCM Meeting', lede="The Council's natural resources committee and the region's forum on Tampa Bay since 1985.", sub='ABCM', next_date='December 10, 2026 · 9:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='ABCM meeting recordings', title='Agency on Bay and Coastal Management', short='ABCM', hero='tarpon.jpg', since='1985', when='Second Thursday of each month, 9:00 a.m.', where='Council Chambers and Online (Zoom)',
+   purpose="A forum for open discussion of issues facing the Tampa Bay estuary and a voice for the protection, restoration, and wise use of the bay. Instituted in 1985 as the first management entity for Tampa Bay, it is recognized for its part in establishing the statewide Surface Water Improvement and Management (SWIM) Program and the National Estuary Programs for Tampa Bay and Sarasota Bay.",
+   members="Members represent recreational and commercial fisheries, industry, regulatory agencies, academic and scientific institutions, legislators, and local, regional, state, and federal governments. Formerly the Agency on Bay Management, it took its current name when it expanded to include Hernando and Citrus counties, the Sarasota Bay Estuary Program, and many Gulf beaches.",
+   chair=('Barbara Sheen Todd','Gubernatorial Appointee'), vice=('Woody Brown','Mayor of Largo'),
+   extra=[('Committees','The Agency meets on the second Thursday of most months, usually alternating between full Agency meetings and committee meetings.<ul class="b"><li><b>Legislative Review Committee:</b> tracks state and federal legislation on bay management and drafts new legislation for approval by the Agency and the Council.</li><li><b>Natural Resources and Environmental Impact Review Committee:</b> reviews significant projects affecting the bay and prepares formal comments to the Council or permitting agencies.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
    work=[('river.jpg','Strategic Plan','ABCM Strategic Plan','Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.','abcm-strategic-plan.html','View the Plan'),
          ('s2s/costs.jpg','Outreach','Septic to Sewer Graphics','A flyer and social media graphics members can share with homeowners.','abcm-strategic-plan.html#graphics','See the Graphics'),
-         ('seagrass.jpg','Resources','Resource Library','Tools, homeowner guides, research, and news, searchable by theme and type.','abcm-strategic-plan.html#lib','Browse Resources')]),
+         ('seagrass.jpg','Resources','Resource Library','Tools, homeowner guides, research, and news, searchable by theme and type.','abcm-strategic-plan.html#lib','Browse Resources'),
+         ('cover-region.jpg','Report','2023 Economic Valuation of Tampa Bay','What the bay is worth to the regional economy.','project.html','Read the Report')]),
  'coalition': dict(evname='Resiliency Coalition Meeting', lede='Local governments and partners planning together for sea level rise and extreme weather.', sub='Resiliency Coalition', next_date='January 21, 2027 · 10:00 a.m.', next_where='Council Chambers and Online (Zoom)', rec='Coalition meeting recordings', title='Tampa Bay Regional Resiliency Coalition', short='The Coalition', hero='summit.jpg', since='2018', when='Quarterly, plus work groups', where='Council Chambers and Online (Zoom)',
    purpose="Convenes local governments to coordinate their efforts and enhance their abilities to prepare, adapt, and mitigate for the effects of sea level rise and extreme weather in their communities and across the region. As of 2025, 7 counties, 26 municipalities, and more than 100 private-sector organizations have joined.",
    members="Counties and municipalities join by resolution; membership is free. Private-sector and institutional partners join as supporting members. Work groups on resilient infrastructure and stormwater, natural systems, social resilience, and the Coastal Master Plan meet between quarterly meetings.",
@@ -3925,7 +3931,7 @@ def com_sub(cur): return [(t,h,t==cur) for t,h in COM_SUB_ALL]
 CW_CSS = r"""
   .cw{padding-top:3rem}
   .cw h2{margin:0 0 1.1rem;color:var(--night);font-size:clamp(1.5rem,2.6vw,2rem)}
-  .cw-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .cw-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
   .cw-cards a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:box-shadow .2s,transform .2s}
   .cw-cards a:hover{box-shadow:0 10px 26px rgba(14,34,41,.14);transform:translateY(-2px)}
   .cw-cards img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -3953,13 +3959,14 @@ def committee_page(key,d):
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>{d['purpose']}</p>
       <h2>Membership</h2><p>{d['members']}</p>
+      {''.join(f'<h2>{h}</h2><p>{x}</p>' if not x.lstrip().startswith('<') else f'<h2>{h}</h2>{x}' for h,x in d.get('extra',[]))}
       <h2>Meetings</h2><p>{d['when'].rstrip('.')}. {d['where']}. All meetings are open to the public; agendas post seven days ahead and recordings within two business days. <a href="attend.html">How to attend</a>.</p>
       <h2>Recent Meetings</h2><ul style="list-style:none;padding:0;margin:0">{past}</ul>
       <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
     </div>
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
-      <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd><dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
+      <hr><dl><dt>Established</dt><dd>{d['since']}</dd><dt>Chair</dt><dd>{cn}, {ct}</dd>{f'<dt>Vice Chair</dt><dd>{d["vice"][0]}, {d["vice"][1]}</dd>' if d.get('vice') else ''}<dt>Staff contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
   </div>
@@ -3970,6 +3977,11 @@ def committee_page(key,d):
     css += CW_CSS
     (OUT/f'committee-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, committee page for {d['short']}. Purpose and membership from the Initiatives Plan and live site; dates, chairs, and staff to be confirmed.", css, body, '', gov_sub('Council Meetings') if key=='council' else com_sub(d['sub']) if d['short'] not in ('The Coalition',) else com_sub('Resiliency Coalition')))
 for k,d in COMMITTEES.items(): committee_page(k,d)
+n_sub = 0
+for k, d in PROGRAMS.items():
+    for src_title, slug, tab in SUB_TABS[k]:
+        sub_page(k, d, src_title, slug, tab); n_sub += 1
+print(f'built {n_sub} sub-program pages')
 print('built 6 committee pages')
 
 # ============================================================ SINGLE TEMPLATES

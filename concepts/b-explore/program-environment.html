@@ -526,6 +526,8 @@
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
   .sub-side{display:grid;gap:1.25rem}
+  .sub-side .help-box{margin:0;max-width:none}
+  .sub-side .help-box .sub-offer{grid-template-columns:1fr}
   .rel{border-top:3px solid var(--sun);padding-top:.9rem}
   .rel h2{font-size:1.05rem;font-family:var(--sans);font-weight:800;color:var(--night);margin:0 0 .35rem}
   .rel ul{list-style:none;margin:0;padding:0}
@@ -540,6 +542,9 @@
   .news-list h3{font-size:1.05rem;margin-top:.2rem}
   .news-list h3 a{color:var(--ink);text-decoration:none}
   .news-list h3 a:hover{text-decoration:underline}
+
+  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}
 
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
@@ -952,7 +957,7 @@
 </header>
 <nav class="subnav" aria-label="Section"><ul><li><a href="services.html">All Services</a></li><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html" aria-current="page">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps &amp; Data</a></li><li><a href="projects.html">Projects</a></li></ul></nav>
 <main id="main">
-
+<div class="narrow-page">
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/mangrove.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">What We Do</a> <span class="sep" aria-hidden="true">›</span> Environmental Planning</p><h1 id="ph">Environmental Planning</h1><p>Bay management, stormwater education, and climate action planning.</p><nav class="ptabs" aria-label="Environmental Planning sections"><ul><li><a href="program-environment.html" aria-current="page">Overview</a></li><li><a href="program-environment-abcm.html">Bay Management</a></li><li><a href="program-environment-stormwater-grants.html">Stormwater Grants</a></li><li><a href="program-environment-stormwater-committee.html">Stormwater Committee</a></li><li><a href="program-environment-bay-soundings.html">Bay Soundings</a></li><li><a href="program-environment-clean-air.html">Clean Air Tampa Bay</a></li></ul></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script></div></section>
   <div class="wrap lead-row">
     <div class="prose"><p>The Agency on Bay and Coastal Management, instituted in 1985 as the first management entity for Tampa Bay, is the region's forum for the bay's protection, restoration, and wise use. The Council staffs it, publishes Bay Soundings, coordinates the FDOT-funded stormwater education committee and its annual grants, and leads Clean Air Tampa Bay climate action planning.</p><p>The environmental and resiliency programs are both working on the Coastal Master Plan, now in development, which addresses how the region's shoreline should look in fifty years.</p><p><a class="btn btn-dark" href="request-assistance.html">Request Technical Assistance</a></p></div>
@@ -963,7 +968,7 @@
     <div><div class="sec-head"><h2>Latest News</h2><a href="news.html">All News</a></div><ul class="news-list"><li><time datetime="2026-10-12">October 12, 2026</time><h3><a href="article.html">Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities for Growth</a></h3></li><li><time datetime="2026-06-20">June 20, 2026</time><h3><a href="article.html">Stormwater Education Grants Awarded to Nine Projects</a></h3></li><li><time datetime="2026-03-02">March 2, 2026</time><h3><a href="article.html">Bay Soundings Spring Issue: Seagrass Recovery</a></h3></li><li><time datetime="2025-09-15">September 15, 2025</time><h3><a href="article.html">Clean Air Tampa Bay Climate Action Plan Adopted</a></h3></li></ul></div>
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0"><li class="evrow" data-type="Work Group"><div class="d" style="background:#C97A1F;color:#fff"><span>Dec</span><b>3</b></div><div><span class="type" style="background:#C97A1F22;color:var(--night)">Work Group</span><h3><a href="event.html">Tampa Bay Coastal Master Plan Joint Workgroup</a></h3><p class="meta">Thursday, 1:00&nbsp;p.m. · Online (Zoom)</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Committee"><div class="d" style="background:#E59641;color:#fff"><span>Dec</span><b>10</b></div><div><span class="type" style="background:#E5964122;color:var(--night)">Committee</span><h3><a href="event.html">Agency on Bay and Coastal Management</a></h3><p class="meta">Thursday, 9:00&nbsp;a.m. · Council Chambers and Online (Zoom)</p></div><div class="acts"><a href="event.html">Details</a></div></li><li class="evrow" data-type="Committee"><div class="d" style="background:#3F7F88;color:#fff"><span>Jan</span><b>27</b></div><div><span class="type" style="background:#3F7F8822;color:var(--night)">Committee</span><h3><a href="event.html">Stormwater Education and Training Committee</a></h3><p class="meta">Tuesday, 10:00&nbsp;a.m. · Online (Zoom)</p></div><div class="acts"><a href="event.html">Details</a></div></li></ul></div>
   </div></section>
-
+</div>
   <section class="email-band" aria-labelledby="eb-h"><img src="img/summit.jpg" alt="" width="1000" height="667" loading="lazy">
     <div class="wrap"><div><p class="eb-kick">Join Our Email List</p><h2 id="eb-h">Get Council News &amp; Meeting Notices by Email</h2></div>
     <div><p>Choose the lists you want and unsubscribe any time.</p><a class="btn eb-btn" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Subscribe to Email Updates</a></div></div>

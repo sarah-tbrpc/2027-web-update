@@ -526,6 +526,8 @@
   .sub-offer li{position:relative;padding-left:1.6rem;line-height:1.45}
   .sub-offer li::before{content:"";position:absolute;left:0;top:.42em;width:.7rem;height:.7rem;border-radius:2px;background:var(--sun)}
   .sub-side{display:grid;gap:1.25rem}
+  .sub-side .help-box{margin:0;max-width:none}
+  .sub-side .help-box .sub-offer{grid-template-columns:1fr}
   .rel{border-top:3px solid var(--sun);padding-top:.9rem}
   .rel h2{font-size:1.05rem;font-family:var(--sans);font-weight:800;color:var(--night);margin:0 0 .35rem}
   .rel ul{list-style:none;margin:0;padding:0}
@@ -540,6 +542,9 @@
   .news-list h3{font-size:1.05rem;margin-top:.2rem}
   .news-list h3 a{color:var(--ink);text-decoration:none}
   .news-list h3 a:hover{text-decoration:underline}
+
+  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}
 
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
@@ -952,7 +957,7 @@
 </header>
 <nav class="subnav" aria-label="Section"><ul><li><a href="services.html">All Services</a></li><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html" aria-current="page">Maps &amp; Data</a></li><li><a href="projects.html">Projects</a></li></ul></nav>
 <main id="main">
-
+<div class="narrow-page">
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/map.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="services.html" style="color:var(--teal)">What We Do</a> <span class="sep" aria-hidden="true">›</span> Maps &amp; Data</p><h1 id="ph">Maps &amp; Data</h1><p>Regional GIS data, web maps, and custom analysis for member governments.</p><nav class="ptabs" aria-label="Maps and Data sections"><ul><li><a href="program-maps.html" aria-current="page">Overview</a></li><li><a href="program-maps-geohub.html">Regional GeoHub</a></li><li><a href="program-maps-web-maps.html">Web Maps</a></li><li><a href="program-maps-indicators.html">Regional Indicators</a></li><li><a href="program-maps-gis-group.html">GIS Data Group</a></li><li><a href="program-maps-roadmap.html">Resilience Roadmap</a></li><li><a href="program-maps-dri.html">DRI Boundaries</a></li></ul></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n.querySelector('ul'),c=u.querySelector('[aria-current]');if(c){var l=c.parentElement;if(l.offsetLeft+l.offsetWidth>u.clientWidth-24)u.scrollLeft=l.offsetLeft-16;}function f(){n.classList.toggle('at-end',u.scrollLeft+u.clientWidth>=u.scrollWidth-4)}u.addEventListener('scroll',f);addEventListener('resize',f);f()})();</script></div></section>
   <div class="wrap lead-row">
     <div class="prose"><p>The Council maintains regional data for all member governments: the GeoHub of authoritative GIS layers for all six counties, the open data portal, and the Regional Information Center with its regional indicators.</p><p>The GIS team also does custom analysis for members, from canopy studies to flood exposure to site selection, and builds the web maps and dashboards that put the results in front of the public.</p><p><a class="btn btn-dark" href="request-assistance.html">Request Technical Assistance</a></p></div>
@@ -963,7 +968,7 @@
     <div><div class="sec-head"><h2>Latest News</h2><a href="news.html">All News</a></div><ul class="news-list"><li><time datetime="2026-10-12">October 12, 2026</time><h3><a href="article.html">Tree Canopy Study Maps Where the Region Is Losing Shade</a></h3></li><li><time datetime="2026-09-14">September 14, 2026</time><h3><a href="article.html">Resilience Roadmap Launches</a></h3></li><li><time datetime="2026-05-01">May 1, 2026</time><h3><a href="article.html">GeoHub Adds 2025 Parcel &amp; Flood Layers</a></h3></li></ul></div>
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0"><li class="evrow" data-type="Work Group"><div class="d" style="background:#185568;color:#fff"><span>Feb</span><b>12</b></div><div><span class="type" style="background:#18556822;color:var(--night)">Work Group</span><h3><a href="event.html">Regional Geospatial Technologies Work Group</a></h3><p class="meta">Thursday, 2:00&nbsp;p.m. · Online (Zoom)</p></div><div class="acts"><a href="event.html">Details</a></div></li></ul></div>
   </div></section>
-
+</div>
   <section class="email-band" aria-labelledby="eb-h"><img src="img/summit.jpg" alt="" width="1000" height="667" loading="lazy">
     <div class="wrap"><div><p class="eb-kick">Join Our Email List</p><h2 id="eb-h">Get Council News &amp; Meeting Notices by Email</h2></div>
     <div><p>Choose the lists you want and unsubscribe any time.</p><a class="btn eb-btn" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Subscribe to Email Updates</a></div></div>
