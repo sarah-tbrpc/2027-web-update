@@ -3350,6 +3350,12 @@ print('built vital-signs + dri + about')
 # ============================================================ SHARED HELPERS (round 5)
 def para(*ps): return ''.join(f'<p>{x}</p>' for x in ps)
 GEN_CSS = PAGE_HEAD_CSS + r"""
+  .evpast{grid-template-columns:72px minmax(0,1fr) auto!important;gap:1.25rem!important;padding-top:1rem!important;padding-bottom:1rem!important}
+  .evpast .d{background:var(--mist)!important;color:var(--night)!important;padding:.45rem .3rem!important}
+  .evpast .d b{font-size:1.4rem!important}
+  .prose .evpast h3{margin:0!important;font-size:1.08rem!important;line-height:1.35}
+  .prose .evpast .meta{margin:.2rem 0 0!important;font-size:.93rem}
+  @media (max-width:640px){.evpast{grid-template-columns:64px minmax(0,1fr)!important}.evpast .acts{grid-column:2;justify-content:flex-start}}
   .prose{max-width:68ch}
   .prose h2{font-size:1.5rem;margin:2rem 0 .6rem}
   .prose h3{font-size:1.15rem;margin:1.5rem 0 .4rem;color:var(--night)}
@@ -3486,6 +3492,8 @@ def card3(img, kind, title, text, meta='', href='#'):
 def evrow2(mon, day, typ, title, meta, acts, past=False, href='event.html'):
     a=''.join(f'<a href="{h}">{t}</a>' for t,h in acts)
     bg,fg,img=ev_style(title,typ)
+    if past:  # past meetings on committee pages: muted date, no type chip (every row is a meeting)
+        return f'<li class="evrow evpast" data-type="{typ}"><div class="d past"><span>{mon}</span><b>{day}</b></div><div><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
     st=f'style="background:{bg};color:{fg}"'
     return f'<li class="evrow" data-type="{typ}"><div class="d" {st}><span>{mon}</span><b>{day}</b></div><div><span class="type" style="background:{bg}22;color:var(--night)">{typ}</span><h3><a href="{href}">{title}</a></h3><p class="meta">{meta}</p></div><div class="acts">{a}</div></li>'
 
@@ -3934,7 +3942,7 @@ def committee_page(key,d):
     css = GEN_CSS
     if key == 'abcm':  # same 1140px column as the ABCM Strategic Plan page
         body = f'<div class="narrow-page">{body}</div>'
-        css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n'
+        css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
     (OUT/f'committee-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, committee page for {d['short']}. Purpose and membership from the Initiatives Plan and live site; dates, chairs, and staff to be confirmed.", css, body, '', gov_sub('Council Meetings') if key=='council' else com_sub(d['sub']) if d['short'] not in ('The Coalition',) else com_sub('Resiliency Coalition')))
 for k,d in COMMITTEES.items(): committee_page(k,d)
 print('built 6 committee pages')
@@ -5139,6 +5147,7 @@ print(f'built {n_proj} project pages')
 
 # ============================================================ ABCM STRATEGIC PLAN (draft mock-up for ABCM review)
 ABCM_SP_CSS = GEN_CSS + r"""
+  .sp-page .page-hero h1,.sp-page .page-hero p{max-width:none}
   .sp-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
   .sp-draft{background:#FFF6E8;border-bottom:1px solid #F1D3A8;color:#5A3B12;font-size:.92rem}
   .sp-draft .wrap{padding-top:.7rem;padding-bottom:.7rem}
