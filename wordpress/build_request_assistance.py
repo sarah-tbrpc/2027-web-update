@@ -127,7 +127,7 @@ CSS = '''
 .tbx-ra_wrapper textarea{min-height:120px;height:120px!important;line-height:1.5}
 .tbx-ra_wrapper input:focus,.tbx-ra_wrapper select:focus,.tbx-ra_wrapper textarea:focus{border-color:var(--t)!important;outline:3px solid rgba(24,89,107,.18)!important;outline-offset:0}
 .tbx-ra_wrapper ::placeholder{color:#7A8A90!important;opacity:1}
-.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.5rem}
+.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:.75rem 1.5rem}
 .tbx-ra_wrapper .gchoice{display:flex!important;align-items:center;gap:0!important;margin:0!important}
 .tbx-ra_wrapper .gchoice input[type=checkbox]{width:20px!important;height:20px!important;margin:0 .6rem 0 0!important;accent-color:var(--t);flex:none}
 .tbx-ra_wrapper fieldset.gfield>legend.gfield_label{float:left;width:100%;margin-bottom:.6rem!important}
@@ -146,7 +146,7 @@ CSS = '''
 .tbx-ra_wrapper .gform_button:hover{background:var(--t)!important}
 .tbx-ra_wrapper .gform_validation_errors{border-radius:8px!important}
 .tbx-ra_wrapper .gform_confirmation_message h2{font:800 1.5rem/1.3 "Merriweather",Georgia,serif;color:var(--t);margin:0 0 .5rem}
-@media (max-width:767px){.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.tbx-ra_wrapper .tbx-ra-help .gfield_checkbox{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 '''
 
 SIDE_CSS = '''

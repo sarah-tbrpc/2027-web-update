@@ -1213,7 +1213,7 @@ def page(title, note, body_css, body, current='', subnav_items=None):
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 {header(current, subnav_items)}
-<main id="main"{"" if ("Homepage" in title or 'class="wrap doc' in body) else ' class="narrow-page"'}>
+<main id="main"{"" if ("Homepage" in title or 'class="wrap doc' in body or body.startswith('<!--wide-->')) else ' class="narrow-page"'}>
 {body}
 </main>
 {footer()}
@@ -3771,7 +3771,7 @@ def program_page(key,d):
     <div><div class="sec-head"><h2>Upcoming Meetings</h2><a href="events.html">Calendar</a></div><ul style="list-style:none;margin:0;padding:0">{meets}</ul></div>
   </div></section>
 """
-    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS + VAL_CSS, f'<div class="narrow-page">{body}</div>' + EMAIL_BAND, '', prog_sub(d['title'])))
+    (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS + VAL_CSS, '<!--wide-->' + body + EMAIL_BAND, '', prog_sub(d['title'])))
 for k,d in PROGRAMS.items(): program_page(k,d)
 print('built 6 program pages')
 
