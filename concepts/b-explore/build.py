@@ -3902,7 +3902,7 @@ COMMITTEES = {
    purpose="A forum for open discussion of issues facing the Tampa Bay estuary and a voice for the protection, restoration, and wise use of the bay. Instituted in 1985 as the first management entity for Tampa Bay, it is recognized for its part in establishing the statewide Surface Water Improvement and Management (SWIM) Program and the National Estuary Programs for Tampa Bay and Sarasota Bay.",
    members="Members represent recreational and commercial fisheries, industry, regulatory agencies, academic and scientific institutions, legislators, and local, regional, state, and federal governments. Formerly the Agency on Bay Management, it took its current name when it expanded to include Hernando and Citrus counties, the Sarasota Bay Estuary Program, and many Gulf beaches.",
    video=('o-jagPmozBM','Agency on Bay and Coastal Management: 40 Years of Stewardship'), chair=('Barbara Sheen Todd','Gubernatorial Appointee'), vice=('Woody Brown','Mayor of Largo'),
-   extra=[('Committees','Full Agency meetings usually alternate with meetings of its two committees:<ul class="b"><li><b>Legislative Review Committee:</b> tracks state and federal legislation on bay management and drafts new legislation for approval by the Agency and the Council.</li><li><b>Natural Resources and Environmental Impact Review Committee:</b> reviews significant projects affecting the bay and prepares formal comments to the Council or permitting agencies.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
+   extra=[('Subcommittees','Full Agency meetings usually alternate with meetings of its two subcommittees:<ul class="b"><li><b>Legislative Review Committee:</b> tracks state and federal legislation on bay management and drafts new legislation for approval by the Agency and the Council.</li><li><b>Natural Resources and Environmental Impact Review Committee:</b> reviews significant projects affecting the bay and prepares formal comments to the Council or permitting agencies.</li></ul>')], staff=('Alana Todd','Principal Environmental Planner · ext. 40'),
    work=[('river.jpg','Strategic Plan','ABCM Strategic Plan','Regional goals for water quality, septic-to-sewer conversion, and the health of Tampa Bay.','abcm-strategic-plan.html','View the Plan'),
          ('s2s/costs.jpg','Outreach','Septic to Sewer Graphics','A flyer and social media graphics members can share with homeowners.','abcm-strategic-plan.html#graphics','See the Graphics'),
          ('seagrass.jpg','Resources','Resource Library','Tools, homeowner guides, research, and news, searchable by theme and type.','abcm-strategic-plan.html#lib','Browse Resources'),
@@ -3953,6 +3953,9 @@ def video_html(d):
     vid,t=v
     return f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{t}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{t} <a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></figcaption></figure>'
 CW_CSS += """
+  .c-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;padding-top:2.5rem}
+  .c-pair h2{margin-top:0}
+  @media (max-width:860px){.c-pair{grid-template-columns:1fr}}
   .cvid{margin:1.75rem 0 .5rem}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
   .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -3968,8 +3971,7 @@ def committee_page(key,d):
     <div class="prose">
       <h2 style="margin-top:0">Purpose</h2><p>{d['purpose']}</p>
       {video_html(d)}
-      <h2>Membership</h2><p>{d['members']}</p>
-      {''.join(f'<h2>{h}</h2><p>{x}</p>' if not x.lstrip().startswith('<') else f'<h2>{h}</h2>{x}' for h,x in d.get('extra',[]))}
+      {'' if d.get('extra') else f"<h2>Membership</h2><p>{d['members']}</p>"}
     </div>
     <aside class="side-box">
       <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p><a class="btn btn-dark" href="event.html">Agenda and Join Link</a>
@@ -3977,6 +3979,7 @@ def committee_page(key,d):
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
   </div>
+  {f'<div class="wrap c-pair"><div class="prose"><h2>Membership</h2><p>{d["members"]}</p></div>' + ''.join(f'<div class="prose"><h2>{h}</h2>{x if x.lstrip().startswith("<") else "<p>"+x.replace("<ul","</p><ul",1)+("" if "<ul" in x else "</p>")}</div>' for h,x in d['extra']) + '</div>' if d.get('extra') else ''}
   {work_html(d)}
   <div class="wrap two-col" style="padding-top:3rem;padding-bottom:4rem">
     <div class="prose">
