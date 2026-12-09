@@ -32,7 +32,7 @@
       "label": "Services",
       "url": "#",
       "links": [
-        "Projects",
+        "Recent Projects",
         "Resiliency Planning",
         "Emergency Management",
         "Environmental Planning",
@@ -139,8 +139,8 @@
       "url": "#",
       "links": [
         "Document Library",
-        "Projects",
         "Meeting Materials",
+        "Recent Projects",
         "Bay Soundings Science and Nature News Journal",
         "Data Center Resource Hub",
         "Disaster Recovery Hub",
@@ -219,7 +219,7 @@
     "News and Events": "/news/",
     "Resources": "/document-library/",
     "Request Assistance": "/about/services/request-technical-assistance/",
-    "Projects": "/projects/"
+    "Recent Projects": "/projects/"
   },
   "languages": [
     {

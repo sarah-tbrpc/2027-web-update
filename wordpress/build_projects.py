@@ -39,8 +39,9 @@ CFG = {
     },
 }
 
-LEDE = ('Studies, plans, and tools the Council has produced for member governments and partners. '
-        'Search by name, or narrow by program, area, and year.')
+LEDE = ('The Council has served the Tampa Bay region since 1962. This page highlights studies, plans, and tools from recent years. '
+        'Search by name, or narrow by program, area, and year. For older reports, search the '
+        '<a href="/document-library/">Document Library</a>.')
 
 CSS = r'''
 #tbx-proj{--n:#0E2229;--hd:#18596B;--t:#18596B;--ink:#1F2D33;--ink2:#4A5A60;--line:#D6E1E4;--sun:#E59642;--soft:#F3F7F8;
@@ -58,6 +59,7 @@ CSS = r'''
 #tbx-proj .pj-crumbs a{color:var(--n);text-decoration:underline;text-underline-offset:3px}
 #tbx-proj h1{font:900 clamp(34px,4.2vw,54px)/1.05 var(--serif)!important;color:var(--hd)!important;margin:0 0 .9rem!important;padding:0!important;letter-spacing:normal;border:0}
 #tbx-proj .pj-lede{font-size:1.1rem;line-height:1.6;color:var(--ink2);margin:0 0 1.75rem!important;max-width:none}
+#tbx-proj .pj-lede a{color:var(--t);text-decoration:underline;text-underline-offset:2px}
 #tbx-proj .pj-filters{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:.9rem;align-items:end;margin:0 0 1.1rem}
 #tbx-proj label{display:block;font:700 .82rem/1.3 var(--sans);color:var(--ink);margin:0 0 .4rem}
 #tbx-proj input,#tbx-proj select{width:100%;height:42px;padding:0 .85rem;border:1.5px solid #C9D5D9;border-radius:8px;background-color:#fff;font:500 .95rem var(--sans);color:var(--ink);box-shadow:none;margin:0}
@@ -182,13 +184,13 @@ function boot(data){
   /* Status tabs appear only once at least one project carries a status tag */
   var SS=C.status.map(function(x){ return x[0]; }).filter(function(n){ return D.some(function(d){ return d.st===n; }); });
   var us=U.get('status'); stat=SS.indexOf(us)>-1?us:(SS.indexOf(stat)>-1?stat:'');
-  tabs.hidden=!SS.length; tabs.innerHTML=[''].concat(SS).map(function(n){ return '<button type="button" data-s="'+esc(n)+'" aria-pressed="'+(n===stat)+'">'+(n||'All Projects')+'</button>'; }).join('');
+  tabs.hidden=!SS.length; tabs.innerHTML=[''].concat(SS).map(function(n){ return '<button type="button" data-s="'+esc(n)+'" aria-pressed="'+(n===stat)+'">'+(n||'All')+'</button>'; }).join('');
   render(false);
 }
 var cache=null; try{ cache=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
 if(cache&&cache.d) boot(cache.d);
 load().then(function(d){ var changed=!cache||JSON.stringify(d)!==JSON.stringify(cache.d); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d})); }catch(e){} if(changed) boot(d); })
-  .catch(function(){ if(!cache){ grid.innerHTML=''; count.textContent=''; var e=$('.pj-empty'); e.hidden=false; e.innerHTML='Projects could not be loaded. <a href="/category/recent-projects/">See all projects</a>.'; } });
+  .catch(function(){ if(!cache){ grid.innerHTML=''; count.textContent=''; var e=$('.pj-empty'); e.hidden=false; e.innerHTML='Projects could not be loaded. <a href="/category/recent-projects/">See recent projects</a>.'; } });
 var tm; q.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(function(){ shown=PAGE; render(); },150); });
 [sp,sc,sy].forEach(function(s){ s.addEventListener('change',function(){ shown=PAGE; render(); }); });
 tabs.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; stat=b.dataset.s; [].forEach.call(tabs.children,function(x){ x.setAttribute('aria-pressed',x===b); }); shown=PAGE; render(); });
@@ -202,12 +204,12 @@ def page():
     skel = ''.join('<li class="pj-skel"><div class="pj-card"><div class="pj-img"></div><div class="pj-body"><i style="width:45%"></i><i></i><i style="width:70%"></i></div></div></li>' for _ in range(8))
     sel = lambda i, lab, all_: f'<div><label for="{i}">{lab}</label><select id="{i}"><option value="">{all_}</option></select></div>'
     return f'''<div id="tbx-proj" data-cfg="{json.dumps(CFG).replace('"', '&quot;')}" data-pin="{PIN.replace('"', '&quot;')}">
-<nav class="pj-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Projects</li></ol></nav>
-<h1>Projects</h1>
+<nav class="pj-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Recent Projects</li></ol></nav>
+<h1>Recent Projects</h1>
 <p class="pj-lede">{LEDE}</p>
 <div class="pj-tabs" role="group" aria-label="Status" hidden></div>
 <div class="pj-filters" role="search">
-<div class="pj-q"><label for="pj-q">Search Projects</label><input id="pj-q" type="search" placeholder="Search by project name or topic" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="pj-q"><label for="pj-q">Search</label><input id="pj-q" type="search" placeholder="Search by project name or topic" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 {sel("pj-prog", "Program", "All Programs")}{sel("pj-county", "Area", "All Areas")}{sel("pj-year", "Year", "All Years")}
 </div>
 <div class="pj-bar"><span class="pj-count" aria-live="polite">Loading projects...</span><button type="button" class="pj-clear" hidden>Clear Filters</button></div>
@@ -227,7 +229,7 @@ def main():
     os.makedirs(prev, exist_ok=True)
     open(os.path.join(prev, 'index.html'), 'w').write(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Projects (preview)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:wght@400;500;600;700;800&display=swap">'
+        '<title>Recent Projects (preview)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:wght@400;500;600;700;800&display=swap">'
         '<style>body{margin:0}</style></head><body>\n' + body + '</body></html>\n')
     print('built dist/projects.html')
 

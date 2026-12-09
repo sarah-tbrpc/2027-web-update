@@ -27,7 +27,7 @@ STEPS = [('You describe the need.', 'A sentence or a page.'),
          ('We scope the work.', 'A short call, then a written estimate at member rates.'),
          ('You approve a work order.', 'Your manager or board signs off.'),
          ('Work begins.', 'We set the schedule together.')]
-LINKS = [('All Services', '/about/services/'), ('Projects', '/projects/')]
+LINKS = [('All Services', '/about/services/'), ('Recent Projects', '/projects/')]
 
 
 def field(id, type, label, span=12, required=False, **kw):
