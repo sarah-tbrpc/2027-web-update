@@ -19,9 +19,11 @@ ROOT = os.path.dirname(HERE)
 
 CFG = {
     'category': 123,                          # Recent Projects
-    # Status: a post tagged with one of these tags shows under that tab; Active and Upcoming also get a badge on the picture.
+    # Status: [label, tag slug, badge class]. A post tagged with one of these slugs shows under that tab and gets a badge
+    # (none for Completed). Posts with no status tag count as Completed, so finished work needs no tag.
     # Staff create the tags once (Posts > Tags) with exactly these slugs; untagged projects get no badge.
-    'status': [['Active', 'active-project'], ['Completed', 'completed-project'], ['Upcoming', 'upcoming-project']],
+    'status': [['Upcoming', 'upcoming-project', 'upcoming'], ['In Progress', 'active-project', 'active'],
+               ['Ongoing', 'ongoing-project', 'ongoing'], ['Completed', 'completed-project', '']],
     # Program tags, in the order a card picks its label (the first one a post has wins)
     'programs': [
         ['Civic Technology', [461]],
@@ -81,6 +83,7 @@ CSS = r'''
 #tbx-proj .pj-st{position:absolute;top:.6rem;left:.6rem;padding:.22rem .5rem;border-radius:5px;font:800 .66rem/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:#fff;color:var(--n);box-shadow:0 1px 3px rgba(14,34,41,.25)}
 #tbx-proj .pj-st-active{background:#E59642;color:#0E2229}
 #tbx-proj .pj-st-upcoming{background:#18596B;color:#fff}
+#tbx-proj .pj-st-ongoing{background:#fff;color:#18596B}
 #tbx-proj .pj-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem}
 #tbx-proj .pj-tabs button{min-height:40px;padding:0 1.1rem;border:1.5px solid #C9D5D9;border-radius:999px;background:#fff;font:600 .92rem var(--sans);color:var(--n);cursor:pointer;text-transform:none;letter-spacing:0}
 #tbx-proj .pj-tabs button:hover{border-color:var(--n)}
@@ -132,8 +135,8 @@ function shape(posts,media,ST){
     var t=txt(p.title.rendered), ex=txt(p.excerpt.rendered).replace(/\s*(\[(…|&hellip;|\.\.\.)\]|Read More.*)$/i,'');
     var progs=C.programs.filter(function(g){ return g[1].some(function(id){ return p.tags.indexOf(id)>-1; }); }).map(function(g){ return g[0]; });
     var m=media[p.featured_media];
-    var st=''; C.status.forEach(function(x){ if(!st&&ST[x[1]]&&p.tags.indexOf(ST[x[1]])>-1) st=x[0]; });
-    return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:county(t+' '+ex.slice(0,240)),img:m||'',st:st};
+    var st='', sb=''; C.status.forEach(function(x){ if(!st&&ST[x[1]]&&p.tags.indexOf(ST[x[1]])>-1){ st=x[0]; sb=x[2]; } }); if(!st) st='Completed';
+    return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:county(t+' '+ex.slice(0,240)),img:m||'',st:st,sb:sb};
   });
 }
 function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
@@ -152,7 +155,7 @@ function opts(sel,vals,all){ var cur=sel.value, h='<option value="">'+all+'</opt
   /* only rebuild a list that changed: rebuilding closes a dropdown someone has open */ if(sel.dataset.h===h) return; sel.dataset.h=h; sel.innerHTML=h; if(vals.indexOf(cur)>-1) sel.value=cur; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function card(d){
-  return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+(d.st&&d.st!=='Completed'?'<span class="pj-st pj-st-'+d.st.toLowerCase()+'">'+esc(d.st)+'</span>':'')+'</div>'+
+  return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+(d.sb?'<span class="pj-st pj-st-'+d.sb+'">'+esc(d.st)+'</span>':'')+'</div>'+
     '<div class="pj-body"><span class="pj-k">'+esc((d.pr[0]||'Project')+' · '+d.y)+'</span><h2>'+esc(d.t)+'</h2>'+
     '<span class="pj-co">'+PIN+esc(d.co.join(', '))+'</span></div></a></li>';
 }
@@ -181,10 +184,10 @@ function boot(data){
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
-  /* Status tabs appear only once at least one project carries a status tag */
+  /* Status tabs appear only once some project is not Completed */
   var SS=C.status.map(function(x){ return x[0]; }).filter(function(n){ return D.some(function(d){ return d.st===n; }); });
   var us=U.get('status'); stat=SS.indexOf(us)>-1?us:(SS.indexOf(stat)>-1?stat:'');
-  tabs.hidden=!SS.length; tabs.innerHTML=[''].concat(SS).map(function(n){ return '<button type="button" data-s="'+esc(n)+'" aria-pressed="'+(n===stat)+'">'+(n||'All')+'</button>'; }).join('');
+  tabs.hidden=SS.length<2; tabs.innerHTML=[''].concat(SS).map(function(n){ return '<button type="button" data-s="'+esc(n)+'" aria-pressed="'+(n===stat)+'">'+(n||'All')+'</button>'; }).join('');
   render(false);
 }
 var cache=null; try{ cache=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
