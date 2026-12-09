@@ -461,6 +461,8 @@
   .dark-band p{color:#D5E4E8}
   .dark-band a{color:#fff}.dark-band a.btn-sun{color:var(--ink)}
 
+  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
   .doc-toc{grid-column:1;position:sticky;top:calc(84px + 1.5rem);max-height:calc(100vh - 84px - 3rem);overflow:auto;max-width:270px;padding:1.4rem 1.25rem 1rem;background:#F2F5F6;border:1px solid #DCE5E8;border-radius:8px}
@@ -872,7 +874,7 @@
 </header>
 <nav class="subnav" aria-label="Section"><ul><li><a href="committee-abcm.html" aria-current="page">ABCM</a></li><li><a href="committee-coalition.html">Resiliency Coalition</a></li><li><a href="committee-lepc.html">LEPC</a></li><li><a href="committee-stormwater.html">Stormwater</a></li><li><a href="committee-scenic.html">Scenic Highway</a></li><li><a href="videos.html">Meeting Recordings</a></li></ul></nav>
 <main id="main">
-
+<div class="narrow-page">
   <section class="page-hero" aria-labelledby="ch"><img src="img/tarpon.jpg" alt="" width="900" height="594"><div class="wrap"><p class="crumbs" style="color:var(--ink-2)"><a href="index.html" style="color:var(--teal)">Home</a> <span class="sep" aria-hidden="true">›</span> <a href="governance.html#committees" style="color:var(--teal)">Committees</a> <span class="sep" aria-hidden="true">›</span> ABCM</p><h1 id="ch">Agency on Bay and Coastal Management</h1><p>The region's forum for the protection, restoration, and wise use of Tampa Bay since 1985.</p></div></section>
   <div class="wrap two-col" style="padding-top:3rem">
     <div class="prose">
@@ -888,7 +890,7 @@
       <hr><p>Interested in joining or presenting?</p><a class="btn btn-outline" href="get-involved.html">Get Involved</a>
     </aside>
   </div>
-
+</div>
 </main>
 <footer>
   <div class="wrap wide">

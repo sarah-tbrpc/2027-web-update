@@ -3931,7 +3931,11 @@ def committee_page(key,d):
     </aside>
   </div>
 """
-    (OUT/f'committee-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, committee page for {d['short']}. Purpose and membership from the Initiatives Plan and live site; dates, chairs, and staff to be confirmed.", GEN_CSS, body, '', gov_sub('Council Meetings') if key=='council' else com_sub(d['sub']) if d['short'] not in ('The Coalition',) else com_sub('Resiliency Coalition')))
+    css = GEN_CSS
+    if key == 'abcm':  # same 1140px column as the ABCM Strategic Plan page
+        body = f'<div class="narrow-page">{body}</div>'
+        css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n'
+    (OUT/f'committee-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, committee page for {d['short']}. Purpose and membership from the Initiatives Plan and live site; dates, chairs, and staff to be confirmed.", css, body, '', gov_sub('Council Meetings') if key=='council' else com_sub(d['sub']) if d['short'] not in ('The Coalition',) else com_sub('Resiliency Coalition')))
 for k,d in COMMITTEES.items(): committee_page(k,d)
 print('built 6 committee pages')
 
