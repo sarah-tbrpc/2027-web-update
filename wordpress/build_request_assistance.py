@@ -24,9 +24,9 @@ HELP = ['Planning or policy', 'Economic or fiscal analysis', 'Vulnerability asse
 WHEN = ['Exploring, no deadline', 'Within 3 months', 'Within 1 month', 'Urgent']
 BUDGET = ['Not sure', 'Under $10,000', '$10,000 to $50,000', '$50,000 to $150,000', 'Over $150,000']
 STEPS = [('You describe the need.', 'A sentence or a page.'),
-         ('We scope the work.', 'A short call, then a written estimate at member rates.'),
-         ('You approve a work order.', 'Your manager or board signs off.'),
-         ('Work begins.', 'We set the schedule together.')]
+         ('We scope the project.', 'A short call, then a written estimate at member rates.'),
+         ('You approve the estimate.', 'Your manager or board signs off.'),
+         ('We get started.', 'We set the schedule together.')]
 LINKS = [('All Services', '/about/services/'), ('Recent Projects', '/projects/')]
 
 
