@@ -4038,6 +4038,73 @@ CW_CSS += """
   .c-more h3{margin:1.25rem 0 .25rem;font-size:1.05rem}
   @media (max-width:600px){.c-mat li{grid-template-columns:minmax(0,1fr) auto;row-gap:.35rem}.c-mat .c-k{grid-column:1/-1}}
 """
+def abcm_body(d, hero):
+    cn,ct=d['chair']; sn,st=d['staff']; vn,vt=d['vice']
+    benefits=[x for x in SUBCONTENT.get(('environment','abcm'),{}).get('offerings',[]) if 'Committee' not in x]
+    subs=[('Legislative Review Committee','LRC','Monitors state and federal legislation on Tampa Bay management issues and drafts new bay management legislation for approval by the Agency and the Council and sponsorship by key legislative leaders.'),
+          ('Natural Resources & Environmental Impact Review Committee','NR/EIR','Reviews significant developments and other projects involving Tampa Bay for environmental impacts and prepares formal comments to the Council or permitting agencies on mitigation and restoration. Also monitors long-term issues affecting the bay through proactive planning.')]
+    vid,vt2=d['video']
+    otp=''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in [('about','About'),('activities','Activities'),('how','How It Works'),('materials','Meeting Materials')])
+    return f"""
+  {hero}
+  <nav class="ab-otp" aria-label="On this page"><div class="wrap"><span>On this page</span><ul>{otp}</ul></div></nav>
+  <div class="wrap two-col ab-intro" id="about">
+    <div class="prose">
+      <h2 style="margin-top:0">About the Agency</h2>
+      <p>{d['purpose']}</p>
+      <p>{d['members']}</p>
+    </div>
+    <aside class="side-box ab-next">
+      <h2>Next Meeting</h2><p><b style="color:var(--night)">{d['next_date']}</b><br>{d['next_where']}</p>
+      <a class="btn btn-dark" href="event.html">Agenda & Join Link</a>
+      <p class="ab-links"><a href="{d['series']}">All upcoming meetings</a><br><a href="{d['signup']}">Get meeting notices by email</a></p>
+      <hr><dl><dt>Chair</dt><dd>{cn}, {ct}</dd><dt>Vice Chair</dt><dd>{vn}, {vt}</dd><dt>Staff Contact</dt><dd>{sn}<br>{st}<br>727-570-5151</dd></dl>
+    </aside>
+  </div>
+  <section class="ab-why" aria-labelledby="why-h"><div class="wrap ab-why-g">
+    <figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{vt2}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{vt2} <a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></figcaption></figure>
+    <div><h2 id="why-h">Member Benefits</h2><ul class="sub-offer">{''.join(f'<li>{x}</li>' for x in benefits)}</ul><a class="btn btn-outline" href="get-involved.html">Get Involved</a></div>
+  </div></section>
+  <div id="activities">{work_html(d)}</div>
+  <section class="ab-how" id="how" aria-labelledby="how-h"><div class="wrap">
+    <h2 id="how-h">How the Agency Works</h2>
+    <p class="ab-lede">Full Agency meetings usually alternate with meetings of its two subcommittees.</p>
+    <ul class="ab-subs">{''.join(f'<li><span class="c-k {"c-k-legi" if ab=="LRC" else "c-k-nrei"}">{ab}</span><h3>{n}</h3><p>{x}</p></li>' for n,ab,x in subs)}</ul>
+    <h3 class="ab-h3">Governing Documents</h3>
+    <ul class="c-docs ab-docs">{''.join(f'<li><a href="{u}"><span>{t}</span><small>{k}</small></a></li>' for t,u,k in d['docs'])}</ul>
+  </div>{orgs_html(d)}</section>
+  <section class="c-meet wrap" id="materials" style="padding-top:3.5rem;padding-bottom:4rem"><div class="prose">
+    <h2 style="margin-top:0">Meetings</h2><p>{d['when'].rstrip('.')}. {d['where']}. All meetings are open to the public; agendas post seven days ahead. <a href="attend.html">How to attend</a>.</p>
+    {materials_html(d)}
+    <p style="margin-top:1rem"><a href="videos.html">All {d['rec']}</a> · <a href="meeting-materials.html">Meeting materials archive</a></p>
+  </div></section>
+"""
+CW_CSS += """
+  html{scroll-padding-top:90px}
+  .ab-otp{border-bottom:1px solid var(--line);background:#fff}
+  .ab-otp .wrap{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
+  .ab-otp span{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .ab-otp ul{list-style:none;margin:0;padding:0;display:flex;gap:.5rem 1.5rem;flex-wrap:wrap}
+  .ab-otp a{font-weight:700;color:var(--teal)}
+  .ab-intro{padding-top:3rem;padding-bottom:3rem}
+  .ab-next{align-self:start}
+  .ab-links{font-size:.95rem;line-height:1.9;margin:.9rem 0 0}
+  .ab-why{background:var(--mist);padding:3rem 0}
+  .ab-why-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem;align-items:center}
+  .ab-why .cvid{margin:0}
+  .ab-why h2{margin:0 0 1rem;color:var(--night)}
+  .ab-why .sub-offer{margin:0 0 1.5rem}
+  .ab-how{padding-top:3.5rem}
+  .ab-how h2{margin:0 0 .5rem}
+  .ab-lede{color:var(--ink-2);margin:0 0 1.25rem;max-width:72ch}
+  .ab-subs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .ab-subs li{border:1px solid var(--line);border-radius:10px;padding:1.25rem 1.4rem;background:#fff}
+  .ab-subs h3{margin:.6rem 0 .4rem;font-size:1.1rem;color:var(--night)}
+  .ab-subs p{margin:0;color:var(--ink-2);line-height:1.55}
+  .ab-h3{margin:2rem 0 .75rem;font-size:1.1rem;color:var(--night)}
+  .ab-docs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:860px){.ab-why-g,.ab-subs,.ab-docs{grid-template-columns:1fr}.ab-why-g{gap:1.75rem}}
+"""
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
     past=''.join(evrow2(m,dd,'Meeting',d['evname'],x,[('Recording','recording.html'),('Materials','#')],True) for m,dd,x in (d.get('past') or [('Nov','12','Approved minutes and recording posted'),('Oct','8','Approved minutes and recording posted'),('Sep','10','Approved minutes and recording posted')]))
@@ -4069,6 +4136,9 @@ def committee_page(key,d):
     <div aria-hidden="true"></div>
   </div>
 """
+    if key=='abcm':
+        hero=body[:body.index('</section>')+len('</section>')].lstrip()
+        body=abcm_body(d, hero)
     # every committee page uses the same 1140px column as the ABCM Strategic Plan page
     body = f'<div class="narrow-page">{body}</div>'
     css = GEN_CSS + '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
