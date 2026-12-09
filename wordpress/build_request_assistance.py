@@ -62,12 +62,12 @@ def form():
     ]
     staff = {'id': 'tbxrastaff0001', 'name': 'Staff: New Request', 'isActive': True, 'event': 'form_submission',
              'toType': 'email', 'to': '{admin_email}', 'bcc': '', 'from': '{admin_email}', 'fromName': 'TBRPC Website',
-             'replyTo': '{Email:4}', 'subject': 'Technical Assistance Request: {Government, Agency, or Organization:3}',
+             'replyTo': '{Email:4}', 'subject': 'Assistance Request: {Organization:3}',
              'message': '{all_fields}', 'disableAutoformat': False, 'routing': None}
     requester = {'id': 'tbxrareply0001', 'name': 'Requester: Copy of Request', 'isActive': True,
                  'event': 'form_submission', 'toType': 'field', 'toField': '4', 'to': '4', 'bcc': '',
                  'from': '{admin_email}', 'fromName': 'Tampa Bay Regional Planning Council', 'replyTo': '',
-                 'subject': 'We Received Your Technical Assistance Request',
+                 'subject': 'We Received Your Request for Assistance',
                  'message': '<p>Thank you for contacting the Tampa Bay Regional Planning Council. Council staff will contact you '
                             'to discuss your project.</p><p>Here is a copy of your request:</p>{all_fields}',
                  'disableAutoformat': False, 'routing': None}
@@ -107,6 +107,22 @@ CSS = '''
 @media (max-width:767px){.tbx-ra-top{padding-left:20px;padding-right:20px}.tbx-ra_wrapper{padding-left:20px!important;padding-right:20px!important;margin-bottom:2.5rem!important}}
 .tbx-ra_wrapper .gfield_label,.tbx-ra_wrapper legend.gfield_label{gap:0!important;column-gap:0!important;font:700 .92rem/1.3 "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 .45rem!important;padding:0!important}
 .tbx-ra_wrapper .gfield_required{font-weight:500;color:var(--ink2)!important;font-size:.8rem}
+/* Validation: a calm summary and short red text under each field, not boxed blocks */
+.tbx-ra_wrapper .gform_validation_errors{margin:0 0 1.75rem!important;padding:1rem 1.25rem!important;border:1px solid #C0392B!important;border-left-width:4px!important;border-radius:8px!important;background:#FDF3F2!important;box-shadow:none!important}
+.tbx-ra_wrapper .gform_validation_errors>h2,.tbx-ra_wrapper .gform_submission_error{font:700 1rem/1.4 var(--sans,"Public Sans",sans-serif)!important;color:#A52A1E!important;margin:0!important;padding:0!important;display:flex!important;gap:.5rem;align-items:center}
+.tbx-ra_wrapper .gform_validation_errors .gform-icon,.tbx-ra_wrapper .gform_validation_errors>h2 .gform-icon{position:static!important;inset:auto!important;transform:none!important;font-size:1.1rem!important;width:auto!important;height:auto!important;border:0!important;background:none!important;color:#A52A1E!important;flex:0 0 auto;margin:0!important}
+.tbx-ra_wrapper .gform_validation_errors:focus{outline:none!important}
+.tbx-ra_wrapper .gform_validation_errors>ol{margin:.5rem 0 0 1.4rem!important;padding:0!important;list-style:disc!important}
+.tbx-ra_wrapper .gform_validation_errors>ol li{font:400 .9rem/1.5 var(--sans,"Public Sans",sans-serif)!important;color:#A52A1E!important;margin:0!important;padding:0!important}
+.tbx-ra_wrapper .gform_validation_errors>ol a{color:inherit!important;text-decoration:underline!important}
+.tbx-ra_wrapper .gfield_validation_message,.tbx-ra_wrapper .validation_message{background:none!important;border:0!important;padding:.4rem 0 0!important;margin:0!important;font:500 .875rem/1.4 var(--sans,"Public Sans",sans-serif)!important;color:#A52A1E!important}
+.tbx-ra_wrapper .gfield_error input:not([type=radio]):not([type=checkbox]),.tbx-ra_wrapper .gfield_error textarea,.tbx-ra_wrapper .gfield_error select{border-color:#C0392B!important}
+.tbx-ra_wrapper .gfield_error legend,.tbx-ra_wrapper .gfield_error label.gfield_label{color:inherit!important}
+/* Confirmation after sending */
+.tbx-ra_wrapper.gform_confirmation_wrapper,.gform_confirmation_wrapper.tbx-ra_wrapper{margin-bottom:clamp(3rem,6vw,5rem)}
+.tbx-ra_wrapper .gform_confirmation_message{padding:1.5rem 1.75rem;border:1px solid var(--line,#D6E1E4);border-left:4px solid var(--t,#18596B);border-radius:12px;background:#F3F7F8;font:400 1.05rem/1.6 var(--sans,"Public Sans",sans-serif);color:var(--ink,#1F2D33)}
+.tbx-ra_wrapper .gform_confirmation_message h2{font:700 clamp(1.35rem,2.2vw,1.6rem)/1.25 var(--serif,"Merriweather",Georgia,serif)!important;color:var(--hd,#18596B)!important;margin:0 0 .5rem!important;padding:0!important}
+.tbx-ra_wrapper .gform_confirmation_message p{margin:0!important;max-width:none!important}
 .tbx-ra_wrapper input[type=text],.tbx-ra_wrapper input[type=email],.tbx-ra_wrapper input[type=tel],.tbx-ra_wrapper select,.tbx-ra_wrapper textarea{width:100%!important;min-height:46px;padding:.6rem .85rem!important;border:1.5px solid var(--line)!important;border-radius:8px!important;background-color:#fff!important;font:500 1rem "Public Sans",system-ui,sans-serif!important;color:var(--ink)!important;box-shadow:none!important}
 .tbx-ra_wrapper textarea{min-height:120px;height:120px!important;line-height:1.5}
 .tbx-ra_wrapper input:focus,.tbx-ra_wrapper select:focus,.tbx-ra_wrapper textarea:focus{border-color:var(--t)!important;outline:3px solid rgba(24,89,107,.18)!important;outline-offset:0}
@@ -145,6 +161,11 @@ SIDE_CSS = '''
 .tbx-ra-side .lk{display:grid;gap:.6rem}
 .tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font:700 .95rem/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none!important;background:#fff}
 .tbx-ra-side .lk a:hover{background:var(--n);color:#fff!important}
+/* Tablets: Elementor's boxed width drops its side margins below 1240px; stack the form and card and add page margins */
+@media (max-width:1239px){.e-con-inner:has(.tbx-ra-side),.e-con:has(>.e-con .tbx-ra-side){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
+.e-con:has(>.elementor-widget .tbx-ra-side),.e-con:has(>.elementor-widget .tbx-ra_wrapper){width:100%!important;max-width:100%!important;flex:0 0 auto!important}
+}
+@media (min-width:768px) and (max-width:1239px){.tbx-ra-top{padding-left:5vw;padding-right:5vw}.tbx-ra_wrapper{padding-left:5vw!important;padding-right:5vw!important;margin-bottom:2.5rem!important}.tbx-ra-side{margin:0 5vw 3.5rem}}
 @media (max-width:767px){.tbx-ra-side{margin:0 20px 3rem}}
 .tbx-ra-side .note{margin:1.1rem 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}
 '''

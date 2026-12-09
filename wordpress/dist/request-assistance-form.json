@@ -510,7 +510,7 @@
     "from": "{admin_email}",
     "fromName": "TBRPC Website",
     "replyTo": "{Email:4}",
-    "subject": "Technical Assistance Request: {Government, Agency, or Organization:3}",
+    "subject": "Assistance Request: {Organization:3}",
     "message": "{all_fields}",
     "disableAutoformat": false,
     "routing": null
@@ -527,7 +527,7 @@
     "from": "{admin_email}",
     "fromName": "Tampa Bay Regional Planning Council",
     "replyTo": "",
-    "subject": "We Received Your Technical Assistance Request",
+    "subject": "We Received Your Request for Assistance",
     "message": "<p>Thank you for contacting the Tampa Bay Regional Planning Council. Council staff will contact you to discuss your project.</p><p>Here is a copy of your request:</p>{all_fields}",
     "disableAutoformat": false,
     "routing": null

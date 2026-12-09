@@ -10,6 +10,11 @@
 .tbx-ra-side .lk{display:grid;gap:.6rem}
 .tbx-ra-side .lk a{display:flex;justify-content:center;align-items:center;min-height:42px;border:1.5px solid var(--n);border-radius:999px;color:var(--n)!important;font:700 .95rem/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none!important;background:#fff}
 .tbx-ra-side .lk a:hover{background:var(--n);color:#fff!important}
+/* Tablets: Elementor's boxed width drops its side margins below 1240px; stack the form and card and add page margins */
+@media (max-width:1239px){.e-con-inner:has(.tbx-ra-side),.e-con:has(>.e-con .tbx-ra-side){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
+.e-con:has(>.elementor-widget .tbx-ra-side),.e-con:has(>.elementor-widget .tbx-ra_wrapper){width:100%!important;max-width:100%!important;flex:0 0 auto!important}
+}
+@media (min-width:768px) and (max-width:1239px){.tbx-ra-top{padding-left:5vw;padding-right:5vw}.tbx-ra_wrapper{padding-left:5vw!important;padding-right:5vw!important;margin-bottom:2.5rem!important}.tbx-ra-side{margin:0 5vw 3.5rem}}
 @media (max-width:767px){.tbx-ra-side{margin:0 20px 3rem}}
 .tbx-ra-side .note{margin:1.1rem 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}</style>
 <aside class="tbx-ra-side" aria-labelledby="tbx-ra-how"><h2 id="tbx-ra-how">How It Works</h2><ol><li><div><b>You describe the need.</b><span>A sentence or a page.</span></div></li><li><div><b>We scope the work.</b><span>A short call, then a written estimate at member rates.</span></div></li><li><div><b>You approve a work order.</b><span>Your manager or board signs off.</span></div></li><li><div><b>Work begins.</b><span>We set the schedule together.</span></div></li></ol><div class="lk"><a href="/about/services/">All Services</a><a href="/projects/">Projects</a></div><p class="note">Nonprofits and businesses can also contract with the Council at standard rates using this form.</p></aside>
