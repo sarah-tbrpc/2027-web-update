@@ -3909,7 +3909,7 @@ COMMITTEES = {
    members="An alliance of volunteers representing local businesses and government agencies along the corridor.",
    chair=('Name to be confirmed','Chair'), staff=('Cara Woods Serra, AICP, CFM','Planning Director · ext. 28')),
 }
-COM_SUB_ALL=[('ABCM','committee-abcm.html'),('Resiliency Coalition','committee-coalition.html'),('LEPC','committee-lepc.html'),('Stormwater','committee-stormwater.html'),('Scenic Highway','committee-scenic.html'),('Meeting Recordings','videos.html')]
+COM_SUB_ALL=[('ABCM','committee-abcm.html'),('Strategic Plan','abcm-strategic-plan.html'),('Resiliency Coalition','committee-coalition.html'),('LEPC','committee-lepc.html'),('Stormwater','committee-stormwater.html'),('Scenic Highway','committee-scenic.html'),('Meeting Recordings','videos.html')]
 def com_sub(cur): return [(t,h,t==cur) for t,h in COM_SUB_ALL]
 def committee_page(key,d):
     cn,ct=d['chair']; sn,st=d['staff']
@@ -5328,5 +5328,5 @@ ABCM_SP_BODY = f"""
   R.querySelector('.sp-clear').addEventListener('click',function(){{q.value='';th.value='';f='all';bs.forEach(function(x){{x.setAttribute('aria-pressed',String(x.dataset.f==='all'));}});run();q.focus();}});run();}})();
   </script>
 """
-(OUT/'abcm-strategic-plan.html').write_text(page("ABCM Strategic Plan | TBRPC Concept B", "Concept B, draft mock-up of an ABCM Strategic Plan page for committee feedback. Resource links from staff; goals, theme names, and graphics are placeholders.", ABCM_SP_CSS, ABCM_SP_BODY, '', com_sub('ABCM')))
+(OUT/'abcm-strategic-plan.html').write_text(page("ABCM Strategic Plan | TBRPC Concept B", "Concept B, draft mock-up of an ABCM Strategic Plan page for committee feedback. Resource links from staff; goals, theme names, and graphics are placeholders.", ABCM_SP_CSS, ABCM_SP_BODY, '', com_sub('Strategic Plan')))
 print('built abcm-strategic-plan.html')
