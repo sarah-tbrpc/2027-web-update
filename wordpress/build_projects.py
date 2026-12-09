@@ -26,12 +26,11 @@ CFG = {
                ['Ongoing', 'ongoing-project', 'ongoing'], ['Completed', 'completed-project', '']],
     # Program tags, in the order a card picks its label (the first one a post has wins)
     'programs': [
-        ['Civic Technology', [461]],
-        ['Geographic Information Systems', [433]],
         ['Resiliency Planning', [423, 96]],
         ['Emergency Management', [421, 99]],
         ['Environmental Planning', [422, 97]],
         ['Economic Development', [420, 98]],
+        ['Data & Technology', [461, 433]],
     ],
     # Place names that put a project in a county; three or more counties, or none, means Multiple Counties
     'counties': {

@@ -84,7 +84,7 @@ def header(embed):
         # a link can be [parent, [children]]: the parent shows as a sub-heading link with its children indented under it
         CTA = set(M.get('cta_links', []))
         lis = ''.join((f'<li class="p-cta" data-short="{html.escape(M.get("cta_short", {}).get(l, l))}"{" data-home" if M.get("cta_home", {}).get(l) == k else ""}>{a(l, inner=t(l) + ARROW)}</li>' if l in CTA else f'<li>{a(l, inner=t(l) + ARROW)}</li>') if isinstance(l, str) else
-                      f'<li class="p-parent">{a(l[0], inner=t(l[0]) + ARROW)}</li>' + ''.join(f'<li class="p-child">{a(c, inner=t(c) + ARROW)}</li>' for c in l[1])
+                      (f'<li class="p-parent">{a(l[0], inner=t(l[0]) + ARROW)}</li>' if URLS.get(l[0], '#') != '#' else f'<li class="p-parent"><span>{t(l[0])}</span></li>') + ''.join(f'<li class="p-child">{a(c, inner=t(c) + ARROW)}</li>' for c in l[1])
                       for l in s['links'])
         panels += f'''<div class="panel" id="tbx-p-{k}" role="tabpanel" aria-labelledby="tbx-t-{k}" data-active="false">
           <button type="button" class="back">All Sections</button>
@@ -165,6 +165,7 @@ EXTRA_CSS = '''
 #tbx-header .p-links li.p-cta>a:hover,#tbx-header .p-links li.p-cta>a:focus-visible{background:#fff;color:#0E2229!important}
 #tbx-header .p-links li.p-cta>a svg{color:#0E2229!important}
 #tbx-header .p-links li.p-parent>a{font-weight:700!important}
+#tbx-header .p-links li.p-parent>span{display:block;padding:.55rem 0 .2rem;font-weight:700;color:#fff;opacity:.85}
 #tbx-header .p-links li.p-child>a{padding-left:1.25rem!important;font-size:.94em!important}
 #tbx-header .p-links li.p-child>a::before{content:"";position:absolute;left:.35rem;top:50%;width:.45rem;height:1.5px;background:var(--sun);opacity:.8}
 #tbx-header .p-links li.p-child>a{position:relative}

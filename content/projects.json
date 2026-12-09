@@ -419,8 +419,8 @@
     "href": "https://tbrpc.org/3d-slr-2020/"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Resiliency Planning",
@@ -911,8 +911,8 @@
     "href": "program-environment.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    }
   ],
   "sources": [
@@ -1506,7 +1506,7 @@
  "visualizing-downtown-clearwater": {
   "title": "Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality",
   "slug": "visualizing-downtown-clearwater",
-  "program": "civictech",
+  "program": "data",
   "kind": "3D · AR",
   "year": "2026",
   "status": "Completed",
@@ -1540,8 +1540,8 @@
     "href": "https://www.myclearwater.com/My-Government/0-City-Departments/Economic-Development"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",
@@ -1561,7 +1561,7 @@
  "southwest-florida-resiliency-hub": {
   "title": "Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps",
   "slug": "southwest-florida-resiliency-hub",
-  "program": "civictech",
+  "program": "data",
   "kind": "StoryMap",
   "year": "2026",
   "status": "Completed",
@@ -1595,8 +1595,8 @@
     "href": "https://www.swfrpc.org/"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",
@@ -1618,7 +1618,7 @@
  "clearwater-us-19-corridor-animations": {
   "title": "Clearwater US 19 Corridor Animations",
   "slug": "clearwater-us-19-corridor-animations",
-  "program": "civictech",
+  "program": "data",
   "kind": "Animation",
   "year": "2023",
   "status": "Completed",
@@ -1644,8 +1644,8 @@
     "href": "https://www.myclearwater.com/My-Government/City-Departments/Economic-Development/US-19-Corridor-Development-Opportunities"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",
@@ -1667,7 +1667,7 @@
  "new-port-richey-master-plan-visioning": {
   "title": "New Port Richey Conceptual Master Plan and Main Street Visioning",
   "slug": "new-port-richey-master-plan-visioning",
-  "program": "civictech",
+  "program": "data",
   "kind": "Concept",
   "year": "2021",
   "status": "Completed",
@@ -1693,8 +1693,8 @@
     "href": "https://tbrpc.org/document/rivergate-palm-district-conceptual-master-plan/"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",
@@ -1718,7 +1718,7 @@
  "largo-medical-arts-district-plan": {
   "title": "Largo Medical Arts District Strategic Plan",
   "slug": "largo-medical-arts-district-plan",
-  "program": "civictech",
+  "program": "data",
   "kind": "Plan",
   "year": "2022",
   "status": "Completed",
@@ -1746,8 +1746,8 @@
     "href": "https://tbrpc.org/document/largo-health-and-wellness-campus-strategic-plan/"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Economic Development",
@@ -1767,7 +1767,7 @@
  "3d-sea-level-rise-models": {
   "title": "3D Sea Level Rise Models",
   "slug": "3d-sea-level-rise-models",
-  "program": "civictech",
+  "program": "data",
   "kind": "3D",
   "year": "2020",
   "status": "Completed",
@@ -1800,8 +1800,8 @@
     "href": "https://tbrpc.org/document/resilient-tampa-bay-transportation-pilot-program-project/"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Resiliency Planning",
@@ -1823,7 +1823,7 @@
  "about-tbrpc-storymap": {
   "title": "About the TBRPC",
   "slug": "about-tbrpc-storymap",
-  "program": "maps",
+  "program": "data",
   "kind": "StoryMap",
   "year": "2023",
   "status": "Completed",
@@ -1849,8 +1849,8 @@
     "href": "about.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    }
   ],
   "sources": [
@@ -1867,7 +1867,7 @@
  "tbric": {
   "title": "TBRIC: Tampa Bay Regional Information Center",
   "slug": "tbric",
-  "program": "maps",
+  "program": "data",
   "kind": "Tool",
   "year": "2023",
   "status": "Completed",
@@ -1902,8 +1902,8 @@
     "href": "program-resiliency.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    }
   ],
   "sources": [
@@ -1924,7 +1924,7 @@
  "tree-canopy-change-detection": {
   "title": "Tree Canopy Change Detection",
   "slug": "tree-canopy-change-detection",
-  "program": "maps",
+  "program": "data",
   "kind": "Analysis",
   "year": "2026",
   "status": "Completed",
@@ -1974,7 +1974,7 @@
  "regional-geohub-refresh": {
   "title": "Regional GeoHub Refresh",
   "slug": "regional-geohub-refresh",
-  "program": "maps",
+  "program": "data",
   "kind": "Data",
   "year": "2026",
   "status": "Ongoing",
@@ -2001,8 +2001,8 @@
     "href": "tools.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",

@@ -170,8 +170,8 @@
   },
   "related_links": [
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Projects",
@@ -239,7 +239,7 @@
    "Membership, chair, and meeting schedule are unknown."
   ]
  },
- "civictech/visualization": {
+ "data/visualization": {
   "title": "Planning and Design Visualization",
   "lede": "The Council builds 3D models, renderings, and animations that show what a plan or project would look like before it is built.",
   "paragraphs": [
@@ -295,7 +295,7 @@
    "Largo Medical Arts District Strategic Plan is listed here because build.py puts it in the Civic Technology projects and the plan includes redevelopment design concepts. Staff may prefer to list it elsewhere."
   ]
  },
- "civictech/storymaps": {
+ "data/storymaps": {
   "title": "StoryMaps and Resource Hubs",
   "lede": "The Council builds StoryMaps, resource hubs, and custom web applications for data, maps, and plans.",
   "paragraphs": [
@@ -319,8 +319,8 @@
     "href": "hub-hurricane.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Request Technical Assistance",
@@ -348,7 +348,7 @@
    "The live site names the four Resilient Futures study sites as Moore Haven, LaBelle, Fort Myers, and Naples. They are left off this page to keep it short."
   ]
  },
- "civictech/drones": {
+ "data/drones": {
   "title": "Drone Program",
   "lede": "Civic Technology is launching a drone program under the Council's Initiatives Plan 2025–2029.",
   "paragraphs": [
@@ -362,8 +362,8 @@
   },
   "related_links": [
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "What Guides Us",
@@ -390,7 +390,7 @@
    "The live site does not confirm a quarterly tools and workflows newsletter. The prototype subscribe.html lists a 'GIS and Technology Newsletter (quarterly)'."
   ]
  },
- "civictech/survey": {
+ "data/survey": {
   "title": "Civic Tech Survey",
   "lede": "Tell the Council which tools, services, and trainings would be most useful to your community.",
   "paragraphs": [
@@ -435,7 +435,7 @@
    "The July 2025 post says the Council 'is launching' the program. The live site has no later post saying when it formally started."
   ]
  },
- "maps/geohub": {
+ "data/geohub": {
   "title": "Regional GeoHub",
   "lede": "The Council's ArcGIS GeoHub is where you explore and download TBRPC GIS data and find maps, planning resources, and apps.",
   "paragraphs": [
@@ -482,7 +482,7 @@
    "Draft wording 'Data built for regional projects is shared with local governments' was narrowed to 'some data', since the live site confirms this only for TBRIC. A reference to submitting a technical assistance request was removed; the live GIS page says only to contact staff."
   ]
  },
- "maps/web-maps": {
+ "data/web-maps": {
   "title": "Web Maps and StoryMaps",
   "lede": "The Council publishes interactive web maps, dashboards, and ArcGIS StoryMaps that anyone can open in a web browser.",
   "paragraphs": [
@@ -502,8 +502,8 @@
   },
   "related_links": [
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Projects",
@@ -536,7 +536,7 @@
    "Draft wording naming 'elected officials' as an audience and saying Civic Technology uses 'the same tools' was removed; neither is stated on the live site."
   ]
  },
- "maps/indicators": {
+ "data/indicators": {
   "title": "Regional Indicators",
   "lede": "Regional Indicators track how the Tampa Bay region is doing, using data pulled on a schedule from the agencies that publish it.",
   "paragraphs": [
@@ -582,7 +582,7 @@
    "The PROGRAMS project 'TBRIC: Tampa Bay Regional Information Center' ('The data hub behind Live Data') conflicts with the live site, where TBRIC is the Tampa Bay Regional Inundation Coordination project (https://tbrpc.org/tbric/). It is not linked here, and the project card should be corrected."
   ]
  },
- "maps/gis-group": {
+ "data/gis-group": {
   "title": "Tampa Bay Regional GIS Data and Technology Group",
   "lede": "Member government GIS and planning staff meet quarterly to discuss geospatial data, new technology, and technical assistance.",
   "paragraphs": [
@@ -632,7 +632,7 @@
    "The August 13 and November 6 meeting pages do not show a year; they are taken to be 2026 from the event sequence and the November page's reference to GIS Day lightning talks. The draft's mention of NOAA land cover data was dropped because that presentation was in February 2025."
   ]
  },
- "maps/roadmap": {
+ "data/roadmap": {
   "title": "Resilience Roadmap",
   "lede": "An online dashboard that inventories resiliency projects across the seven counties of the Tampa Bay Regional Resiliency Coalition.",
   "paragraphs": [
@@ -680,7 +680,7 @@
    "The live Roadmap to Adaptation page cites 'F.S. 380.93', while the TBRIC page cites Section 380.093, Florida Statutes. The page says 'state requirements' to avoid the discrepancy."
   ]
  },
- "maps/dri": {
+ "data/dri": {
   "title": "Development of Regional Impact Boundaries",
   "lede": "The GeoHub includes DRI boundaries, so you can check whether a property lies within a Development of Regional Impact.",
   "paragraphs": [
@@ -919,8 +919,8 @@
     "href": "program-emergency.html"
    },
    {
-    "text": "Maps and Data",
-    "href": "program-maps.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Document Library",
@@ -1130,8 +1130,8 @@
     "href": "hub-hurricane.html"
    },
    {
-    "text": "Civic Technology",
-    "href": "program-civictech.html"
+    "text": "Data & Technology",
+    "href": "program-data.html"
    },
    {
     "text": "Videos and Recordings",

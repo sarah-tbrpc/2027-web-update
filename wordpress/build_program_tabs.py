@@ -41,12 +41,15 @@ PROGRAMS = [
         ['Economic Development District', S + 'economic-development/edd/'],
         ['Impact Analysis', S + 'economic-development/economic-modeling/'],
         ['Business Continuity', S + 'emergency-management/disaster-preparedness-and-recovery/']]],
-    ['Civic Technology', S + 'civic-technology/', [
-        ['Planning & Design Visualization', S + 'civic-technology/planning-and-design-visualization/'],
-        ['Data Center Hub', '/data-centers/']]],
-    ['Geographic Information Systems', S + 'geographic-information-systems/', [
+    # Data & Technology has no overview page on the live site yet (None = no Overview tab).
+    # Once /about/services/data-and-technology/ exists, put its address in place of None.
+    ['Data & Technology', None, [
+        ['Civic Technology', S + 'civic-technology/'],
+        ['Design Visualization', S + 'civic-technology/planning-and-design-visualization/'],
+        ['GIS', S + 'geographic-information-systems/'],
         ['GeoHub', 'https://opendata-tbrpc.hub.arcgis.com/'],
-        ['Resilience Roadmap', 'https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20']]],
+        ['Resilience Roadmap', 'https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20'],
+        ['Data Center Hub', '/data-centers/']]],
 ]
 
 CSS = '''
@@ -73,14 +76,14 @@ JS = r'''
   var norm=function(u){ try{ var x=new URL(u,location.href); return x.origin===location.origin?(x.pathname.replace(/\/+$/,'')||'/').toLowerCase():null; }catch(e){ return null; } };
   var edit=document.body.classList.contains('elementor-editor-active')||/[?&]elementor-preview=/.test(location.search);
   var here=norm(location.href), pick=null, best=-1;
-  P.forEach(function(p,i){ var tabs=[[ 'Overview',p[1]]].concat(p[2]), hit=tabs.some(function(t){ return norm(t[1])===here; }); if(!hit) return;
-    var home=norm(p[1]), score=(here===home||here.indexOf(home+'/')===0)?2:1; if(score>best){ best=score; pick=p; } });
+  P.forEach(function(p,i){ var tabs=(p[1]?[['Overview',p[1]]]:[]).concat(p[2]), hit=tabs.some(function(t){ return norm(t[1])===here; }); if(!hit) return;
+    var home=p[1]?norm(p[1]):null, score=(home&&(here===home||here.indexOf(home+'/')===0))?2:1; if(score>best){ best=score; pick=p; } });
   if(!pick&&edit) pick=P[0];   /* in the Elementor editor, show a sample so the widget can be placed */
   var box=nav.closest('.elementor-widget')||nav;
   if(!pick){ box.style.display='none'; return; }
   nav.setAttribute('aria-label',pick[0]+' sections');
   var ul=nav.querySelector('ul'), ext=nav.getAttribute('data-ext'), cur=null;
-  [['Overview',pick[1]]].concat(pick[2]).forEach(function(t){ var li=document.createElement('li'), a=document.createElement('a'); a.href=t[1]; a.textContent=t[0];
+  (pick[1]?[['Overview',pick[1]]]:[]).concat(pick[2]).forEach(function(t){ var li=document.createElement('li'), a=document.createElement('a'); a.href=t[1]; a.textContent=t[0];
     if(norm(t[1])===null){ a.target='_blank'; a.rel='noopener'; a.insertAdjacentHTML('beforeend',ext); a.setAttribute('aria-label',t[0]+' (opens in a new tab)'); }
     else if(norm(t[1])===here&&!edit){ a.setAttribute('aria-current','page'); cur=a; }
     li.appendChild(a); ul.appendChild(li); });

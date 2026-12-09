@@ -37,8 +37,13 @@
         "Emergency Management",
         "Environmental Planning",
         "Economic Development",
-        "Civic Technology",
-        "Geographic Information Systems",
+        [
+          "Data & Technology",
+          [
+            "Civic Technology",
+            "Geographic Information Systems"
+          ]
+        ],
         "Request Assistance"
       ]
     },
@@ -104,20 +109,24 @@
       ]
     },
     {
-      "key": "civictech",
-      "label": "Civic Technology",
+      "key": "datatech",
+      "label": "Data & Technology",
+      "no_page": true,
       "url": "#",
       "links": [
-        "Planning and Design Visualization"
-      ]
-    },
-    {
-      "key": "gis",
-      "label": "Geographic Information Systems",
-      "url": "#",
-      "links": [
-        "GeoHub - GIS Data",
-        "Resilience Roadmap"
+        [
+          "Civic Technology",
+          [
+            "Planning and Design Visualization"
+          ]
+        ],
+        [
+          "Geographic Information Systems",
+          [
+            "GeoHub - GIS Data",
+            "Resilience Roadmap"
+          ]
+        ]
       ]
     },
     {
@@ -277,8 +286,8 @@
         "council",
         "committees"
       ],
-      "gis": [
-        "maps"
+      "datatech": [
+        "data"
       ]
     },
     "featured": {

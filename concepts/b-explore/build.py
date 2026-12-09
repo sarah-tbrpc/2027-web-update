@@ -331,10 +331,8 @@ SECTIONS = [
   [('seagrass.jpg','Plan','Tampa Bay Coastal Master Plan: Living Shorelines and Seagrass','Joint workgroup Dec 3'),('oaks.jpg','Report','Tampa Bay’s Regional Tree Canopy: Current Management and Opportunities','October 12, 2026')]),
  ('economy','Economic Development',['Economic Development District (CEDS and EDA)','Comprehensive Economic Development Strategy','Economic and Fiscal Impact Analysis','Data Center Resource Hub'],
   [('cover-trails.jpg','Award','Award of Merit for the Economic Analysis of Multi-Use Trails in Hillsborough County','November 19, 2026'),('datacenter.jpg','Resource','Data Center Resource Hub for Local Governments','August 6, 2026')]),
- ('civictech','Civic Technology',['Planning and Design Visualization','3D Flythroughs and Augmented Reality','StoryMaps and Resource Hubs','Project Phoenix'],
-  [('clearwater.jpg','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','September 29, 2026'),('cover-hub.jpg','Project','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','September 29, 2026')]),
- ('maps','Maps and Data',['GeoHub: Regional GIS Data','Open Data Portal','Regional Information Center','Vulnerability Assessment Maps'],
-  [('map.jpg','Tool','Explore the Regional GeoHub','Open data'),('cover-ready.jpg','Tool','Resilient Ready Tampa Bay','Interactive map')]),
+ ('data','Data & Technology',['GeoHub: Regional GIS Data','Regional Information Center','Open Data Portal','Planning and Design Visualization','StoryMaps and Resource Hubs','Drone Program'],
+  [('map.jpg','Tool','Explore the Regional GeoHub','Open data'),('clearwater.jpg','Project','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','September 29, 2026')]),
  ('services','Services',['All Services','Planning and Policy','Data, Analysis, and Modeling','GIS and Mapping','Visualization and Civic Technology','Emergency Management Support','Grants, Funding, and Coordination','Request Technical Assistance'],
   [('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Technical assistance for Hillsborough TPO'),('clearwater.jpg','Visualization','Downtown Clearwater in 3D and Augmented Reality','For the City of Clearwater')]),
  ('council','Governance',['Council Members and Leadership','Our Members','Membership Benefits','Council Meetings','How to Attend a Meeting','Agendas and Meeting Materials','Bylaws and Governing Documents','Budget and Financial Reports','Non-Discrimination and Civil Rights'],
@@ -365,17 +363,17 @@ UPCOMING = [
  ('2027-01-21','Regional Resiliency Coalition Quarterly Meeting','Thursday, 10:00 a.m. · Council Chambers and Online (Zoom)',['resiliency','committees']),
  ('2027-01-27','Stormwater Education and Training Committee','Tuesday, 10:00 a.m. · Online (Zoom)',['environment','committees']),
  ('2027-02-05','Economic Prosperity Advisory Committee (inaugural meeting)','Friday, 10:00 a.m. · Council Chambers and Online (Zoom)',['economy','committees']),
- ('2027-02-12','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)',['civictech','maps']),
+ ('2027-02-12','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)',['data']),
  ('2027-03-18','Regional Resiliency Leadership Summit','Two days · Tampa',['resiliency','home']),
 ]
 # Keywords that tag a calendar row with the sections it belongs to
 EV_TAGS = [('Coastal Master Plan',['resiliency','environment','committees']),('Agency on Bay',['environment','committees']),('ABCM',['environment','committees']),
  ('Nominating',['council']),('Executive Budget',['council']),('Council Meeting',['council']),('LEPC',['emergency','committees']),('Emergency Planning',['emergency','committees']),
  ('Phoenix',['emergency']),('Stormwater',['environment','committees']),('Coalition',['resiliency','committees']),('Summit',['resiliency']),('Economic Prosperity',['economy','committees']),
- ('CEDS',['economy']),('Geospatial',['civictech','maps']),('GIS',['maps']),('Awards',['council'])]
+ ('CEDS',['economy']),('Geospatial',['data']),('GIS',['data']),('Awards',['council'])]
 POST_TAGS = [('resiliency',['Resilien','Sea Level','Coastal','Vulnerab','Shoreline','Summit','Roadmap','Heat']),('emergency',['Hurricane','Phoenix','Disaster','LEPC','Hazard','Dengue','Evacuat','Emergency','Recovery']),
  ('environment',['Canopy','Bay','Seagrass','Stormwater','Clean Air','Red Tide','Environment','Tree']),('economy',['Economic','CEDS','Data Center','Trails','NADO','Aquarium','Jobs','Prosperity']),
- ('civictech',['3D','Augmented','StoryMap','Visualiz','Flythrough','Phoenix','Drone','Hub']),('maps',['GeoHub','GIS','Map','Data','Indicator','Canopy']),
+ ('data',['3D','Augmented','StoryMap','Visualiz','Flythrough','Phoenix','Drone','Hub','GeoHub','GIS','Map','Data','Indicator','Canopy']),
  ('council',['Council','Award','Leadership','Budget','Initiatives Plan','NADO']),('committees',['Agency on Bay','ABCM','LEPC','Stormwater','Coalition','Committee']),
  ('about',['TBRPC','Council','Award','Initiatives']),('services',['Analysis','Assessment','Hub','3D','Study']),('news',['']),('ric',['Indicator','Camera','Live','Hurricane','Red Tide','Tides','Data','Recovery']),('resources',['Recording','Video','StoryMap','Report','Map'])]
 def post_tags(title):
@@ -383,7 +381,7 @@ def post_tags(title):
 def ev_tags(title):
     return sorted({t for k, ts in EV_TAGS if k.lower() in title.lower() for t in ts})
 SECTION_NAMES = {'ric':'Live Data','home':'Upcoming','about':'About','council':'Governance','services':'Services','committees':'Committee','news':'News and Events','resources':'Resources','resiliency':'Resiliency Planning','emergency':'Emergency Management',
- 'environment':'Environmental Planning','economy':'Economic Development','civictech':'Civic Technology','maps':'Maps and Data'}
+ 'environment':'Environmental Planning','economy':'Economic Development','data':'Data & Technology'}
 # Sections with no updates or meetings of their own show the site-wide lists
 GENERAL = ('home', 'news', 'about', 'services')
 def mega_updates(key):
@@ -410,8 +408,7 @@ MEGA_CONTACTS = {
  'emergency':('Amy Bidwell','Manager of Resiliency and Emergency Management','34','amy@tbrpc.org'),
  'environment':('Alana Todd','Principal Environmental Planner','40','alana@tbrpc.org'),
  'economy':('Sarah Vitale, AICP','Director of Civic Technology','27','sarah@tbrpc.org'),
- 'civictech':('Sarah Vitale, AICP','Director of Civic Technology','27','sarah@tbrpc.org'),
- 'maps':('Ashley Mott, GISP','GIS Director','70','ashley@tbrpc.org'),
+ 'data':('Ashley Mott, GISP','GIS Director','70','ashley@tbrpc.org'),
  'resources':('Maria Robles','Manager of Administration/Public Information','11','maria@tbrpc.org'),
 }
 def mega_contact(key):
@@ -437,11 +434,11 @@ def extra_feats(key, have, n=6):
             out.append((img,k,t,f'{dt.strftime("%B")} {dt.day}, {dt.year}',href))
     return out[:max(0,n-len(have))]
 
-# Explore order: key sections first, then the six program topics, then the rest
-_ORDER=['about','council','committees','services','resiliency','emergency','environment','economy','civictech','maps','news','resources','ric']
+# Explore order: key sections first, then the five program topics, then the rest
+_ORDER=['about','council','committees','services','resiliency','emergency','environment','economy','data','news','resources','ric']
 SECTIONS=sorted(SECTIONS,key=lambda x:_ORDER.index(x[0]))
-LINKMAP={'Governance Overview':'governance.html','Governance':'governance.html','Council Meetings':'committee-council.html','Bylaws and Governing Documents':'governance.html#documents','Budget and Financial Reports':'budget.html','Non-Discrimination and Civil Rights':'civil-rights.html','Brand Center':'brand.html','Plans, Documents and Reports':'documents.html','Maps and Apps':'tools.html#maps-h','3D and Augmented Reality':'tools.html#ar-h','StoryMaps and Dashboards':'tools.html#story-h','Videos and Recordings':'videos.html','Photo Library':'media.html','Newsletters':'newsletters.html','Weather, Tides and Water':'information-center.html#weather-h','Traffic, Transit and Ports':'information-center.html#move-h','Red Tide Resource Hub':'hub-redtide.html','Resilient Shorelines Resource Hub':'hub-reach.html','Data Center Resource Hub':'hub-datacenter.html','Disaster Recovery Hub':'hub-recovery.html','Bay Soundings':'program-environment-bay-soundings.html','Events and Meetings Calendar':'events.html','News Releases':'news.html','Recently Published':'recent.html','Council Newsletter':'newsletters.html','Subscribe to Email Updates':'subscribe.html','Executive Budget Committee':'committee-council.html','Economic Prosperity Advisory Committee':'program-economy-prosperity-committee.html','Services':'services.html','Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'meeting-materials.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'program-environment-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Geographic Information Systems':'program-maps.html','GeoHub: Regional GIS Data':'program-maps-geohub.html','Live Cameras':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Planning and Policy':'services.html#planning','Data, Analysis, and Modeling':'services.html#analysis','GIS and Mapping':'services.html#gis','Visualization and Civic Technology':'services.html#viz','Emergency Management Support':'services.html#em','Grants, Funding, and Coordination':'services.html#grants','Request Technical Assistance':'services.html','Regional Indicators':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'videos.html','Organization and Leadership':'leadership.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
-TITLE_LINK={'news':'news.html','ric':'information-center.html','resiliency':'program-resiliency.html','emergency':'program-emergency.html','environment':'program-environment.html','economy':'program-economy.html','civictech':'program-civictech.html','maps':'program-maps.html','services':'services.html','council':'governance.html','committees':'program-environment-abcm.html','resources':'tools.html','about':'about.html'}
+LINKMAP={'Governance Overview':'governance.html','Governance':'governance.html','Council Meetings':'committee-council.html','Bylaws and Governing Documents':'governance.html#documents','Budget and Financial Reports':'budget.html','Non-Discrimination and Civil Rights':'civil-rights.html','Brand Center':'brand.html','Plans, Documents and Reports':'documents.html','Maps and Apps':'tools.html#maps-h','3D and Augmented Reality':'tools.html#ar-h','StoryMaps and Dashboards':'tools.html#story-h','Videos and Recordings':'videos.html','Photo Library':'media.html','Newsletters':'newsletters.html','Weather, Tides and Water':'information-center.html#weather-h','Traffic, Transit and Ports':'information-center.html#move-h','Red Tide Resource Hub':'hub-redtide.html','Resilient Shorelines Resource Hub':'hub-reach.html','Data Center Resource Hub':'hub-datacenter.html','Disaster Recovery Hub':'hub-recovery.html','Bay Soundings':'program-environment-bay-soundings.html','Events and Meetings Calendar':'events.html','News Releases':'news.html','Recently Published':'recent.html','Council Newsletter':'newsletters.html','Subscribe to Email Updates':'subscribe.html','Executive Budget Committee':'committee-council.html','Economic Prosperity Advisory Committee':'program-economy-prosperity-committee.html','Services':'services.html','Staff Directory':'staff.html','Careers':'careers.html','Requests for Proposals':'rfps.html','Contact':'contact.html','Regional Resiliency Summit':'summit.html','Future of the Region Awards':'awards.html','Hurricane Resource Hub':'hub-hurricane.html','Document Library':'documents.html','Meeting Materials Library':'meeting-materials.html','Reports and Plans':'documents.html','Accessibility Statement':'accessibility.html','Regional Resiliency Coalition':'committee-coalition.html','Tampa Bay Regional Resiliency Coalition':'committee-coalition.html','Agency on Bay and Coastal Management':'program-environment-abcm.html','Tampa Bay Local Emergency Planning Committee':'committee-lepc.html','Local Emergency Planning Committee':'committee-lepc.html','Stormwater Education and Training Committee':'committee-stormwater.html','Courtney Campbell Scenic Highway':'committee-scenic.html','Tampa Bay Regional Planning Council':'committee-council.html','Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Data & Technology':'program-data.html','Civic Technology':'program-data.html','Geographic Information Systems':'program-data.html','GeoHub: Regional GIS Data':'program-data-geohub.html','Live Cameras':'webcams.html','Who We Are':'about.html','About TBRPC':'about.html','Our Members':'members.html','Meet the Council Members':'members.html','What Guides Us':'guides.html','Leadership':'leadership.html','Council Members and Leadership':'leadership.html','In the News':'in-the-news.html','How to Attend a Meeting':'attend.html','Attend a Meeting':'attend.html','Membership Benefits':'membership.html','Reserve the Council Chambers':'meeting-space.html','All Services':'services.html','Planning and Policy':'services.html#planning','Data, Analysis, and Modeling':'services.html#analysis','GIS and Mapping':'services.html#gis','Visualization and Civic Technology':'services.html#viz','Emergency Management Support':'services.html#em','Grants, Funding, and Coordination':'services.html#grants','Request Technical Assistance':'services.html','Regional Indicators':'vital-signs.html','Developments of Regional Impact (DRI)':'dri.html','Events and Meeting Calendar':'events.html','Meeting Recordings':'videos.html','Organization and Leadership':'leadership.html','Projects':'projects.html','Get Involved':'get-involved.html','Regional Information Center':'information-center.html'}
+TITLE_LINK={'news':'news.html','ric':'information-center.html','resiliency':'program-resiliency.html','emergency':'program-emergency.html','environment':'program-environment.html','economy':'program-economy.html','data':'program-data.html','services':'services.html','council':'governance.html','committees':'program-environment-abcm.html','resources':'tools.html','about':'about.html'}
 def panel(key, title, links, feats):
     lis = ''.join(f'<li><a href="{LINKMAP.get(l,"#")}">{l}{SVG_ARROW}</a></li>' for l in links)
     feats = [f for f in feats if f[1] != 'Meeting']
@@ -568,7 +565,7 @@ def footer(page_editor='Sarah Vitale', official='Maria Robles, Manager of Admini
       </div>
       <nav class="f-tree" aria-label="Site">
         <ul><li><a href="index.html">Home</a></li><li><a href="news.html">News and Events</a></li><li><a href="tools.html">Resources</a></li><li><a href="documents.html">Plans and Reports</a></li><li><a href="information-center.html">Live Data</a></li><li><a href="vital-signs.html">Regional Indicators</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="dri.html">DRI Lookup</a></li></ul>
-        <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-civictech.html">Civic Technology</a></li><li><a href="program-maps.html">Maps and Data</a></li></ul>
+        <ul><li><a href="program-resiliency.html">Resiliency Planning</a></li><li><a href="program-emergency.html">Emergency Management</a></li><li><a href="program-environment.html">Environmental Planning</a></li><li><a href="program-economy.html">Economic Development</a></li><li><a href="program-data.html">Data &amp; Technology</a></li></ul>
         <ul><li><a href="governance.html">Governance</a></li><li><a href="committee-council.html">Council Meetings</a></li><li><a href="attend.html">Attend a Meeting</a></li><li><a href="members.html">Our Members</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="services.html">Services</a></li><li><a href="membership.html">Membership</a></li><li><a href="meeting-space.html">Meeting Space</a></li><li><a href="get-involved.html">Get Involved</a></li></ul>
       </nav>
       <div class="f-follow">
@@ -803,7 +800,7 @@ LINKFIX = {
  'Coalition Work Groups':'committee-coalition.html',
  'Regional Resiliency Action Plan':'program-resiliency-action-plan.html','Tampa Bay Coastal Master Plan':'program-resiliency-coastal-master-plan.html','Tampa Bay Coastal Master Plan: Living Shorelines and Seagrass':'program-resiliency-coastal-master-plan.html',
  'Military Installation Resilience Review':'program-resiliency-military.html','Vulnerability Assessments':'program-resiliency-vulnerability.html','Vulnerability Assessment Maps':'program-resiliency-vulnerability.html',
- 'Resilience Roadmap: Vulnerability Assessments Across the Region':'program-maps-roadmap.html','Resilience Roadmap':'program-maps-roadmap.html',
+ 'Resilience Roadmap: Vulnerability Assessments Across the Region':'program-data-roadmap.html','Resilience Roadmap':'program-data-roadmap.html',
  'Disaster Preparedness and Recovery':'program-emergency-preparedness.html','Project Phoenix Hurricane Simulation':'program-emergency-phoenix.html','Hazard Mitigation and Vulnerability Assessments':'program-emergency-mitigation.html',
  'Project Phoenix':'project.html','Project Phoenix: a Hurricane Simulation for the Tampa Bay Region':'project.html','Explore the Simulation':'project.html','Project Phoenix: what a Category 4 would do':'project.html',
  'Disaster Recovery Hub':'hub-recovery.html','Red Tide Resource Hub':'hub-redtide.html','Resilient Shorelines Resource Hub':'hub-reach.html','REACH: Resilient Shorelines':'hub-reach.html','REACH: Resilient Shorelines Resource Hub':'hub-reach.html',
@@ -812,10 +809,10 @@ LINKFIX = {
  'Stormwater Outreach and Education Funding':'program-environment-stormwater-grants.html','Clean Air Tampa Bay':'program-environment-clean-air.html','Clean Air Tampa Bay Climate Action Plan':'program-environment-clean-air.html',
  'Bay Soundings':'program-environment-bay-soundings.html','Bay Soundings: News From the Tampa Bay Estuary':'program-environment-bay-soundings.html','Read Bay Soundings':'program-environment-bay-soundings.html',
  'Economic Development District (CEDS and EDA)':'program-economy-edd.html','Comprehensive Economic Development Strategy':'program-economy-edd.html','Economic and Fiscal Impact Analysis':'program-economy-impact-analysis.html','Economic Prosperity Advisory Committee':'program-economy-prosperity-committee.html',
- 'Planning and Design Visualization':'program-civictech-visualization.html','3D Flythroughs and Augmented Reality':'program-civictech-visualization.html','All 3D Projects':'program-civictech-visualization.html','Sea Level Rise Street View':'program-civictech-visualization.html',
- 'StoryMaps and Resource Hubs':'program-civictech-storymaps.html','All StoryMaps':'program-civictech-storymaps.html','Drone Program':'program-civictech-drones.html','Civic Tech Survey':'program-civictech-survey.html',
- 'Regional GeoHub':'program-maps-geohub.html','Explore the Regional GeoHub':'program-maps-geohub.html','Open Data Portal':'program-maps-geohub.html','Maps and GIS Data':'program-maps-geohub.html','All Maps and Apps':'program-maps-web-maps.html','Tampa Bay Regional GIS Data and Technology Group':'program-maps-gis-group.html',
- 'Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Maps and Data':'program-maps.html',
+ 'Planning and Design Visualization':'program-data-visualization.html','3D Flythroughs and Augmented Reality':'program-data-visualization.html','All 3D Projects':'program-data-visualization.html','Sea Level Rise Street View':'program-data-visualization.html',
+ 'StoryMaps and Resource Hubs':'program-data-storymaps.html','All StoryMaps':'program-data-storymaps.html','Drone Program':'program-data-drones.html','Civic Tech Survey':'program-data-survey.html',
+ 'Regional GeoHub':'program-data-geohub.html','Explore the Regional GeoHub':'program-data-geohub.html','Open Data Portal':'program-data-geohub.html','Maps and GIS Data':'program-data-geohub.html','All Maps and Apps':'program-data-web-maps.html','Tampa Bay Regional GIS Data and Technology Group':'program-data-gis-group.html',
+ 'Resiliency Planning':'program-resiliency.html','Emergency Management':'program-emergency.html','Environmental Planning':'program-environment.html','Economic Development':'program-economy.html','Data & Technology':'program-data.html','Civic Technology':'program-data.html','Maps and Data':'program-data.html',
  'Request Technical Assistance':'request-assistance.html','Request a Membership Conversation':'contact.html','Directions and Parking':'contact.html','Map and parking':'contact.html',
  'Agendas and Meeting Materials':'meeting-materials.html','Meeting Materials Library':'meeting-materials.html','Agenda':'meeting-materials.html','Agenda and Materials':'meeting-materials.html','Minutes':'meeting-materials.html','Agenda posts Jan 4':'meeting-materials.html','Materials':'meeting-materials.html',
  'Council Meeting: Monday, December 14 at 10:00 a.m.':'event.html','Agency on Bay and Coastal Management: Thursday, December 10':'event.html','Regional Resiliency Coalition Quarterly Meeting':'event.html','Tampa Bay Coastal Master Plan Joint Workgroup':'event.html','LEPC How-to-Comply Workshop: EPCRA E-Plan Guidance':'event.html','Join Online':'event.html','Full Calendar':'events.html',
@@ -835,14 +832,14 @@ LINKFIX = {
  'Council Meeting':'recording.html','Paying for Resilience':'recording.html','Agency on Bay and Coastal Management':'program-environment-abcm.html',
 }
 LINKFIX.update({'Downtown Clearwater in 3D and Augmented Reality':'project-visualizing-downtown-clearwater.html','Hillsborough Trails Economic Analysis':'project-hillsborough-trails-economic-analysis.html',
- 'TBRPC Regional Tree Canopy Study':'resource.html','Open the Dashboard':'vital-signs.html','Peer Region Benchmarks':'vital-signs.html#economy','Take the Civic Tech Survey':'program-civictech-survey.html',
- 'Port Richey Waterfront Parks':'article.html','Register as a Vendor':'contact.html','Visit the GeoHub':'program-maps-geohub.html',
+ 'TBRPC Regional Tree Canopy Study':'resource.html','Open the Dashboard':'vital-signs.html','Peer Region Benchmarks':'vital-signs.html#economy','Take the Civic Tech Survey':'program-data-survey.html',
+ 'Port Richey Waterfront Parks':'article.html','Register as a Vendor':'contact.html','Visit the GeoHub':'program-data-geohub.html',
  'Project Phoenix 2.0: The Simulation':'recording.html','What the Tree Canopy Study Found':'recording.html','The Coastal Master Plan, Explained':'recording.html','Opening Plenary':'recording.html',
  'After the Storms: Lessons From 2024':'recording.html','Keynote: The Next Fifty Years of the Bay':'recording.html','Resilient Infrastructure and Stormwater Work Group':'recording.html'})
 # Cards whose link text runs a title into a description: match on the title at the start.
 PREFIXFIX = [('Tampa Bay Regional Planning Council','committee-council.html'),('Agency on Bay and Coastal Management','program-environment-abcm.html'),('Tampa Bay Regional Resiliency Coalition','committee-coalition.html'),('Regional Resiliency Coalition','committee-coalition.html'),
  ('Tampa Bay Local Emergency Planning Committee','committee-lepc.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),
- ('Nominating Committee','committee-council.html'),('Executive Budget Committee','budget.html'),('Maps and Apps','program-maps-web-maps.html'),('3D and Augmented Reality','program-civictech-visualization.html'),('StoryMaps','program-civictech-storymaps.html'),('Dashboards and Data','vital-signs.html')]
+ ('Nominating Committee','committee-council.html'),('Executive Budget Committee','budget.html'),('Maps and Apps','program-data-web-maps.html'),('3D and Augmented Reality','program-data-visualization.html'),('StoryMaps','program-data-storymaps.html'),('Dashboards and Data','vital-signs.html')]
 # Link text whose "#" link should become plain text (names with no page of their own).
 LINKFIX.update({'Live Cameras Across the Region':'webcams.html','Regional Indicators for Tampa Bay':'vital-signs.html'})
 UNLINK = {'Name to be confirmed'} | {n for n in ('Wren Krahl, CP-PHR','Cara Woods Serra, AICP, CFM','Maria Robles','Ashley Mott, GISP','Sarah Vitale, AICP','Amy Bidwell','Savanah Battreall','Allison Bednar','Meghan Maraia Blancher','Patrick DeCicco','Charity Franks','Julie Haskell','Sarah Haslinger','Jakob Meredith','Alison Prater','Jessica Sirois','Alana Todd')}
@@ -1330,8 +1327,7 @@ HOME = f'''
         <li class="tile"><img src="img/hurricane.jpg" alt="" width="900" height="594"><div class="t"><h3><a href="program-emergency.html">Emergency Management</a></h3><p>Hurricane planning, hazardous materials safety, and recovery.</p></div></li>
         <li class="tile"><img src="img/mangrove.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="program-environment.html">Environmental Planning</a></h3><p>Tampa Bay, its watershed, and air quality.</p></div></li>
         <li class="tile"><img src="img/skyline.jpg" alt="" width="900" height="311"><div class="t"><h3><a href="program-economy.html">Economic Development</a></h3><p>The region's economic strategy and fiscal impact analysis.</p></div></li>
-        <li class="tile"><img src="img/clearwater.jpg" alt="" width="900" height="594"><div class="t"><h3><a href="program-civictech.html">Civic Technology</a></h3><p>3D, augmented reality, and storm simulation for public decisions.</p></div></li>
-        <li class="tile"><img src="img/map.jpg" alt="" width="1200" height="453"><div class="t"><h3><a href="program-maps.html">Maps and Data</a></h3><p>GIS analysis and the regional GeoHub.</p></div></li>
+        <li class="tile"><img src="img/map.jpg" alt="" width="1200" height="453"><div class="t"><h3><a href="program-data.html">Data &amp; Technology</a></h3><p>Regional GIS data, 3D visualization, and StoryMaps.</p></div></li>
       </ul>
     </div>
   </section>
@@ -1652,7 +1648,7 @@ GI = f'''
         {aud('council.jpg','For Residents',[('Attend a Council meeting','attend.html'),('Speak during public comment','attend.html'),('Watch a meeting recording','videos.html'),('Get ready for hurricane season','hub-hurricane.html'),('Read Bay Soundings','newsletters.html'),('Take part in Stormwater Stewardship Month','program-environment.html')])}
         {aud('resiliency.jpg','For Local Governments',[('Request technical assistance','request-assistance.html'),('Join the Regional Resiliency Coalition','committee-coalition.html'),('Appoint representatives to Council committees','committee-council.html'),('Apply for stormwater education funding','committee-stormwater.html'),('Run a Project Phoenix hurricane exercise','project.html'),('Reserve the Council Chambers','meeting-space.html')])}
         {aud('summit.jpg','For Partners and Businesses',[('Sponsor the Regional Resiliency Summit','summit.html'),('Respond to a request for proposals','rfps.html'),('Join the Local Emergency Planning Committee','committee-lepc.html'),('Nominate a project for the Future of the Region Awards','awards.html'),('Partner on research or a pilot project','contact.html')])}
-        {aud('plant-park.jpg','For Students and Educators',[('Apply for an internship or a job','careers.html'),('Use regional data for a class project','vital-signs.html'),('Explore the GeoHub and open data','program-maps.html'),('Request a speaker for your classroom','contact.html')])}
+        {aud('plant-park.jpg','For Students and Educators',[('Apply for an internship or a job','careers.html'),('Use regional data for a class project','vital-signs.html'),('Explore the GeoHub and open data','program-data.html'),('Request a speaker for your classroom','contact.html')])}
       </div>
     </div>
   </section>
@@ -2001,13 +1997,13 @@ PROJ_CSS = r"""
 
 PROJECTS_DATA = [
  ('cover-trails.jpg','completed','Economic Development','Hillsborough','2026','Economic Analysis of Multi-Use Trails in Hillsborough County','Technical assistance for the Hillsborough Transportation Planning Organization.'),
- ('cover-hub.jpg','completed','Civic Technology','Regional','2026','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','StoryMaps and open data for the Southwest Florida Regional Planning Council.'),
- ('clearwater.jpg','completed','Civic Technology','Pinellas','2026','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','Downtown redevelopment plan at full scale, on site.'),
+ ('cover-hub.jpg','completed','Data & Technology','Regional','2026','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps','StoryMaps and open data for the Southwest Florida Regional Planning Council.'),
+ ('clearwater.jpg','completed','Data & Technology','Pinellas','2026','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality','Downtown redevelopment plan at full scale, on site.'),
  ('cover-roadmap.jpg','active','Resiliency Planning','Regional','2026','Resilience Roadmap','Adaptation projects across the region, mapped and tracked.'),
  ('datacenter.jpg','active','Economic Development','Regional','2026','Data Center Resource Hub','Guidance for local governments weighing data center proposals.'),
  ('safety-harbor.jpg','completed','Resiliency Planning','Hernando','2025','2025 Hernando County Vulnerability Assessment','Flood exposure of critical assets under current and future conditions.'),
  ('pier.jpg','completed','Resiliency Planning','Citrus','2025','2025 Citrus County Vulnerability Assessment','Statewide Resilient Florida standard, applied county-wide.'),
- ('river.jpg','completed','Civic Technology','Pasco','2026','Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning','Community workshop, concepts, and 3D models for two waterfront parks.'),
+ ('river.jpg','completed','Data & Technology','Pasco','2026','Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning','Community workshop, concepts, and 3D models for two waterfront parks.'),
  ('seagrass.jpg','active','Environmental Planning','Regional','2026','Tampa Bay Coastal Master Plan','A shared plan for the bay’s shoreline, developed with a joint workgroup.'),
  ('oaks.jpg','completed','Environmental Planning','Regional','2026','Tampa Bay Regional Tree Canopy Study','Current management practices and opportunities for growth.'),
  ('phoenix.jpg','active','Emergency Management','Regional','2026','Project Phoenix 2.0 Hurricane Simulation','A simulated Category 4 landfall used to rehearse decisions.'),
@@ -2015,7 +2011,7 @@ PROJECTS_DATA = [
  ('cover-coast.jpg','completed','Economic Development','Regional','2017','Coast to Coast Trail Economic Impact','Spending and jobs supported by the cross-state trail.'),
  ('hurricane-sat.jpg','completed','Emergency Management','Regional','2025','Debby, Helene, Milton Post-Hurricanes Session','Lessons from the 2024 season, captured with local emergency managers.'),
  ('skyline.jpg','upcoming','Resiliency Planning','Hillsborough','2027','Sea Level Rise Street View','Projected water levels rendered on real streets for 2040, 2070, and 2100.'),
- ('map.jpg','active','Maps and Data','Regional','2026','Regional GeoHub Refresh','Updated authoritative layers for all six counties.'),
+ ('map.jpg','active','Data & Technology','Regional','2026','Regional GeoHub Refresh','Updated authoritative layers for all six counties.'),
 ]
 
 def pcard(img, status, program, county, year, title, blurb):
@@ -2035,7 +2031,7 @@ PROJECTS = f"""
     </ul>
     <div class="toolbar">
       <div><label for="ps">Search projects</label><input id="ps" type="search" placeholder="Trails, vulnerability, Clearwater…"></div>
-      <div><label for="pp">Program</label><select id="pp"><option value="">All programs</option><option>Resiliency Planning</option><option>Emergency Management</option><option>Environmental Planning</option><option>Economic Development</option><option>Civic Technology</option><option>Maps and Data</option></select></div>
+      <div><label for="pp">Program</label><select id="pp"><option value="">All programs</option><option>Resiliency Planning</option><option>Emergency Management</option><option>Environmental Planning</option><option>Economic Development</option><option>Data &amp; Technology</option></select></div>
       <div><label for="pc">County</label><select id="pc"><option value="">All counties</option><option>Regional</option><option>Citrus</option><option>Hernando</option><option>Hillsborough</option><option>Manatee</option><option>Pasco</option><option>Pinellas</option></select></div>
       <div><label for="py">Year</label><select id="py"><option value="">All years</option>{"".join(f"<option>{y}</option>" for y in sorted({d[4] for d in PROJECTS_DATA}, reverse=True))}</select></div>
     </div>
@@ -2184,7 +2180,7 @@ EVENTS = f"""
 EV_SCRIPT = r"""<script>
   // ?tag=<section> from the Explore menu: show only that section's meetings
   (function(){ const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return;
-    const names={council:'Governance',committees:'Committee',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',about:'About'};
+    const names={council:'Governance',committees:'Committee',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',data:'Data & Technology',about:'About'};
     document.querySelectorAll('.evrow').forEach(r=>{ if(!(r.dataset.tags||'').split(' ').includes(tag)) r.hidden=true; });
     const box=document.querySelector('.ev-filters'); if(box){ const p=document.createElement('p'); p.className='tagnote'; p.innerHTML='Showing '+(names[tag]||'tagged')+' meetings · <a href="events.html">Show all meetings</a>'; box.after(p); }
   })();
@@ -2556,7 +2552,7 @@ CLIPS = [
  ('2026-11-20','WUSF','Registration opens for 2027 Tampa Bay resiliency summit','Interview with Council staff about the summit agenda.','Resiliency'),
  ('2026-10-14','Bay News 9','Study: Tampa Bay’s tree canopy is shrinking in its fastest-growing suburbs','The regional canopy report, with maps.','Environment'),
  ('2026-10-13','Tampa Bay Business Journal','What the dengue outbreak taught Tampa Bay emergency managers','Debrief findings and recommendations.','Emergency Management'),
- ('2026-09-30','St. Pete Catalyst','Clearwater’s downtown plan, now in augmented reality','The 3D flythrough and on-site AR model.','Civic Technology'),
+ ('2026-09-30','St. Pete Catalyst','Clearwater’s downtown plan, now in augmented reality','The 3D flythrough and on-site AR model.','Data & Technology'),
  ('2026-08-07','Florida Politics','Tampa Bay planners launch hub to help cities weigh data center proposals','Launch of the Data Center Resource Hub.','Economic Development'),
  ('2026-06-06','Tampa Bay Times','Future of the Region Awards honor 20 projects across six counties','Coverage of the 32nd awards luncheon.','Awards'),
  ('2026-04-09','WFLA','Hurricane simulation puts Tampa Bay officials through a Category 4 landfall','Project Phoenix 2.0 exercise.','Emergency Management'),
@@ -2582,7 +2578,7 @@ ITN = f"""
   {page_head('In the News',"Coverage of the Council's work by newspapers, broadcasters, and trade press. Links go to the outlet's site. For our own announcements, see <a href='news.html'>News Releases</a>.",("News and Events","news.html"),("In the News",None))}
   <div class="wrap"><div class="ifilters" style="margin-top:0">
     <label class="visually-hidden" for="iy">Year</label><select id="iy"><option value="">All years</option><option>2026</option><option>2025</option></select>
-    <label class="visually-hidden" for="it">Topic</label><select id="it"><option value="">All topics</option><option>Awards</option><option>Resiliency</option><option>Environment</option><option>Emergency Management</option><option>Civic Technology</option><option>Economic Development</option><option>Council</option></select>
+    <label class="visually-hidden" for="it">Topic</label><select id="it"><option value="">All topics</option><option>Awards</option><option>Resiliency</option><option>Environment</option><option>Emergency Management</option><option>Data &amp; Technology</option><option>Economic Development</option><option>Council</option></select>
     <label class="visually-hidden" for="iq">Search coverage</label><input id="iq" type="search" placeholder="Search headlines or outlets">
   </div></div>
   <div class="wrap">{year_groups()}</div>
@@ -2883,14 +2879,7 @@ MB_PROGS = [
   ['As the region’s Economic Development District, the Council maintains the Comprehensive Economic Development Strategy that U.S. Economic Development Administration grants rely on, and it prepares economic and fiscal analysis for members.'],
   ['Help shaping projects to fit the regional economic strategy that EDA grants rely on', 'Economic and fiscal impact analysis', 'Industrial land and workforce studies', 'The Data Center Resource Hub for local governments'],
   'cover-trails.jpg', 'The Council prepared industrial land strategies for Hernando and Pasco counties, and an economic analysis of multi-use trails in Hillsborough County.', [('Industrial land strategies', 'project-industrial-land-hernando-pasco.html'), ('Trails analysis', 'project-hillsborough-trails-economic-analysis.html')]),
- ('civictech', 'Civic Technology', '#F0ECF6', '#55377F', 'Helping Residents See a Plan Before It Is Built',
-  ['3D models, augmented reality, and StoryMaps turn plans into something residents can explore, which makes public meetings more productive and decisions easier to explain.'],
-  ['3D flythroughs and augmented reality models of plans and redevelopment', 'StoryMaps and dashboards for public engagement', 'Visioning workshops and master plans', 'Sea level rise visualizations'],
-  'clearwater.jpg', 'For the City of Clearwater, the Council built a 3D flythrough and augmented reality model of downtown redevelopment.', [('Visualizing Downtown Clearwater', 'project-visualizing-downtown-clearwater.html'), ('Largo Medical Arts District', 'project-largo-medical-arts-district-plan.html')]),
- ('maps', 'Maps and Data', '#F5F1E6', '#5E4E14', 'Regional GIS Data and Maps for Grants and Plans',
-  ['The Council maintains authoritative regional GIS layers and indicators, so member staff do not have to build them from scratch for every plan or application.'],
-  ['The Regional GeoHub of GIS layers and downloads', 'The Tampa Bay Regional Information Center', 'Custom maps and data pulls for grants and comprehensive plans', 'The Regional GIS Data and Technology Group for local GIS staff'],
-  'map.jpg', 'The Regional GeoHub gives every member government the same regional GIS data, free to download.', [('Regional GeoHub', 'project-regional-geohub-refresh.html'), ('Regional Information Center', 'project-tbric.html')]),
+ ('data', 'Data & Technology', '#F0ECF6', '#55377F', 'Shared Regional Data and Plans Residents Can See', ['The Council maintains authoritative regional GIS layers and indicators, so member staff do not have to build them from scratch for every plan or application.', '3D models, augmented reality, and StoryMaps turn plans into something residents can explore, which makes public meetings more productive and decisions easier to explain.'], ['The Regional GeoHub of GIS layers and downloads', 'Custom maps and data pulls for grants and comprehensive plans', 'The Regional GIS Data and Technology Group for local GIS staff', '3D flythroughs and augmented reality models of plans and redevelopment', 'StoryMaps and dashboards for public engagement'], 'map.jpg', 'The Regional GeoHub gives every member government the same regional GIS data, free to download. For the City of Clearwater, the Council built a 3D flythrough and augmented reality model of downtown redevelopment.', [('Regional GeoHub', 'project-regional-geohub-refresh.html'), ('Regional Information Center', 'project-tbric.html'), ('Visualizing Downtown Clearwater', 'project-visualizing-downtown-clearwater.html')]),
 ]
 def _mb_prog(key, name, bg, fg, statement, paras, gets, img, cap, links):
     lk = ' '.join(f'<a href="{h}" style="color:{fg}">{t} <span aria-hidden="true">→</span></a>' for t, h in links)
@@ -3030,7 +3019,7 @@ SERVICES = f"""
     <div><a class="btn btn-sun" href="#" style="font-size:1.05rem">Request Technical Assistance</a><p style="margin-top:1rem;font-size:.95rem">Or call Cara Woods Serra, Planning Director, at 727-570-5151 ext. 28.</p></div>
   </div></section>
 """
-SV_SUB = [('All Services','services.html',True),('Resiliency Planning','#',False),('Emergency Management','#',False),('Environmental Planning','#',False),('Economic Development','#',False),('Civic Technology','tools.html',False),('Maps and Data','#',False),('Projects','projects.html',False)]
+SV_SUB = [('All Services','services.html',True),('Resiliency Planning','#',False),('Emergency Management','#',False),('Environmental Planning','#',False),('Economic Development','#',False),('Data & Technology','program-data.html',False),('Projects','projects.html',False)]
 NARROW_CSS = '\n  .narrow-page .wrap{max-width:1140px;width:calc(100% - 2*clamp(20px,5vw,72px));padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;box-sizing:border-box}\n  .narrow-page .page-hero h1,.narrow-page .page-hero p{max-width:none}\n'
 (OUT/'services.html').write_text(page('Services | TBRPC Concept B', 'Concept B, Services page: modeled on centralina.org/services. Service list drawn from the live Services page; tools and process details to be confirmed.', SV_CSS + NARROW_CSS, f'<div class="narrow-page">{SERVICES}</div>', '', SV_SUB))
 print('built meeting-space + membership + services')
@@ -3322,7 +3311,7 @@ ABOUT = f"""
     <ul class="works">
       <li><b>Members Govern</b><p>Counties and cities appoint elected officials; the Governor appoints citizen members. Together they are the Council.</p><a href="members.html">Our Members</a></li>
       <li><b>The Council Decides</b><p>The Council meets in public six times a year and takes regional positions. Committees do the detailed work.</p><a href="attend.html">Attend a Meeting</a></li>
-      <li><b>Staff Deliver</b><p>The Executive Director leads six program areas that carry out the work program and serve member requests.</p><a href="staff.html">Staff Directory</a></li>
+      <li><b>Staff Deliver</b><p>The Executive Director leads five program areas that carry out the work program and serve member requests.</p><a href="staff.html">Staff Directory</a></li>
       <li><b>The Region Benefits</b><p>The resulting plans, data, funding, and projects are shared across the region.</p><a href="projects.html">Projects</a></li>
     </ul>
   </div></section>
@@ -3466,7 +3455,7 @@ GEN_CSS = PAGE_HEAD_CSS + r"""
   .dark-band a{color:#fff}.dark-band a.btn-sun{color:var(--ink)}
 """
 COMM_LINK={'Council':'committee-council.html','ABCM':'program-environment-abcm.html','Resiliency Coalition':'committee-coalition.html','LEPC':'committee-lepc.html','Stormwater Committee':'committee-stormwater.html'}
-PROG_LINK={'Resiliency':'program-resiliency.html','Emergency Management':'program-emergency.html','Environment':'program-environment.html','Economic Development':'program-economy.html','Civic Technology':'program-civictech.html','Maps and Data':'program-maps.html','Council':'committee-council.html'}
+PROG_LINK={'Resiliency':'program-resiliency.html','Emergency Management':'program-emergency.html','Environment':'program-environment.html','Economic Development':'program-economy.html','Data & Technology':'program-data.html','Civic Technology':'program-data.html','Maps and Data':'program-data.html','Council':'committee-council.html'}
 def tagset(topics, program, committee, project):
     out=[f'<a class="tag t-topic" href="documents.html?tag={t.replace(' ','+')}" data-tag="{t}">{t}</a>' for t in topics]
     if program: out.append(f'<a class="tag t-prog" href="{PROG_LINK.get(program,"#")}" data-tag="{program}">{program}</a>')
@@ -3543,6 +3532,7 @@ PROG_CSS = GEN_CSS + r"""
   .lead-row .prose p:first-child{font-size:1.15rem}
   .contact{background:var(--mist);border-radius:8px;padding:1.3rem 1.4rem}
   .contact .who{display:grid;grid-template-columns:56px 1fr;gap:.9rem;align-items:center}
+  .contact .who+.who{margin-top:1rem}
   .contact .av{width:56px;height:56px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:800;object-fit:cover}
   .contact b{display:block;color:var(--night)}
   .contact span{display:block;font-size:.92rem;color:var(--ink-2)}
@@ -3570,6 +3560,7 @@ PROG_CSS = GEN_CSS + r"""
   .ptabs a:hover{background:#1F6A80;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px}
   .ptabs a[aria-current="page"]{background:var(--paper);color:var(--night);border-top-color:var(--sun)}
   .ptabs a[aria-current="page"]:hover{text-decoration:none}
+  .ptabs ul{overflow-x:auto;scrollbar-width:none}
   /* narrower screens: still real folder tabs, one row that scrolls sideways; the edge fades to show there is more */
   @media (max-width:1240px){
     .ptabs{margin-right:calc(-1 * clamp(20px,5vw,96px));position:relative}
@@ -3632,20 +3623,14 @@ PROGRAMS = {
    projects=[('cover-trails.jpg','Analysis','Economic Analysis of Multi-Use Trails in Hillsborough County','Award of Merit, Florida Planning and Zoning Association.','2026'),('datacenter.jpg','Resource Hub','Data Center Resource Hub','NADO Impact Award winner.','2026'),('tarpon.jpg','Analysis','Economic Impact of the Florida Aquarium','Tourism and business activity analysis.','2024'),('skyline.jpg','Strategy','Industrial Land Strategies for Hernando and Pasco Counties','Industrial land supply and how to preserve it for job growth.','2024'),('hurricane-sat.jpg','Report','Taking Stock: Heat Impacts on the Regional Economy Through 2060','With the resiliency program.','2021'),('cover-region.jpg','Strategy','Comprehensive Economic Development Strategy','2026 update.','2026')],
    news=[('2026-11-23','TBRPC Honored With 2026 Impact Award From NADO'),('2026-11-19','Award of Merit for the Economic Analysis of Multi-Use Trails'),('2026-08-06','TBRPC Launches New Data Center Hub to Support Local Governments'),('2026-01-15','2026 CEDS Update Adopted')],
    meetings=[('Feb','5','Committee','Economic Prosperity Advisory Committee (inaugural meeting)','Friday, February 5, 10:00 a.m. · Council Chambers and Online (Zoom)')]),
- 'civictech': dict(title='Civic Technology', hero='clearwater.jpg', lead='3D visualization, augmented reality, and StoryMaps for plans and storm scenarios.',
-   body=["Civic Technology is the Council's visualization studio. It builds 3D flythroughs, augmented reality experiences, StoryMaps, and the Project Phoenix hurricane simulation so residents and officials can see how a plan or a storm would affect their streets.","Under the Initiatives Plan the program is adding a menu of 3D and AR services for member governments, a Regional Geospatial Technologies work group, a drone program, and quarterly newsletters on tools and workflows."],
-   contact=('Sarah Vitale, AICP','Director of Civic Technology','727-570-5151 ext. 27 · sarah@tbrpc.org'),
-   subs=[('clearwater.jpg','Planning and Design Visualization','3D flythroughs, renderings, and on-site AR.','tools.html'),('datacenter.jpg','Data Center Resource Hub','Guidance for local governments weighing proposals.','#'),('phoenix.jpg','Project Phoenix','Hurricane simulation for emergency managers.','project.html'),('cover-hub.jpg','StoryMaps and Resource Hubs','Narrative reports built from maps and media.','tools.html'),('pier.jpg','Drone Program','Launching under the Initiatives Plan.','#'),('cover-initiatives.jpg','Civic Tech Survey','Tell us which tools your government needs.','#')],
-   projects=[('clearwater.jpg','3D · AR','Visualizing Downtown Clearwater','Flythrough and on-site augmented reality for the downtown redevelopment plan.','2026'),('cover-hub.jpg','StoryMap','Southwest Florida Resiliency Hub','StoryMaps and open data for the Southwest Florida Regional Planning Council.','2026'),('skyline.jpg','Animation','Clearwater US 19 Corridor Animations','Animated concepts for the corridor.','2023'),('pier.jpg','Concept','New Port Richey Conceptual Master Plan and Main Street Visioning','Downtown concepts and community visioning.','2021'),('datacenter.jpg','Plan','Largo Medical Arts District Strategic Plan','A strategic plan for the district.','2022'),('seagrass.jpg','3D','3D Sea Level Rise Models','Projected water on real streets.','2020')],
-   news=[('2026-09-29','Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality'),('2026-09-29','Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'),('2026-04-09','Port Richey Waterfront Parks: Workshop Findings and Conceptual Planning')],
-   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)')]),
- 'maps': dict(title='Maps and Data', hero='map.jpg', lead='Regional GIS data, web maps, and custom analysis for member governments.',
-   body=["The Council maintains regional data for all member governments: the GeoHub of authoritative GIS layers for all six counties, the open data portal, and the Regional Information Center with its regional indicators.","The GIS team also does custom analysis for members, from canopy studies to flood exposure to site selection, and builds the web maps and dashboards that put the results in front of the public."],
-   contact=('Ashley Mott, GISP','GIS Director','727-570-5151 ext. 70 · ashley@tbrpc.org'),
-   subs=[('map.jpg','Regional GeoHub','GIS layers and downloads for six counties.','#'),('cover-hub.jpg','Web Maps and StoryMaps','Interactive maps, dashboards, and StoryMaps for public use.','tools.html'),('vital-signs.html','Regional Indicators','Indicators pulled from source APIs.','vital-signs.html'),('cover-ready.jpg','Tampa Bay Regional GIS Data and Technology Group','Quarterly meeting of regional GIS staff.','#'),('cover-roadmap.jpg','Resilience Roadmap','Adaptation projects, mapped.','#'),('dri.html','DRI Boundaries','Developments of Regional Impact in the GeoHub.','dri.html')],
-   projects=[('map.jpg','StoryMap','About the TBRPC','The Council\u2019s history and work, told in a StoryMap.','2023'),('seagrass.jpg','StoryMap','Decline of Seagrasses','Mapping seagrass change in Tampa Bay.','2023'),('cover-ready.jpg','Tool','TBRIC: Tampa Bay Regional Information Center','The data hub behind Live Data.','2023'),('oaks.jpg','Analysis','Tree Canopy Change Detection','Satellite analysis behind the regional canopy study.','2026')],
-   news=[('2026-10-12','Tree Canopy Study Maps Where the Region Is Losing Shade'),('2026-09-14','Resilience Roadmap Launches'),('2026-05-01','GeoHub Adds 2025 Parcel and Flood Layers')],
-   meetings=[('Feb','12','Work Group','Regional Geospatial Technologies Work Group','Thursday, 2:00 p.m. · Online (Zoom)')]),
+ 'data': dict(title='Data & Technology', hero='map.jpg', lead='Regional GIS data, open maps, 3D visualization, and StoryMaps for member governments and the public.',
+   body=["Data & Technology brings together the Council's GIS team and its Civic Technology studio. One side builds and maintains the region's shared data; the other turns that data into maps, models, and stories people can see and use.", 'Geographic Information Systems maintains the GeoHub of authoritative GIS layers for all six counties, the open data portal, and the Regional Information Center with its regional indicators. The GIS team also does custom analysis for members, from canopy studies to flood exposure to site selection.', 'Civic Technology builds 3D flythroughs, augmented reality experiences, StoryMaps, and the Project Phoenix hurricane simulation so residents and officials can see how a plan or a storm would affect their streets. Under the Initiatives Plan it is adding 3D and AR services for member governments, a drone program, and quarterly newsletters on tools and workflows.'],
+   contact=('Sarah Vitale, AICP', 'Director of Civic Technology', '727-570-5151 ext. 27 · sarah@tbrpc.org'),
+   contacts=[('Ashley Mott, GISP', 'GIS Director', '727-570-5151 ext. 70 · ashley@tbrpc.org'),('Sarah Vitale, AICP', 'Director of Civic Technology', '727-570-5151 ext. 27 · sarah@tbrpc.org')],
+   subs=[('map.jpg', 'Regional GeoHub', 'GIS layers and downloads for six counties.', '#'), ('cover-hub.jpg', 'Web Maps and StoryMaps', 'Interactive maps, dashboards, and StoryMaps for public use.', 'tools.html'), ('vital-signs.html', 'Regional Indicators', 'Indicators pulled from source APIs.', 'vital-signs.html'), ('cover-ready.jpg', 'Tampa Bay Regional GIS Data and Technology Group', 'Quarterly meeting of regional GIS staff.', '#'), ('cover-roadmap.jpg', 'Resilience Roadmap', 'Adaptation projects, mapped.', '#'), ('dri.html', 'DRI Boundaries', 'Developments of Regional Impact in the GeoHub.', 'dri.html'), ('clearwater.jpg', 'Planning and Design Visualization', '3D flythroughs, renderings, and on-site AR.', 'tools.html'), ('datacenter.jpg', 'Data Center Resource Hub', 'Guidance for local governments weighing proposals.', '#'), ('phoenix.jpg', 'Project Phoenix', 'Hurricane simulation for emergency managers.', 'project.html'), ('cover-hub.jpg', 'StoryMaps and Resource Hubs', 'Narrative reports built from maps and media.', 'tools.html'), ('pier.jpg', 'Drone Program', 'Launching under the Initiatives Plan.', '#'), ('cover-initiatives.jpg', 'Civic Tech Survey', 'Tell us which tools your government needs.', '#')],
+   projects=[('clearwater.jpg', '3D · AR', 'Visualizing Downtown Clearwater', 'Flythrough and on-site augmented reality for the downtown redevelopment plan.', '2026'), ('cover-hub.jpg', 'StoryMap', 'Southwest Florida Resiliency Hub', 'StoryMaps and open data for the Southwest Florida Regional Planning Council.', '2026'), ('oaks.jpg', 'Analysis', 'Tree Canopy Change Detection', 'Satellite analysis behind the regional canopy study.', '2026'), ('skyline.jpg', 'Animation', 'Clearwater US 19 Corridor Animations', 'Animated concepts for the corridor.', '2023'), ('seagrass.jpg', 'StoryMap', 'Decline of Seagrasses', 'Mapping seagrass change in Tampa Bay.', '2023'), ('pier.jpg', 'Concept', 'New Port Richey Conceptual Master Plan and Main Street Visioning', 'Downtown concepts and community visioning.', '2021')],
+   news=[('2026-10-12', 'Tree Canopy Study Maps Where the Region Is Losing Shade'), ('2026-09-29', 'Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality'), ('2026-09-29', 'Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps'), ('2026-09-14', 'Resilience Roadmap Launches')],
+   meetings=[('Feb', '12', 'Work Group', 'Regional Geospatial Technologies Work Group', 'Thursday, 2:00 p.m. · Online (Zoom)')]),
 }
 # Tabs per program: (title exactly as in PROGRAMS subs, slug, tab label). Shared sub-programs live under one
 # program only; the other program lists them under Related.
@@ -3654,18 +3639,16 @@ SUB_TABS = {
  'emergency': [('Disaster Preparedness and Recovery','preparedness','Preparedness and Recovery'),('Project Phoenix Hurricane Simulation','phoenix','Project Phoenix'),('Hazard Mitigation and Vulnerability Assessments','mitigation','Hazard Mitigation'),('Local Emergency Planning Committee','lepc','LEPC'),('Hurricane Resource Hub','hurricane-hub','Hurricane Hub'),('Disaster Recovery Hub','recovery-hub','Recovery Hub')],
  'environment': [('Agency on Bay and Coastal Management','abcm','ABCM'),('Stormwater Outreach and Education Funding','stormwater-grants','Stormwater Grants'),('Stormwater Management Public Education and Training Committee','stormwater-committee','Stormwater Committee'),('Bay Soundings','bay-soundings','Bay Soundings'),('Clean Air Tampa Bay Climate Action Plan','clean-air','Clean Air Tampa Bay')],
  'economy': [('Economic Development District (CEDS and EDA)','edd','Development District'),('Economic and Fiscal Impact Analysis','impact-analysis','Impact Analysis'),('Business Continuity and Disaster Recovery','business-continuity','Business Continuity'),('Data Center Resource Hub','data-centers','Data Center Hub'),('Economic Prosperity Advisory Committee','prosperity-committee','Prosperity Committee')],
- 'civictech': [('Planning and Design Visualization','visualization','Design Visualization'),('StoryMaps and Resource Hubs','storymaps','StoryMaps and Hubs'),('Drone Program','drones','Drone Program'),('Civic Tech Survey','survey','Civic Tech Survey')],
- 'maps': [('Regional GeoHub','geohub','Regional GeoHub'),('Web Maps and StoryMaps','web-maps','Web Maps'),('Regional Indicators','indicators','Regional Indicators'),('Tampa Bay Regional GIS Data and Technology Group','gis-group','GIS Data Group'),('Resilience Roadmap','roadmap','Resilience Roadmap'),('DRI Boundaries','dri','DRI Boundaries')],
+ 'data': [('Regional GeoHub','geohub','GeoHub'),('Web Maps and StoryMaps','web-maps','Web Maps'),('Regional Indicators','indicators','Indicators'),('Tampa Bay Regional GIS Data and Technology Group','gis-group','GIS Group'),('Resilience Roadmap','roadmap','Roadmap'),('DRI Boundaries','dri','DRI'),('Planning and Design Visualization','visualization','Visualization'),('StoryMaps and Resource Hubs','storymaps','StoryMaps'),('Drone Program','drones','Drones'),('Civic Tech Survey','survey','Survey')],
 }
 MERGED_SUBS = {('environment','abcm'): 'committee'}  # built by committee_page instead  # sub-programs whose page is a committee page
 def sub_href(key, slug): return f'program-{key}-{slug}.html'
 SUB_RELATED = {
  'environment': [('Tampa Bay Coastal Master Plan', sub_href('resiliency','coastal-master-plan'))],
- 'economy': [('Regional Indicators', sub_href('maps','indicators'))],
- 'civictech': [('Project Phoenix', sub_href('emergency','phoenix')),('Data Center Resource Hub', sub_href('economy','data-centers'))],
- 'resiliency': [('Resilience Roadmap', sub_href('maps','roadmap'))],
+ 'economy': [('Regional Indicators', sub_href('data','indicators'))],
+ 'data': [('Vulnerability Assessments', sub_href('resiliency','vulnerability')),('Project Phoenix', sub_href('emergency','phoenix')),('Data Center Resource Hub', sub_href('economy','data-centers'))],
+ 'resiliency': [('Resilience Roadmap', sub_href('data','roadmap'))],
  'emergency': [('Business Continuity', sub_href('economy','business-continuity'))],
- 'maps': [('Vulnerability Assessments', sub_href('resiliency','vulnerability'))],
 }
 # Researched content per sub-page, keyed (program, slug); filled from the fact-checked drafts.
 import json as _json
@@ -3743,14 +3726,19 @@ def ptabs(key, d, cur_slug=None):
     return f'<nav class="ptabs" aria-label="{d["title"]} sections"><ul>{lis}</ul></nav>{js}'
 # Sub-pages whose contact differs from the program's
 SUB_CONTACT = {('environment','clean-air'): ('Savanah Battreall','Sustainability Planner','727-570-5151 ext. 31 · savanah@tbrpc.org')}
+_GIS = ('Ashley Mott, GISP','GIS Director','727-570-5151 ext. 70 · ashley@tbrpc.org')
+SUB_CONTACT.update({('data', sl): _GIS for sl in ('geohub','web-maps','indicators','gis-group','roadmap','dri')})
 def contact_box(d):
-    cn, ct, cp = d['contact']; ini = ''.join(w[0] for w in cn.split()[:2])
-    return f'<div class="contact"><div class="who">{(f'<img class="av" src="{staff_photo(cn)}" alt="" width="56" height="56">' if staff_photo(cn) else f'<span class="av" aria-hidden="true">{ini}</span>')}<div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div><a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
+    who = ''
+    for cn, ct, cp in (d.get('contacts') or [d['contact']]):
+        ini = ''.join(w[0] for w in cn.split()[:2])
+        who += f'<div class="who">{(f'<img class="av" src="{staff_photo(cn)}" alt="" width="56" height="56">' if staff_photo(cn) else f'<span class="av" aria-hidden="true">{ini}</span>')}<div><b>{cn}</b><span>{ct}</span><span>{cp}</span></div></div>'
+    return f'<div class="contact">{who}<a class="btn btn-outline" href="staff.html">Program Staff</a></div>'
 def rel_box(heading, links):
     if not links: return ''
     lis = ''.join(f'<li><a href="{h}">{t}{SVG_ARROW}</a></li>' for t, h in links)
     return f'<div class="rel"><h2>{heading}</h2><ul>{lis}</ul></div>'
-PROG_SUB_ALL=[('All Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html')]
+PROG_SUB_ALL=[('All Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Data & Technology','program-data.html'),('Projects','projects.html')]
 def prog_sub(cur): return [(t,h,t==cur) for t,h in PROG_SUB_ALL]
 def program_page(key,d):
     cn,ct,cp=d['contact']; ini=''.join(w[0] for w in cn.split()[:2]) if 'confirmed' not in cn else '?'
@@ -3773,7 +3761,13 @@ def program_page(key,d):
 """
     (OUT/f'program-{key}.html').write_text(page(f"{d['title']} | TBRPC Concept B", f"Concept B, {d['title']} program page. Content drawn from the live site and the Initiatives Plan; contacts marked to be confirmed need staff review.", PROG_CSS + NARROW_CSS + VAL_CSS, '<!--wide-->' + body + EMAIL_BAND, '', prog_sub(d['title'])))
 for k,d in PROGRAMS.items(): program_page(k,d)
-print('built 6 program pages')
+print(f'built {len(PROGRAMS)} program pages')
+# Civic Technology and Maps and Data merged into Data & Technology: old addresses forward to the new pages
+def _moved(old, new, name):
+    (OUT/old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><p>This page has moved to <a href="{new}">{name}</a>.</p></body></html>')
+for _old in ('civictech', 'maps'): _moved(f'program-{_old}.html', 'program-data.html', 'Data & Technology')
+for _slug in ('visualization','storymaps','drones','survey'): _moved(f'program-civictech-{_slug}.html', f'program-data-{_slug}.html', 'Data & Technology')
+for _slug in ('geohub','web-maps','indicators','gis-group','roadmap','dri'): _moved(f'program-maps-{_slug}.html', f'program-data-{_slug}.html', 'Data & Technology')
 
 # ============================================================ DEVELOPMENT DISTRICT (CEDS) EXTRAS
 CEDS_GOALS = [
@@ -3951,7 +3945,7 @@ def sub_page(key, d, src_title, slug, tab):
     if vk: secs.append(('value', 'Why It Matters', value_doc(vk)))
     body = f"""
   <section class="page-hero has-tabs" aria-labelledby="ph"><img src="img/{d['hero']}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("What We Do","services.html"),(d['title'],f"program-{key}.html"),(title,None))}<h1 id="ph">{title}</h1><p>{lede}</p>{ptabs(key,d,slug)}</div></section>
-  {doc_layout(secs, contact_box(dict(d, contact=SUB_CONTACT.get((key, slug), d["contact"]))) + rel_box("Related", rel))}
+  {doc_layout(secs, contact_box(dict(d, contacts=None, contact=SUB_CONTACT.get((key, slug), d["contact"]))) + rel_box("Related", rel))}
   {CEDS_EXTRA if (key, slug) == ('economy', 'edd') else ''}
   {proj_html}
 """
@@ -4353,7 +4347,7 @@ PROJECT = f"""
       <h2>Deliverables</h2>
       <ul class="cards3" style="margin-top:1rem"><li><img src="img/phoenix.jpg" alt="" width="700" height="462"><div class="body"><span class="kind">Video</span><h3><a href="recording.html">Project Phoenix 2.0: The Simulation</a></h3><p>12-minute visualization of the modeled storm.</p></div></li><li><img src="img/hurricane-sat.jpg" alt="" width="700" height="438"><div class="body"><span class="kind">Report</span><h3><a href="#">After-Action Report</a></h3><p>Findings from the April 2026 regional exercise.</p></div></li><li><img src="img/flooding.jpg" alt="" width="700" height="438"><div class="body"><span class="kind">Toolkit</span><h3><a href="#">Exercise Package</a></h3><p>Facilitator guide, injects, and evaluation forms.</p></div></li></ul>
     </div>
-    <aside class="side-box"><h2>Project Details</h2><dl><dt>Status</dt><dd><span class="pill open">Active</span></dd><dt>Program</dt><dd><a href="program-emergency.html">Emergency Management</a>, <a href="program-civictech.html">Civic Technology</a></dd><dt>Area</dt><dd>Region-wide, six counties</dd><dt>Years</dt><dd>2025 to 2027</dd><dt>Partners</dt><dd>County emergency management agencies, Florida Division of Emergency Management, National Weather Service Tampa Bay</dd><dt>Funding</dt><dd>HMEP grant and member contributions</dd><dt>Contact</dt><dd>Amy Bidwell, 727-570-5151 ext. 34</dd><dt>Tags</dt><dd>{tagset(['Hurricanes','Preparedness','Evacuation'],'Emergency Management','LEPC','Project Phoenix')}</dd></dl><hr><a class="btn btn-dark" href="request-assistance.html">Run Phoenix in Your County</a><a class="btn btn-outline" href="documents.html">Everything Tagged Project Phoenix</a></aside>
+    <aside class="side-box"><h2>Project Details</h2><dl><dt>Status</dt><dd><span class="pill open">Active</span></dd><dt>Program</dt><dd><a href="program-emergency.html">Emergency Management</a>, <a href="program-data.html">Data &amp; Technology</a></dd><dt>Area</dt><dd>Region-wide, six counties</dd><dt>Years</dt><dd>2025 to 2027</dd><dt>Partners</dt><dd>County emergency management agencies, Florida Division of Emergency Management, National Weather Service Tampa Bay</dd><dt>Funding</dt><dd>HMEP grant and member contributions</dd><dt>Contact</dt><dd>Amy Bidwell, 727-570-5151 ext. 34</dd><dt>Tags</dt><dd>{tagset(['Hurricanes','Preparedness','Evacuation'],'Emergency Management','LEPC','Project Phoenix')}</dd></dl><hr><a class="btn btn-dark" href="request-assistance.html">Run Phoenix in Your County</a><a class="btn btn-outline" href="documents.html">Everything Tagged Project Phoenix</a></aside>
   </div>
 """
 (OUT/'project.html').write_text(page('Project Phoenix 2.0 | TBRPC Concept B','Concept B, single project template. Narrative details are illustrative.',SINGLE_CSS,PROJECT,'',PROJ_SUB))
@@ -4536,7 +4530,7 @@ CAREERS_SECS = [
   <p>If no current opening fits your experience, sign up for job alerts to hear about new positions first.</p>
   <table class="tbl"><thead><tr><th>Position</th><th>Program</th><th>Type</th><th>Closes</th></tr></thead><tbody>
    <tr><td><a href="job.html">Resiliency Planner</a></td><td>Resiliency and Emergency Management</td><td>Full time</td><td>January 9, 2027</td></tr>
-   <tr><td><a href="job.html">GIS Analyst</a></td><td>Maps and Data</td><td>Full time</td><td>January 16, 2027</td></tr>
+   <tr><td><a href="job.html">GIS Analyst</a></td><td>Data &amp; Technology</td><td>Full time</td><td>January 16, 2027</td></tr>
    <tr><td><a href="job.html">Planning Intern, Spring 2027</a></td><td>All programs</td><td>Paid internship</td><td>December 19, 2026</td></tr>
   </tbody></table>
   <p style="margin-top:1rem">Paid internships are offered each semester for students in planning, GIS, public administration, environmental science, and communications.</p>
@@ -5119,7 +5113,7 @@ RES = f"""
   <div class="wrap two-col">
     <div class="prose"><img class="art-img" src="img/oaks.jpg" alt="A road shaded by a canopy of live oaks" width="900" height="594" style="margin-bottom:1.5rem"><h2 style="margin-top:0">Summary</h2><p>The first region-wide assessment of tree canopy across the six counties, built from 2024 satellite imagery and county inventories. The study finds canopy cover of 29 percent in the urban core, down two points since 2016, with the steepest losses in fast-growing suburbs of Pasco and Manatee counties. It recommends canopy goals for each member government, a shared planting priority map, and a regional nursery agreement.</p><h2>Contents</h2><ol><li>Methods and data sources</li><li>Canopy cover by county and municipality</li><li>Change since 2016</li><li>Heat, stormwater, and property value benefits</li><li>Management practices in use today</li><li>Opportunities for growth and recommendations</li></ol><p><a class="btn btn-dark" href="#">Download PDF (12 MB)</a> <a class="btn btn-outline" href="#" style="margin-left:.5rem">Read as HTML</a></p>
     <h2>Related</h2><ul class="cards3" style="margin-top:1rem">{card3('council.jpg','Recording','Council Meeting, October 12, 2026','Canopy study findings presented to the Council.','1:42:10','recording.html')}{card3('oaks.jpg','StoryMap','The Regional Tree Canopy','Where the canopy is growing and thinning.','Resources','tools.html')}{card3('vital-signs.html'.replace('vital-signs.html','heron.jpg'),'Indicator','Tree Canopy, Urban Core','29%, down 2 points since 2016.','Regional Information Center','vital-signs.html')}</ul></div>
-    <aside class="side-box"><h2>Details</h2><dl><dt>Type</dt><dd>Report</dd><dt>Program</dt><dd><a href="program-environment.html">Environmental Planning</a>, <a href="program-maps.html">Maps and Data</a></dd><dt>Committee</dt><dd><a href="program-environment-abcm.html">Agency on Bay and Coastal Management</a></dd><dt>Project</dt><dd><a href="project.html">Tree Canopy Study</a></dd><dt>Partners</dt><dd>Six county governments, University of South Florida</dd><dt>Author</dt><dd>TBRPC Environmental Planning and GIS</dd><dt>Tags</dt><dd>{tagset(['Tree Canopy','Heat','Stormwater'],'Environment','ABCM','Tree Canopy Study')}</dd></dl><hr><a class="btn btn-outline" href="documents.html">Everything Tagged Tree Canopy</a><a class="btn btn-outline" href="#">Cite This Report</a></aside>
+    <aside class="side-box"><h2>Details</h2><dl><dt>Type</dt><dd>Report</dd><dt>Program</dt><dd><a href="program-environment.html">Environmental Planning</a>, <a href="program-data.html">Data &amp; Technology</a></dd><dt>Committee</dt><dd><a href="program-environment-abcm.html">Agency on Bay and Coastal Management</a></dd><dt>Project</dt><dd><a href="project.html">Tree Canopy Study</a></dd><dt>Partners</dt><dd>Six county governments, University of South Florida</dd><dt>Author</dt><dd>TBRPC Environmental Planning and GIS</dd><dt>Tags</dt><dd>{tagset(['Tree Canopy','Heat','Stormwater'],'Environment','ABCM','Tree Canopy Study')}</dd></dl><hr><a class="btn btn-outline" href="documents.html">Everything Tagged Tree Canopy</a><a class="btn btn-outline" href="#">Cite This Report</a></aside>
   </div>
 """
 (OUT/'resource.html').write_text(page('Tampa Bay Regional Tree Canopy Study | TBRPC Concept B','Concept B, single resource template showing the shared tag model: topic, program, committee, and project tags link across the site.',SINGLE_CSS,RES,'tools',[(t,h,t=='Plans, Documents and Reports') for t,h,_ in TOOLS_SUB]))
@@ -5187,7 +5181,7 @@ TA = f"""
 
 SITEMAP_DATA = [
  ('About',[('Who We Are','about.html'),('What Guides Us','guides.html'),('Our Members','members.html'),('Membership Benefits','membership.html'),('Leadership','leadership.html'),('Staff Directory','staff.html'),('Careers','careers.html'),('Requests for Proposals','rfps.html'),('Brand Center','brand.html'),('Reserve the Council Chambers','meeting-space.html'),('Contact','contact.html')]),
- ('What We Do',[('Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Civic Technology','program-civictech.html'),('Maps and Data','program-maps.html'),('Projects','projects.html'),('Request Technical Assistance','request-assistance.html')]),
+ ('What We Do',[('Services','services.html'),('Resiliency Planning','program-resiliency.html'),('Emergency Management','program-emergency.html'),('Environmental Planning','program-environment.html'),('Economic Development','program-economy.html'),('Data & Technology','program-data.html'),('Projects','projects.html'),('Request Technical Assistance','request-assistance.html')]),
  ('Committees',[('Agency on Bay and Coastal Management','program-environment-abcm.html'),('Regional Resiliency Coalition','committee-coalition.html'),('Local Emergency Planning Committee','committee-lepc.html'),('Stormwater Education and Training Committee','committee-stormwater.html'),('Courtney Campbell Scenic Highway','committee-scenic.html'),('Get Involved','get-involved.html')]),
  ('News and Events',[('News Releases','news.html'),('Recently Published','recent.html'),('In the News','in-the-news.html'),('Newsletters','newsletters.html'),('Events and Meetings','events.html'),('Regional Resiliency Summit','summit.html'),('Future of the Region Awards','awards.html'),('Media Resources','media.html'),('Subscribe','subscribe.html')]),
  ('Resources',[('Resources','tools.html'),('Plans, Documents and Reports','documents.html'),('Videos and Recordings','videos.html'),('Example Recording','recording.html'),('Example Resource','resource.html')]),
@@ -5330,7 +5324,7 @@ RECENT = f"""
   {page_head('Recently Published','Everything the Council has posted, newest first: news, recordings, reports, projects, meeting materials, maps, and newsletters.',("News and Events","news.html"),("Recently Published",None))}
   <div class="wrap"><ul class="ifilters" aria-label="Filter by type"><li><button type="button" aria-pressed="true" data-k="all">All</button></li>{''.join(f'<li><button type="button" aria-pressed="false" data-k="{k}">{k}</button></li>' for k in KINDS)}</ul>{_feed()}
   <p style="margin:2rem 0 0"><a class="btn btn-outline" href="#">Load Older Updates</a> <a class="btn btn-outline" href="subscribe.html" style="margin-left:.5rem">Subscribe by Email</a> <a href="#" style="margin-left:1rem">RSS feed</a></p></div>
-  <script>(function(){{const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return; const names={{about:'About',council:'Governance',committees:'Committee',services:'Services',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',civictech:'Civic Technology',maps:'Maps and Data',resources:'Resources',ric:'Live Data',news:'News and Events'}};
+  <script>(function(){{const tag=new URLSearchParams(location.search).get('tag'); if(!tag) return; const names={{about:'About',council:'Governance',committees:'Committee',services:'Services',resiliency:'Resiliency Planning',emergency:'Emergency Management',environment:'Environmental Planning',economy:'Economic Development',data:'Data & Technology',resources:'Resources',ric:'Live Data',news:'News and Events'}};
   document.querySelectorAll('[data-tags]').forEach(li=>{{ if(!li.dataset.tags.split(' ').includes(tag)) li.hidden=true; }});
   document.querySelectorAll('.feed').forEach(f=>{{ if(![...f.querySelectorAll('li')].some(l=>!l.hidden)){{ const h=f.previousElementSibling; if(h&&/^H[23]$/.test(h.tagName)) h.hidden=true; f.hidden=true; }} }});
   const box=document.querySelector('.ifilters'); if(box){{ const p=document.createElement('p'); p.className='tagnote'; p.innerHTML='Showing '+(names[tag]||'tagged')+' updates · <a href="recent.html">Show all updates</a>'; box.after(p); }} }})();</script>

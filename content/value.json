@@ -83,13 +83,17 @@
    ]
   ]
  },
- "program:civictech": {
-  "title": "The Value of Seeing a Plan Before It Is Built",
-  "lede": "People support what they understand. 3D models, augmented reality, and StoryMaps help residents and officials see the same future before money is spent.",
-  "members": "Visualization and engagement tools at member cost that would otherwise require a specialized firm for each project.",
-  "public": "Clearer public meetings, and plans residents can explore on their own time.",
-  "region": "Better decisions, fewer surprises, and fewer costly redesigns after a project is approved. Confidence and trust are hard to price but easy to lose.",
+ "program:data": {
+  "title": "The Value of Shared Data and Clear Plans",
+  "lede": "Shared regional data is collected once and used everywhere. 3D models, augmented reality, and StoryMaps turn that data into plans people can see and understand before money is spent.",
+  "members": "Free regional GIS layers, custom data pulls for grants and plan updates, and visualization tools at member cost that would otherwise require a specialized firm for each project.",
+  "public": "Open maps and indicators that show how the region is changing, and plans residents can explore on their own time.",
+  "region": "One consistent picture of the region, better decisions, and fewer costly redesigns after a project is approved. Trust in shared numbers is hard to price but easy to lose.",
   "proof": [
+   [
+    "GeoHub",
+    "free regional data for anyone"
+   ],
    [
     "3D and AR",
     "visualization for plans and storm scenarios"
@@ -97,31 +101,6 @@
    [
     "StoryMaps",
     "and resource hubs for the public"
-   ],
-   [
-    "Drone",
-    "imagery for planning and recovery"
-   ]
-  ]
- },
- "program:maps": {
-  "title": "The Value of Shared Regional Data",
-  "lede": "When every city collects the same data alone, the region pays for it many times. Shared data is collected once and used everywhere.",
-  "members": "Free regional GIS layers, web maps, and custom data pulls for grant applications and comprehensive plan updates.",
-  "public": "Open maps and indicators that show how the region is changing, available to residents, students, businesses, and reporters.",
-  "region": "One consistent picture of the region, so partners argue about solutions instead of whose numbers are right.",
-  "proof": [
-   [
-    "GeoHub",
-    "free regional data for anyone"
-   ],
-   [
-    "Indicators",
-    "tracking how the region is changing"
-   ],
-   [
-    "GIS Group",
-    "data managers sharing methods and tools"
    ]
   ]
  },
@@ -296,7 +275,7 @@
    ]
   ]
  },
- "sub:civictech/visualization": {
+ "sub:data/visualization": {
   "title": "What Seeing a Plan First Is Worth",
   "lede": "A realistic 3D view can settle questions that hours of public comment cannot. Seeing a project before it is built prevents surprises and costly redesigns.",
   "members": "3D models, renderings, flythroughs, and flood visualization at member cost, without hiring a specialized firm for each project.",
@@ -317,7 +296,7 @@
    ]
   ]
  },
- "sub:civictech/storymaps": {
+ "sub:data/storymaps": {
   "title": "What Telling the Story Well Is Worth",
   "lede": "Good data does little if no one can understand it. StoryMaps and resource hubs put complex topics in plain view.",
   "members": "Custom StoryMaps, hubs, and web apps that explain plans and data to residents and officials, built by staff who know the region.",
@@ -338,7 +317,7 @@
    ]
   ]
  },
- "sub:civictech/drones": {
+ "sub:data/drones": {
   "title": "What a Regional Drone Program Could Be Worth",
   "lede": "Aerial imagery helps with planning, inspections, and storm damage assessment, but few small governments can run their own drone program.",
   "members": "Shared access to drone imagery and expertise without buying equipment, training pilots, and managing compliance alone.",
@@ -359,7 +338,7 @@
    ]
   ]
  },
- "sub:civictech/survey": {
+ "sub:data/survey": {
   "title": "Why Your Answers Matter",
   "lede": "The Civic Tech Program is built around what member governments actually need. Survey responses decide which tools and trainings come first.",
   "members": "Services and trainings shaped by your community's needs, not a one-size-fits-all menu.",
@@ -380,7 +359,7 @@
    ]
   ]
  },
- "sub:maps/geohub": {
+ "sub:data/geohub": {
   "title": "What Shared Regional Data Is Worth",
   "lede": "When every city collects the same data alone, the region pays for it many times. The GeoHub makes regional data free to everyone.",
   "members": "Free regional GIS data and tools to download before starting a new analysis or paying for data.",
@@ -401,7 +380,7 @@
    ]
   ]
  },
- "sub:maps/web-maps": {
+ "sub:data/web-maps": {
   "title": "What Putting Analysis in Front of People Is Worth",
   "lede": "Analysis locked in a report helps few people. Web maps and dashboards let anyone explore the findings.",
   "members": "Interactive maps and dashboards for Council programs, and help using regional flood tools in vulnerability assessments.",
@@ -422,7 +401,7 @@
    ]
   ]
  },
- "sub:maps/indicators": {
+ "sub:data/indicators": {
   "title": "What One Set of Regional Numbers Is Worth",
   "lede": "Plans, grant applications, and news stories are stronger when they start from the same figures. Regional Indicators gathers them in one place.",
   "members": "Current figures for grant applications and reports, each with its source, without pulling data from a dozen agencies.",
@@ -443,7 +422,7 @@
    ]
   ]
  },
- "sub:maps/gis-group": {
+ "sub:data/gis-group": {
   "title": "What a Regional GIS Network Is Worth",
   "lede": "GIS staff in small cities often work alone. A regional group connects them to peers, agencies, and universities.",
   "members": "Quarterly access to state and federal agencies, universities, and peers, and a place to solve data gaps together.",
@@ -464,7 +443,7 @@
    ]
   ]
  },
- "sub:maps/roadmap": {
+ "sub:data/roadmap": {
   "title": "What a Regional Project Inventory Is Worth",
   "lede": "Knowing what neighbors are already building helps every community avoid gaps and duplication.",
   "members": "A map of resiliency projects across the region to find partners, compare approaches, and strengthen grant applications.",
@@ -485,7 +464,7 @@
    ]
   ]
  },
- "sub:maps/dri": {
+ "sub:data/dri": {
   "title": "What Easy Answers on DRIs Are Worth",
   "lede": "Questions about Developments of Regional Impact still come up in property sales and permitting. A public map answers many of them in minutes.",
   "members": "Fewer staff hours spent answering DRI questions, with a map layer anyone can check first.",
