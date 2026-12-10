@@ -10,19 +10,30 @@ Every Recent Projects post uses the **Single Project** template. It draws the ba
 4. Set the **Title**, the **Featured image**, the **Recent Projects** category, and the **tags**: program, status if not finished, and county.
 5. Publish, then clear the WP Engine cache.
 
-What's in the starter, in order:
+The starter works for **finished and current projects**. Each bracket says what to write for each case. Use your judgment, and delete anything that doesn't apply.
 
-| Section | What to write |
-|---|---|
-| First paragraph | One or two sentences: what the project is, who it was for, and why it matters |
-| Buttons | **Download the Report** (Document Library link) and one more link: a StoryMap, dashboard, video, or partner site |
-| Quote block | An award, one line (delete if none) |
-| About the Project | Two short paragraphs: why the project happened, then what the Council did and how |
-| Key Findings | Three to five one-sentence bullets. For a tool, rename the heading "What It Does". |
-| What We Delivered | The products: reports, maps, data, tools, workshops |
-| **Project Details** | One bullet per line, each starting with a bold label and a colon: **Type:**, **Timeline:**, **Partners:**, **Funding:**, **Client:**. For several partners, put each on its own line with Shift+Enter. Any other label works too, like **Award:** or **Budget:**. Add **Area:** only to word the area differently from the county tags. |
-| Downloads | One bullet per file: the linked title, then its type and date (Report · PDF · March 2026) |
-| Questions? | The staff contact: name in bold, then title, email, and phone, each on its own line (Shift+Enter) |
+| Section | Finished project | Current project (upcoming, in progress, ongoing) |
+|---|---|---|
+| First paragraph | What it was, who it was for, and why it mattered | The same, in the present tense ("The Council is leading...") |
+| Buttons | **Download the Report** plus one more link | The most useful live link (draft plan, survey, dashboard, event), or delete |
+| Quote block | An award, one line, or delete | Usually delete |
+| About the Project | Why it happened, then what was done | Why it's happening, then what's being done |
+| Findings heading | "Key Findings" (study) or "What It Does" (tool) | "Project Goals" or "What We're Working On" |
+| Products heading | "What We Delivered" | "What We're Delivering," with "(expected spring 2027)" or "(complete)" after each item |
+| **Project Updates** | Delete | Dated lines, newest first: "**March 2027:** Draft plan released for public comment" |
+| **Project Details** | **Type**, **Timeline** ("2025 to 2026"), **Partners**, **Funding**, **Client** | The same, with **Timeline** "2025 to present" and a **Next Milestone** line |
+| Downloads | Every file, with type and date | Drafts as they come out, or delete until there's a file |
+| Questions? | Staff contact | Staff contact |
+
+Bold-label lines under Project Details become sidebar rows. Any label works: **Type:**, **Partners:**, **Next Milestone:**, **Budget:**. For several partners, put each on its own line with Shift+Enter. Add **Area:** only to word the area differently from the county tags.
+
+### Keeping a current project up to date
+- **Something happens:** add a line at the top of **Project Updates**, update **Next Milestone**, and add any new file under **Downloads**. Then click Update and clear the cache.
+- **Current projects show a Last Updated date** in the sidebar automatically, so visitors can see the post is kept up to date.
+- **When the project finishes:**
+  - Remove the status tag (`active-project` or `ongoing-project`). The post then shows **Completed** and moves to Completed on the Projects page.
+  - Then switch the headings to the finished wording, change Timeline to the final years, delete Next Milestone, and make the main button **Download the Report**.
+  - Project Updates can stay as a record or be deleted.
 
 Everything from **Project Details** down goes into the sidebar. Status, Program, Area, and Year come from the tags and the post date automatically.
 

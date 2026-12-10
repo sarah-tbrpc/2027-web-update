@@ -334,12 +334,15 @@ if(!img&&pid) get('posts/'+pid+'?_fields=featured_media').then(function(p){ retu
   if(!m) return; var s=m.media_details&&m.media_details.sizes||{}, u=(s['2048x2048']||s['1536x1536']||s.large||{}).source_url||m.source_url;
   var bg=document.createElement('div'); bg.className='sg-bg'; bg.style.backgroundImage="url('"+u+"')"; var h=R.querySelector('.sg-hero'); h.insertBefore(bg,h.firstChild); }).catch(function(){});
 var strip=function(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
-get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tags,featured_media').then(function(ps){
+get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,title,tags,featured_media').then(function(ps){
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
   if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
     var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
+  if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
+    lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
   var older=i>-1?ps[i+1]:null, newer=i>0?ps[i-1]:null, pn=PN;
   if(older||newer){ pn.querySelector('.sg-in').innerHTML=(older?'<a class="pv" href="'+older.link+'"><small><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous Project</small><b>'+esc(strip(older.title.rendered))+'</b></a>':'<span></span>')+
     (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
