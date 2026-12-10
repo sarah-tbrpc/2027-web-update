@@ -53,7 +53,8 @@
 #tbx-proj .pj-skel .pj-img,#tbx-proj .pj-skel i{background:linear-gradient(90deg,#EEF3F4 25%,#F7FAFB 50%,#EEF3F4 75%);background-size:200% 100%;animation:pjs 1.2s infinite}
 #tbx-proj .pj-skel i{display:block;height:.8rem;border-radius:4px;margin:.35rem 0}
 @keyframes pjs{to{background-position:-200% 0}}
-#tbx-proj .pj-more{display:flex;justify-content:center;margin:1.5rem 0 0}
+#tbx-proj .pj-more{display:flex;justify-content:center;margin:2rem 0}
+#tbx-proj .pj-more:not([hidden])+.pj-cta{margin-top:0}  /* same space above and below Show More */
 #tbx-proj [hidden]{display:none!important}
 #tbx-proj .pj-more button{text-transform:none!important;letter-spacing:0!important;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n);cursor:pointer}
 #tbx-proj .pj-more button:hover{background:var(--n);color:#fff}
