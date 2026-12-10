@@ -277,6 +277,8 @@ CSS = r"""
 #tbx-library .lr-new a svg{width:.8em;height:.8em;margin-left:.2rem;vertical-align:-.05em}
 #tbx-library .lr:hover h3 a{text-decoration:underline}
 #tbx-library .lr mark{background:#FCE7B4;color:inherit;padding:0 .05em}
+#tbx-library .lr-ev:empty{display:none}
+#tbx-library .lr-ev a{position:relative;z-index:1;color:var(--t);font-weight:600}
 #tbx-library .lr-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.45rem;font-size:.85rem;color:var(--ink2)}
 #tbx-library .lr-m button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.5}
 #tbx-library .lr-m button:hover{border-color:var(--t);color:var(--t)}
@@ -476,7 +478,7 @@ function row(d){
   const tags=d.programs.map(p=>`<button type="button" class="cm" style="--c:${C.programColor[p]||'#185568'}" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
     +d.committees.map(c=>`<button type="button" class="gp" data-f="comm" data-v="${esc(c)}" aria-label="Filter by group: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
-  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
+  return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${m&&d.meet?`<span class="lr-ev" data-u="${esc(d.url)}"></span>`:''}${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
 let fp,fc,fa;
 const pr=v=>{ const i=C.programOrder.indexOf(v); return i<0?99:i; }, isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Tampa Bay Regional Planning Council'?0:C.counties[v]?1:isCity(v)?2:1;
@@ -501,11 +503,34 @@ function run(){
   if(!docs.length) return;
   const r=docs.filter(d=>match(d));
   r.sort(S.sort==='az'?(a,b)=>a.title.localeCompare(b.title):S.sort==='old'?(a,b)=>(a.meet||a.date).localeCompare(b.meet||b.date):(a,b)=>(b.meet||b.date).localeCompare(a.meet||a.date));  /* by the date shown: meeting date for meeting materials */
-  $('tl-list').innerHTML=r.slice(0,S.shown).map(row).join('');
+  $('tl-list').innerHTML=r.slice(0,S.shown).map(row).join(''); events(r.slice(0,S.shown));
   $('tl-count').innerHTML=r.length?`Showing <b>${Math.min(S.shown,r.length)}</b> of <b>${r.length}</b> ${r.length===1?'document':'documents'}`:'';
   $('tl-empty').hidden=!!r.length; $('tl-more').hidden=r.length<=S.shown;
   $('tl-tabs').querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.type===S.type)); b.querySelector('.n').textContent=docs.filter(d=>(!b.dataset.type||d.type===b.dataset.type)&&match(d,'type')).length; });
   fp._count(); fc._count(); fa._count(); $('tl-qx').hidden=!S.q; chips(); sync();
+}
+/* meeting materials: time, format, and a link to the meeting's entry in the events calendar (The Events Calendar REST API),
+   matched by date and by the words in the title and group */
+const EVAPI=API.replace(/wp\/v2\/$/,'tribe/events/v1/'), EVD={}, EVgot={};
+const ALIAS={abcm:'agency bay coastal management',lepc:'local emergency planning',hmep:'hazardous materials emergency preparedness',ccshcac:'courtney campbell scenic highway corridor advisory',
+  cac:'corridor advisory',tbrpc:'council',ceds:'comprehensive economic development strategy',wg:'work group',tsrn:'sustainability resiliency network'};
+const EVSTOP=new Set('meeting meetings materials material agenda packet minutes and the of on for to a tampa bay regional quarterly'.split(' '));
+const etoks=t=>{ const w=(t.toLowerCase().replace(/&#8211;|&amp;|&#038;/g,' ').match(/[a-z0-9]+/g)||[]).flatMap(x=>ALIAS[x]?ALIAS[x].split(' '):[x]); return new Set(w.filter(x=>!EVSTOP.has(x)&&!/^\d+$/.test(x))); };
+const ampm=s=>{ const [h,m]=s.slice(11,16).split(':').map(Number); return (h%12||12)+(m?':'+String(m).padStart(2,'0'):':00')+(h<12?' a.m.':' p.m.'); };
+const FMT={'online-event':'Online','hybrid-event':'In Person & Online','in-person-event':'In Person'};
+async function evRange(a,b){ const k=a+b; if(EVgot[k]) return EVgot[k];
+  return EVgot[k]=(async()=>{ for(let pg=1;pg<20;pg++){ const r=await fetch(EVAPI+`events?start_date=${a}&end_date=${b} 23:59&per_page=50&page=${pg}`); if(!r.ok) break; const j=await r.json();
+      (j.events||[]).forEach(e=>{ const d=e.start_date.slice(0,10); (EVD[d]=EVD[d]||[]).some(x=>x.id===e.id)||EVD[d].push(e); }); if(!j.next_rest_url) break; } })().catch(()=>{}); }
+async function events(list){
+  const ms=list.filter(d=>d.type==='Meeting Materials'&&d.meet); if(!ms.length) return;
+  const ds=ms.map(d=>d.meet).sort(); await evRange(ds[0],ds[ds.length-1]);
+  ms.forEach(d=>{ const sp=[...document.querySelectorAll('#tl-list .lr-ev')].find(x=>x.dataset.u===d.url); if(!sp) return;
+    /* words in the document title count double; the group's name breaks ties */
+    const wt=etoks(d.title), wc=etoks(d.committees.join(' ')), c=(EVD[d.meet]||[]).filter(e=>!(e.categories||[]).some(x=>x.slug==='holidays'));
+    let best=null, bs=0; c.forEach(e=>{ const et=[...etoks(e.title)], n=2*et.filter(x=>wt.has(x)).length+et.filter(x=>wc.has(x)).length; if(n>bs){ bs=n; best=e; } });
+    if(!best||bs<(c.length===1?1:2)) return;
+    const f=(best.categories||[]).map(x=>FMT[x.slug]).filter(Boolean)[0];
+    sp.innerHTML=[best.all_day?'':ampm(best.start_date), f].filter(Boolean).map(esc).join(' · ')+` · <a href="${esc(best.url)}">Meeting Details</a>`; });
 }
 function render(){
   $('tl-load').hidden=true;
