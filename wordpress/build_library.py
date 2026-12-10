@@ -280,7 +280,7 @@ CSS = r"""
 #tbx-library .lr-ev:empty{display:none}
 #tbx-library .lr-ev{margin-left:-.25rem}
 #tbx-library .lr-ev a{position:relative;z-index:1;color:var(--t)!important;font-weight:600;text-decoration:none!important;border-bottom:1.5px solid transparent;cursor:pointer}
-#tbx-library .lr-ev a:hover,#tbx-library .lr-ev a:focus-visible{color:var(--n)!important;border-bottom-color:currentColor}
+#tbx-library .lr-ev a:hover,#tbx-library .lr-ev a:focus-visible{color:var(--t)!important;border-bottom-color:currentColor}
 /* the title is underlined when the row (which opens the document) is hovered, but not while a tag or Meeting Details is */
 #tbx-library .lr:has(.lr-ev a:hover,.lr-m button:hover) h3 a{text-decoration:none!important}
 #tbx-library .lr-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.45rem;font-size:.85rem;color:var(--ink2)}
