@@ -30,6 +30,8 @@ CONFIG = {
               ['Governance and Membership', 'Governance & Membership', '#0E2229', 'GOV']],
 
     # live document tags -> filters
+    # Program order matches the site menu (Data & Technology last).
+    'programOrder': ['Resiliency Planning', 'Emergency Management', 'Environmental Planning', 'Economic Development', 'Data & Technology'],
     'programTags': {'Economic Development': 'Economic Development', 'Emergency Preparedness': 'Emergency Management',
                     'Environmental Planning': 'Environmental Planning', 'Resiliency Planning': 'Resiliency Planning',
                     'Data & Technology': 'Data & Technology', 'Civic Technology': 'Data & Technology',
@@ -427,7 +429,7 @@ function classify(raw,tags,cats){
   tn.forEach(t=>{ if(/^(regional|region-?wide)$/i.test(t)) area.add('Regional'); const ck=Object.keys(C.counties).find(k=>{ const l=k.toLowerCase(), x=t.toLowerCase(); return l===x||l===x+' county'; }); if(ck) area.add(ck); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
   if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
-  return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
+  return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort((a,b)=>pr(a)-pr(b)),committees:comm.sort(),areas:[...area],
     url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
 }
 async function getAll(){
@@ -471,9 +473,9 @@ function row(d){
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
 let fp,fc,fa;
-const isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
+const pr=v=>{ const i=C.programOrder.indexOf(v); return i<0?99:i; }, isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
 function facet(box,key,skip,set,colors,nofold){
-  const vals=[...new Set(docs.flatMap(d=>d[key]))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+  const vals=[...new Set(docs.flatMap(d=>d[key]))].sort(key==='programs'?(a,b)=>pr(a)-pr(b)||a.localeCompare(b):(a,b)=>rank(a)-rank(b)||a.localeCompare(b));
   box.innerHTML=vals.map((v,i)=>`<label class="ck" data-v="${esc(v)}"${i>5&&!nofold?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6&&!nofold?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
   const more=box.querySelector('.more'), fold=o=>box.querySelectorAll('[data-extra]').forEach(l=>l.hidden=!o&&!l.querySelector('input').checked);
   if(more){ fold(false); more.onclick=()=>{ const o=more.getAttribute('aria-expanded')!=='true'; more.setAttribute('aria-expanded',o); more.textContent=o?'Show fewer':'Show all'; fold(o); }; }
