@@ -174,6 +174,8 @@
 #tbx-library .lr-m button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.5}
 #tbx-library .lr-m button:hover{border-color:var(--t);color:var(--t)}
 #tbx-library .lr-m .cm{border-left:4px solid var(--c)}
+#tbx-library .lr-m .gp{border:0;border-radius:999px;background:#EEF3F4;color:var(--ink2);padding:.15rem .65rem}
+#tbx-library .lr-m .gp:hover{background:#E1EAEC;color:var(--t)}
 #tbx-library .lr-open{align-self:center;display:inline-flex;align-items:center;gap:.3rem;color:var(--t);font-weight:700;font-size:.85rem;white-space:nowrap}
 #tbx-library .lr-open svg{width:14px;height:14px}
 #tbx-library .tl-moreb{display:flex;justify-content:center;margin-top:1.5rem}
@@ -332,7 +334,7 @@ function row(d){
   const m=d.type==='Meeting Materials', col=m?(C.committeeColor[d.committees[0]]||'#185568'):TYPE[d.type].color, dt=new Date(when(d)+'T12:00:00');
   const lead=m?`<div class="lr-date" style="background:${col}" aria-hidden="true"><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><b>${dt.getDate()}</b><i>${dt.getFullYear()}</i></div>`:`<div class="lr-ico" style="background:${col}" aria-hidden="true">${TYPE[d.type].icon}</div>`;
   const tags=d.programs.map(p=>`<button type="button" class="cm" style="--c:${C.programColor[p]||'#185568'}" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
-    +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by group: ${esc(c)}">${esc(c)}</button>`).join('');
+    +d.committees.map(c=>`<button type="button" class="gp" data-f="comm" data-v="${esc(c)}" aria-label="Filter by group: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
@@ -394,7 +396,7 @@ function render(){
     tbrrc:'Regional Resiliency Coalition','coalition-workgroups':'Regional Resiliency Coalition','emergency-preparedness':'Emergency Management'};
   const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag.replace(/-/g,' '), all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
     if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=t; $('tl-q').value=S.q; }
-  fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog,C.programColor); facet(fc,'committees','comm',S.comm,C.committeeColor); facet(fa,'areas','area',S.area,null,true);
+  fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm); facet(fa,'areas','area',S.area,null,true);
   run();
 }
 // events (set once)
