@@ -5512,7 +5512,7 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
   .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .cp-main .cvid figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.5rem}
-  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2;color:var(--teal);margin:0 0 1.1rem!important;padding-bottom:.7rem;border-bottom:3px solid var(--sun)}
+  .cp-aside>h2{display:inline-block;font-size:1.45rem!important;line-height:1.1!important;color:var(--teal);margin:0 0 1.25rem!important;padding-bottom:4px;border-bottom:3px solid #E59642}
   .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
   .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
   .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
