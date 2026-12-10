@@ -103,7 +103,7 @@ function shape(posts,media,ST){
     var tagged=Object.keys(C.county_tags).filter(function(k){ return has(C.county_tags[k]); });
     if(has(C.outside_tag)){ co=['Outside the Region']; cl='Outside the Region'; }
     else if(has(C.region_tag)){ co=Object.keys(C.county_tags); cl='Tampa Bay Region'; }
-    else if(tagged.length){ co=tagged; cl=tagged.length>3?'Multiple Counties':tagged.join(', '); }
+    else if(tagged.length){ co=tagged; cl=tagged.length>4?'Multiple Counties':tagged.join(', '); }
     else { co=county(t+' '+ex.slice(0,240)); cl=co.join(', '); }
     return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
   });

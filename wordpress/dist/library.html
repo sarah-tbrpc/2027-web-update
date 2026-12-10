@@ -290,7 +290,7 @@ function classify(raw,tags,cats){
   const prog=new Set(tn.filter(t=>C.programTags[t]).map(t=>C.programTags[t])); comm.forEach(c=>C.committeeProgram[c]&&prog.add(C.committeeProgram[c]));
   let type=meeting?'Meeting Materials':(cn.map(c=>typeByLabel[c.toLowerCase()]).find(k=>k&&k!=='Meeting Materials')||(C.titleType.find(([,p])=>re(p).test(title))||['Reports and Studies'])[0]);
   const area=new Set();
-  tn.forEach(t=>{ if(/^(regional|region-?wide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); if(C.counties[t+' County']) area.add(t+' County'); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
+  tn.forEach(t=>{ if(/^(regional|region-?wide)$/i.test(t)) area.add('Regional'); const ck=Object.keys(C.counties).find(k=>{ const l=k.toLowerCase(), x=t.toLowerCase(); return l===x||l===x+' county'; }); if(ck) area.add(ck); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
   if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
   return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
