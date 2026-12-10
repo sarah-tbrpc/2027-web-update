@@ -5516,7 +5516,13 @@ for slug, d in PROJECTS_RES.items():
     prog = d['program']; P = PROGRAMS[prog]; title = d['title']
     img = _proj_img(title, prog)
     deliv = ''.join(f'<li>{x}</li>' for x in d['deliverables'])
-    links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'])
+    # Partner, program, and request links already live in Project Details, so the Links list skips them
+    plink = {l['text']: l['href'] for l in d['links']}
+    def _dup(l):
+        h = l['href']
+        return l['text'] in d['partners'] or h.startswith('program-') or h in ('request-assistance.html', 'services.html') or l['text'] in ('Request Technical Assistance', P['title'])
+    partners = ', '.join(f'<a href="{plink[x]}">{x}</a>' if x in plink else x for x in d['partners'])
+    links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'] if not _dup(l))
     rel = [x for x in PROJECTS_RES.values() if x['program'] == prog and x['slug'] != slug][:3]
     rel_html = ''.join(card3(_proj_img(x['title'], prog), x['kind'], x['title'], x['summary'], x['year'], PROJECT_HREF.get(x['title'].replace('’', "'"), 'projects.html')) for x in rel)
     st = d['status']; stc = 's-' + st.split()[-1].lower()
@@ -5528,7 +5534,7 @@ for slug, d in PROJECTS_RES.items():
     {f'<section><h2>Links</h2><ul class="cp-links">{links}</ul></section>' if links else ''}
   </div>
   <aside class="side-box cp-aside"><h2>Project Details</h2>
-    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd><dt>Program</dt><dd><a href="program-{prog}.html">{P['title']}</a></dd><dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{', '.join(d['partners'])}</dd>" if d['partners'] else ''}</dl>
+    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd><dt>Program</dt><dd><a href="program-{prog}.html">{P['title']}</a></dd><dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
     <a class="btn btn-dark" href="request-assistance.html">Request Similar Work</a>
   </aside></div>
   {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More {P["title"]} Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}
