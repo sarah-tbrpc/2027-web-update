@@ -1,6 +1,6 @@
 # Recent Project Posts: Staff Guide
 
-Every Recent Projects post uses the **Single Project** template. It draws the banner, sidebar, previous/next links, and More Projects cards. Staff write plain content in the post, and the template formats it. Nobody pastes HTML into individual posts.
+Every Recent Projects post uses the **Single Project** template. It draws the banner, sidebar, previous/next links, and Related Projects cards. Staff write plain content in the post, and the template formats it. Nobody pastes HTML into individual posts.
 
 ## Writing a post (WordPress editor)
 

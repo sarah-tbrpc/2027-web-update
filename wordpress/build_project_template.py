@@ -19,7 +19,7 @@ Staff never touch the template. They write the post in the WordPress editor and 
 Posts that still carry the older pasted block (#tbx-post) keep that layout; only the banner and the
 footer parts are added.
 
-Previous / next and More Projects come from the Recent Projects category through the WordPress REST API.
+Previous / next and Related Projects come from the Recent Projects category through the WordPress REST API.
 """
 import json, os
 
@@ -45,6 +45,10 @@ CFG = {
                  'Pasco': 'pasco', 'Pinellas': 'pinellas'},
     'region_tag': 'region-wide',
     'outside_tag': 'outside-region',
+    # tag ids, for the Related Projects cards (the REST API gives ids, not slugs)
+    'ids': {'status': {'467': ['In Progress', 'active'], '468': ['Ongoing', 'ongoing']},
+            'counties': {'Citrus': 474, 'Hernando': 477, 'Hillsborough': 471, 'Manatee': 473, 'Pasco': 469, 'Pinellas': 470},
+            'region': 472, 'outside': 476},
 }
 
 CSS = r"""
@@ -135,8 +139,8 @@ CSS = r"""
 #tbx-single .sg-dl b{font-size:.95rem;line-height:1.35}
 #tbx-single .sg-dl a:hover b{text-decoration:underline}
 #tbx-single .sg-dl span{font-size:.82rem;color:var(--ink2)}
-#tbx-single .sg-req{display:flex;justify-content:center;width:100%;margin-top:1.4rem;background:#E59642!important;border-color:#E59642!important;color:#0E2229!important}
-#tbx-single .sg-req:hover{background:#F0AE65!important;border-color:#F0AE65!important}
+#tbx-single .sg-req{display:flex;justify-content:center;width:100%;margin-top:1.4rem;background:#E3A538!important;border-color:#E3A538!important;color:#0E2229!important}
+#tbx-single .sg-req:hover{background:#EDB650!important;border-color:#EDB650!important}
 /* older posts with the pasted block */
 #tbx-single.legacy #tbx-post{padding:0;max-width:none}
 /* previous / next */
@@ -147,20 +151,27 @@ CSS = r"""
 #tbx-single .sg-pn small{display:block;font:800 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:.3rem}
 #tbx-single .sg-pn b{font:900 1rem/1.35 var(--serif)}
 #tbx-single .sg-pn a:hover b{text-decoration:underline}
-/* more projects */
+/* related projects: same cards as the Projects page */
 #tbx-single .sg-more{background:var(--soft);padding:clamp(2.5rem,5vw,4rem) 0}
-#tbx-single .sg-more h2{font:900 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif)!important;color:var(--hd)!important;margin:0 0 1.5rem!important;letter-spacing:normal;text-transform:none}
-#tbx-single .sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-#tbx-single .sg-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--n)}
-#tbx-single .sg-card:hover{box-shadow:0 10px 24px rgba(14,34,41,.12)}
-#tbx-single .sg-card .im{aspect-ratio:3/2;background:#D6E1E4 center/cover no-repeat}
-#tbx-single .sg-card .tx{padding:1rem 1.1rem 1.2rem}
-#tbx-single .sg-card small{display:block;font:800 .7rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:.4rem}
-#tbx-single .sg-card b{font:900 1.02rem/1.35 var(--serif)}
-#tbx-single .sg-card:hover b{text-decoration:underline}
-#tbx-single .sg-all{display:inline-flex;margin-top:1.5rem;font-weight:700}
+#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 5px!important;border-bottom:4px solid #E59642;margin:0 0 1.5rem!important}
+#tbx-single .sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+#tbx-single .sg-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:box-shadow .15s,border-color .15s,transform .15s}
+#tbx-single .sg-card:hover,#tbx-single .sg-card:focus-visible{border-color:#B8CCD1;box-shadow:0 6px 18px rgba(14,34,41,.10);transform:translateY(-2px)}
+#tbx-single .sg-card .im{position:relative;aspect-ratio:16/9;background:var(--soft);overflow:hidden}
+#tbx-single .sg-card .im img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0}
+#tbx-single .sg-card .cs{position:absolute;top:.6rem;left:.6rem;padding:.22rem .5rem;border-radius:5px;font:800 .66rem/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:#fff;color:var(--n);box-shadow:0 1px 3px rgba(14,34,41,.25)}
+#tbx-single .sg-card .cs.active{background:#E59642;color:#0E2229}
+#tbx-single .sg-card .cs.ongoing{color:#18596B}
+#tbx-single .sg-card .tx{display:flex;flex-direction:column;gap:.3rem;padding:.75rem .9rem .8rem;flex:1}
+#tbx-single .sg-card .k{font:700 .7rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--t)}
+#tbx-single .sg-card b{font:700 1.02rem/1.3 var(--sans);color:var(--n)}
+#tbx-single .sg-card .co{margin-top:auto;padding-top:.35rem;font-size:.8rem;color:var(--ink2);display:flex;align-items:center;gap:.35rem}
+#tbx-single .sg-card .co svg{width:12px;height:12px;flex:none;color:var(--sun)}
+#tbx-single .sg-all-w{display:flex;justify-content:center;margin:1.5rem 0 0}
+#tbx-single .sg-all{display:inline-flex;align-items:center;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n)!important;text-decoration:none!important}
+#tbx-single .sg-all:hover{background:var(--n);color:#fff!important}
 @media(max-width:980px){#tbx-single .sg-grid{grid-template-columns:minmax(0,1fr)}#tbx-single .sg-aside{position:static}#tbx-single .sg-cards{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){#tbx-single .sg-cards{grid-template-columns:1fr}#tbx-single .sg-pn .sg-in{grid-template-columns:1fr}#tbx-single .sg-pn a.nx{justify-self:start;text-align:left}
+@media(max-width:600px){#tbx-single .sg-cards{grid-template-columns:1fr}#tbx-single .sg-card{flex-direction:row}#tbx-single .sg-card .im{flex:0 0 38%;aspect-ratio:auto;min-height:100%}#tbx-single .sg-card .tx{padding:.7rem .8rem}#tbx-single .sg-pn .sg-in{grid-template-columns:1fr}#tbx-single .sg-pn a.nx{justify-self:start;text-align:left}
   #tbx-single .sg-main .wp-block-button,#tbx-single .sg-main .wp-block-button__link{width:100%;justify-content:center}}
 """
 
@@ -192,7 +203,7 @@ R.innerHTML='<header class="sg-hero">'+(img?'<div class="sg-bg" style="backgroun
   '<h1>'+esc(title)+'</h1><p class="sg-meta">'+badge+(area?'<span>'+esc(area)+'</span>':'')+'</p></div></header>'+
   '<div class="sg-body"><div class="sg-in"><div class="sg-grid"><div class="sg-main"></div><aside class="sg-aside" aria-label="Project details"></aside></div></div></div>'+
   '<nav class="sg-pn" aria-label="More projects" hidden><div class="sg-in"></div></nav>'+
-  '<section class="sg-more" hidden><div class="sg-in"><h2>More Projects</h2><div class="sg-cards"></div><a class="sg-all" href="'+C.projects+'">See All Projects</a></div></section>';
+  '<section class="sg-more" hidden><div class="sg-in"><h2>Related Projects</h2><div class="sg-cards"></div><div class="sg-all-w"><a class="sg-all" href="'+C.projects+'">See All Projects</a></div></div></section>';
 var main=R.querySelector('.sg-main'), aside=R.querySelector('.sg-aside');
 
 var DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M13 11v7M9.5 14.5L13 18l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -273,9 +284,15 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tag
   var mids=pick.map(function(p){ return p.featured_media; }).filter(Boolean);
   return (mids.length?get('media?include='+mids.join(',')+'&per_page=10&_fields=id,source_url,media_details'):Promise.resolve([])).catch(function(){ return []; }).then(function(ms){
     var M={}; ms.forEach(function(m){ var s=m.media_details&&m.media_details.sizes||{}; M[m.id]=(s.medium_large||s.large||{}).source_url||m.source_url; });
+    var I=C.ids, PIN='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 4 0 0 0 2 4.4C2 7.4 6 11 6 11z" fill="currentColor"/><circle cx="6" cy="4.5" r="1.4" fill="#fff"/></svg>';
     R.querySelector('.sg-cards').innerHTML=pick.map(function(p){
       var pg=C.programs.filter(function(g){ return p.tags.some(function(t){ return g[2].indexOf(t)>-1; }); })[0];
-      return '<a class="sg-card" href="'+p.link+'"><span class="im"'+(M[p.featured_media]?' style="background-image:url(\''+esc(M[p.featured_media])+'\')"':'')+'></span><span class="tx">'+(pg?'<small>'+esc(pg[0])+'</small>':'')+'<b>'+esc(strip(p.title.rendered))+'</b></span></a>';
+      var sb=null; p.tags.forEach(function(t){ if(I.status[t]) sb=I.status[t]; });
+      var cs=Object.keys(I.counties).filter(function(k){ return p.tags.indexOf(I.counties[k])>-1; });
+      var ar=p.tags.indexOf(I.outside)>-1?'Outside the Region':p.tags.indexOf(I.region)>-1?'Tampa Bay Region':cs.length>4?'Multiple Counties':cs.join(', ');
+      return '<a class="sg-card" href="'+p.link+'"><span class="im">'+(M[p.featured_media]?'<img src="'+esc(M[p.featured_media])+'" alt="" loading="lazy" decoding="async">':'')+
+        (sb?'<span class="cs '+sb[1]+'">'+esc(sb[0])+'</span>':'')+'</span><span class="tx"><span class="k">'+esc((pg?pg[0]:'Project')+' · '+p.date.slice(0,4))+'</span>'+
+        '<b>'+esc(strip(p.title.rendered))+'</b>'+(ar?'<span class="co">'+PIN+esc(ar)+'</span>':'')+'</span></a>';
     }).join('');
     R.querySelector('.sg-more').hidden=false;
   });
