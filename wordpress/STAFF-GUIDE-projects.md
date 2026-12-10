@@ -23,4 +23,18 @@ Create these tags in Posts → Tags. The **slug** must match exactly:
 Upcoming, In Progress, and Ongoing projects get a badge on their picture. Any project without one of these tags counts as Completed and gets no badge. The All / Upcoming / In Progress / Ongoing / Completed buttons appear once at least one project has a status, and each button only appears if a project has that status. When a project finishes, remove its status tag. The older **Completed Project** tag (`completed-project`) still works but isn't needed.
 
 ## Area
-Area comes from place names in the title and the start of the post: county names, plus Clearwater, Largo, St. Petersburg, Dunedin (Pinellas), New Port Richey and Port Richey (Pasco), Brooksville (Hernando), Bradenton (Manatee). A post naming three or more counties, or none, shows as **Multiple Counties**. To place a project in a county, name the county in the title or first sentence.
+Set the Area with county tags. Create these tags once in Posts → Tags. The **slug** must match exactly:
+
+| Name | Slug |
+|---|---|
+| Citrus County | citrus-county |
+| Hernando County | hernando-county |
+| Hillsborough County | hillsborough-county |
+| Manatee County | manatee-county |
+| Pasco County | pasco-county |
+| Pinellas County | pinellas-county |
+| Region-Wide Project | region-wide-project |
+
+- Add one tag for each county the project covers. A project tagged Hillsborough, Pasco, and Pinellas shows "Hillsborough, Pasco, Pinellas" on its card and appears under each of those counties in the Area filter. Four or more counties show as "Multiple Counties" but still appear under each county.
+- Use **Region-Wide Project** for work that covers the whole region. The card says "Tampa Bay Region" and the project appears under every county.
+- County tags always win. Posts without any county tag fall back to place names in the title and the start of the post (county names, plus Clearwater, Largo, St. Petersburg, Dunedin, New Port Richey, Port Richey, Brooksville, and Bradenton). That guess can be wrong; for example, "Tampa-St. Petersburg-Clearwater MSA" reads as Pinellas only. Tag the post to fix it.

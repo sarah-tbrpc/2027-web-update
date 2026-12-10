@@ -32,7 +32,13 @@ CFG = {
         ['Economic Development', [420, 98]],
         ['Data & Technology', [461, 433]],
     ],
-    # Place names that put a project in a county; three or more counties, or none, means Multiple Counties
+    # County tags: staff add these to a post to set its Area. They override the place-name guess below.
+    # 'Region-Wide Project' puts the project under every county and labels the card "Tampa Bay Region".
+    'county_tags': {'Citrus': 'citrus-county', 'Hernando': 'hernando-county', 'Hillsborough': 'hillsborough-county',
+                    'Manatee': 'manatee-county', 'Pasco': 'pasco-county', 'Pinellas': 'pinellas-county'},
+    'region_tag': 'region-wide-project',
+    # Fallback for posts with no county tag: place names in the title and start of the excerpt.
+    # Three or more counties, or none, means Multiple Counties
     'counties': {
         'Citrus': ['citrus'], 'Hernando': ['hernando', 'brooksville'], 'Hillsborough': ['hillsborough'],
         'Manatee': ['manatee', 'bradenton'], 'Pasco': ['pasco', 'port richey', 'suncoast parkway'],
@@ -135,12 +141,17 @@ function shape(posts,media,ST){
     var progs=C.programs.filter(function(g){ return g[1].some(function(id){ return p.tags.indexOf(id)>-1; }); }).map(function(g){ return g[0]; });
     var m=media[p.featured_media];
     var st='', sb=''; C.status.forEach(function(x){ if(!st&&ST[x[1]]&&p.tags.indexOf(ST[x[1]])>-1){ st=x[0]; sb=x[2]; } }); if(!st) st='Completed';
-    return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:county(t+' '+ex.slice(0,240)),img:m||'',st:st,sb:sb};
+    var has=function(sl){ return ST[sl]&&p.tags.indexOf(ST[sl])>-1; }, co, cl;
+    var tagged=Object.keys(C.county_tags).filter(function(k){ return has(C.county_tags[k]); });
+    if(has(C.region_tag)){ co=Object.keys(C.county_tags); cl='Tampa Bay Region'; }
+    else if(tagged.length){ co=tagged; cl=tagged.length>3?'Multiple Counties':tagged.join(', '); }
+    else { co=county(t+' '+ex.slice(0,240)); cl=co.join(', '); }
+    return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
   });
 }
 function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
 function load(){
-  var ST={}, tags=get(API+'tags?per_page=20&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
+  var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag]).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
   return Promise.all([get(API+'posts?categories='+C.category+'&per_page=100&_fields=id,date,title,link,excerpt,tags,featured_media'),tags]).then(function(r){ var posts=r[0];
     var ids=posts.map(function(p){ return p.featured_media; }).filter(Boolean);
     if(!ids.length) return shape(posts,{},ST);
@@ -156,7 +167,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 function card(d){
   return '<li><a class="pj-card" href="'+esc(d.u)+'"><div class="pj-img">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+(d.sb?'<span class="pj-st pj-st-'+d.sb+'">'+esc(d.st)+'</span>':'')+'</div>'+
     '<div class="pj-body"><span class="pj-k">'+esc((d.pr[0]||'Project')+' · '+d.y)+'</span><h2>'+esc(d.t)+'</h2>'+
-    '<span class="pj-co">'+PIN+esc(d.co.join(', '))+'</span></div></a></li>';
+    '<span class="pj-co">'+PIN+esc(d.cl)+'</span></div></a></li>';
 }
 function state(){ return {status:stat,q:q.value.trim(),program:sp.value,county:sc.value,year:sy.value}; }
 function render(push){

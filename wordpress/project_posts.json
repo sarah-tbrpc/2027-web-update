@@ -1,0 +1,82 @@
+{
+  "_help": "One entry per Recent Projects post. Run build_project_posts.py to make dist/posts/<slug>.html, then paste that file into one HTML widget in the post. Fields marked optional can be left out; the section then disappears. Text in [square brackets] shows as a yellow to-be-confirmed note in the preview.",
+  "hillsborough-trails-economic-analysis": {
+    "title": "Economic Analysis of Multi-Use Trails in Hillsborough County",
+    "url": "/hillsborough-trails-economic-analysis/",
+    "image": "https://tbrpc.org/wp-content/uploads/2026/10/hillsborough-trails-study-cover.png",
+    "status": "Completed",
+    "programs": ["Economic Development"],
+    "area": "Hillsborough County",
+    "timeline": "2025 to 2026",
+    "partners": ["Hillsborough Transportation Planning Organization"],
+    "funding": "[Funding source]",
+    "summary": "The Council worked with the Hillsborough TPO to measure what the county's multi-use trails contribute to the local economy: visitor spending, jobs, property values, and household savings.",
+    "stats": [
+      ["$10M", "Annual economic output from trail visitor spending"],
+      ["79", "Jobs supported by trail visitor spending"],
+      ["57,660", "Homes within a quarter mile of a trail"],
+      ["$8.5M", "Yearly household savings if 5% of residents walk or bike one short trip a week"]
+    ],
+    "overview": [
+      "The study covers about 48 miles of existing SUN Trail and greenway facilities in Hillsborough County and estimates their effect on visitor spending, property values, household transportation costs, and jobs.",
+      "It also models a 25-mile expansion that would create a 73-mile network comparable to the Pinellas Trail. The analysis uses the IMPLAN and REMI economic models, GIS parcel data, and Pinellas Trail usage as a benchmark. Results are planning-level estimates meant to inform transportation and investment decisions."
+    ],
+    "findings": [
+      "Trail visitor spending produces nearly $10 million a year in economic output, supporting 79 jobs, $3.4 million in wages, and $1.4 million in tax revenue.",
+      "Homes within a quarter mile of a trail represent $23.1 billion in taxable value.",
+      "A 73-mile network could produce more than $21 million a year, supporting 171 jobs and $3.1 million in tax revenue.",
+      "Every $10 million spent on trails supports about 117 construction job-years, compared to 70 for road widening and 50 for highway expansion.",
+      "The biggest opportunity is closing gaps and connecting trails to neighborhoods, jobs, and business districts, so they work as everyday transportation."
+    ],
+    "deliverables": [
+      "Economic analysis report with planning-level estimates",
+      "Visitor spending, jobs, wages, and tax revenue estimates for existing trails",
+      "Household savings and nearby property value analysis",
+      "Estimates for a 25-mile expansion"
+    ],
+    "recognition": "2026 Award of Merit, Hillsborough County City-County Planning Commission",
+    "downloads": [
+      ["Economic Analysis of Multi-Use Trails in Hillsborough County", "https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/", "Report · PDF · March 2026"]
+    ],
+    "links": [],
+    "contact": ["Sarah Vitale, AICP", "Director of Civic Technology", "sarah@tbrpc.org", "727-570-5151 ext. 27"],
+    "tags": ["Recent Projects (category)", "Economic Development Projects", "hillsborough-county"]
+  },
+  "2025-citrus-vulnerability-assessment": {
+    "title": "2025 Citrus County Vulnerability Assessment",
+    "url": "/2025-citrus-county-vulnerability-assessment/",
+    "image": "https://tbrpc.org/wp-content/uploads/2025/12/Focus-Areas-Citrus-VA.jpg",
+    "status": "Completed",
+    "programs": ["Resiliency Planning"],
+    "area": "Citrus County and the City of Inverness",
+    "timeline": "[2023] to 2025",
+    "partners": ["Citrus County", "City of Inverness"],
+    "funding": "Florida Department of Environmental Protection, Resilient Florida Grant Program",
+    "summary": "A vulnerability assessment of how rising seas, high tides, and extreme rainfall affect critical and regionally significant assets across Citrus County, prepared for the county under Florida's Resilient Florida program.",
+    "stats": [
+      ["[000]", "Critical and regionally significant assets assessed"],
+      ["3", "Flood types studied: sea level rise, high tide, and extreme rainfall"],
+      ["2040 · 2070 · 2100", "Planning horizons"],
+      ["1", "Public open house, February 28, 2024"]
+    ],
+    "overview": [
+      "Citrus County joined the Tampa Bay Regional Resiliency Coalition in 2018. On the county's behalf, the Council applied for and received a Resilient Florida grant from the Florida Department of Environmental Protection to complete a vulnerability assessment under section 380.093, Florida Statutes.",
+      "Residents gave input at a public open house at the Central Ridge Community Center in Beverly Hills, identifying areas that flood, recommending critical community assets, and helping set priorities among the most significant risks. The final report documents each task, method, and outcome of the assessment."
+    ],
+    "findings": [
+      "[Two to four findings from the report's executive summary, for example which asset types or areas face the most exposure by 2070.]"
+    ],
+    "deliverables": [
+      "Vulnerability assessment report meeting section 380.093 requirements",
+      "Exposure and sensitivity analysis of critical and regionally significant assets",
+      "Maps and GIS data of flood exposure",
+      "Public open house"
+    ],
+    "downloads": [
+      ["2025 Citrus County Vulnerability Assessment", "https://tampabayplanning.sharepoint.com/:f:/s/Public/IgAjlmKFTF_QT4cPScnEnI4_Aa-c-jqekXx4bJQMZBbcVeU?e=NmsQLu", "Report and appendices · [add to the Document Library]"]
+    ],
+    "links": [["Tampa Bay Regional Resiliency Coalition", "/about/services/resiliency-planning/coalition/"]],
+    "contact": ["[Staff name]", "[Title]", "[email]@tbrpc.org", "727-570-5151 ext. [00]"],
+    "tags": ["Recent Projects (category)", "Resiliency Planning Projects", "citrus-county"]
+  }
+}
