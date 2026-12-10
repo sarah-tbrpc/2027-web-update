@@ -51,6 +51,14 @@
       "Recent Projects (category)",
       "Economic Development Projects",
       "Hillsborough"
+    ],
+    "post_id": 51665,
+    "preview_tags": [
+      "all-projects",
+      "economic-development",
+      "economic-development-projects",
+      "technical-assistance",
+      "technical-assistance-projects"
     ]
   },
   "2025-citrus-vulnerability-assessment": {
@@ -105,6 +113,11 @@
       "Recent Projects (category)",
       "Resiliency Planning Projects",
       "Citrus"
+    ],
+    "post_id": 50532,
+    "preview_tags": [
+      "emergency-preparedness-projects",
+      "resiliency-planning-projects"
     ]
   },
   "clean-air-tampa-bay": {
@@ -174,6 +187,19 @@
       "Hillsborough",
       "Pasco",
       "Pinellas"
+    ],
+    "post_id": 48946,
+    "preview_tags": [
+      "active-project",
+      "all-projects",
+      "environmental-planning",
+      "environmental-planning-projects",
+      "hernando",
+      "hillsborough",
+      "pasco",
+      "pinellas",
+      "resiliency-planning",
+      "resiliency-planning-projects"
     ]
   },
   "southwest-florida-resiliency-hub": {
@@ -228,6 +254,14 @@
       "Recent Projects (category)",
       "Civic Technology Projects (or Data & Technology Projects)",
       "outside-region"
+    ],
+    "post_id": 51490,
+    "preview_tags": [
+      "all-projects",
+      "civic-technology-projects",
+      "outside-region",
+      "technical-assistance",
+      "technical-assistance-projects"
     ]
   },
   "visualizing-downtown-clearwater": {
@@ -299,6 +333,13 @@
       "Recent Projects (category)",
       "Civic Technology Projects (or Data & Technology Projects)",
       "pinellas"
+    ],
+    "post_id": 51336,
+    "preview_tags": [
+      "all-projects",
+      "civic-technology-projects",
+      "technical-assistance",
+      "technical-assistance-projects"
     ]
   },
   "resilience-roadmap": {
@@ -351,6 +392,12 @@
       "Resiliency Planning Projects",
       "ongoing-project",
       "region-wide"
+    ],
+    "post_id": 51299,
+    "preview_tags": [
+      "ongoing-project",
+      "region-wide",
+      "resiliency-planning-projects"
     ]
   }
 }

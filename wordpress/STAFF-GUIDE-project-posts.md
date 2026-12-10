@@ -1,33 +1,42 @@
 # Recent Project Posts: Staff Guide
 
-Every Recent Projects post uses the same body, so projects look alike and show the same facts in the same places.
+Every Recent Projects post uses the **Single Project** template. It draws the banner, sidebar, previous/next links, and More Projects cards. Staff write plain content in the post, and the template formats it. Nobody pastes HTML into individual posts.
 
-## What every post includes
+## Writing a post (WordPress editor)
 
-| Part | What goes in it | Required? |
-|---|---|---|
-| Featured image | A photo or map of the place or work. Not a report cover with words on it (the title sits on top of the image). | Yes |
-| Title | The project's name, Title Case. | Yes |
-| Summary | One or two sentences: what the project is and who it was for. | Yes |
-| Download the Report button | Links to the final report's Document Library entry. | If there is a report |
-| Second button | One link: a StoryMap, dashboard, partner page, or website. | Optional |
-| Recognition | An award, one line. | Optional |
-| About the Project | Two short paragraphs: why the project happened, and what was done and how. | Yes |
-| Key Findings | 3 to 5 bullets. For plans and tools, use outcomes instead (what changed or what people can now do). | Yes |
-| What We Delivered | The products: reports, maps, data, workshops, tools. | Yes |
-| Project Details (sidebar) | Status, program, area, timeline, partners, and funding. | Yes |
-| Downloads (sidebar) | Every file, each with type and date. Files should also be in the Document Library. | If there are files |
-| Questions? (sidebar) | Staff contact: name, title, email, phone. | Yes |
-| Request Similar Work | Added automatically. | Automatic |
+Write in this order. The template turns each part into the matching piece of the page.
 
-## Making a post
-1. Send the content (fill in the table above) to be added to `wordpress/project_posts.json`, or add it there yourself. Anything in [square brackets] is a placeholder and shows yellow in the preview.
-2. Run `python3 wordpress/build_project_posts.py`. It lists any placeholders still to fill.
-3. In WordPress, open the post with Elementor. Delete the old body content and add one **HTML** widget. Paste in `wordpress/dist/posts/<slug>.html`.
-4. Set the featured image, the **Recent Projects** category, and the tags (see `STAFF-GUIDE-projects.md`): program tags, a status tag if not finished, and county tags.
-5. Update, then clear the WP Engine cache.
+| You add | It becomes |
+|---|---|
+| **Featured image**: a photo or map of the place. Avoid a report cover with words on it, since the title sits on top of the image. | The banner |
+| **Title**, in Title Case | The banner title |
+| **Tags**: program, status (if not finished), and county (see `STAFF-GUIDE-projects.md`) | The breadcrumb, status badge, and the Status, Program, and Area rows |
+| **First paragraph**: one or two sentences on what the project is and who it was for | The large summary line |
+| **Buttons block** (optional): Download the Report, then one more link | Round buttons under the summary. The first is dark and the second is outlined. |
+| **Quote block** (optional): an award, one line | The highlighted award line |
+| **Heading "About the Project"** + two short paragraphs | Main column |
+| **Heading "Key Findings"** + 3 to 5 bullets. For tools, use "What It Does". | Main column, with orange bullets |
+| **Heading "What We Delivered"** + bullets | Main column |
+| **Heading "Project Details"** + a bullet list of `Label: value` lines: Area, Timeline, Partners, Funding | **Sidebar.** Everything from this heading down goes in the sidebar. |
+| **Heading "Downloads"** + a bullet list of links, each followed by its type and date | Sidebar download rows with file icons |
+| **Heading "Questions?"** + a paragraph: name (bold), title, email, phone, one per line (Shift+Enter) | Sidebar contact |
 
-## One-time changes to the single post template (Templates → Theme Builder → Single Post, 48740)
-- **Banner:** add a dark overlay to the banner section (Style → Background Overlay: color #0E2229, opacity about 0.65) so the title reads on any image.
-- **Previous / Next:** in the Post Navigation widget, turn on **In same Term** and choose **Categories**, so it moves between projects rather than all posts. Note: this applies to every post using this template.
-- **Related Posts:** set the Posts widget query to **Related**, by **Categories**, so a project shows other projects rather than newsletters.
+Added automatically: Status, Program, and Area at the top of Project Details (from the tags), plus the Request Similar Work button.
+
+- **Area:** to word the area your own way, add an `Area:` line under Project Details. It replaces the one built from the county tags.
+- **Images, videos, and tables:** you can add these anywhere in the main column. Images and YouTube embeds resize on their own.
+
+Drafts written in `wordpress/project_posts.json` are built by `python3 wordpress/build_project_posts.py` into `wordpress/dist/posts/<slug>.html`. To use one, open the post, switch the WordPress editor to **Code editor** (⋮ menu), and paste it in. If the post was built with Elementor, paste it into one **Text Editor** widget instead.
+
+## Setting up the template (one time)
+
+1. **Templates → Theme Builder → Single Post → 2027 Single Project.**
+2. Delete every widget **except Post Content**: the banner Heading and Breadcrumbs, Post Navigation, and the related-posts Heading and Loop Grid.
+3. Add a container **above** Post Content. Set Content Width to **Full Width**, Padding to **0**, and Gap to **0**. Put one **HTML** widget in it and paste in `wordpress/dist/project-template.html`.
+4. Set the Post Content container to **Full Width**, Padding **0**. The template moves the content into its own layout.
+5. **Display Conditions:** Include → Posts → In Category → **Recent Projects**.
+6. Publish, then clear the WP Engine cache.
+
+The editor shows the banner and the Project Details box, but the content doesn't move into its two-column layout inside Elementor. Use Preview or the live post to see the finished page.
+
+Posts that still contain the older pasted block (an HTML widget with `#tbx-post`) keep that block's layout. They get the new banner and footer parts but no second sidebar.
