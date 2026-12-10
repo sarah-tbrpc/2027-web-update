@@ -20,16 +20,15 @@ The starter works for **finished and current projects**. Each bracket says what 
 | Quote block | An award, one line, or delete | Usually delete |
 | About the Project | Why it happened, then what was done | Why it's happening, then what's being done |
 | Findings heading | "Key Findings" (study) or "What It Does" (tool) | "Project Goals" or "What We're Working On" |
-| Products heading | "What We Delivered" | "What We're Delivering," with "(expected spring 2027)" or "(complete)" after each item |
+| Deliverables & Resources | Every deliverable, each linked to its file | Add "(expected spring 2027)" after anything not done yet, and link it when it's ready |
 | **Project Updates** | Delete | Dated lines, newest first: "**March 2027:** Draft plan released for public comment" |
 | **Project Details** | **Type**, **Timeline** ("2025 to 2026"), **Partners**, **Funding**, **Client** | The same, with **Timeline** "2025 to present" and a **Next Milestone** line |
-| Downloads | Every file, with type and date | Drafts as they come out, or delete until there's a file |
 | Questions? | Staff contact | Staff contact |
 
 Bold-label lines under Project Details become sidebar rows. Any label works: **Type:**, **Partners:**, **Next Milestone:**, **Budget:**. For several partners, put each on its own line with Shift+Enter. Add **Area:** only to word the area differently from the county tags.
 
 ### Keeping a current project up to date
-- **Something happens:** add a line at the top of **Project Updates**, update **Next Milestone**, and add any new file under **Downloads**. Then click Update and clear the cache.
+- **Something happens:** add a line at the top of **Project Updates**, update **Next Milestone**, and link any new file in **Deliverables & Resources**. Then click Update and clear the cache.
 - **Current projects show a Last Updated date** in the sidebar automatically, so visitors can see the post is kept up to date.
 - **When the project finishes:**
   - Remove the status tag (`active-project` or `ongoing-project`). The post then shows **Completed** and moves to Completed on the Projects page.
@@ -85,12 +84,13 @@ Write in this order. The template turns each part into the matching piece of the
 | **Quote block** (optional): an award, one line | The highlighted award line |
 | **Heading "About the Project"** + two short paragraphs | Main column |
 | **Heading "Key Findings"** + 3 to 5 bullets. For tools, use "What It Does". | Main column, with orange bullets |
-| **Heading "What We Delivered"** + bullets | Main column |
+| **Heading "Deliverables & Resources"** + bullets. Link each deliverable's words to its file or page; leave it plain if there's nothing to open. Add related pages after, and "All Project Files" last if the files share one Document Library folder. | One list in the main column. Linked rows get an arrow. |
 | **Heading "Project Details"** + a bullet list of `Label: value` lines: Area, Timeline, Partners, Funding | **Sidebar.** Everything from this heading down goes in the sidebar. |
-| **Heading "Downloads"** + a bullet list of links, each followed by its type and date | Sidebar download rows with file icons |
+| **Heading "Downloads"** (older posts) + a list of links | Joined into the Deliverables & Resources list. Each file is matched to the deliverable with the same words, and the rest are added at the end. |
 | **Heading "Questions?"** + a paragraph: name (bold), title, email, phone, one per line (Shift+Enter) | Sidebar contact |
+| **Heading "For Members"** + one or two sentences (optional) | The For Members box under Project Details. Leave it out to use the standard text for the post's first program. |
 
-Added automatically: Status, Program, and Area at the top of Project Details (from the tags), plus the Request Similar Work button.
+Added automatically: Status, Program, and Area at the top of Project Details (from the tags), plus a For Members box with a Member Services link and the Request Similar Work button. A project in more than one program shows "Related Projects & News" at the bottom, with posts that share the most programs first.
 
 - **Area:** to word the area your own way, add an `Area:` line under Project Details. It replaces the one built from the county tags.
 - **Images, videos, and tables:** you can add these anywhere in the main column. Images and YouTube embeds resize on their own.

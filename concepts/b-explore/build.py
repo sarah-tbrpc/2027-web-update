@@ -5509,6 +5509,7 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .pmeta .pg{display:block}.pmeta .pg+.pg{margin-top:.4rem}
   .cards3 .kind .also{font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
   .cp-main .cvid{margin:1.5rem 0}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
@@ -5587,7 +5588,7 @@ for slug, d in PROJECTS_RES.items():
         return x['kind'] if len(progs) == 1 else x['kind'] + ' <span class="also">· ' + PROGRAMS[next((q for q in xp if q in progs), xp[0])]['title'] + '</span>'
     rel_html = ''.join(card3(_proj_img(x['title'], x['program']), _kind(x), x['title'], x['summary'], x['year'], PROJECT_HREF.get(x['title'].replace('’', "'"), 'projects.html')) for x in rel)
     rel_head = f"More {P['title']} Projects" if len(progs) == 1 else 'Related Projects'
-    prog_row = '<dt>Program' + ('s' if len(progs) > 1 else '') + '</dt><dd>' + ', '.join('<a href="program-%s.html">%s</a>' % (q, PROGRAMS[q]['title']) for q in progs) + '</dd>'
+    prog_row = '<dt>Program' + ('s' if len(progs) > 1 else '') + '</dt><dd>' + ''.join('<span class="pg"><a href="program-%s.html">%s</a></span>' % (q, PROGRAMS[q]['title']) for q in progs) + '</dd>'
     why = d.get('why') or PROJ_WHY[prog]
     st = d['status']; stc = 's-' + st.split()[-1].lower()
     body = f"""
@@ -5599,7 +5600,7 @@ for slug, d in PROJECTS_RES.items():
   <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
     <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd>{prog_row}<dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
   </div>
-  <div class="side-box pj-why"><h2 class="pj-h">For Members</h2><p>{why}</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
+  <div class="side-box pj-why"><h2 class="pj-h">For Members</h2><p>{why}</p><a class="pj-mb" href="services.html">Member Services</a>
     <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
   </aside></div>
   {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">{rel_head}</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}

@@ -747,7 +747,7 @@
 #tbx-single .sg-main .sg-lede{font-size:1.2rem;line-height:1.6;color:var(--n);margin:0 0 1.5rem}
 #tbx-single .sg-main ul:not(.elementor-icon-list-items){list-style:none;margin:0 0 1.5rem;padding:0}
 #tbx-single .sg-main ul:not(.elementor-icon-list-items)>li{position:relative;padding:0 0 0 1.4rem;margin:0 0 .7rem}
-#tbx-single .sg-main ul:not(.elementor-icon-list-items)>li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--sun)}
+#tbx-single .sg-main ul:not(.elementor-icon-list-items):not(.sg-res)>li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--sun)}
 #tbx-single .sg-main ol{margin:0 0 1.5rem;padding:0 0 0 1.4rem}
 #tbx-single .sg-main ol li{margin:0 0 .7rem;padding-left:.2rem}
 #tbx-single .sg-main ol li::marker{color:var(--hd);font-weight:800}
@@ -773,21 +773,35 @@
 #tbx-single .sg-main .wp-block-button+.wp-block-button .wp-block-button__link,#tbx-single .sg-main .is-style-outline .wp-block-button__link{background:#fff;color:var(--n)!important}
 #tbx-single .sg-main .wp-block-button+.wp-block-button .wp-block-button__link:hover{background:var(--soft)}
 #tbx-single .sg-main>.elementor-widget-theme-post-content>.elementor-widget-container>:first-child,#tbx-single .sg-main .sg-first{margin-top:0!important}
+#tbx-single .sg-res{list-style:none!important;margin:.75rem 0 1.5rem!important;padding:0!important}
+#tbx-single .sg-res li{border-top:1px solid var(--line);margin:0!important;padding:0!important}
+#tbx-single .sg-res li:last-child{border-bottom:1px solid var(--line)}
+#tbx-single .sg-res li::before,#tbx-single .sg-res li::marker{content:none}
+#tbx-single .sg-res a,#tbx-single .sg-res li>span{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;color:var(--n);text-decoration:none}
+#tbx-single .sg-res a{font-weight:600}
+#tbx-single .sg-res a:hover .t{text-decoration:underline}
+#tbx-single .sg-res .t{flex:1}
+#tbx-single .sg-res small{font-size:.82rem;font-weight:400;color:var(--ink2);max-width:40%;text-align:right}
+@media(max-width:600px){#tbx-single .sg-res a{flex-wrap:wrap;row-gap:.2rem}#tbx-single .sg-res .t{flex:1 1 80%}#tbx-single .sg-res small{order:3;flex-basis:100%;max-width:none;text-align:left}}
+#tbx-single .sg-res svg{width:14px;height:14px;flex:none;color:var(--hd)}
+#tbx-single .cs-p{font-weight:600;color:var(--ink2);letter-spacing:0;text-transform:none}
 #tbx-single .tbd{background:#FFF1B8;color:inherit;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
 /* sidebar */
-#tbx-single .sg-aside{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;font-size:.95rem;line-height:1.5}
+#tbx-single .sg-aside{font-size:.95rem;line-height:1.5}
+#tbx-single .sg-box{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;overflow:hidden}
+#tbx-single .sg-box+.sg-box{margin-top:1.25rem}
 #tbx-single .sg-aside h2,#tbx-single .sg-aside h3,#tbx-single .sg-aside h4,#tbx-single .sg-aside .elementor-heading-title{font:900 1.1rem/1.3 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal!important;text-transform:none!important;margin:1.6rem 0 .75rem!important;padding-top:1.4rem;border-top:1px solid var(--line)}
-#tbx-single .sg-aside>h2:first-child{margin-top:0!important;padding-top:0;border-top:0}
+#tbx-single .sg-box>h2:first-child{margin-top:0!important;padding-top:0;border-top:0}
 #tbx-single .sg-aside{overflow:hidden}
 /* Project Details: same look as the concept site's project pages (label | value rows) */
-#tbx-single .sg-aside>h2.sg-ah{margin:0 0 1rem!important;padding:0!important;border:0;font-size:1.25rem!important;color:var(--n)!important}
-#tbx-single .sg-aside dl.sg-dlist{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.7rem 1.1rem;margin:0}
+#tbx-single .sg-box>h2.sg-ah{display:inline-block;margin:0 0 1.25rem!important;padding:0 0 4px!important;border:0;border-bottom:3px solid #E59642;font-size:1.45rem!important;line-height:1.1!important;color:var(--hd)!important}
+#tbx-single .sg-aside dl.sg-dlist{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.8rem 1.1rem;margin:0}
 #tbx-single .sg-aside dl.sg-dlist>div{display:contents}
 #tbx-single .sg-aside dl.sg-dlist dt{font:400 .95rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2);margin:0}
-#tbx-single .sg-aside dl.sg-dlist dd{font-size:.95rem;line-height:1.45}
-#tbx-single .sg-aside dl.sg-dlist .sg-st{padding:.15rem .55rem;border-radius:3px;font:700 .78rem/1.3 var(--sans);letter-spacing:0;text-transform:none;background:#F1F6F7;color:#185568;border:0}
-#tbx-single .sg-aside dl.sg-dlist .sg-st.active,#tbx-single .sg-aside dl.sg-dlist .sg-st.ongoing{background:#E3A538;color:#15262C}
-#tbx-single .sg-aside dl.sg-dlist .sg-st.upcoming{background:#185568;color:#fff}
+#tbx-single .sg-aside dl.sg-dlist dd{font-size:.95rem;line-height:1.35}
+#tbx-single .sg-aside dl.sg-dlist .sg-st{display:inline;padding:0;border-radius:0;font:600 .95rem/1.35 var(--sans);letter-spacing:0;text-transform:none;background:none;color:var(--n);border:0}
+#tbx-single .sg-aside dl.sg-dlist .sg-st::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--hd);margin-right:.45em;vertical-align:.08em}
+#tbx-single .sg-aside dl.sg-dlist .sg-st.active::before,#tbx-single .sg-aside dl.sg-dlist .sg-st.ongoing::before,#tbx-single .sg-aside dl.sg-dlist .sg-st.upcoming::before{background:#E3A538}
 #tbx-single .sg-go{list-style:none;margin:1.3rem 0 0!important;padding:1.1rem 0 0!important;border-top:1px solid var(--line)}
 #tbx-single .sg-go li{margin:0 0 .45rem!important}
 #tbx-single .sg-aside .sg-go a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;color:var(--n)}
@@ -815,7 +829,10 @@
 #tbx-single .sg-dl b{font-size:.95rem;line-height:1.35}
 #tbx-single .sg-dl a:hover b{text-decoration:underline}
 #tbx-single .sg-dl span{font-size:.82rem;color:var(--ink2)}
-#tbx-single .sg-req{display:flex;justify-content:center;width:100%;margin-top:1.4rem;background:#E3A538!important;border-color:#E3A538!important;color:#0E2229!important}
+#tbx-single .sg-pg{display:block}#tbx-single .sg-pg+.sg-pg{margin-top:.4rem}
+#tbx-single .sg-why p{margin:0 0 .75rem;color:var(--ink)}
+#tbx-single .sg-why .sg-mb{font-weight:600;font-size:.92rem}
+#tbx-single .sg-req{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;width:100%;margin-top:1.25rem;background:#E3A538!important;border-color:#E3A538!important;color:#0E2229!important}
 #tbx-single .sg-req:hover{background:#EDB650!important;border-color:#EDB650!important}
 /* older posts with the pasted block */
 #tbx-single.legacy #tbx-post{padding:0;max-width:none}
@@ -856,7 +873,7 @@
 @media(max-width:600px){#tbx-single-tail .sg-cards{grid-template-columns:1fr}#tbx-single-tail .sg-card{flex-direction:row}#tbx-single-tail .sg-card .im{flex:0 0 38%;aspect-ratio:auto;min-height:100%}#tbx-single-tail .sg-card .tx{padding:.7rem .8rem}#tbx-single-tail .sg-pn .sg-in{grid-template-columns:1fr}#tbx-single-tail .sg-pn a.nx{justify-self:start;text-align:left}}</style>
 <div id="tbx-single"></div>
 <script>(function(){
-var C={"api":"https://tbrpc.org/wp-json/wp/v2/","category":123,"projects":"/projects/","library":"/document-library/","request":"/about/services/request-technical-assistance/","status":[["Upcoming","upcoming-project","upcoming"],["In Progress","active-project","active"],["Ongoing","ongoing-project","ongoing"],["Completed","completed-project","done"]],"programs":[["Resiliency Planning",["resiliency-planning-projects","resiliency-planning"],[423,96],"/about/services/resiliency-planning/"],["Emergency Management",["emergency-preparedness-projects","emergency-preparedness"],[421,99],"/about/services/emergency-management/"],["Environmental Planning",["environmental-planning-projects","environmental-planning"],[422,97],"/about/services/environmental-planning/"],["Economic Development",["economic-development-projects","economic-development"],[420,98],"/about/services/economic-development/"],["Data & Technology",["data-technology-projects","civic-technology-projects","gis"],[479,461,433],"/about/services/civic-technology/"]],"counties":{"Citrus":"citrus","Hernando":"hernando","Hillsborough":"hillsborough","Manatee":"manatee","Pasco":"pasco","Pinellas":"pinellas"},"region_tag":"region-wide","outside_tag":"outside-region","wide_tag":"full-width-layout","wide_widgets":".elementor-widget-n-tabs,.elementor-widget-flip-box,.elementor-widget-image-box,.elementor-widget-icon-box,.elementor-widget-toggle,h1","types":{"123":"Project","144":"Press Release","440":"Award","124":"Event","150":"News","95":"Update"},"skip_categories":[147,1],"ids":{"status":{"467":["In Progress","active"],"468":["Ongoing","ongoing"]},"counties":{"Citrus":474,"Hernando":477,"Hillsborough":471,"Manatee":473,"Pasco":469,"Pinellas":470},"region":472,"outside":476}}, R=document.getElementById('tbx-single'), me=document.currentScript;
+var C={"api":"https://tbrpc.org/wp-json/wp/v2/","category":123,"projects":"/projects/","library":"/document-library/","request":"/about/services/request-assistance/","why":{"Resiliency Planning":"Member governments can use this work in their own comprehensive plans, vulnerability assessments, and grant applications. Council staff can help adapt the methods and data for your community.","Emergency Management":"Member governments can build on these plans, guides, and exercises in their own emergency programs. Council staff can help tailor the work to your agency.","Environmental Planning":"Member governments can use these findings to guide local decisions on water quality, habitat, and stormwater. Council staff can help apply the data to your community.","Economic Development":"Member governments can use this analysis to support local economic development and funding requests. Council staff can run similar studies for your community.","Data & Technology":"Member governments can get maps, 3D models, and visualization tools like these for their own projects. Council staff can scope similar work for your community.","":"Member governments can build on this work in their own communities. Council staff can help scope similar work for you."},"services":"/about/services/","status":[["Upcoming","upcoming-project","upcoming"],["In Progress","active-project","active"],["Ongoing","ongoing-project","ongoing"],["Completed","completed-project","done"]],"programs":[["Resiliency Planning",["resiliency-planning-projects","resiliency-planning"],[423,96],"/about/services/resiliency-planning/"],["Emergency Management",["emergency-preparedness-projects","emergency-preparedness"],[421,99],"/about/services/emergency-management/"],["Environmental Planning",["environmental-planning-projects","environmental-planning"],[422,97],"/about/services/environmental-planning/"],["Economic Development",["economic-development-projects","economic-development"],[420,98],"/about/services/economic-development/"],["Data & Technology",["data-technology-projects","civic-technology-projects","gis"],[479,461,433],"/about/services/civic-technology/"]],"counties":{"Citrus":"citrus","Hernando":"hernando","Hillsborough":"hillsborough","Manatee":"manatee","Pasco":"pasco","Pinellas":"pinellas"},"region_tag":"region-wide","outside_tag":"outside-region","wide_tag":"full-width-layout","wide_widgets":".elementor-widget-n-tabs,.elementor-widget-flip-box,.elementor-widget-image-box,.elementor-widget-icon-box,.elementor-widget-toggle,h1","types":{"123":"Project","144":"Press Release","440":"Award","124":"Event","150":"News","95":"Update"},"skip_categories":[147,1],"ids":{"status":{"467":["In Progress","active"],"468":["Ongoing","ongoing"]},"counties":{"Citrus":474,"Hernando":477,"Hillsborough":471,"Manatee":473,"Pasco":469,"Pinellas":470},"region":472,"outside":476}}, R=document.getElementById('tbx-single'), me=document.currentScript;
 var wrap=(me&&me.closest('[data-elementor-type="single-post"]'))||document.body;
 var cls=' '+(wrap.className||'')+' '+document.body.className+' ';
 var has=function(s){ return cls.indexOf(' tag-'+s+' ')>-1; };
@@ -893,7 +910,7 @@ var txt=function(e){ return (e.textContent||'').replace(/\s+/g,' ').trim(); };
 function details(rows){
   /* tag-based rows first; a staff row with the same label replaces it */
   var auto=[['Status',badge]];
-  if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(progLink).join(', ')]);
+  if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
   rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
@@ -906,43 +923,83 @@ function rowOf(li){
   [].slice.call(c.querySelectorAll('b,strong')).forEach(function(b){ if(!txt(b)) b.remove(); });
   return [m[1].trim(),c.innerHTML.replace(/^(\s|&nbsp;|<br\s*\/?>)+/,'').trim()];
 }
-function sidebar(blocks){
-  var rows=[], rest=[], lastHead='';
+function sidebar(blocks, mainBlocks){
+  var rows=[], rest=[], lastHead='', lastHeadEl=null, files=[], why=[];
   blocks.forEach(function(b){
-    if(isHead(b)){ lastHead=txt(b); rest.push(b); return; }
+    if(isHead(b)){ lastHead=txt(b); lastHeadEl=b;
+      if(/^for members:?$/i.test(lastHead)){ b.remove(); return; }
+      rest.push(b); return; }
+    /* a "For Members" section fills the box under Project Details */
+    if(/^for members:?$/i.test(lastHead)){ why.push(b); b.remove(); return; }
     if(b.tagName==='UL'||b.tagName==='OL'){
       var lis=[].slice.call(b.children), rs=lis.map(rowOf);
       if(rs.length&&rs.every(Boolean)&&!rest.some(isHead)){ rows=rows.concat(rs); b.remove(); return; }
+      /* a list of links (Downloads) joins the Deliverables & Resources list in the main column */
       if(lis.length&&lis.every(function(li){ return li.querySelector('a'); })){
-        b.className='sg-dl';
         lis.forEach(function(li){ var a=li.querySelector('a'), name=txt(a), note=txt(li).replace(name,'').replace(/^[\s–—\-·,:|]+/,'');
           if(!note&&/\.pdf(\?|$)/i.test(a.href)) note='PDF';
-          li.innerHTML='<a href="'+esc(a.href)+'"'+(a.target?' target="_blank" rel="noopener"':'')+'>'+DL+'<b>'+esc(name)+'</b><span>'+esc(note)+'</span></a>'; });
+          files.push({t:name,h:a.href,n:note,x:!!a.target}); });
+        b.remove(); if(lastHeadEl&&rest[rest.length-1]===lastHeadEl){ rest.pop(); lastHeadEl.remove(); } return;
       }
     }
     if(b.tagName==='P'&&/contact|question/i.test(lastHead)) b.className='sg-who';
     rest.push(b);
   });
-  aside.innerHTML=details(rows);
-  rest.forEach(function(b){ aside.appendChild(b); });
+  resources(mainBlocks||[], files);
+  aside.innerHTML='<div class="sg-box sg-det">'+details(rows)+'</div>';
+  var box=aside.firstChild;
+  rest.forEach(function(b){ box.appendChild(b); });
   var AR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(progs[0]){ var go=document.createElement('ul'); go.className='sg-go';
     go.innerHTML='<li><a href="'+C.projects+'?program='+encodeURIComponent(progs[0][0])+'">'+AR+'More '+esc(progs[0][0])+' Projects</a></li>'+
       '<li><a href="'+C.library+'?program='+encodeURIComponent(progs[0][0])+'">'+AR+'Related Reports and Documents</a></li>';
-    aside.appendChild(go); }
-  var ask=document.createElement('p'); ask.className='sg-ask'; ask.textContent='Planning something similar in your community? Council staff can help.'; aside.appendChild(ask);
-  var q=document.createElement('a'); q.className='sg-btn sg-req'; q.href=C.request; q.textContent='Request Similar Work'; aside.appendChild(q);
+    box.appendChild(go); }
   var sh=document.createElement('div'); sh.className='sg-share'; var url=location.href.split(/[?#]/)[0];
   sh.innerHTML='<span>Share</span><button type="button" aria-label="Copy link to this project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 01-3.5-3.5L5.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'+
     '<a href="mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url)+'" aria-label="Email this project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2zM2 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>'+
     '<a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6v6.5M3.5 3.6v.1M6.5 12.5V9a2 2 0 014 0v3.5M6.5 6v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a><span class="ok" aria-live="polite"></span>';
   sh.querySelector('button').onclick=function(){ var ok=sh.querySelector('.ok'); (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ ok.textContent='Link copied'; },function(){ ok.textContent=url; }); };
-  aside.appendChild(sh);
+  box.appendChild(sh);
+  /* For Members: the post's own text, or the first program's */
+  var wb=document.createElement('div'); wb.className='sg-box sg-why';
+  wb.innerHTML='<h2 class="sg-ah">For Members</h2>'+(why.length?'':'<p>'+esc(C.why[progs[0]?progs[0][0]:'']||C.why[''])+'</p>');
+  why.forEach(function(b){ wb.appendChild(b); });
+  wb.insertAdjacentHTML('beforeend','<a class="sg-mb" href="'+C.services+'">Member Services</a>');
+  wb.insertAdjacentHTML('beforeend','<a class="sg-btn sg-req" href="'+C.request+'">Request Similar Work</a>');
+  aside.appendChild(wb);
+}
+/* Deliverables & Resources: one list in the main column. Each deliverable links to its matching file;
+   files that match no deliverable follow it. */
+var STOP={};'the a an of and for to in on at by with read view open download watch visit see our its this full final report study plan page website site pdf'.split(' ').forEach(function(w){ STOP[w]=1; });
+var toks=function(t){ return (t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(function(w){ return !STOP[w]; }); };
+function resources(mb, files){
+  var hi=-1; mb.forEach(function(e,i){ if(hi<0&&isHead(e)&&/deliver|resources/i.test(txt(e))) hi=i; });
+  var list=hi>-1&&mb[hi+1]&&/^(UL|OL)$/.test(mb[hi+1].tagName)?mb[hi+1]:null;
+  if(!list&&!files.length) return;
+  var ARW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var rows=[], used={};
+  (list?[].slice.call(list.children):[]).forEach(function(li){
+    var a=li.querySelector('a'), t=txt(li);
+    if(a){ rows.push({t:t,h:a.href,x:!!a.target}); return; }
+    var dt=toks(t), best=-1, bs=0;
+    files.forEach(function(f,i){ if(used[i]) return; var ft=toks(f.t); if(!ft.length||!dt.length) return;
+      var n=ft.filter(function(w){ return dt.indexOf(w)>-1; }).length/Math.min(ft.length,dt.length); if(n>bs){ bs=n; best=i; } });
+    if(best>-1&&bs>=.6){ used[best]=1; rows.push({t:t,h:files[best].h,n:files[best].n,x:files[best].x}); } else rows.push({t:t});
+  });
+  /* a generic file name ("Read the Report") goes on the first unlinked deliverable that is the main document */
+  files.forEach(function(f,i){ if(used[i]||toks(f.t).length) return;
+    for(var k=0;k<rows.length;k++) if(!rows[k].h&&/\b(report|study|plan|strategy|analysis|assessment)\b/i.test(rows[k].t)){ rows[k].h=f.h; rows[k].n=f.n; rows[k].x=f.x; used[i]=1; break; } });
+  files.forEach(function(f,i){ if(!used[i]&&(toks(f.t).length||!rows.some(function(r){ return r.h; }))) rows.push(f); });
+  var ul=document.createElement('ul'); ul.className='sg-res';
+  ul.innerHTML=rows.map(function(r){ return r.h?'<li><a href="'+esc(r.h)+'"'+(r.x?' target="_blank" rel="noopener"':'')+'><span class="t">'+esc(r.t)+'</span>'+(r.n?'<small>'+esc(r.n)+'</small>':'')+ARW+'</a></li>':'<li><span><span class="t">'+esc(r.t)+'</span></span></li>'; }).join('');
+  if(list){ mb[hi].textContent='Deliverables & Resources'; list.parentNode.replaceChild(ul,list); }
+  else { var last=mb[mb.length-1], h=document.createElement('h2'); h.className='wp-block-heading'; h.textContent='Deliverables & Resources';
+    if(last){ last.parentNode.insertBefore(ul,last.nextSibling); last.parentNode.insertBefore(h,ul); } }
 }
 
 function layout(){
   var pc=wrap.querySelector('.elementor-widget-theme-post-content');
-  if(!pc||editor){ aside.innerHTML=details([]); return; }
+  if(!pc||editor){ aside.innerHTML='<div class="sg-box">'+details([])+'</div>'; return; }
   /* the banner shows the title: hide a first heading in the content that only repeats it */
   var norm=function(x){ return x.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim(); }, fh=pc.querySelector('h1,h2,h3');
   if(fh&&norm(txt(fh))===norm(title)){ var hw=fh.closest('.elementor-widget-heading')||fh; hw.style.display='none'; hw.setAttribute('data-sg-dup',''); }
@@ -962,7 +1019,7 @@ function layout(){
   all=all.filter(function(e){ if(e.tagName==='P'&&!txt(e)&&!e.querySelector('img,iframe,a')){ e.remove(); return false; } return true; });
   if(all[0]){ all[0].classList.add('sg-first'); if(all[0].tagName==='P') all[0].classList.add('sg-lede'); }
   var cut=-1; all.forEach(function(e,i){ if(cut<0&&isHead(e)&&/^project details:?$/i.test(txt(e))) cut=i; });
-  if(cut>-1){ all[cut].remove(); sidebar(all.slice(cut+1)); } else sidebar([]);
+  if(cut>-1){ all[cut].remove(); sidebar(all.slice(cut+1), all.slice(0,cut)); } else sidebar([], all);
   /* signed-in staff see any [placeholder] text left from the starter highlighted in yellow */
   if(document.body.classList.contains('logged-in')) [pc,aside].forEach(function(root){
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, hits=[]; while((n=w.nextNode())) if(/\[[^\]]+\]/.test(n.nodeValue)) hits.push(n);
@@ -992,11 +1049,17 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
     (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
   /* More from <program>: newest posts of any kind with the same program tags; projects fill any gap */
   var ids=progs.reduce(function(a,p){ return a.concat(p[2]); },[]), others=ps.filter(function(p){ return String(p.id)!==pid; });
-  var rel=ids.length?get('posts?tags='+ids.join(',')+'&categories_exclude='+C.skip_categories.join(',')+'&per_page=6&_fields=id,date,link,title,tags,featured_media,categories'+(pid?'&exclude='+pid:'')).catch(function(){ return []; }):Promise.resolve([]);
+  var multi=progs.length>1;
+  var rel=ids.length?get('posts?tags='+ids.join(',')+'&categories_exclude='+C.skip_categories.join(',')+'&per_page='+(multi?30:6)+'&_fields=id,date,link,title,tags,featured_media,categories'+(pid?'&exclude='+pid:'')).catch(function(){ return []; }):Promise.resolve([]);
   return rel.then(function(rs){
+  /* a project in more than one program: posts sharing the most programs first, then a shared county, then the newest */
+  var shared=function(p){ return progs.filter(function(g){ return g[2].some(function(t){ return p.tags.indexOf(t)>-1; }); }); };
+  var cty=function(p){ return Object.keys(C.ids.counties).filter(function(k){ return counties.indexOf(k)>-1&&p.tags.indexOf(C.ids.counties[k])>-1; }).length; };
+  if(multi) rs.sort(function(a,b){ return (shared(b).length-shared(a).length)||(cty(b)-cty(a))||b.date.localeCompare(a.date); });
   var pick=rs.slice(0,3); others.forEach(function(p){ if(pick.length<3&&!pick.some(function(q){ return q.id===p.id; })) pick.push(p); });
   if(!pick.length) return;
-  if(progs[0]){ MORE.querySelector('h2').textContent='More from '+progs[0][0]; var al=MORE.querySelector('.sg-all'); al.href=progs[0][3]; al.textContent='Explore '+progs[0][0]; }
+  if(multi){ MORE.querySelector('h2').textContent='Related Projects & News'; }
+  else if(progs[0]){ MORE.querySelector('h2').textContent='More from '+progs[0][0]; var al=MORE.querySelector('.sg-all'); al.href=progs[0][3]; al.textContent='Explore '+progs[0][0]; }
   var mids=pick.map(function(p){ return p.featured_media; }).filter(Boolean);
   return (mids.length?get('media?include='+mids.join(',')+'&per_page=10&_fields=id,source_url,media_details'):Promise.resolve([])).catch(function(){ return []; }).then(function(ms){
     var M={}; ms.forEach(function(m){ var s=m.media_details&&m.media_details.sizes||{}; M[m.id]=(s.medium_large||s.large||{}).source_url||m.source_url; });
@@ -1010,7 +1073,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
         ar=p.tags.indexOf(I.outside)>-1?'Outside the Region':p.tags.indexOf(I.region)>-1?'Tampa Bay Region':cs.length>4?'Multiple Counties':cs.join(', '); }
       var d=new Date(p.date), when=proj?p.date.slice(0,4):d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
       return '<a class="sg-card" href="'+p.link+'"><span class="im">'+(M[p.featured_media]?'<img src="'+esc(M[p.featured_media])+'" alt="" loading="lazy" decoding="async">':'')+
-        (sb?'<span class="cs '+sb[1]+'">'+esc(sb[0])+'</span>':'')+'</span><span class="tx"><span class="k">'+esc(type+' · '+when)+'</span>'+
+        (sb?'<span class="cs '+sb[1]+'">'+esc(sb[0])+'</span>':'')+'</span><span class="tx"><span class="k">'+esc(type+' · '+when)+(multi&&shared(p)[0]?' <span class="cs-p">· '+esc(shared(p)[0][0])+'</span>':'')+'</span>'+
         '<b>'+esc(strip(p.title.rendered))+'</b>'+(ar?'<span class="co">'+PIN+esc(ar)+'</span>':'')+'</span></a>';
     }).join('');
     MORE.hidden=false;
@@ -1082,16 +1145,24 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <!-- /wp:list -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">What We Delivered</h2>
+<h2 class="wp-block-heading">Deliverables &amp; Resources</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>[PRODUCTS, such as a report, map, dataset, tool, workshop, or plan. Current project: rename the heading "What We're Delivering" and add "(expected spring 2027)" or "(complete)" after each item as it happens.]</li>
+<li><a href="[link to the file in the Document Library]">[DELIVERABLE, such as a report, map, dataset, tool, workshop, or plan. When it has a file or page, link the words to it. Leave it unlinked if there's nothing to open, such as a workshop.]</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>[Product]</li>
+<li>[Deliverable. Current project: add "(expected spring 2027)" after anything not done yet, and link it once it's ready.]</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="[link]">[OPTIONAL. A related page, such as a partner's project page or a dashboard. Delete if none.]</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="[link to the project's Document Library folder]">All Project Files</a> [OPTIONAL. Use when a project has many files in one folder. Delete if not.]</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -1140,25 +1211,19 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <!-- /wp:list -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Downloads</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><a href="[link to the file in the Document Library]">[File title]</a> [Type · PDF · Month Year, for example "Report · PDF · March 2026" or "Draft · PDF · January 2027"]</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="[link]">[File title]</a> [Type · PDF · Month Year. Current project with no files yet: delete the Downloads heading and this list, and add them when the first file is ready.]</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
 <h2 class="wp-block-heading">Questions?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
 <p><strong>[Staff Name]</strong><br>[Job Title]<br><a href="mailto:[name]@tbrpc.org">[name]@tbrpc.org</a><br>727-570-5151 ext. [00]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">For Members</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>[OPTIONAL. One or two sentences on how a member government could use this work or get similar help, for example "Member governments can use this model ordinance as a starting point for their own shoreline rules." Delete this heading and paragraph to use the standard text for the program.]</p>
 <!-- /wp:paragraph -->
 
 </div></div></div>
