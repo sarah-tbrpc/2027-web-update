@@ -173,7 +173,8 @@ CSS = r"""
 #tbx-single .sg-card b{font:700 1.02rem/1.3 var(--sans);color:var(--n)}
 #tbx-single .sg-card .co{margin-top:auto;padding-top:.35rem;font-size:.8rem;color:var(--ink2);display:flex;align-items:center;gap:.35rem}
 #tbx-single .sg-card .co svg{width:12px;height:12px;flex:none;color:var(--sun)}
-#tbx-single .sg-all-w{display:flex;justify-content:center;margin:1.5rem 0 0}
+#tbx-single .sg-all-w{display:flex;justify-content:center;margin:2rem 0 0}
+#tbx-single .sg-more{padding-bottom:2rem!important}  /* same space above and below the Explore button, as on the Projects page */
 #tbx-single .sg-all{display:inline-flex;align-items:center;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n)!important;text-decoration:none!important}
 #tbx-single .sg-all:hover{background:var(--n);color:#fff!important}
 @media(max-width:980px){#tbx-single .sg-grid{grid-template-columns:minmax(0,1fr)}#tbx-single .sg-aside{position:static}#tbx-single .sg-cards{grid-template-columns:1fr 1fr}}
