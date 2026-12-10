@@ -5442,6 +5442,7 @@ CONTENT_CSS = GEN_CSS + r"""
   .cp-links a{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.6rem 0;font-weight:600;text-decoration:none;color:var(--ink)}
   .cp-links a:hover{color:var(--teal);text-decoration:underline}
   .cp-links svg{width:14px;height:14px;flex:none;color:var(--teal)}
+  .cp-links li>span{display:block;padding:.6rem 0;color:var(--ink)}
   .cp-aside{position:sticky;top:100px}
   @media (max-width:980px){.cp-grid{grid-template-columns:1fr;gap:2rem}.cp-aside{position:static}}
   @media (max-width:700px){.res-groups{grid-template-columns:1fr}}
@@ -5523,7 +5524,7 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.25rem;background:#E3A538;color:#0E2229;border:0}
   .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 """
-# "Why It Matters" box on project pages: a project can set its own "why"; otherwise its first program's text is used
+# "For Members" box on project pages: a project can set its own "why"; otherwise its first program's text is used
 PROJ_WHY = {
   'resiliency': 'Member governments can use this work in their own comprehensive plans, vulnerability assessments, and grant applications. Council staff can help adapt the methods and data for your community.',
   'emergency': 'Member governments can build on these plans, guides, and exercises in their own emergency programs. Council staff can help tailor the work to your agency.',
@@ -5531,6 +5532,34 @@ PROJ_WHY = {
   'economy': 'Member governments can use this analysis to support local economic development and funding requests. Council staff can run similar studies for your community.',
   'data': 'Member governments can get maps, 3D models, and visualization tools like these for their own projects. Council staff can scope similar work for your community.',
 }
+_STOP = set('the a an of and for to in on at by with read view open download watch visit see our its this full final report study plan page website site'.split())
+def _toks(t): return {w for w in re.findall(r"[a-z0-9]+", t.lower().replace('&amp;', ' ')) if w not in _STOP}
+def proj_deliverables(d, skip):
+    """One list: each deliverable linked to its matching link when there is one, then the project's other links, then its files folder."""
+    links = [l for l in d['links'] if not skip(l)]
+    used, rows = set(), []
+    for t in d['deliverables']:
+        best, bs = None, 0
+        for i, l in enumerate(links):
+            if i in used: continue
+            lt, dt = _toks(l['text']), _toks(t)
+            if not lt or not dt: continue
+            sc = len(lt & dt) / min(len(lt), len(dt))
+            if sc > bs: best, bs = i, sc
+        if best is not None and bs >= .6:
+            used.add(best); rows.append((t, links[best]['href']))
+        else:
+            rows.append((t, None))
+    # A generic link ("Read the Study", "Final Report") goes on the first unlinked deliverable that is the main document
+    for i, l in enumerate(links):
+        if i in used or _toks(l['text']) - {'executive', 'summary'}: continue
+        for k, (t, h) in enumerate(rows):
+            if not h and re.search(r'\b(report|study|plan|strategy|analysis)\b', t, re.I):
+                rows[k] = (t, l['href']); used.add(i); break
+    # Any generic link left over repeats a document that is already linked, so it is dropped
+    rows += [(l['text'], l['href']) for i, l in enumerate(links) if i not in used and _toks(l['text']) - {'executive', 'summary'}]
+    if d.get('folder'): rows.append(('All Project Files', d['folder']))
+    return ''.join(f'<li><a href="{h}">{t}{SVG_ARROW}</a></li>' if h else f'<li><span>{t}</span></li>' for t, h in rows)
 n_proj = 0
 for slug, d in PROJECTS_RES.items():
     if slug == 'project-phoenix': continue
@@ -5546,7 +5575,7 @@ for slug, d in PROJECTS_RES.items():
     # YouTube links play on the page instead of sitting in the Links list
     _yt = lambda h: (re.search(r'(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})', h) or [None, None])[1]
     vids = ''.join(f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{_yt(l["href"])}?rel=0" title="{l["text"].replace("Watch the ", "")}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></figure>' for l in d['links'] if _yt(l['href']))
-    links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'] if not _dup(l) and not _yt(l['href']))
+    deliv_rows = proj_deliverables(d, lambda l: _dup(l) or _yt(l['href']))
     progs = d.get('programs') or [prog]
     # Related: projects sharing the most programs first, then a shared county, then the newest
     def _score(x):
@@ -5565,13 +5594,12 @@ for slug, d in PROJECTS_RES.items():
   <section class="page-hero" aria-labelledby="pj-h" style="min-height:min(46vh,420px)"><img src="img/{img}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Projects","projects.html"),(title,None))}<h1 id="pj-h">{title}</h1><p>{d['summary']}</p></div></section>
   <div class="wrap cp-grid"><div class="cp-main">
     <section><h2>Overview</h2>{para(*d['paragraphs'][:1])}{vids}{para(*d['paragraphs'][1:]) if len(d['paragraphs'])>1 else ''}</section>
-    {f'<section><h2>Deliverables</h2><ul class="b">{deliv}</ul></section>' if deliv else ''}
-    {f'<section><h2>Links</h2><ul class="cp-links">{links}</ul></section>' if links else ''}
+    {f'<section><h2>Deliverables &amp; Resources</h2><ul class="cp-links">{deliv_rows}</ul></section>' if deliv_rows else ''}
   </div>
   <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
     <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd>{prog_row}<dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
   </div>
-  <div class="side-box pj-why"><h2 class="pj-h">Why It Matters</h2><p>{why}</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
+  <div class="side-box pj-why"><h2 class="pj-h">For Members</h2><p>{why}</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
     <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
   </aside></div>
   {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">{rel_head}</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}
