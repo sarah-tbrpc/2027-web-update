@@ -12,7 +12,6 @@ Every Recent Projects post uses the same body, so projects look alike and show t
 | Download the Report button | Links to the final report's Document Library entry. | If there is a report |
 | Second button | One link: a StoryMap, dashboard, partner page, or website. | Optional |
 | Recognition | An award, one line. | Optional |
-| Key Numbers | 3 or 4 numbers, each with a short label. Use findings (dollars, jobs, acres, assets) or scope (counties, miles, horizons, meetings). | Yes |
 | About the Project | Two short paragraphs: why the project happened, and what was done and how. | Yes |
 | Key Findings | 3 to 5 bullets. For plans and tools, use outcomes instead (what changed or what people can now do). | Yes |
 | What We Delivered | The products: reports, maps, data, workshops, tools. | Yes |

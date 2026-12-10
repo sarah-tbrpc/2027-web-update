@@ -7,7 +7,7 @@ The theme's single post template still supplies the banner (featured image and t
 and related posts; see STAFF-GUIDE-project-posts.md for the one-time template changes.
 
 Every post gets the same parts, in the same order:
-  summary · buttons · Key Numbers (3 or 4) · About the Project · Key Findings · What We Delivered
+  summary · buttons · About the Project · Key Findings · What We Delivered
   sidebar: Project Details (status, program, area, timeline, partners, funding) · Downloads · Contact
 A part with no content is left out. Text in [square brackets] is a placeholder: it shows yellow in the
 preview and must be replaced before the post goes live (the script warns about it).
@@ -55,10 +55,6 @@ CSS = r"""
 #tbx-post section:last-child{margin-bottom:0}
 #tbx-post h2{font:900 clamp(1.4rem,2.2vw,1.75rem)/1.2 var(--serif);color:var(--hd);margin:0 0 .9rem;letter-spacing:normal;text-transform:none;border:0}
 #tbx-post .pp-main p+p{margin-top:1rem}
-#tbx-post .pp-stats ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-#tbx-post .pp-stats li{background:#fff;padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem}
-#tbx-post .pp-stats b{font:900 clamp(1.7rem,2.6vw,2.2rem)/1.1 var(--serif);color:var(--hd);letter-spacing:-.01em}
-#tbx-post .pp-stats span{font-size:.92rem;line-height:1.45;color:var(--ink2)}
 #tbx-post .pp-list li{position:relative;padding:0 0 0 1.4rem;margin:0 0 .7rem}
 #tbx-post .pp-list li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--sun)}
 #tbx-post .pp-award{display:flex;gap:.75rem;align-items:flex-start;background:var(--soft);border-left:4px solid var(--sun);border-radius:6px;padding:.9rem 1.1rem;margin:0 0 2.5rem;font-weight:600;color:var(--n)}
@@ -87,7 +83,7 @@ CSS = r"""
 #tbx-post .pp-req:hover{background:#F0AE65;border-color:#F0AE65}
 #tbx-post .tbd{background:#FFF1B8;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
 @media(max-width:980px){#tbx-post .pp-grid{grid-template-columns:1fr}#tbx-post .pp-aside{position:static}}
-@media(max-width:520px){#tbx-post .pp-stats ul{grid-template-columns:1fr 1fr}#tbx-post .pp-stats li{padding:.9rem}#tbx-post .pp-btn{width:100%;justify-content:center}}
+@media(max-width:520px){#tbx-post .pp-btn{width:100%;justify-content:center}}
 """
 
 I_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M13 11v7M9.5 14.5L13 18l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -124,9 +120,6 @@ def body(d):
         main.append(f'<div class="pp-actions">{"".join(btns)}</div>')
     if d.get('recognition'):
         main.append(f'<p class="pp-award">{I_AWARD}<span>{t(d["recognition"])}</span></p>')
-    if d.get('stats'):
-        lis = ''.join(f'<li><b>{t(v)}</b><span>{t(l)}</span></li>' for v, l in d['stats'])
-        main.append(f'<section class="pp-stats" aria-labelledby="pp-num"><h2 id="pp-num">Key Numbers</h2><ul>{lis}</ul></section>')
     if d.get('overview'):
         main.append('<section><h2>About the Project</h2>' + ''.join(f'<p>{t(p)}</p>' for p in d['overview']) + '</section>')
     if d.get('findings'):
