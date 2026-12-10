@@ -917,7 +917,7 @@ function details(rows){
   var auto=[['Status',badge]];
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
-  rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
+  rows.forEach(function(r){ if(/^(timeline|years?)$/i.test(r[0])) r[0]='Timeframe'; var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
@@ -1044,8 +1044,10 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
-  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
-    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
+    /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
+    var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
@@ -1093,7 +1095,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <h2>About the Project</h2><p>The Resilience Roadmap inventories resiliency-related projects within the Coalition's boundary. Projects cover inland flooding, coastal flooding, extreme heat, clean air, water quality, and economic development.</p><p>The dashboard is open to the public, and projects can be added through it, so the inventory grows as Coalition members report their work.</p>
 <h2>What It Does</h2><ul><li>Maps resiliency projects across Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties.</li><li>Groups projects by topic, from flooding and extreme heat to clean air and economic development.</li><li>Lets partners add their own projects through the dashboard.</li></ul>
 <h2>Deliverables &amp; Resources</h2><ul><li>Resilience Roadmap dashboard</li><li>Project submission through the dashboard</li></ul>
-<h2>Project Details</h2><ul><li><strong>Area:</strong> Tampa Bay Regional Resiliency Coalition: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties</li><li><strong>Timeline:</strong> Launched September 2026</li><li><strong>Partners:</strong> Tampa Bay Regional Resiliency Coalition members</li><li><strong>Funding:</strong> <span class="tbd">[Funding source]</span></li></ul>
+<h2>Project Details</h2><ul><li><strong>Area:</strong> Tampa Bay Regional Resiliency Coalition: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties</li><li><strong>Timeframe:</strong> Launched September 2026</li><li><strong>Partners:</strong> Tampa Bay Regional Resiliency Coalition members</li><li><strong>Funding:</strong> <span class="tbd">[Funding source]</span></li></ul>
 <h2>Questions?</h2><p><strong><span class="tbd">[Staff name]</span></strong><br><span class="tbd">[Title]</span><br><a href="mailto:[email]@tbrpc.org"><span class="tbd">[email]</span>@tbrpc.org</a><br>727-570-5151 ext. <span class="tbd">[00]</span></p>
 </div></div></div>
 </div>

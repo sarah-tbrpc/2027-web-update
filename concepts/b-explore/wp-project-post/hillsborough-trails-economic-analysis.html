@@ -917,7 +917,7 @@ function details(rows){
   var auto=[['Status',badge]];
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
-  rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
+  rows.forEach(function(r){ if(/^(timeline|years?)$/i.test(r[0])) r[0]='Timeframe'; var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
@@ -1044,8 +1044,10 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
-  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
-    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
+    /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
+    var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
@@ -1094,7 +1096,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <h2>About the Project</h2><p>The study covers about 48 miles of existing SUN Trail and greenway facilities in Hillsborough County and estimates their effect on visitor spending, property values, household transportation costs, and jobs.</p><p>It also models a 25-mile expansion that would create a 73-mile network comparable to the Pinellas Trail. The analysis uses the IMPLAN and REMI economic models, GIS parcel data, and Pinellas Trail usage as a benchmark. Results are planning-level estimates meant to inform transportation and investment decisions.</p>
 <h2>Key Findings</h2><ul><li>Trail visitor spending produces nearly $10 million a year in economic output, supporting 79 jobs, $3.4 million in wages, and $1.4 million in tax revenue.</li><li>Homes within a quarter mile of a trail represent $23.1 billion in taxable value.</li><li>A 73-mile network could produce more than $21 million a year, supporting 171 jobs and $3.1 million in tax revenue.</li><li>Every $10 million spent on trails supports about 117 construction job-years, compared to 70 for road widening and 50 for highway expansion.</li><li>The biggest opportunity is closing gaps and connecting trails to neighborhoods, jobs, and business districts, so they work as everyday transportation.</li></ul>
 <h2>Deliverables &amp; Resources</h2><ul><li>Economic analysis report with planning-level estimates</li><li>Visitor spending, jobs, wages, and tax revenue estimates for existing trails</li><li>Household savings and nearby property value analysis</li><li>Estimates for a 25-mile expansion</li><li><a href="https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/">Economic Analysis of Multi-Use Trails in Hillsborough County</a> Report · PDF · March 2026</li></ul>
-<h2>Project Details</h2><ul><li><strong>Area:</strong> Hillsborough County</li><li><strong>Timeline:</strong> 2025 to 2026</li><li><strong>Partners:</strong> Hillsborough Transportation Planning Organization</li><li><strong>Funding:</strong> <span class="tbd">[Funding source]</span></li></ul>
+<h2>Project Details</h2><ul><li><strong>Area:</strong> Hillsborough County</li><li><strong>Timeframe:</strong> 2025 to 2026</li><li><strong>Partners:</strong> Hillsborough Transportation Planning Organization</li><li><strong>Funding:</strong> <span class="tbd">[Funding source]</span></li></ul>
 <h2>Questions?</h2><p><strong>Sarah Vitale, AICP</strong><br>Director of Civic Technology<br><a href="mailto:sarah@tbrpc.org">sarah@tbrpc.org</a><br>727-570-5151 ext. 27</p>
 </div></div></div>
 </div>

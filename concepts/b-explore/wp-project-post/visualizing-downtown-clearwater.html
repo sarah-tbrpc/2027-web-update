@@ -917,7 +917,7 @@ function details(rows){
   var auto=[['Status',badge]];
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
-  rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
+  rows.forEach(function(r){ if(/^(timeline|years?)$/i.test(r[0])) r[0]='Timeframe'; var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
@@ -1044,8 +1044,10 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
-  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
-    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
+    /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
+    var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
@@ -1095,7 +1097,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <h2>See It in Augmented Reality</h2><ul><li>In Clearwater, scan the QR code on the signage at each construction site to see the building at full scale in its future location.</li><li>Anywhere else, open inCitu or scan a QR code in the images below to place a scaled model on a table or desk. No app download is needed.</li></ul>
 <figure class="wp-block-gallery has-nested-images columns-3 is-cropped"><figure class="wp-block-image"><a href="https://tbrpc.org/wp-content/uploads/2026/09/ballad-hotel.jpg"><img src="https://tbrpc.org/wp-content/uploads/2026/09/ballad-hotel.jpg" alt="Ballad Hotel rendering with a QR code to view the 3D model in augmented reality"></a><figcaption class="wp-element-caption">Ballad Hotel</figcaption></figure><figure class="wp-block-image"><a href="https://tbrpc.org/wp-content/uploads/2026/09/150-s-osceola-ave.jpg"><img src="https://tbrpc.org/wp-content/uploads/2026/09/150-s-osceola-ave.jpg" alt="150 S. Osceola Ave. rendering with a QR code to view the 3D model in augmented reality"></a><figcaption class="wp-element-caption">150 S. Osceola Ave.</figcaption></figure><figure class="wp-block-image"><a href="https://tbrpc.org/wp-content/uploads/2026/09/osceola-ave-parking-garage.jpg"><img src="https://tbrpc.org/wp-content/uploads/2026/09/osceola-ave-parking-garage.jpg" alt="Osceola Avenue Parking Garage rendering with a QR code to view the 3D model in augmented reality"></a><figcaption class="wp-element-caption">Osceola Avenue Parking Garage</figcaption></figure></figure>
 <h2>Deliverables &amp; Resources</h2><ul><li><a href="https://www.youtube.com/watch?v=DHM3YMz9Tx8" target="_blank" rel="noopener">3D flythrough video of downtown Clearwater</a></li><li><a href="https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&amp;lat=27.9645&amp;zoom=16" target="_blank" rel="noopener">Augmented reality experiences for three projects under construction</a></li><li>Georeferenced 3D model of downtown Clearwater built in Unreal Engine</li></ul>
-<h2>Project Details</h2><ul><li><strong>Area:</strong> Downtown Clearwater, Pinellas County</li><li><strong>Type:</strong> 3D Visualization and Augmented Reality</li><li><strong>Timeline:</strong> 2026</li><li><strong>Partners:</strong> <a href="https://www.myclearwater.com/My-Government/0-City-Departments/Economic-Development" target="_blank" rel="noopener">Clearwater Economic Development</a></li></ul>
+<h2>Project Details</h2><ul><li><strong>Area:</strong> Downtown Clearwater, Pinellas County</li><li><strong>Type:</strong> 3D Visualization and Augmented Reality</li><li><strong>Timeframe:</strong> 2026</li><li><strong>Partners:</strong> <a href="https://www.myclearwater.com/My-Government/0-City-Departments/Economic-Development" target="_blank" rel="noopener">Clearwater Economic Development</a></li></ul>
 <h2>Questions?</h2><p><strong>Sarah Vitale, AICP</strong><br>Director of Civic Technology<br><a href="mailto:sarah@tbrpc.org">sarah@tbrpc.org</a><br>727-570-5151 ext. 27</p>
 <h2>For Members</h2><p>Member governments can use 3D models and augmented reality to show residents what a planned project will look like before it's built. Council staff can scope similar work for your community.</p>
 </div></div></div>

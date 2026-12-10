@@ -917,7 +917,7 @@ function details(rows){
   var auto=[['Status',badge]];
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
-  rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
+  rows.forEach(function(r){ if(/^(timeline|years?)$/i.test(r[0])) r[0]='Timeframe'; var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
@@ -1044,8 +1044,10 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
-  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
-    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
+    /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
+    var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
@@ -1195,7 +1197,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Timeline:</strong> [Finished: "2025 to 2026". Current: "2025 to present" or "2025 to 2027 (expected)"]</li>
+<li><strong>Timeframe:</strong> [Finished: "2025 to 2026". Current: "2025 to Present" or "2025 to 2027 (expected)". Delete this line to show the start year from the publish date, with "to Present" while the project is current.]</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

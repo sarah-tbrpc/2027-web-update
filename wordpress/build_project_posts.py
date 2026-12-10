@@ -84,7 +84,7 @@ def body(d, mark=True):
     rows = []
     if d.get('area'): rows.append(('Area', T(d['area'])))
     if d.get('type'): rows.append(('Type', T(d['type'])))
-    if d.get('timeline'): rows.append(('Timeline', T(d['timeline'])))
+    if d.get('timeline'): rows.append(('Timeframe', T(d['timeline'])))
     if d.get('partners'): rows.append(('Partners', '<br>'.join(T(x) if isinstance(x, str) else a(T(x[0]), x[1]) for x in d['partners'])))
     if d.get('funding'): rows.append(('Funding', T(d['funding'])))
     out.append('<h2>Project Details</h2><ul>' + ''.join(f'<li><strong>{k}:</strong> {v}</li>' for k, v in rows) + '</ul>')

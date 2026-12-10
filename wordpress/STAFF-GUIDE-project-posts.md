@@ -22,7 +22,7 @@ The starter works for **finished and current projects**. Each bracket says what 
 | Findings heading | "Key Findings" (study) or "What It Does" (tool) | "Project Goals" or "What We're Working On" |
 | Deliverables & Resources | Every deliverable, each linked to its file | Add "(expected spring 2027)" after anything not done yet, and link it when it's ready |
 | **Project Updates** | Delete | Dated lines, newest first: "**March 2027:** Draft plan released for public comment" |
-| **Project Details** | **Type**, **Timeline** ("2025 to 2026"), **Partners**, **Funding**, **Client** | The same, with **Timeline** "2025 to present" and a **Next Milestone** line |
+| **Project Details** | **Type**, **Timeframe** ("2025 to 2026"), **Partners**, **Funding**, **Client** | The same, with **Timeframe** "2025 to present" and a **Next Milestone** line |
 | Questions? | Staff contact | Staff contact |
 
 Bold-label lines under Project Details become sidebar rows. Any label works: **Type:**, **Partners:**, **Next Milestone:**, **Budget:**. For several partners, put each on its own line with Shift+Enter. Add **Area:** only to word the area differently from the county tags.
@@ -32,12 +32,18 @@ Bold-label lines under Project Details become sidebar rows. Any label works: **T
 - **Current projects show a Last Updated date** in the sidebar automatically, so visitors can see the post is kept up to date.
 - **When the project finishes:**
   - Remove the status tag (`active-project` or `ongoing-project`). The post then shows **Completed** and moves to Completed on the Projects page.
-  - Then switch the headings to the finished wording, change Timeline to the final years, delete Next Milestone, and make the main button **Download the Report**.
+  - Then switch the headings to the finished wording, change Timeframe to the final years, such as 2023 to 2026, delete Next Milestone, and make the main button **Download the Report**.
   - Project Updates can stay as a record or be deleted.
 
 Everything from **Project Details** down goes into the sidebar. Status, Program, Area, and Year come from the tags and the post date automatically.
 
 A preview of the blank starter, as staff see it with the yellow highlights: https://sarah-tbrpc.github.io/2027-web-update/wp-project-post/starter.html
+
+## Timeframe
+
+- **The start year is the post's publish date.** Publish the post when the project starts, or set the date in the Post panel (Publish) to the month it started.
+- **Current projects** (In Progress or Ongoing tag) show "2023 to Present" in Project Details and on the Projects page card. The Projects page Year filter lists them under every year from the start through this year.
+- **Finished projects** show the start year. To show the full span, add a `Timeframe:` line under Project Details, such as `Timeframe: 2023 to 2026`. The Projects page still files a finished project under its start year only.
 
 ## Tagging a project post
 
@@ -85,7 +91,7 @@ Write in this order. The template turns each part into the matching piece of the
 | **Heading "About the Project"** + two short paragraphs | Main column |
 | **Heading "Key Findings"** + 3 to 5 bullets. For tools, use "What It Does". | Main column, with orange bullets |
 | **Heading "Deliverables & Resources"** + bullets. Link each deliverable's words to its file or page; leave it plain if there's nothing to open. Add related pages after, and "All Project Files" last if the files share one Document Library folder. | One list in the main column. Linked rows get an arrow. |
-| **Heading "Project Details"** + a bullet list of `Label: value` lines: Area, Timeline, Partners, Funding | **Sidebar.** Everything from this heading down goes in the sidebar. |
+| **Heading "Project Details"** + a bullet list of `Label: value` lines: Area, Timeframe, Partners, Funding | **Sidebar.** Everything from this heading down goes in the sidebar. |
 | **Heading "Downloads"** (older posts) + a list of links | Joined into the Deliverables & Resources list. Each file is matched to the deliverable with the same words, and the rest are added at the end. |
 | **Heading "Questions?"** + a paragraph: name (bold), title, email, phone, one per line (Shift+Enter) | Sidebar contact |
 | **Heading "For Members"** + one or two sentences (optional) | The For Members box under Project Details. Leave it out to use the standard text for the post's first program. |

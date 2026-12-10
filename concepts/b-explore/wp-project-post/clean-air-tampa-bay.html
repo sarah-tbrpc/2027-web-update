@@ -917,7 +917,7 @@ function details(rows){
   var auto=[['Status',badge]];
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(function(p){ return '<span class="sg-pg">'+progLink(p)+'</span>'; }).join('')]);
   if(area) auto.push(['Area',esc(area)]);
-  rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
+  rows.forEach(function(r){ if(/^(timeline|years?)$/i.test(r[0])) r[0]='Timeframe'; var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
   return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
@@ -1044,8 +1044,10 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
-  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
-    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
+    /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
+    var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
@@ -1093,7 +1095,7 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,
 <h2>About the Project</h2><p>The EPA's Climate Pollution Reduction Grants program gave planning funds to the 67 most populous metro areas in the country. The Council is the lead for the Tampa-St. Petersburg-Clearwater metro area, the eighteenth largest. A climate action plan makes the area's local governments, agencies, and planning organizations eligible to apply for federal implementation grants.</p><p>Working with USF's Patel College of Global Sustainability, ICLEI, and the Sustany Foundation, the Council built a regional greenhouse gas inventory, projected emissions, set reduction targets, and analyzed benefits for low-income and disadvantaged communities. The team met with local governments and agencies and held community engagement meetings in each of the four counties.</p>
 <h2>Key Findings</h2><ul><li>Transportation and energy are where the region can cut the most emissions: renewable energy, energy efficiency, expanded public transit, and electric vehicles.</li><li>Together, those measures could cut regional carbon emissions by more than 60%.</li><li>The Comprehensive Climate Action Plan sets four goals: reduce emissions across key sectors, carry out high-impact projects, maximize benefits for residents, and strengthen regional coordination.</li><li>Local projects carried out since December 2025 are being tracked in the status report, the grant's final requirement.</li></ul>
 <h2>Deliverables &amp; Resources</h2><ul><li>Priority Climate Action Plan (March 2024), the first regional greenhouse gas assessment for the metro area</li><li>Comprehensive Climate Action Plan (public comment through April 23, 2026)</li><li>Status report on regional progress (in progress)</li><li>Community engagement meetings in Hernando, Hillsborough, Pasco, and Pinellas counties</li><li><a href="https://tampabayplanning.sharepoint.com/:b:/s/Public/IQBNXxN0j0vGSpUgvstwoNC9AXmiEoC0QFdrt3NTOAlRJ9M?e=7XB1o0" target="_blank" rel="noopener">Comprehensive Climate Action Plan</a> Plan · PDF · 2026 · <span class="tbd">[add to the Document Library]</span></li><li><a href="https://tbrpc.org/document/clean-air-tampa-bay-priority-climate-action-plan-pcap/">Priority Climate Action Plan (PCAP)</a> Plan · PDF · March 2024</li></ul>
-<h2>Project Details</h2><ul><li><strong>Area:</strong> Tampa-St. Petersburg-Clearwater metro area: Hernando, Hillsborough, Pasco, and Pinellas counties</li><li><strong>Timeline:</strong> 2023 to 2027</li><li><strong>Partners:</strong> USF Patel College of Global Sustainability<br>ICLEI-Local Governments for Sustainability<br>Sustany Foundation</li><li><strong>Funding:</strong> U.S. Environmental Protection Agency, Climate Pollution Reduction Grants program</li></ul>
+<h2>Project Details</h2><ul><li><strong>Area:</strong> Tampa-St. Petersburg-Clearwater metro area: Hernando, Hillsborough, Pasco, and Pinellas counties</li><li><strong>Timeframe:</strong> 2023 to 2027</li><li><strong>Partners:</strong> USF Patel College of Global Sustainability<br>ICLEI-Local Governments for Sustainability<br>Sustany Foundation</li><li><strong>Funding:</strong> U.S. Environmental Protection Agency, Climate Pollution Reduction Grants program</li></ul>
 <h2>Questions?</h2><p><strong>Savanah Battreall</strong><br>Sustainability Planner<br><a href="mailto:savanah@tbrpc.org">savanah@tbrpc.org</a><br>727-570-5151 ext. <span class="tbd">[00]</span></p>
 </div></div></div>
 </div>

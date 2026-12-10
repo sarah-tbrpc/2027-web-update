@@ -107,7 +107,10 @@ function shape(posts,media,ST){
     else if(has(C.region_tag)){ co=Object.keys(C.county_tags); cl='Tampa Bay Region'; }
     else if(tagged.length){ co=tagged; cl=tagged.length>4?'Multiple Counties':tagged.join(', '); }
     else { co=county(t+' '+ex.slice(0,240)); cl=co.join(', '); }
-    return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
+    /* the post date is the start year; a project still in progress or ongoing counts in every year since, through this year */
+    var y0=+p.date.slice(0,4), now=new Date().getFullYear(), cur=sb==='active'||sb==='ongoing', ys=[];
+    for(var yy=y0;yy<=(cur?Math.max(now,y0):y0);yy++) ys.push(String(yy));
+    return {t:t,u:p.link,y:cur?y0+' to Present':String(y0),ys:ys,ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
   });
 }
 function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
@@ -137,7 +140,7 @@ function render(push){
     if(S.status&&d.st!==S.status) return false;
     if(S.program&&d.pr.indexOf(S.program)<0) return false;
     if(S.county&&d.co.indexOf(S.county)<0) return false;
-    if(S.year&&d.y!==S.year) return false;
+    if(S.year&&d.ys.indexOf(S.year)<0) return false;
     if(words.length){ var h=(d.t+' '+d.ex+' '+d.st+' '+d.pr.join(' ')+' '+d.co.join(' ')).toLowerCase(); if(!words.every(function(w){ return h.indexOf(w)>-1; })) return false; }
     return true; });
   count.textContent=L.length+(L.length===1?' project':' projects');
@@ -152,7 +155,7 @@ function boot(data){
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
   var CO=['Multiple Counties'].concat(Object.keys(C.counties),['Outside the Region']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
-  var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
+  var Y=D.reduce(function(a,d){ return a.concat(d.ys); },[]).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
   /* Status tabs appear only once some project is not Completed */

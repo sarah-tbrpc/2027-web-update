@@ -5598,7 +5598,7 @@ for slug, d in PROJECTS_RES.items():
     {f'<section><h2>Deliverables &amp; Resources</h2><ul class="cp-links">{deliv_rows}</ul></section>' if deliv_rows else ''}
   </div>
   <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
-    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd>{prog_row}<dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
+    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd>{prog_row}<dt>Type</dt><dd>{d['kind']}</dd><dt>Timeframe</dt><dd>{d['year']}{' to Present' if st in ('In Progress', 'Ongoing') else ''}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
   </div>
   <div class="side-box pj-why"><h2 class="pj-h">For Members</h2><p>{why}</p><a class="pj-mb" href="services.html">Member Services</a>
     <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
