@@ -114,7 +114,8 @@ CSS = r'''
 #tbx-proj .pj-more button:hover{background:var(--n);color:#fff}
 #tbx-proj .pj-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;margin:2.75rem 0 0;padding:2rem 2.25rem;border-radius:12px;background:#EEF4F5}
 #tbx-proj .pj-cta h2{font:900 clamp(1.4rem,2.2vw,1.75rem)/1.2 var(--serif)!important;color:var(--hd,#18596B)!important;margin:0 0 .75rem!important;padding:0!important}
-#tbx-proj .pj-cta p{margin:0;color:var(--ink);font-size:1rem;line-height:1.6;max-width:68ch}
+#tbx-proj .pj-cta>div{flex:1 1 520px;min-width:0}
+#tbx-proj .pj-cta p{margin:0;color:var(--ink);font-size:1rem;line-height:1.6;max-width:none}
 #tbx-proj .pj-cta a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.3rem;border-radius:999px;background:#E3A538;color:#0E2229!important;font:700 .95rem var(--sans);text-decoration:none!important;white-space:nowrap}
 #tbx-proj .pj-cta a:hover{background:#EDB650}  /* same yellow as the menu's Request Assistance button */
 #tbx-proj .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
