@@ -530,7 +530,7 @@ async function events(list){
     let best=null, bs=0; c.forEach(e=>{ const et=[...etoks(e.title)], n=2*et.filter(x=>wt.has(x)).length+et.filter(x=>wc.has(x)).length; if(n>bs){ bs=n; best=e; } });
     if(!best||bs<(c.length===1?1:2)) return;
     const f=(best.categories||[]).map(x=>FMT[x.slug]).filter(Boolean)[0];
-    sp.innerHTML=[best.all_day?'':ampm(best.start_date), f].filter(Boolean).map(esc).join(' · ')+` · <a href="${esc(best.url)}">Meeting Details</a>`; });
+    sp.innerHTML='· '+[best.all_day?'':ampm(best.start_date), f].filter(Boolean).map(esc).join(' · ')+` · <a href="${esc(best.url)}">Meeting Details</a>`; });
 }
 function render(){
   $('tl-load').hidden=true;
