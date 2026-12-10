@@ -358,7 +358,7 @@ function sync(){ const u=new URLSearchParams(location.search); ['q','type','prog
 function run(){
   if(!docs.length) return;
   const r=docs.filter(d=>match(d));
-  r.sort(S.sort==='az'?(a,b)=>a.title.localeCompare(b.title):S.sort==='old'?(a,b)=>a.date.localeCompare(b.date):(a,b)=>b.date.localeCompare(a.date));
+  r.sort(S.sort==='az'?(a,b)=>a.title.localeCompare(b.title):S.sort==='old'?(a,b)=>(a.meet||a.date).localeCompare(b.meet||b.date):(a,b)=>(b.meet||b.date).localeCompare(a.meet||a.date));  /* by the date shown: meeting date for meeting materials */
   $('tl-list').innerHTML=r.slice(0,S.shown).map(row).join('');
   $('tl-count').innerHTML=r.length?`Showing <b>${Math.min(S.shown,r.length)}</b> of <b>${r.length}</b> ${r.length===1?'document':'documents'}`:'';
   $('tl-empty').hidden=!!r.length; $('tl-more').hidden=r.length<=S.shown;
