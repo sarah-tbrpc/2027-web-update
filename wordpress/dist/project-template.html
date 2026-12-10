@@ -4,6 +4,7 @@
   font-family:var(--sans);color:var(--ink);font-size:17px;line-height:1.6;text-align:left}
 @media(min-width:768px){#tbx-single{--px:5vw}}
 #tbx-single *,#tbx-single *::before,#tbx-single *::after{box-sizing:border-box}
+#tbx-single [hidden]{display:none!important}
 #tbx-single .sg-in{max-width:calc(1221px + 2*var(--px));margin:0 auto;padding:0 var(--px)}
 #tbx-single a{color:var(--t);text-decoration:underline;text-underline-offset:3px}
 #tbx-single a:hover{color:var(--n)}
@@ -120,7 +121,7 @@ var cls=' '+(wrap.className||'')+' '+document.body.className+' ';
 var has=function(s){ return cls.indexOf(' tag-'+s+' ')>-1; };
 var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 var meta=function(p){ var m=document.querySelector('meta[property="'+p+'"]'); return m?m.content:''; };
-var editor=document.body.classList.contains('elementor-editor-active');
+var editor=document.body.classList.contains('elementor-editor-active')||/[?&]elementor-preview=/.test(location.search)||!!(window.elementorFrontend&&elementorFrontend.isEditMode&&elementorFrontend.isEditMode());
 var pid=(document.body.className.match(/(?:^|\s)postid-(\d+)/)||[])[1];
 
 /* what the tags say */
