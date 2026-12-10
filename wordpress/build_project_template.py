@@ -159,7 +159,7 @@ CSS = r"""
 #tbx-single .sg-pn a:hover b{text-decoration:underline}
 /* related projects: same cards as the Projects page */
 #tbx-single .sg-more{background:var(--soft);padding:clamp(2.5rem,5vw,4rem) 0}
-#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 1px!important;line-height:1.1!important;border-bottom:4px solid #E59642;margin:0 0 1.5rem!important}
+#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 4px!important;line-height:1.1!important;border-bottom:4px solid #E59642;margin:0 0 1.5rem!important}
 #tbx-single .sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 #tbx-single .sg-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:box-shadow .15s,border-color .15s,transform .15s}
 #tbx-single .sg-card:hover,#tbx-single .sg-card:focus-visible{border-color:#B8CCD1;box-shadow:0 6px 18px rgba(14,34,41,.10);transform:translateY(-2px)}
