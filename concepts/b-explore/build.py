@@ -303,7 +303,7 @@ CSS = r'''
 
 
 # ---- event color and image by body ----
-EV_STYLE=[('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#E59641','#fff','mangrove.jpg'),('ABCM','#E59641','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#A3561A','#fff','summit.jpg'),('Awards','#E59641','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#185568','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
+EV_STYLE=[('CEDS','#5C6B8A','#fff','skyline.jpg'),('Economic Development','#5C6B8A','#fff','skyline.jpg'),('Coastal Master Plan','#C97A1F','#fff','seagrass.jpg'),('Agency on Bay','#E59641','#fff','mangrove.jpg'),('ABCM','#E59641','#fff','mangrove.jpg'),('Nominating','#3F7F88','#fff','council.jpg'),('Executive Budget','#3F7F88','#fff','council.jpg'),('Council Meeting','#185568','#fff','council.jpg'),('LEPC','#D8402B','#fff','standing-water.jpg'),('Emergency Planning','#D8402B','#fff','standing-water.jpg'),('Stormwater','#3F7F88','#fff','river.jpg'),('Resiliency Coalition','#C97A1F','#fff','summit.jpg'),('Coalition','#C97A1F','#fff','summit.jpg'),('Summit','#A3561A','#fff','summit.jpg'),('Awards','#E59641','#fff','summit-collage.jpg'),('Phoenix','#D8402B','#fff','phoenix.jpg'),('Geospatial','#185568','#fff','map.jpg'),('Economic Prosperity','#5C6B8A','#fff','skyline.jpg'),('Work Group','#C97A1F','#fff','seagrass.jpg'),('Scenic','#4F7A3A','#fff','pier.jpg')]
 import re as _re
 def staff_photo(name):
     import unicodedata as _ud
@@ -4752,7 +4752,7 @@ LIB_TYPES = [('Plans and Strategies', 'Plans & Strategies'), ('Reports and Studi
 LIB_TYPE_COLOR = {'Plans and Strategies': '#185568', 'Reports and Studies': '#3F7F88', 'Guides and Toolkits': '#B5651D', 'Funding and Grants': '#6B5B95',
                   'Governance and Membership': '#0E2229', 'Meeting Materials': '#8A6D1A'}
 LIB_COMM_COLOR = {c: ev_style(c)[0] for d in LIB['documents'] for c in d['committees']}
-LIB_COMM_COLOR.update({'Council': '#185568', 'CEDS Committee': '#3F7F88', 'Clean Air Tampa Bay': '#5C9DA5', 'Courtney Campbell Scenic Highway': '#4E7A3A'})
+LIB_COMM_COLOR.update({'Council': '#185568', 'CEDS Committee': '#5C6B8A', 'Clean Air Tampa Bay': '#5C9DA5', 'Courtney Campbell Scenic Highway': '#4F7A3A'})
 _lib_by_title = {d['title']: d for d in LIB['documents']}
 LIB_FEATURED = [
     ('TBRPC Initiatives Plan 2025-2029', 'cover-initiatives.jpg', 'The Council’s five-year plan: mission, vision, values, and the priorities that guide its work.'),

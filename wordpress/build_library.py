@@ -46,9 +46,13 @@ CONFIG = {
     'committeeProgram': {'Agency on Bay and Coastal Management': 'Environmental Planning', 'Local Emergency Planning Committee': 'Emergency Management',
                          'Regional Resiliency Coalition': 'Resiliency Planning', 'Stormwater Education and Training Committee': 'Environmental Planning',
                          'Comprehensive Economic Development Strategy (CEDS) Committee': 'Economic Development', 'Courtney Campbell Scenic Highway': 'Environmental Planning'},
-    'committeeColor': {'Tampa Bay Regional Planning Council': '#185568', 'Agency on Bay and Coastal Management': '#E59641', 'Local Emergency Planning Committee': '#C8452C',
+    # same colors as the event calendar and the header's upcoming events (EV_STYLE in concepts/b-explore/build.py)
+    'committeeColor': {'Tampa Bay Regional Planning Council': '#185568', 'Agency on Bay and Coastal Management': '#E59641', 'Local Emergency Planning Committee': '#D8402B',
                        'Regional Resiliency Coalition': '#C97A1F', 'Stormwater Education and Training Committee': '#3F7F88',
-                       'Courtney Campbell Scenic Highway': '#4E7A3A', 'Comprehensive Economic Development Strategy (CEDS) Committee': '#3F7F88'},
+                       'Courtney Campbell Scenic Highway': '#4F7A3A', 'Comprehensive Economic Development Strategy (CEDS) Committee': '#5C6B8A'},
+    # each program takes the color of its main group
+    'programColor': {'Resiliency Planning': '#C97A1F', 'Emergency Management': '#D8402B', 'Environmental Planning': '#E59641',
+                     'Economic Development': '#5C6B8A', 'Data & Technology': '#185568'},
     # meeting titles that name a committee without a tag
     'titleCommittee': [[r'\bABCM\b|Bay and Coastal', 'Agency on Bay and Coastal Management'],
                        [r'\bLEPC\b|\bHMEP\b|Emergency Planning', 'Local Emergency Planning Committee'],
@@ -467,7 +471,7 @@ function newerNote(t){ const n=docs.find(x=>x.title===t);
 function row(d){
   const m=d.type==='Meeting Materials', col=m?(C.committeeColor[d.committees[0]]||'#185568'):TYPE[d.type].color, dt=new Date(when(d)+'T12:00:00');
   const lead=m?`<div class="lr-date" style="background:${col}" aria-hidden="true"><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><b>${dt.getDate()}</b><i>${dt.getFullYear()}</i></div>`:`<div class="lr-ico" style="background:${col}" aria-hidden="true">${TYPE[d.type].icon}</div>`;
-  const tags=d.programs.map(p=>`<button type="button" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
+  const tags=d.programs.map(p=>`<button type="button" class="cm" style="--c:${C.programColor[p]||'#185568'}" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
     +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by group: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
@@ -530,7 +534,7 @@ function render(){
     tbrrc:'Regional Resiliency Coalition','coalition-workgroups':'Regional Resiliency Coalition','emergency-preparedness':'Emergency Management'};
   const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag.replace(/-/g,' '), all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
     if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=t; $('tl-q').value=S.q; }
-  fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog); facet(fc,'committees','comm',S.comm,C.committeeColor); facet(fa,'areas','area',S.area,null,true);
+  fp=$('tl-prog'); fc=$('tl-comm'); fa=$('tl-area'); facet(fp,'programs','prog',S.prog,C.programColor); facet(fc,'committees','comm',S.comm,C.committeeColor); facet(fa,'areas','area',S.area,null,true);
   run();
 }
 // events (set once)
