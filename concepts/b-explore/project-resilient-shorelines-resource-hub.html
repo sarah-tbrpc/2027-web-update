@@ -494,8 +494,13 @@
 
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
-  .status{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:3px;background:var(--mist);color:var(--teal)}
-  .status.s-progress,.status.s-ongoing{background:var(--sun);color:var(--ink)}
+  .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2;color:var(--teal);margin:0 0 1.1rem!important;padding-bottom:.7rem;border-bottom:3px solid var(--sun)}
+  .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
+  .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
+  .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
+  .cp-aside .pj-req{display:block;text-align:center;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
   .doc{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,720px) minmax(220px,1fr);gap:3rem;align-items:start;padding-top:1.5rem;padding-bottom:4.5rem}
@@ -915,7 +920,7 @@
   </div>
   <aside class="side-box cp-aside"><h2>Project Details</h2>
     <dl class="pmeta"><dt>Status</dt><dd><span class="status s-ongoing">Ongoing</span></dd><dt>Program</dt><dd><a href="program-resiliency.html">Resiliency Planning</a></dd><dt>Type</dt><dd>Resource Hub</dd><dt>Year</dt><dd>2024</dd><dt>Area</dt><dd>Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas</dd><dt>Partners</dt><dd>Erin Deady, Deady PA (model ordinance subcontractor)</dd></dl>
-    <a class="btn btn-dark" href="request-assistance.html">Request Similar Work</a>
+    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a>
   </aside></div>
   <section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More Resiliency Planning Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3"><li><img src="img/cover-roadmap.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Map</span><h3><a href="project-resilience-roadmap.html">Resilience Roadmap</a></h3><p>An online inventory of resiliency projects in the seven counties of the Tampa Bay Regional Resiliency Coalition.</p><span class="meta">2026</span></div></li><li><img src="img/safety-harbor.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Assessment</span><h3><a href="project-2025-hernando-vulnerability-assessment.html">2025 Hernando County Vulnerability Assessment</a></h3><p>A Resilient Florida vulnerability assessment of flood risk to critical assets in Hernando County and the City of Brooksville.</p><span class="meta">2025</span></div></li><li><img src="img/pier.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Assessment</span><h3><a href="project-2025-citrus-vulnerability-assessment.html">2025 Citrus County Vulnerability Assessment</a></h3><p>A Resilient Florida vulnerability assessment of flood risk to critical assets in Citrus County and the City of Inverness.</p><span class="meta">2025</span></div></li></ul></div></section>
 

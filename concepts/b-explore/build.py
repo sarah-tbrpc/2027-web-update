@@ -5507,8 +5507,13 @@ def _proj_img(title, prog):
 PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
-  .status{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:3px;background:var(--mist);color:var(--teal)}
-  .status.s-progress,.status.s-ongoing{background:var(--sun);color:var(--ink)}
+  .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2;color:var(--teal);margin:0 0 1.1rem!important;padding-bottom:.7rem;border-bottom:3px solid var(--sun)}
+  .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
+  .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
+  .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
+  .cp-aside .pj-req{display:block;text-align:center;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 """
 n_proj = 0
 for slug, d in PROJECTS_RES.items():
@@ -5535,7 +5540,7 @@ for slug, d in PROJECTS_RES.items():
   </div>
   <aside class="side-box cp-aside"><h2>Project Details</h2>
     <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd><dt>Program</dt><dd><a href="program-{prog}.html">{P['title']}</a></dd><dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
-    <a class="btn btn-dark" href="request-assistance.html">Request Similar Work</a>
+    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a>
   </aside></div>
   {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More {P["title"]} Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}
 """
