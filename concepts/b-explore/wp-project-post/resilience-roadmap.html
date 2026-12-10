@@ -779,8 +779,15 @@
 #tbx-single .sg-aside h2,#tbx-single .sg-aside h3,#tbx-single .sg-aside h4,#tbx-single .sg-aside .elementor-heading-title{font:900 1.1rem/1.3 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal!important;text-transform:none!important;margin:1.6rem 0 .75rem!important;padding-top:1.4rem;border-top:1px solid var(--line)}
 #tbx-single .sg-aside>h2:first-child{margin-top:0!important;padding-top:0;border-top:0}
 #tbx-single .sg-aside{overflow:hidden}
-#tbx-single .sg-aside>h2.sg-ah{margin:-1.4rem -1.5rem 1.2rem!important;padding:1rem 1.5rem!important;border:0;background:#185568;color:#fff!important;font-size:1.3rem!important;display:flex;align-items:center;gap:.6rem}
-#tbx-single .sg-aside>h2.sg-ah::before{content:"";width:4px;align-self:stretch;border-radius:2px;background:#E3A538}
+/* Project Details: same look as the concept site's project pages (label | value rows) */
+#tbx-single .sg-aside>h2.sg-ah{margin:0 0 1rem!important;padding:0!important;border:0;font-size:1.25rem!important;color:var(--n)!important}
+#tbx-single .sg-aside dl.sg-dlist{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.7rem 1.1rem;margin:0}
+#tbx-single .sg-aside dl.sg-dlist>div{display:contents}
+#tbx-single .sg-aside dl.sg-dlist dt{font:400 .95rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2);margin:0}
+#tbx-single .sg-aside dl.sg-dlist dd{font-size:.95rem;line-height:1.45}
+#tbx-single .sg-aside dl.sg-dlist .sg-st{padding:.15rem .55rem;border-radius:3px;font:700 .78rem/1.3 var(--sans);letter-spacing:0;text-transform:none;background:#F1F6F7;color:#185568;border:0}
+#tbx-single .sg-aside dl.sg-dlist .sg-st.active,#tbx-single .sg-aside dl.sg-dlist .sg-st.ongoing{background:#E3A538;color:#15262C}
+#tbx-single .sg-aside dl.sg-dlist .sg-st.upcoming{background:#185568;color:#fff}
 #tbx-single .sg-go{list-style:none;margin:1.3rem 0 0!important;padding:1.1rem 0 0!important;border-top:1px solid var(--line)}
 #tbx-single .sg-go li{margin:0 0 .45rem!important}
 #tbx-single .sg-aside .sg-go a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;color:var(--n)}
