@@ -778,6 +778,21 @@
 #tbx-single .sg-aside{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;font-size:.95rem;line-height:1.5}
 #tbx-single .sg-aside h2,#tbx-single .sg-aside h3,#tbx-single .sg-aside h4,#tbx-single .sg-aside .elementor-heading-title{font:900 1.1rem/1.3 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal!important;text-transform:none!important;margin:1.6rem 0 .75rem!important;padding-top:1.4rem;border-top:1px solid var(--line)}
 #tbx-single .sg-aside>h2:first-child{margin-top:0!important;padding-top:0;border-top:0}
+#tbx-single .sg-aside{overflow:hidden}
+#tbx-single .sg-aside>h2.sg-ah{margin:-1.4rem -1.5rem 1.2rem!important;padding:1rem 1.5rem!important;border:0;background:#185568;color:#fff!important;font-size:1.3rem!important;display:flex;align-items:center;gap:.6rem}
+#tbx-single .sg-aside>h2.sg-ah::before{content:"";width:4px;align-self:stretch;border-radius:2px;background:#E3A538}
+#tbx-single .sg-go{list-style:none;margin:1.3rem 0 0!important;padding:1.1rem 0 0!important;border-top:1px solid var(--line)}
+#tbx-single .sg-go li{margin:0 0 .45rem!important}
+#tbx-single .sg-aside .sg-go a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;color:var(--n)}
+#tbx-single .sg-aside .sg-go a:hover{text-decoration:underline}
+#tbx-single .sg-go svg{width:14px;height:14px;flex:none;color:#E3A538}
+#tbx-single .sg-ask{margin:1.3rem 0 0!important;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink2)!important}
+#tbx-single .sg-ask+.sg-req{margin-top:.7rem}
+#tbx-single .sg-share{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+#tbx-single .sg-share a,#tbx-single .sg-share button{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--n)!important;cursor:pointer;text-decoration:none!important}
+#tbx-single .sg-share a:hover,#tbx-single .sg-share button:hover{border-color:var(--n)}
+#tbx-single .sg-share svg{width:15px;height:15px}
+#tbx-single .sg-share .ok{font-size:.75rem;letter-spacing:0;text-transform:none;font-weight:600;color:var(--hd)}
 #tbx-single .sg-aside dl{display:grid;gap:.75rem;margin:0}
 #tbx-single .sg-aside dt{font:800 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 .2rem}
 #tbx-single .sg-aside dd{margin:0;color:var(--n);font-weight:600}
@@ -834,7 +849,7 @@
 @media(max-width:600px){#tbx-single-tail .sg-cards{grid-template-columns:1fr}#tbx-single-tail .sg-card{flex-direction:row}#tbx-single-tail .sg-card .im{flex:0 0 38%;aspect-ratio:auto;min-height:100%}#tbx-single-tail .sg-card .tx{padding:.7rem .8rem}#tbx-single-tail .sg-pn .sg-in{grid-template-columns:1fr}#tbx-single-tail .sg-pn a.nx{justify-self:start;text-align:left}}</style>
 <div id="tbx-single"></div>
 <script>(function(){
-var C={"api":"https://tbrpc.org/wp-json/wp/v2/","category":123,"projects":"/projects/","request":"/about/services/request-technical-assistance/","status":[["Upcoming","upcoming-project","upcoming"],["In Progress","active-project","active"],["Ongoing","ongoing-project","ongoing"],["Completed","completed-project","done"]],"programs":[["Resiliency Planning",["resiliency-planning-projects","resiliency-planning"],[423,96],"/about/services/resiliency-planning/"],["Emergency Management",["emergency-preparedness-projects","emergency-preparedness"],[421,99],"/about/services/emergency-management/"],["Environmental Planning",["environmental-planning-projects","environmental-planning"],[422,97],"/about/services/environmental-planning/"],["Economic Development",["economic-development-projects","economic-development"],[420,98],"/about/services/economic-development/"],["Data & Technology",["data-technology-projects","civic-technology-projects","gis"],[479,461,433],"/about/services/civic-technology/"]],"counties":{"Citrus":"citrus","Hernando":"hernando","Hillsborough":"hillsborough","Manatee":"manatee","Pasco":"pasco","Pinellas":"pinellas"},"region_tag":"region-wide","outside_tag":"outside-region","wide_tag":"full-width-layout","wide_widgets":".elementor-widget-n-tabs,.elementor-widget-flip-box,.elementor-widget-image-box,.elementor-widget-icon-box,.elementor-widget-toggle,h1","types":{"123":"Project","144":"Press Release","440":"Award","124":"Event","150":"News","95":"Update"},"skip_categories":[147,1],"ids":{"status":{"467":["In Progress","active"],"468":["Ongoing","ongoing"]},"counties":{"Citrus":474,"Hernando":477,"Hillsborough":471,"Manatee":473,"Pasco":469,"Pinellas":470},"region":472,"outside":476}}, R=document.getElementById('tbx-single'), me=document.currentScript;
+var C={"api":"https://tbrpc.org/wp-json/wp/v2/","category":123,"projects":"/projects/","library":"/document-library/","request":"/about/services/request-technical-assistance/","status":[["Upcoming","upcoming-project","upcoming"],["In Progress","active-project","active"],["Ongoing","ongoing-project","ongoing"],["Completed","completed-project","done"]],"programs":[["Resiliency Planning",["resiliency-planning-projects","resiliency-planning"],[423,96],"/about/services/resiliency-planning/"],["Emergency Management",["emergency-preparedness-projects","emergency-preparedness"],[421,99],"/about/services/emergency-management/"],["Environmental Planning",["environmental-planning-projects","environmental-planning"],[422,97],"/about/services/environmental-planning/"],["Economic Development",["economic-development-projects","economic-development"],[420,98],"/about/services/economic-development/"],["Data & Technology",["data-technology-projects","civic-technology-projects","gis"],[479,461,433],"/about/services/civic-technology/"]],"counties":{"Citrus":"citrus","Hernando":"hernando","Hillsborough":"hillsborough","Manatee":"manatee","Pasco":"pasco","Pinellas":"pinellas"},"region_tag":"region-wide","outside_tag":"outside-region","wide_tag":"full-width-layout","wide_widgets":".elementor-widget-n-tabs,.elementor-widget-flip-box,.elementor-widget-image-box,.elementor-widget-icon-box,.elementor-widget-toggle,h1","types":{"123":"Project","144":"Press Release","440":"Award","124":"Event","150":"News","95":"Update"},"skip_categories":[147,1],"ids":{"status":{"467":["In Progress","active"],"468":["Ongoing","ongoing"]},"counties":{"Citrus":474,"Hernando":477,"Hillsborough":471,"Manatee":473,"Pasco":469,"Pinellas":470},"region":472,"outside":476}}, R=document.getElementById('tbx-single'), me=document.currentScript;
 var wrap=(me&&me.closest('[data-elementor-type="single-post"]'))||document.body;
 var cls=' '+(wrap.className||'')+' '+document.body.className+' ';
 var has=function(s){ return cls.indexOf(' tag-'+s+' ')>-1; };
@@ -874,7 +889,7 @@ function details(rows){
   if(progs.length) auto.push([progs.length>1?'Programs':'Program',progs.map(progLink).join(', ')]);
   if(area) auto.push(['Area',esc(area)]);
   rows.forEach(function(r){ var i=-1; auto.forEach(function(a,j){ if(a[0].toLowerCase().replace(/s$/,'')===r[0].toLowerCase().replace(/s$/,'')) i=j; }); if(i>-1) auto[i]=r; else auto.push(r); });
-  return '<h2>Project Details</h2><dl>'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
+  return '<h2 class="sg-ah">Project Details</h2><dl class="sg-dlist">'+auto.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl>';
 }
 function rowOf(li){
   /* "Label: value" -> [label, value html]; the label may be bold */
@@ -903,7 +918,19 @@ function sidebar(blocks){
   });
   aside.innerHTML=details(rows);
   rest.forEach(function(b){ aside.appendChild(b); });
+  var AR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(progs[0]){ var go=document.createElement('ul'); go.className='sg-go';
+    go.innerHTML='<li><a href="'+C.projects+'?program='+encodeURIComponent(progs[0][0])+'">'+AR+'More '+esc(progs[0][0])+' Projects</a></li>'+
+      '<li><a href="'+C.library+'?program='+encodeURIComponent(progs[0][0])+'">'+AR+'Related Reports and Documents</a></li>';
+    aside.appendChild(go); }
+  var ask=document.createElement('p'); ask.className='sg-ask'; ask.textContent='Planning something similar in your community? Council staff can help.'; aside.appendChild(ask);
   var q=document.createElement('a'); q.className='sg-btn sg-req'; q.href=C.request; q.textContent='Request Similar Work'; aside.appendChild(q);
+  var sh=document.createElement('div'); sh.className='sg-share'; var url=location.href.split(/[?#]/)[0];
+  sh.innerHTML='<span>Share</span><button type="button" aria-label="Copy link to this project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 01-3.5-3.5L5.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'+
+    '<a href="mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url)+'" aria-label="Email this project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2zM2 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>'+
+    '<a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6v6.5M3.5 3.6v.1M6.5 12.5V9a2 2 0 014 0v3.5M6.5 6v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a><span class="ok" aria-live="polite"></span>';
+  sh.querySelector('button').onclick=function(){ var ok=sh.querySelector('.ok'); (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ ok.textContent='Link copied'; },function(){ ok.textContent=url; }); };
+  aside.appendChild(sh);
 }
 
 function layout(){
@@ -942,6 +969,9 @@ var strip=function(h){ var d=document.createElement('div'); d.innerHTML=h; retur
 get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tags,featured_media').then(function(ps){
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
+  var dl=aside.querySelector('.sg-dlist');
+  if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|year/i.test(d.textContent); })){
+    var yr=document.createElement('div'); yr.innerHTML='<dt>Year</dt><dd>'+ps[i].date.slice(0,4)+'</dd>'; dl.appendChild(yr); }
   var older=i>-1?ps[i+1]:null, newer=i>0?ps[i-1]:null, pn=PN;
   if(older||newer){ pn.querySelector('.sg-in').innerHTML=(older?'<a class="pv" href="'+older.link+'"><small><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous Project</small><b>'+esc(strip(older.title.rendered))+'</b></a>':'<span></span>')+
     (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
