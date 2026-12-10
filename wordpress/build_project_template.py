@@ -255,6 +255,10 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 /* previous / next and more projects */
 var get=function(u){ return fetch(C.api+u).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); };
+/* no og:image in the page: take the featured image from the REST API */
+if(!img&&pid) get('posts/'+pid+'?_fields=featured_media').then(function(p){ return p.featured_media&&get('media/'+p.featured_media+'?_fields=source_url,media_details'); }).then(function(m){
+  if(!m) return; var s=m.media_details&&m.media_details.sizes||{}, u=(s['2048x2048']||s['1536x1536']||s.large||{}).source_url||m.source_url;
+  var bg=document.createElement('div'); bg.className='sg-bg'; bg.style.backgroundImage="url('"+u+"')"; var h=R.querySelector('.sg-hero'); h.insertBefore(bg,h.firstChild); }).catch(function(){});
 var strip=function(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
 get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tags,featured_media').then(function(ps){
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
