@@ -127,7 +127,7 @@ CSS = r"""
 #tbx-single .sg-main>.elementor-widget-theme-post-content>.elementor-widget-container>:first-child,#tbx-single .sg-main .sg-first{margin-top:0!important}
 #tbx-single .tbd{background:#FFF1B8;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
 /* sidebar */
-#tbx-single .sg-aside{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;position:sticky;top:140px;font-size:.95rem;line-height:1.5}
+#tbx-single .sg-aside{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;font-size:.95rem;line-height:1.5}
 #tbx-single .sg-aside h2,#tbx-single .sg-aside h3,#tbx-single .sg-aside h4,#tbx-single .sg-aside .elementor-heading-title{font:900 1.1rem/1.3 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal!important;text-transform:none!important;margin:1.6rem 0 .75rem!important;padding-top:1.4rem;border-top:1px solid var(--line)}
 #tbx-single .sg-aside>h2:first-child{margin-top:0!important;padding-top:0;border-top:0}
 #tbx-single .sg-aside dl{display:grid;gap:.75rem;margin:0}
