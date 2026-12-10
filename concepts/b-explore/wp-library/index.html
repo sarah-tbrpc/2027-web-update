@@ -12,8 +12,8 @@
 #tbx-library .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tbx-library .tl-head{padding:3rem 0 2rem}
 #tbx-library.no-head{padding-top:clamp(2rem,4vw,3rem)}
-/* inside an Elementor HTML widget the page section already adds space and side margins */
-.elementor-widget-html #tbx-library.no-head{padding-top:0}
+/* inside an Elementor HTML widget: same top and bottom space as the Projects widget (the Elementor section padding is 0) */
+.elementor-widget-html #tbx-library.no-head{padding-top:clamp(2rem,3.5vw,3.125rem);padding-bottom:clamp(3rem,6vw,5rem)}
 /* 1221px wide like the Meeting Materials Library; side margins only when the screen is narrower */
 @media (min-width:1300px){#tbx-library{--px:0px}}
 /* inside an Elementor HTML widget: same side margins as the Projects widget, so the pages line up with each other and the header */
