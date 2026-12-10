@@ -65,8 +65,9 @@ CSS = r"""
 #tbx-single *,#tbx-single *::before,#tbx-single *::after{box-sizing:border-box}
 #tbx-single [hidden]{display:none!important}
 #tbx-single .sg-in{max-width:calc(1221px + 2*var(--px));margin:0 auto;padding:0 var(--px)}
-#tbx-single a{color:var(--t);text-decoration:underline;text-underline-offset:3px}
-#tbx-single a:hover{color:var(--n)}
+/* links in the post's own content keep the site's link style (no added underline); only the sidebar's links are restyled */
+#tbx-single .sg-aside a{color:var(--t);text-decoration:underline;text-underline-offset:3px}
+#tbx-single .sg-aside a:hover{color:var(--n)}
 #tbx-single a:focus-visible,#tbx-single button:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:3px}
 /* banner */
 #tbx-single .sg-hero{position:relative;display:flex;align-items:flex-end;min-height:420px;background:linear-gradient(180deg,#185568 0%,#0E2229 100%);color:#fff;overflow:hidden}
@@ -109,6 +110,8 @@ CSS = r"""
 #tbx-single .sg-main blockquote::before{content:"";flex:none;width:22px;height:22px;margin-top:.15rem;background:var(--sun);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='9' r='6' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M8.5 14L7 22l5-3 5 3-1.5-8' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='9' r='6' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M8.5 14L7 22l5-3 5 3-1.5-8' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 #tbx-single .sg-main blockquote p{margin:0;font-weight:600;color:var(--n);font-size:1rem}
 #tbx-single .sg-main blockquote cite{display:block;font-size:.85rem;color:var(--ink2);font-style:normal}
+#tbx-single .sg-main .elementor-button{text-align:left}
+#tbx-single .sg-main .elementor-button-content-wrapper{justify-content:flex-start}
 #tbx-single .sg-main img{max-width:100%;height:auto;border-radius:8px}
 #tbx-single .sg-main figure{margin:0 0 1.5rem}
 #tbx-single .sg-main figcaption{font-size:.85rem;color:var(--ink2);margin-top:.4rem}
