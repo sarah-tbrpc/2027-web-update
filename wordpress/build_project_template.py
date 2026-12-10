@@ -159,7 +159,7 @@ CSS = r"""
 #tbx-single .sg-pn a:hover b{text-decoration:underline}
 /* related projects: same cards as the Projects page */
 #tbx-single .sg-more{background:var(--soft);padding:clamp(2.5rem,5vw,4rem) 0}
-#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 4px!important;line-height:1.1!important;border-bottom:4px solid #E59642;margin:0 0 2rem!important}
+#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 4px!important;line-height:1.1!important;border-bottom:4px solid #E59642;margin:0 0 2.5rem!important}
 #tbx-single .sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 #tbx-single .sg-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:box-shadow .15s,border-color .15s,transform .15s}
 #tbx-single .sg-card:hover,#tbx-single .sg-card:focus-visible{border-color:#B8CCD1;box-shadow:0 6px 18px rgba(14,34,41,.10);transform:translateY(-2px)}
@@ -174,7 +174,7 @@ CSS = r"""
 #tbx-single .sg-card .co{margin-top:auto;padding-top:.35rem;font-size:.8rem;color:var(--ink2);display:flex;align-items:center;gap:.35rem}
 #tbx-single .sg-card .co svg{width:12px;height:12px;flex:none;color:var(--sun)}
 #tbx-single .sg-all-w{display:flex;justify-content:center;margin:2.5rem 0 0}
-#tbx-single .sg-more{padding-bottom:2.5rem!important}  /* same space above and below the Explore button, as on the Projects page */
+#tbx-single .sg-more{padding-top:3.5rem!important;padding-bottom:3.5rem!important}  /* same space at the top and bottom of the band */  /* same space above and below the Explore button, as on the Projects page */
 #tbx-single .sg-all{display:inline-flex;align-items:center;min-height:42px;padding:0 1.4rem;border:1.5px solid var(--n);border-radius:999px;background:#fff;font:700 .95rem var(--sans);color:var(--n)!important;text-decoration:none!important}
 #tbx-single .sg-all:hover{background:var(--n);color:#fff!important}
 @media(max-width:980px){#tbx-single .sg-grid{grid-template-columns:minmax(0,1fr)}#tbx-single .sg-aside{position:static}#tbx-single .sg-cards{grid-template-columns:1fr 1fr}}
