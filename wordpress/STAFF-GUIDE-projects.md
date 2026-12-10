@@ -33,8 +33,8 @@ Set the Area with county tags, named with just the county (Pinellas, not Pinella
 | Manatee | manatee |
 | Pasco | pasco |
 | Pinellas | pinellas |
-| Region-Wide Project | region-wide-project |
+| Region-Wide | region-wide |
 
 - Add one tag for each county the project covers. A project tagged Hillsborough, Pasco, and Pinellas shows "Hillsborough, Pasco, Pinellas" on its card and appears under each of those counties in the Area filter. Four or more counties show as "Multiple Counties" but still appear under each county.
-- Use **Region-Wide Project** for work that covers the whole region. The card says "Tampa Bay Region" and the project appears under every county.
+- Use **Region-Wide** for work that covers the whole region. The card says "Tampa Bay Region" and the project appears under every county.
 - County tags always win. Posts without any county tag fall back to place names in the title and the start of the post (county names, plus Clearwater, Largo, St. Petersburg, Dunedin, New Port Richey, Port Richey, Brooksville, and Bradenton). That guess can be wrong; for example, "Tampa-St. Petersburg-Clearwater MSA" reads as Pinellas only. Tag the post to fix it.

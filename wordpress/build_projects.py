@@ -33,10 +33,10 @@ CFG = {
         ['Data & Technology', [461, 433]],
     ],
     # County tags: staff add these to a post to set its Area. They override the place-name guess below.
-    # 'Region-Wide Project' puts the project under every county and labels the card "Tampa Bay Region".
+    # 'Region-Wide' puts the project under every county and labels the card "Tampa Bay Region".
     'county_tags': {'Citrus': 'citrus', 'Hernando': 'hernando', 'Hillsborough': 'hillsborough',
                     'Manatee': 'manatee', 'Pasco': 'pasco', 'Pinellas': 'pinellas'},
-    'region_tag': 'region-wide-project',
+    'region_tag': 'region-wide',
     # Fallback for posts with no county tag: place names in the title and start of the excerpt.
     # Three or more counties, or none, means Multiple Counties
     'counties': {
