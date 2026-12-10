@@ -359,7 +359,7 @@ NO_BANNER = True
 CRUMBS = [['Home', '/'], ['Document Library', '']]
 HEAD = """  <div class="tl-head">
     <h1>Document Library</h1>
-    <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, committee, and area.</p>
+    <p class="tl-lede">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, group, and area.</p>
   </div>
 """
 
@@ -370,7 +370,7 @@ TITLE = (CRUMB_HTML + '<h1 class="tl-title" id="tl-browse-h">Document Library</h
 HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
 {HEAD if SHOW_HEAD else ''}  <section class="tl-browse" aria-labelledby="tl-browse-h">
     <div class="tl-top"><div class="tl-intro">{TITLE}
-    <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, committee, and area.</p>
+    <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, group, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
     </div>
     <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-prog="{p[1]}">{p[0]}</button>' if isinstance(p,list) else f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p>
@@ -383,7 +383,7 @@ HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
     <div class="tl-main">
       <div class="tl-rail" id="tl-rail">
         <fieldset><legend>Program</legend><div id="tl-prog"></div></fieldset>
-        <fieldset><legend>Committee</legend><div id="tl-comm"></div></fieldset>
+        <fieldset><legend>Group</legend><div id="tl-comm"></div></fieldset>
         <fieldset><legend>Area</legend><div id="tl-area"></div></fieldset>
         <button type="button" class="btn dark tl-done" id="tl-done">Show Results</button>
       </div>
@@ -466,7 +466,7 @@ function row(d){
   const m=d.type==='Meeting Materials', col=m?(C.committeeColor[d.committees[0]]||'#185568'):TYPE[d.type].color, dt=new Date(when(d)+'T12:00:00');
   const lead=m?`<div class="lr-date" style="background:${col}" aria-hidden="true"><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><b>${dt.getDate()}</b><i>${dt.getFullYear()}</i></div>`:`<div class="lr-ico" style="background:${col}" aria-hidden="true">${TYPE[d.type].icon}</div>`;
   const tags=d.programs.map(p=>`<button type="button" data-f="prog" data-v="${esc(p)}" aria-label="Filter by program: ${esc(p)}">${esc(p)}</button>`).join('')
-    +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by committee: ${esc(c)}">${esc(c)}</button>`).join('');
+    +d.committees.map(c=>`<button type="button" class="cm" style="--c:${C.committeeColor[c]||'#185568'}" data-f="comm" data-v="${esc(c)}" aria-label="Filter by group: ${esc(c)}">${esc(c)}</button>`).join('');
   const lbl=m?(d.meet?'Meeting '+fmt(d.meet):'Posted '+fmt(d.date)):'Published '+fmt(d.date);
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
