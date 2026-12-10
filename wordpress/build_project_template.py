@@ -154,7 +154,9 @@ CSS = r"""
 #tbx-single .sg-pn .sg-in{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:1.5rem;padding-bottom:1.5rem}
 #tbx-single .sg-pn a{display:block;text-decoration:none;color:var(--n);max-width:28rem}
 #tbx-single .sg-pn a.nx{justify-self:end;text-align:right}
-#tbx-single .sg-pn small{display:block;font:800 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:.3rem}
+#tbx-single .sg-pn small{display:flex;align-items:center;gap:.35rem;font:800 .72rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:.3rem}
+#tbx-single .sg-pn a.nx small{justify-content:flex-end}
+#tbx-single .sg-pn small svg{width:10px;height:10px;flex:none;color:var(--sun);position:relative;top:-1px}
 #tbx-single .sg-pn b{font:900 1rem/1.35 var(--serif)}
 #tbx-single .sg-pn a:hover b{text-decoration:underline}
 /* related projects: same cards as the Projects page */
@@ -293,8 +295,8 @@ get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tag
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var older=i>-1?ps[i+1]:null, newer=i>0?ps[i-1]:null, pn=PN;
-  if(older||newer){ pn.querySelector('.sg-in').innerHTML=(older?'<a class="pv" href="'+older.link+'"><small>‹ Previous Project</small><b>'+esc(strip(older.title.rendered))+'</b></a>':'<span></span>')+
-    (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project ›</small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
+  if(older||newer){ pn.querySelector('.sg-in').innerHTML=(older?'<a class="pv" href="'+older.link+'"><small><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous Project</small><b>'+esc(strip(older.title.rendered))+'</b></a>':'<span></span>')+
+    (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
   /* More from <program>: newest posts of any kind with the same program tags; projects fill any gap */
   var ids=progs.reduce(function(a,p){ return a.concat(p[2]); },[]), others=ps.filter(function(p){ return String(p.id)!==pid; });
   var rel=ids.length?get('posts?tags='+ids.join(',')+'&categories_exclude='+C.skip_categories.join(',')+'&per_page=6&_fields=id,date,link,title,tags,featured_media,categories'+(pid?'&exclude='+pid:'')).catch(function(){ return []; }):Promise.resolve([]);
