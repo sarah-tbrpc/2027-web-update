@@ -40,7 +40,7 @@
     ],
     "links": [],
     "contact": ["Sarah Vitale, AICP", "Director of Civic Technology", "sarah@tbrpc.org", "727-570-5151 ext. 27"],
-    "tags": ["Recent Projects (category)", "Economic Development Projects", "hillsborough-county"]
+    "tags": ["Recent Projects (category)", "Economic Development Projects", "Hillsborough"]
   },
   "2025-citrus-vulnerability-assessment": {
     "title": "2025 Citrus County Vulnerability Assessment",
@@ -77,6 +77,6 @@
     ],
     "links": [["Tampa Bay Regional Resiliency Coalition", "/about/services/resiliency-planning/coalition/"]],
     "contact": ["[Staff name]", "[Title]", "[email]@tbrpc.org", "727-570-5151 ext. [00]"],
-    "tags": ["Recent Projects (category)", "Resiliency Planning Projects", "citrus-county"]
+    "tags": ["Recent Projects (category)", "Resiliency Planning Projects", "Citrus"]
   }
 }
