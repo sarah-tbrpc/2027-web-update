@@ -6,9 +6,10 @@ Every Recent Projects post uses the **Single Project** template. It draws the ba
 
 1. **Posts → Add New.** If the post opens in Elementor, click **Back to WordPress Editor**.
 2. Open the **⋮** menu (top right) and choose **Code editor**. Paste in all of `wordpress/project-post-starter.html`, then switch back to **Visual editor**.
-3. Replace every bit of **[bracket text]**, and delete any line or block you don't need, such as the award or the Client line. While you're signed in, leftover brackets show **highlighted in yellow** on the post, so nothing goes live half-filled.
-4. Set the **Title**, the **Featured image**, the **Recent Projects** category, and the **tags**: program, status if not finished, and county.
-5. Publish, then clear the WP Engine cache.
+3. Do the tagging checklist at the top of the starter (also below, under **Tagging a project post**), then delete that paragraph.
+4. Replace every bit of **[bracket text]**, and delete any line or block you don't need, such as the award or the Client line. While you're signed in, leftover brackets show **highlighted in yellow** on the post, so nothing goes live half-filled.
+5. Set the **Title** and **Featured image**.
+6. Publish, then clear the WP Engine cache.
 
 The starter works for **finished and current projects**. Each bracket says what to write for each case. Use your judgment, and delete anything that doesn't apply.
 
@@ -38,6 +39,37 @@ Bold-label lines under Project Details become sidebar rows. Any label works: **T
 Everything from **Project Details** down goes into the sidebar. Status, Program, Area, and Year come from the tags and the post date automatically.
 
 A preview of the blank starter, as staff see it with the yellow highlights: https://sarah-tbrpc.github.io/2027-web-update/wp-project-post/starter.html
+
+## Tagging a project post
+
+Set these in the right-hand **Post** panel before publishing. The tags decide where the post shows up on the Projects page and what the banner and sidebar say.
+
+**Category:** check **Recent Projects**. Without it, the post isn't a project. It won't appear on the Projects page and won't use this template.
+
+**Tags:** type each one exactly as shown and pick it from the list, so you don't create a near-duplicate.
+
+| Kind | Tag to type | How many | What it does |
+|---|---|---|---|
+| **Program** | `Resiliency Planning Projects` | One or more | Program row and filter on the Projects page. The first program in this table's order sets the breadcrumb and the "More from …" cards |
+| | `Emergency Preparedness Projects` | | Shows as Emergency Management |
+| | `Environmental Planning Projects` | | |
+| | `Economic Development Projects` | | |
+| | `data-technology-projects` | | Shows as Data & Technology |
+| **Status** | `active-project` | One, only while not finished | **In Progress** badge, plus a Last Updated date |
+| | `ongoing-project` | | **Ongoing** badge, for continuing programs with no end date |
+| | `upcoming-project` | | **Upcoming** badge. Create it the first time it's needed. |
+| | *(no status tag)* | | **Completed** |
+| **Area** | `citrus`, `hernando`, `hillsborough`, `manatee`, `pasco`, `pinellas` | One per county | Area row, banner line, and Area filter. Four counties or fewer are listed by name; five or more show "Multiple Counties". |
+| | `region-wide` | Instead of counties | "Tampa Bay Region", listed under every county |
+| | `outside-region` | Instead of counties | "Outside the Region" |
+| **Layout** | `full-width-layout` | Only if needed | Keeps a post built as its own page full width, with no sidebar. Posts with tabs or flip boxes get this automatically. |
+
+**Examples**
+- Clean Air Tampa Bay: Recent Projects · Resiliency Planning Projects, Environmental Planning Projects · active-project · hernando, hillsborough, pasco, pinellas
+- Resilience Roadmap: Recent Projects · Resiliency Planning Projects · ongoing-project · region-wide
+- Visualizing Downtown Clearwater: Recent Projects · data-technology-projects · pinellas (no status tag, so it shows as Completed)
+
+**When a project finishes:** remove its status tag. Leave the others.
 
 ## Writing a post (WordPress editor)
 
