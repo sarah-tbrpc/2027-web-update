@@ -129,7 +129,7 @@ CSS = r"""
 #tbx-single .sg-main .wp-block-button+.wp-block-button .wp-block-button__link,#tbx-single .sg-main .is-style-outline .wp-block-button__link{background:#fff;color:var(--n)!important}
 #tbx-single .sg-main .wp-block-button+.wp-block-button .wp-block-button__link:hover{background:var(--soft)}
 #tbx-single .sg-main>.elementor-widget-theme-post-content>.elementor-widget-container>:first-child,#tbx-single .sg-main .sg-first{margin-top:0!important}
-#tbx-single .tbd{background:#FFF1B8;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
+#tbx-single .tbd{background:#FFF1B8;color:inherit;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
 /* sidebar */
 #tbx-single .sg-aside{background:var(--soft);border-radius:10px;padding:1.4rem 1.5rem;font-size:.95rem;line-height:1.5}
 #tbx-single .sg-aside h2,#tbx-single .sg-aside h3,#tbx-single .sg-aside h4,#tbx-single .sg-aside .elementor-heading-title{font:900 1.1rem/1.3 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal!important;text-transform:none!important;margin:1.6rem 0 .75rem!important;padding-top:1.4rem;border-top:1px solid var(--line)}
@@ -319,6 +319,11 @@ function layout(){
   if(all[0]){ all[0].classList.add('sg-first'); if(all[0].tagName==='P') all[0].classList.add('sg-lede'); }
   var cut=-1; all.forEach(function(e,i){ if(cut<0&&isHead(e)&&/^project details:?$/i.test(txt(e))) cut=i; });
   if(cut>-1){ all[cut].remove(); sidebar(all.slice(cut+1)); } else sidebar([]);
+  /* signed-in staff see any [placeholder] text left from the starter highlighted in yellow */
+  if(document.body.classList.contains('logged-in')) [pc,aside].forEach(function(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, hits=[]; while((n=w.nextNode())) if(/\[[^\]]+\]/.test(n.nodeValue)) hits.push(n);
+    hits.forEach(function(t){ var sp=document.createElement('span'); sp.innerHTML=esc(t.nodeValue).replace(/\[[^\]]+\]/g,function(m){ return '<mark class="tbd">'+m+'</mark>'; }); t.parentNode.replaceChild(sp,t); });
+  });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',layout); else layout();
 

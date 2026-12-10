@@ -87,7 +87,7 @@ def body(d, mark=True):
 SLUGS = {'Upcoming': 'upcoming-project', 'In Progress': 'active-project', 'Ongoing': 'ongoing-project', 'Completed': 'completed-project'}
 
 
-def preview(d, content):
+def preview(d, content, body_class=''):
     """Live header, a mock of the Single Project template page (meta tags, post classes, the template
     widget, then the Post Content widget), and the live footer."""
     import build_project_template as bt
@@ -100,7 +100,7 @@ def preview(d, content):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(d["title"])} - Tampa Bay Regional Planning Council</title>'
             f'<meta property="og:title" content="{html.escape(d["title"])}"><meta property="og:image" content="{html.escape(d.get("image", ""))}">'
-            f'<style>body{{margin:0}}</style></head><body class="single single-post postid-{pid}">\n{head}\n'
+            f'<style>body{{margin:0}}</style></head><body class="single single-post postid-{pid} {body_class}">\n{head}\n'
             f'<div data-elementor-type="single-post" class="elementor post category-recent-projects {" ".join("tag-" + x for x in tags)}">\n'
             f'<div class="e-con"><div class="elementor-widget elementor-widget-html">{bt.widget()}</div></div>\n'
             f'<div class="e-con"><div class="elementor-widget elementor-widget-theme-post-content"><div class="elementor-widget-container">\n{content}\n</div></div></div>\n'
@@ -125,5 +125,16 @@ def main():
         print(f'built dist/posts/{slug}.html' + (f'  ** {len(todo)} placeholder(s) to fill: ' + '; '.join(todo) if todo else ''))
 
 
+def starter():
+    """Preview of the blank starter (project-post-starter.html), shown as a signed-in staff member sees it."""
+    content = open(os.path.join(HERE, 'project-post-starter.html')).read()
+    d = {'title': '[Project Title]', 'image': '', 'status': 'In Progress', 'programs': ['Resiliency Planning'], 'post_id': 0,
+         'preview_tags': ['active-project', 'resiliency-planning-projects', 'pinellas']}
+    prev = os.path.join(ROOT, 'concepts', 'b-explore', 'wp-project-post', 'starter.html')
+    open(prev, 'w').write(preview(d, content, 'logged-in'))
+    print('built wp-project-post/starter.html')
+
+
 if __name__ == '__main__':
     main()
+    starter()

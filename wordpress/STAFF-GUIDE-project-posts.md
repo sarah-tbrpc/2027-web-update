@@ -1,6 +1,32 @@
 # Recent Project Posts: Staff Guide
 
-Every Recent Projects post uses the **Single Project** template. It draws the banner, sidebar, previous/next links, and Related Projects cards. Staff write plain content in the post, and the template formats it. Nobody pastes HTML into individual posts.
+Every Recent Projects post uses the **Single Project** template. It draws the banner, sidebar, previous/next links, and More from [Program] cards. Staff write plain content in the post, and the template formats it.
+
+## Starting a new project post (fill-in starter)
+
+1. **Posts → Add New.** If the post opens in Elementor, click **Back to WordPress Editor**.
+2. Open the **⋮** menu (top right) and choose **Code editor**. Paste in all of `wordpress/project-post-starter.html`, then switch back to **Visual editor**.
+3. Replace every bit of **[bracket text]**, and delete any line or block you don't need, such as the award or the Client line. While you're signed in, leftover brackets show **highlighted in yellow** on the post, so nothing goes live half-filled.
+4. Set the **Title**, the **Featured image**, the **Recent Projects** category, and the **tags**: program, status if not finished, and county.
+5. Publish, then clear the WP Engine cache.
+
+What's in the starter, in order:
+
+| Section | What to write |
+|---|---|
+| First paragraph | One or two sentences: what the project is, who it was for, and why it matters |
+| Buttons | **Download the Report** (Document Library link) and one more link: a StoryMap, dashboard, video, or partner site |
+| Quote block | An award, one line (delete if none) |
+| About the Project | Two short paragraphs: why the project happened, then what the Council did and how |
+| Key Findings | Three to five one-sentence bullets. For a tool, rename the heading "What It Does". |
+| What We Delivered | The products: reports, maps, data, tools, workshops |
+| **Project Details** | One bullet per line, each starting with a bold label and a colon: **Type:**, **Timeline:**, **Partners:**, **Funding:**, **Client:**. For several partners, put each on its own line with Shift+Enter. Any other label works too, like **Award:** or **Budget:**. Add **Area:** only to word the area differently from the county tags. |
+| Downloads | One bullet per file: the linked title, then its type and date (Report · PDF · March 2026) |
+| Questions? | The staff contact: name in bold, then title, email, and phone, each on its own line (Shift+Enter) |
+
+Everything from **Project Details** down goes into the sidebar. Status, Program, Area, and Year come from the tags and the post date automatically.
+
+A preview of the blank starter, as staff see it with the yellow highlights: https://sarah-tbrpc.github.io/2027-web-update/wp-project-post/starter.html
 
 ## Writing a post (WordPress editor)
 
