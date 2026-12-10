@@ -40,3 +40,11 @@ Drafts written in `wordpress/project_posts.json` are built by `python3 wordpress
 The editor shows the banner and the Project Details box, but the content doesn't move into its two-column layout inside Elementor. Use Preview or the live post to see the finished page.
 
 Posts that still contain the older pasted block (an HTML widget with `#tbx-post`) keep that block's layout. They get the new banner and footer parts but no second sidebar.
+
+## Full-page posts
+
+Some project posts are built as their own small sites, with tabs, flip boxes, and their own big headings: Data Centers, Shorelines, Red Tide, Hurricane Resources, and Stormwater Stewardship. The template recognizes those widgets. For those posts it keeps the content full width as built, adds only the banner above it, and puts previous/next and the related cards below. To force this on any post, add the tag `full-width-layout`.
+
+## The cards at the bottom
+
+"More from [Program]" shows the three newest posts that share the post's program tags. That can be a project, news, an award, a press release, or an event, each labeled by type. Newsletters are left out. If there aren't three, other recent projects fill the row. Posts with no program tag show "More Projects".
