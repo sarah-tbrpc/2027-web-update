@@ -5509,7 +5509,7 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
-  .pmeta .pg{display:block}.pmeta .pg+.pg{margin-top:.4rem}
+  .pmeta .pg{display:block}.pmeta .pg+.pg{margin-top:.15rem}
   .cards3 .kind .also{font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
   .cp-main .cvid{margin:1.5rem 0}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
