@@ -5508,11 +5508,15 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cp-main .cvid{margin:1.5rem 0}
+  .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
+  .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cp-main .cvid figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.5rem}
   .cp-aside>h2{font-size:1.45rem!important;line-height:1.2;color:var(--teal);margin:0 0 1.1rem!important;padding-bottom:.7rem;border-bottom:3px solid var(--sun)}
   .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
   .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
   .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
-  .cp-aside .pj-req{display:block;text-align:center;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
   .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 """
 n_proj = 0
@@ -5527,14 +5531,17 @@ for slug, d in PROJECTS_RES.items():
         h = l['href']
         return l['text'] in d['partners'] or h.startswith('program-') or h in ('request-assistance.html', 'services.html') or l['text'] in ('Request Technical Assistance', P['title'])
     partners = ', '.join(f'<a href="{plink[x]}">{x}</a>' if x in plink else x for x in d['partners'])
-    links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'] if not _dup(l))
+    # YouTube links play on the page instead of sitting in the Links list
+    _yt = lambda h: (re.search(r'(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})', h) or [None, None])[1]
+    vids = ''.join(f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{_yt(l["href"])}?rel=0" title="{l["text"].replace("Watch the ", "")}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></figure>' for l in d['links'] if _yt(l['href']))
+    links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'] if not _dup(l) and not _yt(l['href']))
     rel = [x for x in PROJECTS_RES.values() if x['program'] == prog and x['slug'] != slug][:3]
     rel_html = ''.join(card3(_proj_img(x['title'], prog), x['kind'], x['title'], x['summary'], x['year'], PROJECT_HREF.get(x['title'].replace('’', "'"), 'projects.html')) for x in rel)
     st = d['status']; stc = 's-' + st.split()[-1].lower()
     body = f"""
   <section class="page-hero" aria-labelledby="pj-h" style="min-height:min(46vh,420px)"><img src="img/{img}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Projects","projects.html"),(title,None))}<h1 id="pj-h">{title}</h1><p>{d['summary']}</p></div></section>
   <div class="wrap cp-grid"><div class="cp-main">
-    <section><h2>Overview</h2>{para(*d['paragraphs'])}</section>
+    <section><h2>Overview</h2>{para(*d['paragraphs'][:1])}{vids}{para(*d['paragraphs'][1:]) if len(d['paragraphs'])>1 else ''}</section>
     {f'<section><h2>Deliverables</h2><ul class="b">{deliv}</ul></section>' if deliv else ''}
     {f'<section><h2>Links</h2><ul class="cp-links">{links}</ul></section>' if links else ''}
   </div>
