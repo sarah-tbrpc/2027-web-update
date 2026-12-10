@@ -37,7 +37,7 @@ CONFIG = {
                     'Data & Technology': 'Data & Technology', 'Civic Technology': 'Data & Technology',
                     'Geographic Information Systems': 'Data & Technology', 'GIS': 'Data & Technology', 'Stormwater Funding': 'Environmental Planning',
                     'Clean Air Tampa Bay': 'Environmental Planning'},
-    'committeeTags': {'Tampa Bay Regional Planning Council': 'Council', 'Agency on Bay and Coastal Management': 'Agency on Bay and Coastal Management',
+    'committeeTags': {'Tampa Bay Regional Planning Council': 'Tampa Bay Regional Planning Council', 'Agency on Bay and Coastal Management': 'Agency on Bay and Coastal Management',
                       'Tampa Bay Local Emergency Planning Committee': 'Local Emergency Planning Committee',
                       'Tampa Bay Regional Resiliency Coalition': 'Regional Resiliency Coalition',
                       'Tampa Bay Regional Resiliency Coalition Work Groups': 'Regional Resiliency Coalition',
@@ -46,7 +46,7 @@ CONFIG = {
     'committeeProgram': {'Agency on Bay and Coastal Management': 'Environmental Planning', 'Local Emergency Planning Committee': 'Emergency Management',
                          'Regional Resiliency Coalition': 'Resiliency Planning', 'Stormwater Education and Training Committee': 'Environmental Planning',
                          'Comprehensive Economic Development Strategy (CEDS) Committee': 'Economic Development', 'Courtney Campbell Scenic Highway': 'Environmental Planning'},
-    'committeeColor': {'Council': '#185568', 'Agency on Bay and Coastal Management': '#E59641', 'Local Emergency Planning Committee': '#C8452C',
+    'committeeColor': {'Tampa Bay Regional Planning Council': '#185568', 'Agency on Bay and Coastal Management': '#E59641', 'Local Emergency Planning Committee': '#C8452C',
                        'Regional Resiliency Coalition': '#C97A1F', 'Stormwater Education and Training Committee': '#3F7F88',
                        'Courtney Campbell Scenic Highway': '#4E7A3A', 'Comprehensive Economic Development Strategy (CEDS) Committee': '#3F7F88'},
     # meeting titles that name a committee without a tag
@@ -56,7 +56,7 @@ CONFIG = {
                        [r'Stormwater', 'Stormwater Education and Training Committee'],
                        [r'Courtney Campbell|Scenic Highway|\bCAC\b', 'Courtney Campbell Scenic Highway'],
                        [r'\bCEDS\b', 'Comprehensive Economic Development Strategy (CEDS) Committee'],
-                       [r'\bTBRPC\b|Council Meeting|Executive Budget|Nominating', 'Council']],
+                       [r'\bTBRPC\b|Council Meeting|Executive Budget|Nominating', 'Tampa Bay Regional Planning Council']],
     # type from the title when no type category is set; first match wins
     'titleType': [['Governance and Membership', r'Annual Report|Roster|Policies|About the LEPC|Bylaws'],
                   ['Funding and Grants', r'Funding|Funded|NOFO|\bRFP\b|Application'],
@@ -473,7 +473,7 @@ function row(d){
   return `<li class="lr">${lead}<div><p class="lr-k" style="color:${col}">${TYPE[d.type].label}</p><h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${hi(d.title)}${NT}</a></h3><div class="lr-m"><span>${lbl}</span>${tags}</div>${d.newer?newerNote(d.newer):''}</div><span class="lr-open" aria-hidden="true">Open ${ARW}</span></li>`;
 }
 let fp,fc,fa;
-const pr=v=>{ const i=C.programOrder.indexOf(v); return i<0?99:i; }, isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Council'?0:C.counties[v]?1:isCity(v)?2:1;
+const pr=v=>{ const i=C.programOrder.indexOf(v); return i<0?99:i; }, isCity=v=>C.cities.some(([n])=>n===v), rank=v=>v==='Regional'||v==='Tampa Bay Regional Planning Council'?0:C.counties[v]?1:isCity(v)?2:1;
 function facet(box,key,skip,set,colors,nofold){
   const vals=[...new Set(docs.flatMap(d=>d[key]))].sort(key==='programs'?(a,b)=>pr(a)-pr(b)||a.localeCompare(b):(a,b)=>rank(a)-rank(b)||a.localeCompare(b));
   box.innerHTML=vals.map((v,i)=>`<label class="ck" data-v="${esc(v)}"${i>5&&!nofold?' data-extra':''}><input type="checkbox" value="${esc(v)}"${set.has(v)?' checked':''}>${colors?`<span class="sw" style="background:${colors[v]||'#185568'}"></span>`:''}<span>${esc(v)}</span><span class="n"></span></label>`).join('')+(vals.length>6&&!nofold?'<button type="button" class="more" aria-expanded="false">Show all</button>':'');
@@ -526,7 +526,7 @@ function render(){
   // ?tag= links from elsewhere on the site
   const AL={lepc:'Local Emergency Planning Committee',abcm:'Agency on Bay and Coastal Management',coalition:'Regional Resiliency Coalition',ceds:'Comprehensive Economic Development Strategy (CEDS) Committee',
     /* old Document Library Pro tag slugs, so /document-tag/<slug>/ can redirect to ?tag=<slug> */
-    'tampa-bay-regional-planning-council':'Council',tbrpc:'Council','courtney-campbell':'Courtney Campbell Scenic Highway','stormwater-committee':'Stormwater Education and Training Committee',
+    'tampa-bay-regional-planning-council':'Tampa Bay Regional Planning Council',tbrpc:'Tampa Bay Regional Planning Council','courtney-campbell':'Courtney Campbell Scenic Highway','stormwater-committee':'Stormwater Education and Training Committee',
     tbrrc:'Regional Resiliency Coalition','coalition-workgroups':'Regional Resiliency Coalition','emergency-preparedness':'Emergency Management'};
   const tag=P.get('tag'); if(tag){ const t=AL[tag.toLowerCase()]||tag.replace(/-/g,' '), all=docs.flatMap(d=>d.programs.concat(d.committees,d.areas)), lc=t.toLowerCase(), hit=all.find(v=>v.toLowerCase()===lc||v.toLowerCase()===lc+' county');
     if(hit)(docs.some(d=>d.programs.includes(hit))?S.prog:docs.some(d=>d.areas.includes(hit))?S.area:S.comm).add(hit); else S.q=t; $('tl-q').value=S.q; }
