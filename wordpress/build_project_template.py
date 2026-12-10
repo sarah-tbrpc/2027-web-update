@@ -21,7 +21,7 @@ footer parts are added.
 
 Previous / next and Related Projects come from the Recent Projects category through the WordPress REST API.
 """
-import json, os
+import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -45,7 +45,13 @@ CFG = {
                  'Pasco': 'pasco', 'Pinellas': 'pinellas'},
     'region_tag': 'region-wide',
     'outside_tag': 'outside-region',
-    # tag ids, for the Related Projects cards (the REST API gives ids, not slugs)
+    # posts built as full pages keep their own full-width layout (no sidebar, no restyling)
+    'wide_tag': 'full-width-layout',
+    'wide_widgets': '.elementor-widget-n-tabs,.elementor-widget-flip-box,.elementor-widget-image-box,.elementor-widget-icon-box,.elementor-widget-toggle,h1',
+    # "More from <program>" mixes every kind of post that shares the program tags, labeled by category
+    'types': {'123': 'Project', '144': 'Press Release', '440': 'Award', '124': 'Event', '150': 'News', '95': 'Update'},
+    'skip_categories': [147, 1],   # Newsletters, Uncategorized
+    # tag ids, for the cards (the REST API gives ids, not slugs)
     'ids': {'status': {'467': ['In Progress', 'active'], '468': ['Ongoing', 'ongoing']},
             'counties': {'Citrus': 474, 'Hernando': 477, 'Hillsborough': 471, 'Manatee': 473, 'Pasco': 469, 'Pinellas': 470},
             'region': 472, 'outside': 476},
@@ -93,9 +99,9 @@ CSS = r"""
 #tbx-single .sg-main p,#tbx-single .sg-main li{font-size:17px;line-height:1.65;color:var(--ink)}
 #tbx-single .sg-main p{margin:0 0 1rem}
 #tbx-single .sg-main .sg-lede{font-size:1.2rem;line-height:1.6;color:var(--n);margin:0 0 1.5rem}
-#tbx-single .sg-main ul{list-style:none;margin:0 0 1.5rem;padding:0}
-#tbx-single .sg-main ul li{position:relative;padding:0 0 0 1.4rem;margin:0 0 .7rem}
-#tbx-single .sg-main ul li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--sun)}
+#tbx-single .sg-main ul:not(.elementor-icon-list-items){list-style:none;margin:0 0 1.5rem;padding:0}
+#tbx-single .sg-main ul:not(.elementor-icon-list-items)>li{position:relative;padding:0 0 0 1.4rem;margin:0 0 .7rem}
+#tbx-single .sg-main ul:not(.elementor-icon-list-items)>li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--sun)}
 #tbx-single .sg-main ol{margin:0 0 1.5rem;padding:0 0 0 1.4rem}
 #tbx-single .sg-main ol li{margin:0 0 .7rem;padding-left:.2rem}
 #tbx-single .sg-main ol li::marker{color:var(--hd);font-weight:800}
@@ -153,7 +159,7 @@ CSS = r"""
 #tbx-single .sg-pn a:hover b{text-decoration:underline}
 /* related projects: same cards as the Projects page */
 #tbx-single .sg-more{background:var(--soft);padding:clamp(2.5rem,5vw,4rem) 0}
-#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 5px!important;border-bottom:4px solid #E59642;margin:0 0 1.5rem!important}
+#tbx-single .sg-more h2{display:inline-block;font:900 clamp(28px,3vw,36px)/1.2 var(--serif)!important;color:var(--hd)!important;letter-spacing:normal;text-transform:none;padding:0 0 1px!important;line-height:1.1!important;border-bottom:4px solid #E59642;margin:0 0 1.5rem!important}
 #tbx-single .sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 #tbx-single .sg-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:box-shadow .15s,border-color .15s,transform .15s}
 #tbx-single .sg-card:hover,#tbx-single .sg-card:focus-visible{border-color:#B8CCD1;box-shadow:0 6px 18px rgba(14,34,41,.10);transform:translateY(-2px)}
@@ -203,8 +209,8 @@ R.innerHTML='<header class="sg-hero">'+(img?'<div class="sg-bg" style="backgroun
   '<h1>'+esc(title)+'</h1><p class="sg-meta">'+badge+(area?'<span>'+esc(area)+'</span>':'')+'</p></div></header>'+
   '<div class="sg-body"><div class="sg-in"><div class="sg-grid"><div class="sg-main"></div><aside class="sg-aside" aria-label="Project details"></aside></div></div></div>'+
   '<nav class="sg-pn" aria-label="More projects" hidden><div class="sg-in"></div></nav>'+
-  '<section class="sg-more" hidden><div class="sg-in"><h2>Related Projects</h2><div class="sg-cards"></div><div class="sg-all-w"><a class="sg-all" href="'+C.projects+'">See All Projects</a></div></div></section>';
-var main=R.querySelector('.sg-main'), aside=R.querySelector('.sg-aside');
+  '<section class="sg-more" hidden><div class="sg-in"><h2>More Projects</h2><div class="sg-cards"></div><div class="sg-all-w"><a class="sg-all" href="'+C.projects+'">See All Projects</a></div></div></section>';
+var main=R.querySelector('.sg-main'), aside=R.querySelector('.sg-aside'), PN=R.querySelector('.sg-pn'), MORE=R.querySelector('.sg-more');
 
 var DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M13 11v7M9.5 14.5L13 18l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var BL='h1,h2,h3,h4,h5,h6,p,ul,ol,figure,blockquote,table,iframe,img,.wp-block-buttons,.wp-block-embed,.wp-block-image,.wp-block-file,.wp-block-gallery,.elementor-widget-image,.elementor-widget-video,.elementor-widget-button,.elementor-widget-image-gallery,.elementor-widget-image-carousel';
@@ -252,6 +258,14 @@ function sidebar(blocks){
 function layout(){
   var pc=wrap.querySelector('.elementor-widget-theme-post-content');
   if(!pc||editor){ aside.innerHTML=details([]); return; }
+  /* full-page posts (tabs, flip boxes, their own big headings) keep their own full-width layout:
+     the content stays where it is, and previous/next and Related Projects move below it */
+  if(!pc.querySelector('#tbx-post')&&(has(C.wide_tag)||pc.querySelector(C.wide_widgets))){
+    var top=pc; while(top.parentElement&&top.parentElement!==wrap) top=top.parentElement;
+    var w=document.createElement('div'); w.id='tbx-single-tail'; w.className='wide';
+    w.appendChild(PN); w.appendChild(MORE);
+    top.parentNode.insertBefore(w,top.nextSibling); R.querySelector('.sg-body').remove(); R.classList.add('wide'); return;
+  }
   var box=pc.parentElement; main.appendChild(pc);
   /* hide the now-empty container the Post Content widget came from */
   while(box&&box!==wrap&&!box.querySelector('.elementor-widget')){ if(/\be-con\b|elementor-section|elementor-column/.test(box.className)) box.style.display='none'; box=box.parentElement; }
@@ -274,38 +288,66 @@ var strip=function(h){ var d=document.createElement('div'); d.innerHTML=h; retur
 get('posts?categories='+C.category+'&per_page=100&_fields=id,date,link,title,tags,featured_media').then(function(ps){
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
-  var older=i>-1?ps[i+1]:null, newer=i>0?ps[i-1]:null, pn=R.querySelector('.sg-pn');
+  var older=i>-1?ps[i+1]:null, newer=i>0?ps[i-1]:null, pn=PN;
   if(older||newer){ pn.querySelector('.sg-in').innerHTML=(older?'<a class="pv" href="'+older.link+'"><small>‹ Previous Project</small><b>'+esc(strip(older.title.rendered))+'</b></a>':'<span></span>')+
     (newer?'<a class="nx" href="'+newer.link+'"><small>Next Project ›</small><b>'+esc(strip(newer.title.rendered))+'</b></a>':''); pn.hidden=false; }
+  /* More from <program>: newest posts of any kind with the same program tags; projects fill any gap */
   var ids=progs.reduce(function(a,p){ return a.concat(p[2]); },[]), others=ps.filter(function(p){ return String(p.id)!==pid; });
-  var same=others.filter(function(p){ return p.tags.some(function(t){ return ids.indexOf(t)>-1; }); });
-  var pick=same.concat(others.filter(function(p){ return same.indexOf(p)<0; })).slice(0,3);
+  var rel=ids.length?get('posts?tags='+ids.join(',')+'&categories_exclude='+C.skip_categories.join(',')+'&per_page=6&_fields=id,date,link,title,tags,featured_media,categories'+(pid?'&exclude='+pid:'')).catch(function(){ return []; }):Promise.resolve([]);
+  return rel.then(function(rs){
+  var pick=rs.slice(0,3); others.forEach(function(p){ if(pick.length<3&&!pick.some(function(q){ return q.id===p.id; })) pick.push(p); });
   if(!pick.length) return;
+  if(progs[0]){ MORE.querySelector('h2').textContent='More from '+progs[0][0]; var al=MORE.querySelector('.sg-all'); al.href=progs[0][3]; al.textContent='Explore '+progs[0][0]; }
   var mids=pick.map(function(p){ return p.featured_media; }).filter(Boolean);
   return (mids.length?get('media?include='+mids.join(',')+'&per_page=10&_fields=id,source_url,media_details'):Promise.resolve([])).catch(function(){ return []; }).then(function(ms){
     var M={}; ms.forEach(function(m){ var s=m.media_details&&m.media_details.sizes||{}; M[m.id]=(s.medium_large||s.large||{}).source_url||m.source_url; });
     var I=C.ids, PIN='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 4 0 0 0 2 4.4C2 7.4 6 11 6 11z" fill="currentColor"/><circle cx="6" cy="4.5" r="1.4" fill="#fff"/></svg>';
-    R.querySelector('.sg-cards').innerHTML=pick.map(function(p){
-      var pg=C.programs.filter(function(g){ return p.tags.some(function(t){ return g[2].indexOf(t)>-1; }); })[0];
-      var sb=null; p.tags.forEach(function(t){ if(I.status[t]) sb=I.status[t]; });
-      var cs=Object.keys(I.counties).filter(function(k){ return p.tags.indexOf(I.counties[k])>-1; });
-      var ar=p.tags.indexOf(I.outside)>-1?'Outside the Region':p.tags.indexOf(I.region)>-1?'Tampa Bay Region':cs.length>4?'Multiple Counties':cs.join(', ');
+    MORE.querySelector('.sg-cards').innerHTML=pick.map(function(p){
+      var cats=(p.categories||[C.category]).map(String), proj=cats.indexOf(String(C.category))>-1;
+      var type=proj?'Project':(cats.map(function(c){ return C.types[c]; }).filter(Boolean)[0]||'News');
+      var sb=null, ar='';
+      if(proj){ p.tags.forEach(function(t){ if(I.status[t]) sb=I.status[t]; });
+        var cs=Object.keys(I.counties).filter(function(k){ return p.tags.indexOf(I.counties[k])>-1; });
+        ar=p.tags.indexOf(I.outside)>-1?'Outside the Region':p.tags.indexOf(I.region)>-1?'Tampa Bay Region':cs.length>4?'Multiple Counties':cs.join(', '); }
+      var d=new Date(p.date), when=proj?p.date.slice(0,4):d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
       return '<a class="sg-card" href="'+p.link+'"><span class="im">'+(M[p.featured_media]?'<img src="'+esc(M[p.featured_media])+'" alt="" loading="lazy" decoding="async">':'')+
-        (sb?'<span class="cs '+sb[1]+'">'+esc(sb[0])+'</span>':'')+'</span><span class="tx"><span class="k">'+esc((pg?pg[0]:'Project')+' · '+p.date.slice(0,4))+'</span>'+
+        (sb?'<span class="cs '+sb[1]+'">'+esc(sb[0])+'</span>':'')+'</span><span class="tx"><span class="k">'+esc(type+' · '+when)+'</span>'+
         '<b>'+esc(strip(p.title.rendered))+'</b>'+(ar?'<span class="co">'+PIN+esc(ar)+'</span>':'')+'</span></a>';
     }).join('');
-    R.querySelector('.sg-more').hidden=false;
+    MORE.hidden=false;
+  });
   });
 }).catch(function(){});
 })();
 """
 
 
+def css():
+    """The variables, base rules, and previous/next + Related Projects rules also cover #tbx-single-tail,
+    which holds those two parts below the content on full-width posts."""
+    out = []
+    shared = False
+    for line in CSS.strip().split('\n'):
+        if line.startswith('/* previous / next'):
+            shared = True
+        if line.startswith('@media(max-width:980px)'):
+            shared = False
+        base = line.startswith('#tbx-single{') or line.startswith('#tbx-single *') or line.startswith('#tbx-single [hidden]') \
+            or line.startswith('#tbx-single .sg-in') or line.startswith('#tbx-single a') or line.startswith('@media(min-width:768px){#tbx-single{')
+        if (shared or base) and not line.startswith('/*'):
+            line = re.sub(r'#tbx-single(?=[ {:.,\[*])([^,{]*)', lambda m: '#tbx-single' + m.group(1) + ',#tbx-single-tail' + m.group(1), line)
+        out.append(line)
+    tail = '@media(max-width:980px){#tbx-single-tail .sg-cards{grid-template-columns:1fr 1fr}}\n' \
+           '@media(max-width:600px){#tbx-single-tail .sg-cards{grid-template-columns:1fr}#tbx-single-tail .sg-card{flex-direction:row}#tbx-single-tail .sg-card .im{flex:0 0 38%;aspect-ratio:auto;min-height:100%}' \
+           '#tbx-single-tail .sg-card .tx{padding:.7rem .8rem}#tbx-single-tail .sg-pn .sg-in{grid-template-columns:1fr}#tbx-single-tail .sg-pn a.nx{justify-self:start;text-align:left}}'
+    return '\n'.join(out) + '\n' + tail
+
+
 def widget():
     js = JS.replace('__CFG__', json.dumps(CFG, separators=(',', ':')))
     return ('<!-- TBRPC Single Project template: generated by wordpress/build_project_template.py. '
             'Place above the Post Content widget. -->\n'
-            f'<style>{CSS.strip()}</style>\n<div id="tbx-single"></div>\n<script>{js.strip()}</script>\n')
+            f'<style>{css()}</style>\n<div id="tbx-single"></div>\n<script>{js.strip()}</script>\n')
 
 
 def main():
