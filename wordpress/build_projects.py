@@ -30,7 +30,7 @@ CFG = {
         ['Emergency Management', [421, 99]],
         ['Environmental Planning', [422, 97]],
         ['Economic Development', [420, 98]],
-        ['Data & Technology', [461, 433]],
+        ['Data & Technology', [461, 433, 'data-technology-projects']],   # Civic Technology Projects, GIS, or Data & Technology Projects
     ],
     # County tags: staff add these to a post to set its Area. They override the place-name guess below.
     # 'Region-Wide' puts the project under every county and labels the card "Tampa Bay Region".
@@ -140,7 +140,7 @@ function county(s){ s=s.toLowerCase(); var hit=Object.keys(C.counties).filter(fu
 function shape(posts,media,ST){
   return posts.map(function(p){
     var t=txt(p.title.rendered), ex=txt(p.excerpt.rendered).replace(/\s*(\[(…|&hellip;|\.\.\.)\]|Read More.*)$/i,'');
-    var progs=C.programs.filter(function(g){ return g[1].some(function(id){ return p.tags.indexOf(id)>-1; }); }).map(function(g){ return g[0]; });
+    var progs=C.programs.filter(function(g){ return g[1].some(function(id){ if(typeof id==='string') id=ST[id]; return id&&p.tags.indexOf(id)>-1; }); }).map(function(g){ return g[0]; });
     var m=media[p.featured_media];
     var st='', sb=''; C.status.forEach(function(x){ if(!st&&ST[x[1]]&&p.tags.indexOf(ST[x[1]])>-1){ st=x[0]; sb=x[2]; } }); if(!st) st='Completed';
     var has=function(sl){ return ST[sl]&&p.tags.indexOf(ST[sl])>-1; }, co, cl;
@@ -154,7 +154,7 @@ function shape(posts,media,ST){
 }
 function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
 function load(){
-  var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag,C.outside_tag]).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
+  var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag,C.outside_tag],C.programs.reduce(function(a,g){ return a.concat(g[1].filter(function(x){ return typeof x==='string'; })); },[])).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
   return Promise.all([get(API+'posts?categories='+C.category+'&per_page=100&_fields=id,date,title,link,excerpt,tags,featured_media'),tags]).then(function(r){ var posts=r[0];
     var ids=posts.map(function(p){ return p.featured_media; }).filter(Boolean);
     if(!ids.length) return shape(posts,{},ST);

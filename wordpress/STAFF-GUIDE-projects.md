@@ -7,7 +7,7 @@ The Recent Projects page (/projects/) lists every blog post in the **Recent Proj
 2. Category: **Recent Projects**.
 3. Featured image: required (it is the card picture).
 4. Tags:
-   - One or more program tags: **Civic Technology Projects**, **GIS**, **Resiliency Planning Projects**, **Emergency Preparedness Projects**, **Environmental Planning Projects**, **Economic Development Projects**. The first one in that order becomes the card's label. **Civic Technology Projects** and **GIS** both show as Data & Technology.
+   - One or more program tags: **Data & Technology Projects**, **Resiliency Planning Projects**, **Emergency Preparedness Projects**, **Environmental Planning Projects**, **Economic Development Projects**. The first one in that order becomes the card's label. **Data & Technology Projects** (slug `data-technology-projects`; create it once), **Civic Technology Projects**, and **GIS** all show as Data & Technology. Use Data & Technology Projects for new posts.
    - One status tag, only while the project isn't finished: **Upcoming Project**, **In Progress Project** (slug `active-project`), or **Ongoing Project**. Finished projects need no status tag.
 5. Publish.
 
