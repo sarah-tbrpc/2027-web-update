@@ -790,6 +790,7 @@
 @media(max-width:600px){#tbx-single .sg-res a{flex-wrap:wrap;row-gap:.2rem}#tbx-single .sg-res .t{flex:1 1 80%}#tbx-single .sg-res small{order:3;flex-basis:100%;max-width:none;text-align:left}}
 #tbx-single .sg-res svg{width:14px;height:14px;flex:none;color:var(--hd)}
 #tbx-single .cs-p{font-weight:600;color:var(--ink2);letter-spacing:0;text-transform:none}
+#tbx-single .wp-block-button__link .tbd{color:#0E2229}
 #tbx-single .tbd{background:#FFF1B8;color:inherit;box-shadow:0 0 0 2px #FFF1B8;border-radius:2px}
 /* sidebar */
 #tbx-single .sg-aside{font-size:.95rem;line-height:1.5}
@@ -1029,6 +1030,8 @@ function layout(){
   if(document.body.classList.contains('logged-in')) [pc,aside].forEach(function(root){
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, hits=[]; while((n=w.nextNode())) if(/\[[^\]]+\]/.test(n.nodeValue)) hits.push(n);
     hits.forEach(function(t){ var sp=document.createElement('span'); sp.innerHTML=esc(t.nodeValue).replace(/\[[^\]]+\]/g,function(m){ return '<mark class="tbd">'+m+'</mark>'; }); t.parentNode.replaceChild(sp,t); });
+    /* a bracketed note that runs over several lines (like the tagging checklist) */
+    [].forEach.call(root.querySelectorAll('p,li'),function(e){ var x=txt(e); if(/^\[/.test(x)&&/\]$/.test(x)&&!e.querySelector('mark')) e.classList.add('tbd'); });
   });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',layout); else layout();
