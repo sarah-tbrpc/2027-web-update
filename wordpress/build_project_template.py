@@ -369,7 +369,10 @@ function resources(mb, files){
     if(last){ last.parentNode.insertBefore(ul,last.nextSibling); last.parentNode.insertBefore(h,ul); } }
 }
 
-function layout(){
+var READY, ready=new Promise(function(r){ READY=r; });
+/* the REST results fill rows that layout() builds, so they wait for it */
+function layout(){ try{ layout0(); } finally { READY(); } }
+function layout0(){
   var pc=wrap.querySelector('.elementor-widget-theme-post-content');
   if(!pc||editor){ aside.innerHTML='<div class="sg-box">'+details([])+'</div>'; return; }
   /* the banner shows the title: hide a first heading in the content that only repeats it */
@@ -409,14 +412,14 @@ if(!img&&pid) get('posts/'+pid+'?_fields=featured_media').then(function(p){ retu
   if(!m) return; var s=m.media_details&&m.media_details.sizes||{}, u=(s['2048x2048']||s['1536x1536']||s.large||{}).source_url||m.source_url;
   var bg=document.createElement('div'); bg.className='sg-bg'; bg.style.backgroundImage="url('"+u+"')"; var h=R.querySelector('.sg-hero'); h.insertBefore(bg,h.firstChild); }).catch(function(){});
 var strip=function(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
-get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,title,tags,featured_media').then(function(ps){
+get('posts?categories='+C.category+'&per_page=100&_fields=id,date,modified,link,title,tags,featured_media').then(function(ps){ return ready.then(function(){ return ps; }); }).then(function(ps){
   ps.sort(function(a,b){ return b.date.localeCompare(a.date); });
   var i=-1; ps.forEach(function(p,j){ if(String(p.id)===pid) i=j; });
   var dl=aside.querySelector('.sg-dlist');
   if(i>-1&&dl&&![].some.call(dl.querySelectorAll('dt'),function(d){ return /timeline|timeframe|year/i.test(d.textContent); })){
     /* the post date is the start year; a project still in progress or ongoing runs "to Present" */
     var cur=st[2]==='active'||st[2]==='ongoing', yr=document.createElement('div');
-    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; dl.appendChild(yr); }
+    yr.innerHTML='<dt>Timeframe</dt><dd>'+ps[i].date.slice(0,4)+(cur?' to Present':'')+'</dd>'; var at=[].filter.call(dl.children,function(r){ return /^(Status|Programs?|Area|Type)$/.test(txt(r.querySelector('dt')||r)); }).pop(); if(at) dl.insertBefore(yr,at.nextSibling); else dl.appendChild(yr); }
   /* current projects (upcoming, in progress, ongoing): show when the post was last updated */
   if(i>-1&&dl&&st[2]!=='done'&&ps[i].modified){ var lu=document.createElement('div');
     lu.innerHTML='<dt>Last Updated</dt><dd>'+new Date(ps[i].modified).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</dd>'; dl.appendChild(lu); }
