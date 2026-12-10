@@ -171,7 +171,11 @@
 #tbx-library .lr:hover h3 a{text-decoration:underline}
 #tbx-library .lr mark{background:#FCE7B4;color:inherit;padding:0 .05em}
 #tbx-library .lr-ev:empty{display:none}
-#tbx-library .lr-ev a{position:relative;z-index:1;color:var(--t);font-weight:600}
+#tbx-library .lr-ev{margin-left:-.25rem}
+#tbx-library .lr-ev a{position:relative;z-index:1;color:var(--t)!important;font-weight:600;text-decoration:none!important;border-bottom:1.5px solid transparent;cursor:pointer}
+#tbx-library .lr-ev a:hover,#tbx-library .lr-ev a:focus-visible{color:var(--n)!important;border-bottom-color:currentColor}
+/* the title is underlined when the row (which opens the document) is hovered, but not while a tag or Meeting Details is */
+#tbx-library .lr:has(.lr-ev a:hover,.lr-m button:hover) h3 a{text-decoration:none!important}
 #tbx-library .lr-m{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.45rem;font-size:.85rem;color:var(--ink2)}
 #tbx-library .lr-m button{position:relative;z-index:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.1rem .45rem;font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.5}
 #tbx-library .lr-m button:hover{border-color:var(--t);color:var(--t)}
