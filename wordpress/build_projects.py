@@ -37,6 +37,8 @@ CFG = {
     'county_tags': {'Citrus': 'citrus', 'Hernando': 'hernando', 'Hillsborough': 'hillsborough',
                     'Manatee': 'manatee', 'Pasco': 'pasco', 'Pinellas': 'pinellas'},
     'region_tag': 'region-wide',
+    # Work done for clients outside the six counties: card says "Outside the Region", its own Area filter option
+    'outside_tag': 'outside-region',
     # Fallback for posts with no county tag: place names in the title and start of the excerpt.
     # Three or more counties, or none, means Multiple Counties
     'counties': {
@@ -143,7 +145,8 @@ function shape(posts,media,ST){
     var st='', sb=''; C.status.forEach(function(x){ if(!st&&ST[x[1]]&&p.tags.indexOf(ST[x[1]])>-1){ st=x[0]; sb=x[2]; } }); if(!st) st='Completed';
     var has=function(sl){ return ST[sl]&&p.tags.indexOf(ST[sl])>-1; }, co, cl;
     var tagged=Object.keys(C.county_tags).filter(function(k){ return has(C.county_tags[k]); });
-    if(has(C.region_tag)){ co=Object.keys(C.county_tags); cl='Tampa Bay Region'; }
+    if(has(C.outside_tag)){ co=['Outside the Region']; cl='Outside the Region'; }
+    else if(has(C.region_tag)){ co=Object.keys(C.county_tags); cl='Tampa Bay Region'; }
     else if(tagged.length){ co=tagged; cl=tagged.length>3?'Multiple Counties':tagged.join(', '); }
     else { co=county(t+' '+ex.slice(0,240)); cl=co.join(', '); }
     return {t:t,u:p.link,y:p.date.slice(0,4),ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
@@ -151,7 +154,7 @@ function shape(posts,media,ST){
 }
 function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
 function load(){
-  var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag]).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
+  var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag,C.outside_tag]).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
   return Promise.all([get(API+'posts?categories='+C.category+'&per_page=100&_fields=id,date,title,link,excerpt,tags,featured_media'),tags]).then(function(r){ var posts=r[0];
     var ids=posts.map(function(p){ return p.featured_media; }).filter(Boolean);
     if(!ids.length) return shape(posts,{},ST);
@@ -190,7 +193,7 @@ function boot(data){
   var ae=document.activeElement; if(ae&&ae.tagName==='SELECT'&&R.contains(ae)){ ae.addEventListener('blur',function(){ boot(data); },{once:true}); return; }
   D=data;
   var P=C.programs.map(function(g){ return g[0]; }).filter(function(n){ return D.some(function(d){ return d.pr.indexOf(n)>-1; }); });
-  var CO=['Multiple Counties'].concat(Object.keys(C.counties)).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
+  var CO=['Multiple Counties'].concat(Object.keys(C.counties),['Outside the Region']).filter(function(n){ return D.some(function(d){ return d.co.indexOf(n)>-1; }); });
   var Y=D.map(function(d){ return d.y; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).sort().reverse();
   opts(sp,P,'All Programs'); opts(sc,CO,'All Areas'); opts(sy,Y,'All Years');
   var U=new URLSearchParams(location.search); q.value=U.get('q')||q.value; [['program',sp],['county',sc],['year',sy]].forEach(function(x){ var v=U.get(x[0]); if(v&&[].some.call(x[1].options,function(o){ return o.value===v; })) x[1].value=v; });
