@@ -370,7 +370,7 @@ TITLE = (CRUMB_HTML + '<h1 class="tl-title" id="tl-browse-h">Document Library</h
 HTML = f"""<div id="tbx-library"{'' if SHOW_HEAD else ' class="no-head"'}>
 {HEAD if SHOW_HEAD else ''}  <section class="tl-browse" aria-labelledby="tl-browse-h">
     <div class="tl-top"><div class="tl-intro">{TITLE}
-    <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its Committees. Search by title, or narrow by type, program, group, and area.</p>
+    <p class="tl-lede tl-lede2">Plans, reports, guides, and meeting materials published by the Council and its committees. Search by title, or narrow by type, program, group, and area.</p>
     <form class="tl-search" role="search" onsubmit="return false">{SEARCH_SVG}<label class="vh" for="tl-q">Search the library</label><input id="tl-q" type="search" placeholder="Search documents by title" autocomplete="off"><button type="button" id="tl-qx" hidden>Clear</button></form>
     </div>
     <p class="tl-pop"><span>Popular:</span>{''.join(f'<button type="button" data-prog="{p[1]}">{p[0]}</button>' if isinstance(p,list) else f'<button type="button" data-q="{p}">{p}</button>' for p in CONFIG['popular'])}</p>
