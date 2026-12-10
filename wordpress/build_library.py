@@ -51,7 +51,7 @@ CONFIG = {
                        'Regional Resiliency Coalition': '#C97A1F', 'Stormwater Education and Training Committee': '#3F7F88',
                        'Courtney Campbell Scenic Highway': '#4F7A3A', 'Comprehensive Economic Development Strategy (CEDS) Committee': '#5C6B8A'},
     # each program takes the color of its main group
-    'programColor': {'Resiliency Planning': '#C97A1F', 'Emergency Management': '#D8402B', 'Environmental Planning': '#E59641',
+    'programColor': {'Resiliency Planning': '#C97A1F', 'Emergency Management': '#D8402B', 'Environmental Planning': '#4F7A3A',
                      'Economic Development': '#5C6B8A', 'Data & Technology': '#185568'},
     # meeting titles that name a committee without a tag
     'titleCommittee': [[r'\bABCM\b|Bay and Coastal', 'Agency on Bay and Coastal Management'],
