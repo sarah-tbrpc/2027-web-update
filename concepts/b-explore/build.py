@@ -5508,17 +5508,29 @@ PROJ_PAGE_CSS = CONTENT_CSS + r"""
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cards3 .kind .also{font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
   .cp-main .cvid{margin:1.5rem 0}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
   .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .cp-main .cvid figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.5rem}
-  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2!important;color:var(--teal);margin:0 0 1.25rem!important}
+  .cp-aside h2.pj-h{display:inline-block;font-size:1.45rem!important;line-height:1.1!important;color:var(--teal);margin:0 0 1.25rem!important;padding-bottom:4px;border-bottom:3px solid #E59642}
   .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
   .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
   .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
-  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .side-box+.side-box{margin-top:1.25rem}
+  .pj-why p{margin:0 0 .75rem;font-size:.95rem;line-height:1.55;color:var(--ink)}
+  .pj-why .pj-mb{font-weight:600;font-size:.92rem}
+  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.25rem;background:#E3A538;color:#0E2229;border:0}
   .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 """
+# "Why It Matters" box on project pages: a project can set its own "why"; otherwise its first program's text is used
+PROJ_WHY = {
+  'resiliency': 'Member governments can use this work in their own comprehensive plans, vulnerability assessments, and grant applications. Council staff can help adapt the methods and data for your community.',
+  'emergency': 'Member governments can build on these plans, guides, and exercises in their own emergency programs. Council staff can help tailor the work to your agency.',
+  'environment': 'Member governments can use these findings to guide local decisions on water quality, habitat, and stormwater. Council staff can help apply the data to your community.',
+  'economy': 'Member governments can use this analysis to support local economic development and funding requests. Council staff can run similar studies for your community.',
+  'data': 'Member governments can get maps, 3D models, and visualization tools like these for their own projects. Council staff can scope similar work for your community.',
+}
 n_proj = 0
 for slug, d in PROJECTS_RES.items():
     if slug == 'project-phoenix': continue
@@ -5535,8 +5547,19 @@ for slug, d in PROJECTS_RES.items():
     _yt = lambda h: (re.search(r'(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})', h) or [None, None])[1]
     vids = ''.join(f'<figure class="cvid"><div class="cvid-f"><iframe src="https://www.youtube-nocookie.com/embed/{_yt(l["href"])}?rel=0" title="{l["text"].replace("Watch the ", "")}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></figure>' for l in d['links'] if _yt(l['href']))
     links = ''.join(f'<li><a href="{l["href"]}">{l["text"]}{SVG_ARROW}</a></li>' for l in d['links'] if not _dup(l) and not _yt(l['href']))
-    rel = [x for x in PROJECTS_RES.values() if x['program'] == prog and x['slug'] != slug][:3]
-    rel_html = ''.join(card3(_proj_img(x['title'], prog), x['kind'], x['title'], x['summary'], x['year'], PROJECT_HREF.get(x['title'].replace('’', "'"), 'projects.html')) for x in rel)
+    progs = d.get('programs') or [prog]
+    # Related: projects sharing the most programs first, then a shared county, then the newest
+    def _score(x):
+        xp = x.get('programs') or [x['program']]
+        return (len(set(xp) & set(progs)), x['program'] == prog, len(set(x['counties']) & set(d['counties'])), x['year'])
+    rel = sorted((x for x in PROJECTS_RES.values() if x['slug'] != slug and set(x.get('programs') or [x['program']]) & set(progs)), key=_score, reverse=True)[:3]
+    def _kind(x):
+        xp = x.get('programs') or [x['program']]
+        return x['kind'] if len(progs) == 1 else x['kind'] + ' <span class="also">· ' + PROGRAMS[next((q for q in xp if q in progs), xp[0])]['title'] + '</span>'
+    rel_html = ''.join(card3(_proj_img(x['title'], x['program']), _kind(x), x['title'], x['summary'], x['year'], PROJECT_HREF.get(x['title'].replace('’', "'"), 'projects.html')) for x in rel)
+    rel_head = f"More {P['title']} Projects" if len(progs) == 1 else 'Related Projects'
+    prog_row = '<dt>Program' + ('s' if len(progs) > 1 else '') + '</dt><dd>' + ', '.join('<a href="program-%s.html">%s</a>' % (q, PROGRAMS[q]['title']) for q in progs) + '</dd>'
+    why = d.get('why') or PROJ_WHY[prog]
     st = d['status']; stc = 's-' + st.split()[-1].lower()
     body = f"""
   <section class="page-hero" aria-labelledby="pj-h" style="min-height:min(46vh,420px)"><img src="img/{img}" alt="" width="900" height="594"><div class="wrap">{crumbs(("Home","index.html"),("Projects","projects.html"),(title,None))}<h1 id="pj-h">{title}</h1><p>{d['summary']}</p></div></section>
@@ -5545,11 +5568,13 @@ for slug, d in PROJECTS_RES.items():
     {f'<section><h2>Deliverables</h2><ul class="b">{deliv}</ul></section>' if deliv else ''}
     {f'<section><h2>Links</h2><ul class="cp-links">{links}</ul></section>' if links else ''}
   </div>
-  <aside class="side-box cp-aside"><h2>Project Details</h2>
-    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd><dt>Program</dt><dd><a href="program-{prog}.html">{P['title']}</a></dd><dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
-    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a>
+  <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
+    <dl class="pmeta"><dt>Status</dt><dd><span class="status {stc}">{st}</span></dd>{prog_row}<dt>Type</dt><dd>{d['kind']}</dd><dt>Year</dt><dd>{d['year']}</dd>{f"<dt>Area</dt><dd>{', '.join(d['counties'])}</dd>" if d['counties'] else ''}{f"<dt>Partners</dt><dd>{partners}</dd>" if d['partners'] else ''}</dl>
+  </div>
+  <div class="side-box pj-why"><h2 class="pj-h">Why It Matters</h2><p>{why}</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
+    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
   </aside></div>
-  {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More {P["title"]} Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}
+  {f'<section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">{rel_head}</h2><a href="projects.html">All Projects</a></div><ul class="cards3">{rel_html}</ul></div></section>' if rel_html else ''}
 """
     (OUT/f'project-{slug}.html').write_text(page(f"{title} | Projects | TBRPC Concept B", f"Concept B, project page researched from tbrpc.org and fact-checked; open questions for staff are listed in the build notes.", PROJ_PAGE_CSS, body, '', PROJ_SUB))
     n_proj += 1

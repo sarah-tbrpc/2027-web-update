@@ -495,15 +495,19 @@
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cards3 .kind .also{font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
   .cp-main .cvid{margin:1.5rem 0}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
   .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .cp-main .cvid figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.5rem}
-  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2!important;color:var(--teal);margin:0 0 1.25rem!important}
+  .cp-aside h2.pj-h{display:inline-block;font-size:1.45rem!important;line-height:1.1!important;color:var(--teal);margin:0 0 1.25rem!important;padding-bottom:4px;border-bottom:3px solid #E59642}
   .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
   .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
   .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
-  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .side-box+.side-box{margin-top:1.25rem}
+  .pj-why p{margin:0 0 .75rem;font-size:.95rem;line-height:1.55;color:var(--ink)}
+  .pj-why .pj-mb{font-weight:600;font-size:.92rem}
+  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.25rem;background:#E3A538;color:#0E2229;border:0}
   .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
@@ -922,11 +926,13 @@
     <section><h2>Deliverables</h2><ul class="b"><li>Short and long versions of the report</li><li>Tampa Bay Economic Valuation Dashboard (Tampa Bay Estuary Program)</li><li>Press release</li></ul></section>
     <section><h2>Links</h2><ul class="cp-links"><li><a href="https://tbrpc.org/valueoftampabay/" target="_blank" rel="noopener">2023 Economic Valuation of Tampa Bay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://tbep.org/tbev-dash/" target="_blank" rel="noopener">Economic Valuation Dashboard<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></section>
   </div>
-  <aside class="side-box cp-aside"><h2>Project Details</h2>
-    <dl class="pmeta"><dt>Status</dt><dd><span class="status s-completed">Completed</span></dd><dt>Program</dt><dd><a href="program-environment.html">Environmental Planning</a></dd><dt>Type</dt><dd>Report</dd><dt>Year</dt><dd>2023</dd><dt>Area</dt><dd>Regional</dd><dt>Partners</dt><dd>Tampa Bay Estuary Program, Tampa Bay Environmental Restoration Fund (funding)</dd></dl>
-    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a>
+  <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
+    <dl class="pmeta"><dt>Status</dt><dd><span class="status s-completed">Completed</span></dd><dt>Programs</dt><dd><a href="program-environment.html">Environmental Planning</a>, <a href="program-economy.html">Economic Development</a></dd><dt>Type</dt><dd>Report</dd><dt>Year</dt><dd>2023</dd><dt>Area</dt><dd>Regional</dd><dt>Partners</dt><dd>Tampa Bay Estuary Program, Tampa Bay Environmental Restoration Fund (funding)</dd></dl>
+  </div>
+  <div class="side-box pj-why"><h2 class="pj-h">Why It Matters</h2><p>Member governments can use these findings to guide local decisions on water quality, habitat, and stormwater. Council staff can help apply the data to your community.</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
+    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
   </aside></div>
-  <section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More Environmental Planning Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3"><li><img src="img/oaks.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Report</span><h3><a href="project-regional-tree-canopy-study.html">Tampa Bay Regional Tree Canopy Study</a></h3><p>A Clean Air Tampa Bay companion study on how the regional tree canopy is managed and how it can grow.</p><span class="meta">2026</span></div></li><li><img src="img/seagrass.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">StoryMap</span><h3><a href="project-decline-of-seagrasses-storymap.html">Decline of Seagrasses</a></h3><p>A StoryMap on the types of seagrass in Tampa Bay, why they matter, and the recent decline in seagrass coverage.</p><span class="meta">2023</span></div></li><li><img src="img/tarpon.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Resource Hub</span><h3><a href="project-red-tide-resource-hub.html">Red Tide Resource Hub</a></h3><p>A single page of red tide tracking tools, county updates, health guidance, and answers to common questions.</p><span class="meta">Ongoing</span></div></li></ul></div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">Related Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3"><li><img src="img/datacenter.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Resource Hub <span class="also">· Economic Development</span></span><h3><a href="project-data-center-resource-hub.html">Data Center Resource Hub</a></h3><p>An online collection of sample ordinances, best practices, and regional data for local governments reviewing data center proposals.</p><span class="meta">2026</span></div></li><li><img src="img/cover-coast.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Analysis <span class="also">· Economic Development</span></span><h3><a href="project-coast-to-coast-trail-economic-impact.html">Coast to Coast Trail Economic Impact</a></h3><p>An economic impact study of the Coast-to-Coast Trail, a paved trail of about 250 miles planned from St. Petersburg to Titusville.</p><span class="meta">2017</span></div></li><li><img src="img/river.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Campaign <span class="also">· Environmental Planning</span></span><h3><a href="project-stormwater-stewardship-month.html">Stormwater Stewardship Month</a></h3><p>A regional public education campaign each May on stormwater runoff, its sources of pollution, and simple ways to reduce it.</p><span class="meta">Annual</span></div></li></ul></div></section>
 
 </main>
 <footer>

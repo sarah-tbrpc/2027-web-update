@@ -495,15 +495,19 @@
   .pmeta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.45rem 1rem;margin:0 0 1rem;font-size:.95rem}
   .pmeta dt{color:var(--ink-2)}.pmeta dd{margin:0;color:var(--night);font-weight:600}
   .pmeta{gap:.8rem 1rem;line-height:1.35}
+  .cards3 .kind .also{font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
   .cp-main .cvid{margin:1.5rem 0}
   .cvid-f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e2229}
   .cvid-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .cp-main .cvid figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.5rem}
-  .cp-aside>h2{font-size:1.45rem!important;line-height:1.2!important;color:var(--teal);margin:0 0 1.25rem!important}
+  .cp-aside h2.pj-h{display:inline-block;font-size:1.45rem!important;line-height:1.1!important;color:var(--teal);margin:0 0 1.25rem!important;padding-bottom:4px;border-bottom:3px solid #E59642}
   .status{display:inline;font-size:inherit;font-weight:600;padding:0;border-radius:0;background:none;color:var(--night)}
   .status::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--teal);margin-right:.45em;vertical-align:.08em}
   .status.s-progress::before,.status.s-ongoing::before,.status.s-upcoming::before{background:#E3A538}
-  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.5rem;background:#E3A538;color:#0E2229;border:0}
+  .cp-aside .side-box+.side-box{margin-top:1.25rem}
+  .pj-why p{margin:0 0 .75rem;font-size:.95rem;line-height:1.55;color:var(--ink)}
+  .pj-why .pj-mb{font-weight:600;font-size:.92rem}
+  .cp-aside .pj-req{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 1.25rem!important;line-height:1.2!important;margin-top:1.25rem;background:#E3A538;color:#0E2229;border:0}
   .cp-aside .pj-req:hover{background:#EDB650;color:#0E2229}
 
   /* doc layout: On This Page at left, centered reading column, optional aside at right */
@@ -922,11 +926,13 @@
     <section><h2>Deliverables</h2><ul class="b"><li>Taking Stock report (PDF)</li></ul></section>
     <section><h2>Links</h2><ul class="cp-links"><li><a href="https://tbrpc.org/taking-stock-climate-driven-heat-impacts-on-the-tampa-bay-regional-economy-through-2060/" target="_blank" rel="noopener">Taking Stock Report<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="documents.html">Document Library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
   </div>
-  <aside class="side-box cp-aside"><h2>Project Details</h2>
-    <dl class="pmeta"><dt>Status</dt><dd><span class="status s-completed">Completed</span></dd><dt>Program</dt><dd><a href="program-resiliency.html">Resiliency Planning</a></dd><dt>Type</dt><dd>Report</dd><dt>Year</dt><dd>2021</dd><dt>Area</dt><dd>Regional</dd></dl>
-    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a>
+  <aside class="cp-aside"><div class="side-box"><h2 class="pj-h">Project Details</h2>
+    <dl class="pmeta"><dt>Status</dt><dd><span class="status s-completed">Completed</span></dd><dt>Programs</dt><dd><a href="program-resiliency.html">Resiliency Planning</a>, <a href="program-economy.html">Economic Development</a></dd><dt>Type</dt><dd>Report</dd><dt>Year</dt><dd>2021</dd><dt>Area</dt><dd>Regional</dd></dl>
+  </div>
+  <div class="side-box pj-why"><h2 class="pj-h">Why It Matters</h2><p>Member governments can use this work in their own comprehensive plans, vulnerability assessments, and grant applications. Council staff can help adapt the methods and data for your community.</p><a class="pj-mb" href="membership.html">Membership Benefits</a>
+    <a class="btn pj-req" href="request-assistance.html">Request Similar Work</a></div>
   </aside></div>
-  <section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">More Resiliency Planning Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3"><li><img src="img/cover-roadmap.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Map</span><h3><a href="project-resilience-roadmap.html">Resilience Roadmap</a></h3><p>An online inventory of resiliency projects in the seven counties of the Tampa Bay Regional Resiliency Coalition.</p><span class="meta">2026</span></div></li><li><img src="img/safety-harbor.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Assessment</span><h3><a href="project-2025-hernando-vulnerability-assessment.html">2025 Hernando County Vulnerability Assessment</a></h3><p>A Resilient Florida vulnerability assessment of flood risk to critical assets in Hernando County and the City of Brooksville.</p><span class="meta">2025</span></div></li><li><img src="img/pier.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Assessment</span><h3><a href="project-2025-citrus-vulnerability-assessment.html">2025 Citrus County Vulnerability Assessment</a></h3><p>A Resilient Florida vulnerability assessment of flood risk to critical assets in Citrus County and the City of Inverness.</p><span class="meta">2025</span></div></li></ul></div></section>
+  <section class="band" style="padding-top:0" aria-labelledby="rel-h"><div class="wrap"><div class="sec-head"><h2 id="rel-h">Related Projects</h2><a href="projects.html">All Projects</a></div><ul class="cards3"><li><img src="img/seagrass.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Workshops <span class="also">· Resiliency Planning</span></span><h3><a href="project-peril-of-flood-and-safe-shelter.html">Peril of Flood Workshops &amp; Safe Shelter</a></h3><p>Workshops on Florida's Peril of Flood requirements and a regional assessment of hurricane shelters at risk from future storm surge.</p><span class="meta">2022</span></div></li><li><img src="img/skyline.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">3D Visualization <span class="also">· Resiliency Planning</span></span><h3><a href="project-sea-level-rise-street-view.html">Sea Level Rise Street View</a></h3><p>A planned visualization showing projected water levels on real streets for 2040, 2070, and 2100.</p><span class="meta">2027</span></div></li><li><img src="img/cover-roadmap.jpg" alt="" width="700" height="438" loading="lazy"><div class="body"><span class="kind">Map <span class="also">· Resiliency Planning</span></span><h3><a href="project-resilience-roadmap.html">Resilience Roadmap</a></h3><p>An online inventory of resiliency projects in the seven counties of the Tampa Bay Regional Resiliency Coalition.</p><span class="meta">2026</span></div></li></ul></div></section>
 
 </main>
 <footer>
