@@ -111,10 +111,11 @@ def body(d):
     out = []
     dls = d.get('downloads') or []
     btns = []
-    if dls:
-        btns.append(a(I_DL + 'Download the Report', dls[0][1], 'pp-btn'))
-    for txt, href in (d.get('links') or [])[:1]:
-        btns.append(a(t(txt) + (I_EXT if ext(href) else I_ARROW), href, 'pp-btn alt'))
+    if dls and d.get('download_button', True):
+        btns.append(a(I_DL + t(d.get('download_label', 'Download the Report')), dls[0][1], 'pp-btn'))
+    # no report: the first link becomes the main button (a tool, StoryMap, or video), and a second link may follow
+    for i, (txt, href) in enumerate((d.get('links') or [])[:2 - len(btns)]):
+        btns.append(a(t(txt) + (I_EXT if ext(href) else I_ARROW), href, 'pp-btn' if not btns and i == 0 else 'pp-btn alt'))
     main = [f'<p class="pp-lede">{t(d["summary"])}</p>']
     if btns:
         main.append(f'<div class="pp-actions">{"".join(btns)}</div>')
@@ -123,7 +124,7 @@ def body(d):
     if d.get('overview'):
         main.append('<section><h2>About the Project</h2>' + ''.join(f'<p>{t(p)}</p>' for p in d['overview']) + '</section>')
     if d.get('findings'):
-        main.append('<section><h2>Key Findings</h2><ul class="pp-list">' + ''.join(f'<li>{t(x)}</li>' for x in d['findings']) + '</ul></section>')
+        main.append(f'<section><h2>{t(d.get("findings_heading", "Key Findings"))}</h2><ul class="pp-list">' + ''.join(f'<li>{t(x)}</li>' for x in d['findings']) + '</ul></section>')
     if d.get('deliverables'):
         main.append('<section><h2>What We Delivered</h2><ul class="pp-list">' + ''.join(f'<li>{t(x)}</li>' for x in d['deliverables']) + '</ul></section>')
 
@@ -142,7 +143,7 @@ def body(d):
         rows.append(('Funding', t(d['funding'])))
     side = ['<h2>Project Details</h2><dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows) + '</dl>']
     if dls:
-        side.append('<h2>Downloads</h2><ul class="pp-dl">' + ''.join(
+        side.append(f'<h2>{t(d.get("downloads_heading", "Downloads"))}</h2><ul class="pp-dl">' + ''.join(
             f'<li>{a(I_DL + f"<b>{t(n)}</b><span>{t(m)}</span>", h)}</li>' for n, h, m in dls) + '</ul>')
     if d.get('contact'):
         name, title, email, phone = d['contact']

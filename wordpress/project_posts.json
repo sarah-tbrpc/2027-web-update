@@ -175,5 +175,182 @@
       "Pasco",
       "Pinellas"
     ]
+  },
+  "southwest-florida-resiliency-hub": {
+    "title": "Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps",
+    "url": "/visualizing-resilient-futures-for-southwest-florida/",
+    "image": "https://tbrpc.org/wp-content/uploads/2026/09/resiliency-hub-project-highlight.png",
+    "status": "Completed",
+    "programs": [
+      "Data & Technology"
+    ],
+    "area": "Southwest Florida, outside the Tampa Bay region",
+    "timeline": "[2025] to 2026",
+    "partners": [
+      "Southwest Florida Regional Planning Council"
+    ],
+    "funding": "Florida Department of Environmental Protection, Resilient Florida Program, through the Southwest Florida Regional Planning Council's 2024 Regional Resilience Entity grant",
+    "summary": "The Council built a custom StoryMap and the Resilient Futures web application for the Southwest Florida Regional Planning Council's public Resiliency Hub, which shares that region's resilience data, maps, and tools.",
+    "overview": [
+      "The Southwest Florida Resiliency Hub is a public site for the Southwest Florida region's resilience data, maps, tools, and partnerships. The Council organized the Southwest Florida Regional Planning Council's resilience work into a guided ArcGIS StoryMap for local governments, partners, and residents.",
+      "The Council also designed and built Resilient Futures, a custom web application inside the Hub. It shows what nature-based and green stormwater adaptations could look like at four study sites chosen to represent the region's range of flood risk: Moore Haven, LaBelle, Fort Myers, and Naples.",
+      "The same approach works for any topic a community needs to share, including comprehensive plan updates, redevelopment and CRA projects, capital improvement programs, corridor studies, and public engagement."
+    ],
+    "findings_heading": "What It Does",
+    "findings": [
+      "Each study site page shows the flood risk it faces, a proposed adaptation strategy, and before-and-after sliders between current conditions and an adapted future.",
+      "Clickable markers explain each intervention, from living shorelines to bioswales.",
+      "Every site page cites the local plans its strategies draw from.",
+      "The Risk Assessment page uses interactive maps to show where the region is most vulnerable, and open GIS data puts the underlying layers in the hands of local staff."
+    ],
+    "deliverables": [
+      "Custom ArcGIS StoryMap for the Resiliency Hub",
+      "Resilient Futures web application with four study sites",
+      "Interactive before-and-after sliders and intervention markers"
+    ],
+    "links": [
+      [
+        "View the Resiliency Hub",
+        "https://resiliency-swfrpc.hub.arcgis.com/"
+      ],
+      [
+        "Explore Resilient Futures",
+        "https://resiliency-swfrpc.hub.arcgis.com/pages/resilient-futures"
+      ]
+    ],
+    "contact": [
+      "Sarah Vitale, AICP",
+      "Director of Civic Technology",
+      "sarah@tbrpc.org",
+      "727-570-5151 ext. 27"
+    ],
+    "tags": [
+      "Recent Projects (category)",
+      "Civic Technology Projects (or Data & Technology Projects)",
+      "outside-region"
+    ]
+  },
+  "visualizing-downtown-clearwater": {
+    "title": "Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality",
+    "url": "/3d-visualization-and-augmented-reality-for-downtown-clearwater/",
+    "image": "https://tbrpc.org/wp-content/uploads/2026/09/Clearwater_hero_2x-scaled.jpg",
+    "status": "Completed",
+    "programs": [
+      "Data & Technology"
+    ],
+    "area": "Downtown Clearwater, Pinellas County",
+    "timeline": "2026",
+    "partners": [
+      "Clearwater Economic Development"
+    ],
+    "funding": "[Funding source]",
+    "summary": "A cinematic flythrough video and three augmented reality experiences that let residents, businesses, and visitors see downtown Clearwater's waterfront redevelopment while construction is still underway.",
+    "overview": [
+      "Working with Clearwater Economic Development, the Council placed detailed 3D models of three projects under construction, the Ballad Hotel, 150 S. Osceola Ave., and the Osceola Avenue Parking Garage, into a photorealistic, georeferenced model of the city built in Unreal Engine.",
+      "Every building sits at its true location and scale, so viewers can see how each project fits into the skyline, the street grid, and the redesigned Coachman Park."
+    ],
+    "findings_heading": "How to See It",
+    "findings": [
+      "Watch the full flythrough video of the downtown waterfront.",
+      "In Clearwater, scan the QR code on signage at each construction site to see the building at full scale in its future location.",
+      "Anywhere else, open inCitu or scan the QR codes in the images on this page to place a scaled model on a table or desk. No app download is needed."
+    ],
+    "deliverables": [
+      "3D flythrough video of downtown Clearwater",
+      "Augmented reality experiences for three projects under construction",
+      "Georeferenced 3D city model built in Unreal Engine"
+    ],
+    "download_button": false,
+    "downloads_heading": "AR Markers",
+    "downloads": [
+      [
+        "Ballad Hotel",
+        "https://tbrpc.org/wp-content/uploads/2026/09/ballad-hotel.jpg",
+        "Scan the QR code to place the model"
+      ],
+      [
+        "150 S. Osceola Ave.",
+        "https://tbrpc.org/wp-content/uploads/2026/09/150-s-osceola-ave.jpg",
+        "Scan the QR code to place the model"
+      ],
+      [
+        "Osceola Avenue Parking Garage",
+        "https://tbrpc.org/wp-content/uploads/2026/09/osceola-ave-parking-garage.jpg",
+        "Scan the QR code to place the model"
+      ]
+    ],
+    "links": [
+      [
+        "Watch the Flythrough Video",
+        "https://www.youtube.com/watch?v=DHM3YMz9Tx8"
+      ],
+      [
+        "View in Augmented Reality",
+        "https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&lat=27.9645&zoom=16"
+      ]
+    ],
+    "contact": [
+      "Sarah Vitale, AICP",
+      "Director of Civic Technology",
+      "sarah@tbrpc.org",
+      "727-570-5151 ext. 27"
+    ],
+    "tags": [
+      "Recent Projects (category)",
+      "Civic Technology Projects (or Data & Technology Projects)",
+      "pinellas"
+    ]
+  },
+  "resilience-roadmap": {
+    "title": "Resilience Roadmap",
+    "url": "/resilience-roadmap/",
+    "image": "https://tbrpc.org/wp-content/uploads/2026/09/Resilient-Roadmap-cover.png",
+    "status": "Ongoing",
+    "programs": [
+      "Resiliency Planning"
+    ],
+    "area": "Tampa Bay Regional Resiliency Coalition: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties",
+    "timeline": "Launched September 2026",
+    "partners": [
+      "Tampa Bay Regional Resiliency Coalition members"
+    ],
+    "funding": "[Funding source]",
+    "summary": "An online dashboard of resiliency projects across the seven counties of the Tampa Bay Regional Resiliency Coalition, so local governments and partners can see what is planned and underway in the region.",
+    "overview": [
+      "The Resilience Roadmap inventories resiliency-related projects within the Coalition's boundary. Projects cover inland flooding, coastal flooding, extreme heat, clean air, water quality, and economic development.",
+      "The dashboard is open to the public, and projects can be added through it, so the inventory grows as Coalition members report their work."
+    ],
+    "findings_heading": "What It Does",
+    "findings": [
+      "Maps resiliency projects across Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties.",
+      "Groups projects by topic, from flooding and extreme heat to clean air and economic development.",
+      "Lets partners add their own projects through the dashboard."
+    ],
+    "deliverables": [
+      "Resilience Roadmap dashboard",
+      "Project submission through the dashboard"
+    ],
+    "links": [
+      [
+        "Open the Dashboard",
+        "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
+      ],
+      [
+        "Roadmap to Adaptation",
+        "/roadmap-to-adaptation/"
+      ]
+    ],
+    "contact": [
+      "[Staff name]",
+      "[Title]",
+      "[email]@tbrpc.org",
+      "727-570-5151 ext. [00]"
+    ],
+    "tags": [
+      "Recent Projects (category)",
+      "Resiliency Planning Projects",
+      "ongoing-project",
+      "region-wide"
+    ]
   }
 }
