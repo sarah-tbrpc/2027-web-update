@@ -259,9 +259,12 @@ function sidebar(blocks){
 function layout(){
   var pc=wrap.querySelector('.elementor-widget-theme-post-content');
   if(!pc||editor){ aside.innerHTML=details([]); return; }
+  /* the banner shows the title: hide a first heading in the content that only repeats it */
+  var norm=function(x){ return x.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim(); }, fh=pc.querySelector('h1,h2,h3');
+  if(fh&&norm(txt(fh))===norm(title)){ var hw=fh.closest('.elementor-widget-heading')||fh; hw.style.display='none'; hw.setAttribute('data-sg-dup',''); }
   /* full-page posts (tabs, flip boxes, their own big headings) keep their own full-width layout:
      the content stays where it is, and previous/next and Related Projects move below it */
-  if(!pc.querySelector('#tbx-post')&&(has(C.wide_tag)||pc.querySelector(C.wide_widgets))){
+  if(!pc.querySelector('#tbx-post')&&(has(C.wide_tag)||[].some.call(pc.querySelectorAll(C.wide_widgets),function(e){ return !e.closest('[data-sg-dup]'); }))){
     var top=pc; while(top.parentElement&&top.parentElement!==wrap) top=top.parentElement;
     var w=document.createElement('div'); w.id='tbx-single-tail'; w.className='wide';
     w.appendChild(PN); w.appendChild(MORE);
