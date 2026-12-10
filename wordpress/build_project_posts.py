@@ -21,7 +21,7 @@ PROGRAM_URL = {
     'Economic Development': S + 'economic-development/',
     'Data & Technology': S + 'civic-technology/',
 }
-REQUEST = S + 'request-technical-assistance/'
+REQUEST = S + 'request-assistance/'
 STATUS_CLASS = {'Upcoming': 'upcoming', 'In Progress': 'active', 'Ongoing': 'ongoing', 'Completed': 'done'}
 
 I_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M13 11v7M9.5 14.5L13 18l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -60,27 +60,40 @@ def body(d, mark=True):
         out.append('<div class="wp-block-buttons">' + ''.join(
             f'<div class="wp-block-button"><a class="wp-block-button__link" href="{html.escape(h)}"'
             + (' target="_blank" rel="noopener"' if ext(h) else '') + f'>{T(x)}</a></div>' for x, h in btns) + '</div>')
+    if d.get('video'):
+        # a YouTube link on its own line inside an embed block: WordPress turns it into a player
+        out.append('<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">'
+                   f'<div class="wp-block-embed__wrapper">\n{html.escape(d["video"])}\n</div></figure>')
     if d.get('recognition'):
         out.append(f'<blockquote><p>{T(d["recognition"])}</p></blockquote>')
     if d.get('overview'):
         out.append('<h2>About the Project</h2>' + ''.join(f'<p>{T(p)}</p>' for p in d['overview']))
     if d.get('findings'):
         out.append(f'<h2>{T(d.get("findings_heading", "Key Findings"))}</h2><ul>' + ''.join(f'<li>{T(x)}</li>' for x in d['findings']) + '</ul>')
-    if d.get('deliverables'):
-        out.append('<h2>What We Delivered</h2><ul>' + ''.join(f'<li>{T(x)}</li>' for x in d['deliverables']) + '</ul>')
+    if d.get('gallery'):
+        if d.get('gallery_heading'): out.append(f'<h3>{T(d["gallery_heading"])}</h3>')
+        out.append('<figure class="wp-block-gallery has-nested-images columns-3 is-cropped">' + ''.join(
+            f'<figure class="wp-block-image"><a href="{html.escape(src)}"><img src="{html.escape(src)}" alt="{html.escape(alt)}"></a>'
+            f'<figcaption class="wp-element-caption">{T(cap)}</figcaption></figure>' for cap, src, alt in d['gallery']) + '</figure>')
+    # Deliverables & Resources: each deliverable linked to its file or page when it has one, then other files
+    items = [(x, None) if isinstance(x, str) else tuple(x) for x in d.get('deliverables') or []]
+    lis = [f'<li>{a(T(x), h) if h else T(x)}</li>' for x, h in items]
+    lis += [f'<li>{a(T(n), h)} {T(m)}</li>'.replace(' </li>', '</li>') for n, h, m in (d.get('downloads') or [])]
+    if lis:
+        out.append('<h2>Deliverables &amp; Resources</h2><ul>' + ''.join(lis) + '</ul>')
     rows = []
     if d.get('area'): rows.append(('Area', T(d['area'])))
+    if d.get('type'): rows.append(('Type', T(d['type'])))
     if d.get('timeline'): rows.append(('Timeline', T(d['timeline'])))
-    if d.get('partners'): rows.append(('Partners', '<br>'.join(T(x) for x in d['partners'])))
+    if d.get('partners'): rows.append(('Partners', '<br>'.join(T(x) if isinstance(x, str) else a(T(x[0]), x[1]) for x in d['partners'])))
     if d.get('funding'): rows.append(('Funding', T(d['funding'])))
     out.append('<h2>Project Details</h2><ul>' + ''.join(f'<li><strong>{k}:</strong> {v}</li>' for k, v in rows) + '</ul>')
-    if dls:
-        out.append(f'<h2>{T(d.get("downloads_heading", "Downloads"))}</h2><ul>' + ''.join(
-            f'<li><a href="{html.escape(h)}">{T(n)}</a> {T(m)}</li>' for n, h, m in dls) + '</ul>')
     if d.get('contact'):
         name, title, email, phone = d['contact']
         out.append(f'<h2>Questions?</h2><p><strong>{T(name)}</strong><br>{T(title)}<br>'
                    f'<a href="mailto:{html.escape(email)}">{T(email)}</a><br>{T(phone)}</p>')
+    if d.get('why'):
+        out.append(f'<h2>For Members</h2><p>{T(d["why"])}</p>')
     return '\n'.join(out)
 
 
@@ -90,6 +103,9 @@ SLUGS = {'Upcoming': 'upcoming-project', 'In Progress': 'active-project', 'Ongoi
 def preview(d, content, body_class=''):
     """Live header, a mock of the Single Project template page (meta tags, post classes, the template
     widget, then the Post Content widget), and the live footer."""
+    # WordPress turns a YouTube link on its own line into a player; do the same here
+    content = re.sub(r'(<div class="wp-block-embed__wrapper">)\s*https://www\.youtube\.com/watch\?v=([\w-]{11})\s*(</div>)',
+                     r'\1<iframe src="https://www.youtube-nocookie.com/embed/\2" title="Video" allowfullscreen></iframe>\3', content)
     import build_project_template as bt
     head = open(os.path.join(HERE, 'dist', 'header-global.html')).read()
     foot = open(os.path.join(HERE, 'dist', 'footer.html')).read()

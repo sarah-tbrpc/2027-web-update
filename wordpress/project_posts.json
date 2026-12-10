@@ -1,403 +1,410 @@
 {
-  "_help": "One entry per Recent Projects post. Run build_project_posts.py to make dist/posts/<slug>.html, then paste that file into one HTML widget in the post. Fields marked optional can be left out; the section then disappears. Text in [square brackets] shows as a yellow to-be-confirmed note in the preview.",
-  "hillsborough-trails-economic-analysis": {
-    "title": "Economic Analysis of Multi-Use Trails in Hillsborough County",
-    "url": "/hillsborough-trails-economic-analysis/",
-    "image": "https://tbrpc.org/wp-content/uploads/2026/10/hillsborough-trails-study-cover.png",
-    "status": "Completed",
-    "programs": [
-      "Economic Development"
-    ],
-    "area": "Hillsborough County",
-    "timeline": "2025 to 2026",
-    "partners": [
-      "Hillsborough Transportation Planning Organization"
-    ],
-    "funding": "[Funding source]",
-    "summary": "The Council worked with the Hillsborough TPO to measure what the county's multi-use trails contribute to the local economy: visitor spending, jobs, property values, and household savings.",
-    "overview": [
-      "The study covers about 48 miles of existing SUN Trail and greenway facilities in Hillsborough County and estimates their effect on visitor spending, property values, household transportation costs, and jobs.",
-      "It also models a 25-mile expansion that would create a 73-mile network comparable to the Pinellas Trail. The analysis uses the IMPLAN and REMI economic models, GIS parcel data, and Pinellas Trail usage as a benchmark. Results are planning-level estimates meant to inform transportation and investment decisions."
-    ],
-    "findings": [
-      "Trail visitor spending produces nearly $10 million a year in economic output, supporting 79 jobs, $3.4 million in wages, and $1.4 million in tax revenue.",
-      "Homes within a quarter mile of a trail represent $23.1 billion in taxable value.",
-      "A 73-mile network could produce more than $21 million a year, supporting 171 jobs and $3.1 million in tax revenue.",
-      "Every $10 million spent on trails supports about 117 construction job-years, compared to 70 for road widening and 50 for highway expansion.",
-      "The biggest opportunity is closing gaps and connecting trails to neighborhoods, jobs, and business districts, so they work as everyday transportation."
-    ],
-    "deliverables": [
-      "Economic analysis report with planning-level estimates",
-      "Visitor spending, jobs, wages, and tax revenue estimates for existing trails",
-      "Household savings and nearby property value analysis",
-      "Estimates for a 25-mile expansion"
-    ],
-    "recognition": "2026 Award of Merit, Hillsborough County City-County Planning Commission",
-    "downloads": [
-      [
-        "Economic Analysis of Multi-Use Trails in Hillsborough County",
-        "https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/",
-        "Report · PDF · March 2026"
-      ]
-    ],
-    "links": [],
-    "contact": [
-      "Sarah Vitale, AICP",
-      "Director of Civic Technology",
-      "sarah@tbrpc.org",
-      "727-570-5151 ext. 27"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Economic Development Projects",
-      "Hillsborough"
-    ],
-    "post_id": 51665,
-    "preview_tags": [
-      "all-projects",
-      "economic-development",
-      "economic-development-projects",
-      "technical-assistance",
-      "technical-assistance-projects"
-    ]
-  },
-  "2025-citrus-vulnerability-assessment": {
-    "title": "2025 Citrus County Vulnerability Assessment",
-    "url": "/2025-citrus-county-vulnerability-assessment/",
-    "image": "https://tbrpc.org/wp-content/uploads/2025/12/Focus-Areas-Citrus-VA.jpg",
-    "status": "Completed",
-    "programs": [
-      "Resiliency Planning"
-    ],
-    "area": "Citrus County and the City of Inverness",
-    "timeline": "[2023] to 2025",
-    "partners": [
-      "Citrus County",
-      "City of Inverness"
-    ],
-    "funding": "Florida Department of Environmental Protection, Resilient Florida Grant Program",
-    "summary": "A vulnerability assessment of how rising seas, high tides, and extreme rainfall affect critical and regionally significant assets across Citrus County, prepared for the county under Florida's Resilient Florida program.",
-    "overview": [
-      "Citrus County joined the Tampa Bay Regional Resiliency Coalition in 2018. On the county's behalf, the Council applied for and received a Resilient Florida grant from the Florida Department of Environmental Protection to complete a vulnerability assessment under section 380.093, Florida Statutes.",
-      "Residents gave input at a public open house at the Central Ridge Community Center in Beverly Hills, identifying areas that flood, recommending critical community assets, and helping set priorities among the most significant risks. The final report documents each task, method, and outcome of the assessment."
-    ],
-    "findings": [
-      "[Two to four findings from the report's executive summary, for example which asset types or areas face the most exposure by 2070.]"
-    ],
-    "deliverables": [
-      "Vulnerability assessment report meeting section 380.093 requirements",
-      "Exposure and sensitivity analysis of critical and regionally significant assets",
-      "Maps and GIS data of flood exposure",
-      "Public open house"
-    ],
-    "downloads": [
-      [
-        "2025 Citrus County Vulnerability Assessment",
-        "https://tampabayplanning.sharepoint.com/:f:/s/Public/IgAjlmKFTF_QT4cPScnEnI4_Aa-c-jqekXx4bJQMZBbcVeU?e=NmsQLu",
-        "Report and appendices · [add to the Document Library]"
-      ]
-    ],
-    "links": [
-      [
-        "Tampa Bay Regional Resiliency Coalition",
-        "/about/services/resiliency-planning/coalition/"
-      ]
-    ],
-    "contact": [
-      "[Staff name]",
-      "[Title]",
-      "[email]@tbrpc.org",
-      "727-570-5151 ext. [00]"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Resiliency Planning Projects",
-      "Citrus"
-    ],
-    "post_id": 50532,
-    "preview_tags": [
-      "emergency-preparedness-projects",
-      "resiliency-planning-projects"
-    ]
-  },
-  "clean-air-tampa-bay": {
-    "title": "Clean Air Tampa Bay Climate Action Planning",
-    "url": "/cleanairtb/",
-    "image": "https://tbrpc.org/wp-content/uploads/2023/08/Clean-Air-TB-website-cover2.jpg",
-    "status": "In Progress",
-    "programs": [
-      "Resiliency Planning",
-      "Environmental Planning"
-    ],
-    "area": "Tampa-St. Petersburg-Clearwater metro area: Hernando, Hillsborough, Pasco, and Pinellas counties",
-    "timeline": "2023 to 2027",
-    "partners": [
-      "USF Patel College of Global Sustainability",
-      "ICLEI-Local Governments for Sustainability",
-      "Sustany Foundation"
-    ],
-    "funding": "U.S. Environmental Protection Agency, Climate Pollution Reduction Grants program",
-    "summary": "The Council leads Clean Air Tampa Bay, the first regional climate action plan for the Tampa-St. Petersburg-Clearwater metro area. The plan measures the region's greenhouse gas emissions, sets reduction targets, and makes local governments eligible for federal implementation funding.",
-    "overview": [
-      "The EPA's Climate Pollution Reduction Grants program gave planning funds to the 67 most populous metro areas in the country. The Council is the lead for the Tampa-St. Petersburg-Clearwater metro area, the eighteenth largest. A climate action plan makes the area's local governments, agencies, and planning organizations eligible to apply for federal implementation grants.",
-      "Working with USF's Patel College of Global Sustainability, ICLEI, and the Sustany Foundation, the Council built a regional greenhouse gas inventory, projected emissions, set reduction targets, and analyzed benefits for low-income and disadvantaged communities. The team met with local governments and agencies and held community engagement meetings in each of the four counties."
-    ],
-    "findings": [
-      "Transportation and energy are where the region can cut the most emissions: renewable energy, energy efficiency, expanded public transit, and electric vehicles.",
-      "Together, those measures could cut regional carbon emissions by more than 60%.",
-      "The Comprehensive Climate Action Plan sets four goals: reduce emissions across key sectors, carry out high-impact projects, maximize benefits for residents, and strengthen regional coordination.",
-      "Local projects carried out since December 2025 are being tracked in the status report, the grant's final requirement."
-    ],
-    "deliverables": [
-      "Priority Climate Action Plan (March 2024), the first regional greenhouse gas assessment for the metro area",
-      "Comprehensive Climate Action Plan (public comment through April 23, 2026)",
-      "Status report on regional progress (in progress)",
-      "Community engagement meetings in Hernando, Hillsborough, Pasco, and Pinellas counties"
-    ],
-    "downloads": [
-      [
-        "Comprehensive Climate Action Plan",
-        "https://tampabayplanning.sharepoint.com/:b:/s/Public/IQBNXxN0j0vGSpUgvstwoNC9AXmiEoC0QFdrt3NTOAlRJ9M?e=7XB1o0",
-        "Plan · PDF · 2026 · [add to the Document Library]"
-      ],
-      [
-        "Priority Climate Action Plan (PCAP)",
-        "https://tbrpc.org/document/clean-air-tampa-bay-priority-climate-action-plan-pcap/",
-        "Plan · PDF · March 2024"
-      ]
-    ],
-    "links": [
-      [
-        "Clean Air Tampa Bay Website",
-        "http://www.cleanairtb.org/"
-      ]
-    ],
-    "contact": [
-      "Savanah Battreall",
-      "Sustainability Planner",
-      "savanah@tbrpc.org",
-      "727-570-5151 ext. [00]"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Resiliency Planning",
-      "Environmental Planning",
-      "In Progress (active-project)",
-      "Hernando",
-      "Hillsborough",
-      "Pasco",
-      "Pinellas"
-    ],
-    "post_id": 48946,
-    "preview_tags": [
-      "active-project",
-      "all-projects",
-      "environmental-planning",
-      "environmental-planning-projects",
-      "hernando",
-      "hillsborough",
-      "pasco",
-      "pinellas",
-      "resiliency-planning",
-      "resiliency-planning-projects"
-    ]
-  },
-  "southwest-florida-resiliency-hub": {
-    "title": "Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps",
-    "url": "/visualizing-resilient-futures-for-southwest-florida/",
-    "image": "https://tbrpc.org/wp-content/uploads/2026/09/resiliency-hub-project-highlight.png",
-    "status": "Completed",
-    "programs": [
-      "Data & Technology"
-    ],
-    "area": "Southwest Florida, outside the Tampa Bay region",
-    "timeline": "[2025] to 2026",
-    "partners": [
-      "Southwest Florida Regional Planning Council"
-    ],
-    "funding": "Florida Department of Environmental Protection, Resilient Florida Program, through the Southwest Florida Regional Planning Council's 2024 Regional Resilience Entity grant",
-    "summary": "The Council built a custom StoryMap and the Resilient Futures web application for the Southwest Florida Regional Planning Council's public Resiliency Hub, which shares that region's resilience data, maps, and tools.",
-    "overview": [
-      "The Southwest Florida Resiliency Hub is a public site for the Southwest Florida region's resilience data, maps, tools, and partnerships. The Council organized the Southwest Florida Regional Planning Council's resilience work into a guided ArcGIS StoryMap for local governments, partners, and residents.",
-      "The Council also designed and built Resilient Futures, a custom web application inside the Hub. It shows what nature-based and green stormwater adaptations could look like at four study sites chosen to represent the region's range of flood risk: Moore Haven, LaBelle, Fort Myers, and Naples.",
-      "The same approach works for any topic a community needs to share, including comprehensive plan updates, redevelopment and CRA projects, capital improvement programs, corridor studies, and public engagement."
-    ],
-    "findings_heading": "What It Does",
-    "findings": [
-      "Each study site page shows the flood risk it faces, a proposed adaptation strategy, and before-and-after sliders between current conditions and an adapted future.",
-      "Clickable markers explain each intervention, from living shorelines to bioswales.",
-      "Every site page cites the local plans its strategies draw from.",
-      "The Risk Assessment page uses interactive maps to show where the region is most vulnerable, and open GIS data puts the underlying layers in the hands of local staff."
-    ],
-    "deliverables": [
-      "Custom ArcGIS StoryMap for the Resiliency Hub",
-      "Resilient Futures web application with four study sites",
-      "Interactive before-and-after sliders and intervention markers"
-    ],
-    "links": [
-      [
-        "View the Resiliency Hub",
-        "https://resiliency-swfrpc.hub.arcgis.com/"
-      ],
-      [
-        "Explore Resilient Futures",
-        "https://resiliency-swfrpc.hub.arcgis.com/pages/resilient-futures"
-      ]
-    ],
-    "contact": [
-      "Sarah Vitale, AICP",
-      "Director of Civic Technology",
-      "sarah@tbrpc.org",
-      "727-570-5151 ext. 27"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Civic Technology Projects (or Data & Technology Projects)",
-      "outside-region"
-    ],
-    "post_id": 51490,
-    "preview_tags": [
-      "all-projects",
-      "civic-technology-projects",
-      "outside-region",
-      "technical-assistance",
-      "technical-assistance-projects"
-    ]
-  },
-  "visualizing-downtown-clearwater": {
-    "title": "Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality",
-    "url": "/3d-visualization-and-augmented-reality-for-downtown-clearwater/",
-    "image": "https://tbrpc.org/wp-content/uploads/2026/09/Clearwater_hero_2x-scaled.jpg",
-    "status": "Completed",
-    "programs": [
-      "Data & Technology"
-    ],
-    "area": "Downtown Clearwater, Pinellas County",
-    "timeline": "2026",
-    "partners": [
-      "Clearwater Economic Development"
-    ],
-    "funding": "[Funding source]",
-    "summary": "A cinematic flythrough video and three augmented reality experiences that let residents, businesses, and visitors see downtown Clearwater's waterfront redevelopment while construction is still underway.",
-    "overview": [
-      "Working with Clearwater Economic Development, the Council placed detailed 3D models of three projects under construction, the Ballad Hotel, 150 S. Osceola Ave., and the Osceola Avenue Parking Garage, into a photorealistic, georeferenced model of the city built in Unreal Engine.",
-      "Every building sits at its true location and scale, so viewers can see how each project fits into the skyline, the street grid, and the redesigned Coachman Park."
-    ],
-    "findings_heading": "How to See It",
-    "findings": [
-      "Watch the full flythrough video of the downtown waterfront.",
-      "In Clearwater, scan the QR code on signage at each construction site to see the building at full scale in its future location.",
-      "Anywhere else, open inCitu or scan the QR codes in the images on this page to place a scaled model on a table or desk. No app download is needed."
-    ],
-    "deliverables": [
-      "3D flythrough video of downtown Clearwater",
-      "Augmented reality experiences for three projects under construction",
-      "Georeferenced 3D city model built in Unreal Engine"
-    ],
-    "download_button": false,
-    "downloads_heading": "AR Markers",
-    "downloads": [
-      [
-        "Ballad Hotel",
-        "https://tbrpc.org/wp-content/uploads/2026/09/ballad-hotel.jpg",
-        "Scan the QR code to place the model"
-      ],
-      [
-        "150 S. Osceola Ave.",
-        "https://tbrpc.org/wp-content/uploads/2026/09/150-s-osceola-ave.jpg",
-        "Scan the QR code to place the model"
-      ],
-      [
-        "Osceola Avenue Parking Garage",
-        "https://tbrpc.org/wp-content/uploads/2026/09/osceola-ave-parking-garage.jpg",
-        "Scan the QR code to place the model"
-      ]
-    ],
-    "links": [
-      [
-        "Watch the Flythrough Video",
-        "https://www.youtube.com/watch?v=DHM3YMz9Tx8"
-      ],
-      [
-        "View in Augmented Reality",
-        "https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&lat=27.9645&zoom=16"
-      ]
-    ],
-    "contact": [
-      "Sarah Vitale, AICP",
-      "Director of Civic Technology",
-      "sarah@tbrpc.org",
-      "727-570-5151 ext. 27"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Civic Technology Projects (or Data & Technology Projects)",
-      "pinellas"
-    ],
-    "post_id": 51336,
-    "preview_tags": [
-      "all-projects",
-      "civic-technology-projects",
-      "technical-assistance",
-      "technical-assistance-projects"
-    ]
-  },
-  "resilience-roadmap": {
-    "title": "Resilience Roadmap",
-    "url": "/resilience-roadmap/",
-    "image": "https://tbrpc.org/wp-content/uploads/2026/09/Resilient-Roadmap-cover.png",
-    "status": "Ongoing",
-    "programs": [
-      "Resiliency Planning"
-    ],
-    "area": "Tampa Bay Regional Resiliency Coalition: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties",
-    "timeline": "Launched September 2026",
-    "partners": [
-      "Tampa Bay Regional Resiliency Coalition members"
-    ],
-    "funding": "[Funding source]",
-    "summary": "An online dashboard of resiliency projects across the seven counties of the Tampa Bay Regional Resiliency Coalition, so local governments and partners can see what is planned and underway in the region.",
-    "overview": [
-      "The Resilience Roadmap inventories resiliency-related projects within the Coalition's boundary. Projects cover inland flooding, coastal flooding, extreme heat, clean air, water quality, and economic development.",
-      "The dashboard is open to the public, and projects can be added through it, so the inventory grows as Coalition members report their work."
-    ],
-    "findings_heading": "What It Does",
-    "findings": [
-      "Maps resiliency projects across Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties.",
-      "Groups projects by topic, from flooding and extreme heat to clean air and economic development.",
-      "Lets partners add their own projects through the dashboard."
-    ],
-    "deliverables": [
-      "Resilience Roadmap dashboard",
-      "Project submission through the dashboard"
-    ],
-    "links": [
-      [
-        "Open the Dashboard",
-        "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
-      ],
-      [
-        "Roadmap to Adaptation",
-        "/roadmap-to-adaptation/"
-      ]
-    ],
-    "contact": [
-      "[Staff name]",
-      "[Title]",
-      "[email]@tbrpc.org",
-      "727-570-5151 ext. [00]"
-    ],
-    "tags": [
-      "Recent Projects (category)",
-      "Resiliency Planning Projects",
-      "ongoing-project",
-      "region-wide"
-    ],
-    "post_id": 51299,
-    "preview_tags": [
-      "ongoing-project",
-      "region-wide",
-      "resiliency-planning-projects"
-    ]
-  }
+ "_help": "One entry per Recent Projects post. Run build_project_posts.py to make dist/posts/<slug>.html, then paste that file into one HTML widget in the post. Fields marked optional can be left out; the section then disappears. Text in [square brackets] shows as a yellow to-be-confirmed note in the preview.",
+ "hillsborough-trails-economic-analysis": {
+  "title": "Economic Analysis of Multi-Use Trails in Hillsborough County",
+  "url": "/hillsborough-trails-economic-analysis/",
+  "image": "https://tbrpc.org/wp-content/uploads/2026/10/hillsborough-trails-study-cover.png",
+  "status": "Completed",
+  "programs": [
+   "Economic Development"
+  ],
+  "area": "Hillsborough County",
+  "timeline": "2025 to 2026",
+  "partners": [
+   "Hillsborough Transportation Planning Organization"
+  ],
+  "funding": "[Funding source]",
+  "summary": "The Council worked with the Hillsborough TPO to measure what the county's multi-use trails contribute to the local economy: visitor spending, jobs, property values, and household savings.",
+  "overview": [
+   "The study covers about 48 miles of existing SUN Trail and greenway facilities in Hillsborough County and estimates their effect on visitor spending, property values, household transportation costs, and jobs.",
+   "It also models a 25-mile expansion that would create a 73-mile network comparable to the Pinellas Trail. The analysis uses the IMPLAN and REMI economic models, GIS parcel data, and Pinellas Trail usage as a benchmark. Results are planning-level estimates meant to inform transportation and investment decisions."
+  ],
+  "findings": [
+   "Trail visitor spending produces nearly $10 million a year in economic output, supporting 79 jobs, $3.4 million in wages, and $1.4 million in tax revenue.",
+   "Homes within a quarter mile of a trail represent $23.1 billion in taxable value.",
+   "A 73-mile network could produce more than $21 million a year, supporting 171 jobs and $3.1 million in tax revenue.",
+   "Every $10 million spent on trails supports about 117 construction job-years, compared to 70 for road widening and 50 for highway expansion.",
+   "The biggest opportunity is closing gaps and connecting trails to neighborhoods, jobs, and business districts, so they work as everyday transportation."
+  ],
+  "deliverables": [
+   "Economic analysis report with planning-level estimates",
+   "Visitor spending, jobs, wages, and tax revenue estimates for existing trails",
+   "Household savings and nearby property value analysis",
+   "Estimates for a 25-mile expansion"
+  ],
+  "recognition": "2026 Award of Merit, Hillsborough County City-County Planning Commission",
+  "downloads": [
+   [
+    "Economic Analysis of Multi-Use Trails in Hillsborough County",
+    "https://tbrpc.org/document/economic-analysis-of-multi-use-trails-in-hillsborough-county/",
+    "Report · PDF · March 2026"
+   ]
+  ],
+  "links": [],
+  "contact": [
+   "Sarah Vitale, AICP",
+   "Director of Civic Technology",
+   "sarah@tbrpc.org",
+   "727-570-5151 ext. 27"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Economic Development Projects",
+   "Hillsborough"
+  ],
+  "post_id": 51665,
+  "preview_tags": [
+   "all-projects",
+   "economic-development",
+   "economic-development-projects",
+   "technical-assistance",
+   "technical-assistance-projects"
+  ]
+ },
+ "2025-citrus-vulnerability-assessment": {
+  "title": "2025 Citrus County Vulnerability Assessment",
+  "url": "/2025-citrus-county-vulnerability-assessment/",
+  "image": "https://tbrpc.org/wp-content/uploads/2025/12/Focus-Areas-Citrus-VA.jpg",
+  "status": "Completed",
+  "programs": [
+   "Resiliency Planning"
+  ],
+  "area": "Citrus County and the City of Inverness",
+  "timeline": "[2023] to 2025",
+  "partners": [
+   "Citrus County",
+   "City of Inverness"
+  ],
+  "funding": "Florida Department of Environmental Protection, Resilient Florida Grant Program",
+  "summary": "A vulnerability assessment of how rising seas, high tides, and extreme rainfall affect critical and regionally significant assets across Citrus County, prepared for the county under Florida's Resilient Florida program.",
+  "overview": [
+   "Citrus County joined the Tampa Bay Regional Resiliency Coalition in 2018. On the county's behalf, the Council applied for and received a Resilient Florida grant from the Florida Department of Environmental Protection to complete a vulnerability assessment under section 380.093, Florida Statutes.",
+   "Residents gave input at a public open house at the Central Ridge Community Center in Beverly Hills, identifying areas that flood, recommending critical community assets, and helping set priorities among the most significant risks. The final report documents each task, method, and outcome of the assessment."
+  ],
+  "findings": [
+   "[Two to four findings from the report's executive summary, for example which asset types or areas face the most exposure by 2070.]"
+  ],
+  "deliverables": [
+   "Vulnerability assessment report meeting section 380.093 requirements",
+   "Exposure and sensitivity analysis of critical and regionally significant assets",
+   "Maps and GIS data of flood exposure",
+   "Public open house"
+  ],
+  "downloads": [
+   [
+    "2025 Citrus County Vulnerability Assessment",
+    "https://tampabayplanning.sharepoint.com/:f:/s/Public/IgAjlmKFTF_QT4cPScnEnI4_Aa-c-jqekXx4bJQMZBbcVeU?e=NmsQLu",
+    "Report and appendices · [add to the Document Library]"
+   ]
+  ],
+  "links": [
+   [
+    "Tampa Bay Regional Resiliency Coalition",
+    "/about/services/resiliency-planning/coalition/"
+   ]
+  ],
+  "contact": [
+   "[Staff name]",
+   "[Title]",
+   "[email]@tbrpc.org",
+   "727-570-5151 ext. [00]"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Resiliency Planning Projects",
+   "Citrus"
+  ],
+  "post_id": 50532,
+  "preview_tags": [
+   "emergency-preparedness-projects",
+   "resiliency-planning-projects"
+  ]
+ },
+ "clean-air-tampa-bay": {
+  "title": "Clean Air Tampa Bay Climate Action Planning",
+  "url": "/cleanairtb/",
+  "image": "https://tbrpc.org/wp-content/uploads/2023/08/Clean-Air-TB-website-cover2.jpg",
+  "status": "In Progress",
+  "programs": [
+   "Resiliency Planning",
+   "Environmental Planning"
+  ],
+  "area": "Tampa-St. Petersburg-Clearwater metro area: Hernando, Hillsborough, Pasco, and Pinellas counties",
+  "timeline": "2023 to 2027",
+  "partners": [
+   "USF Patel College of Global Sustainability",
+   "ICLEI-Local Governments for Sustainability",
+   "Sustany Foundation"
+  ],
+  "funding": "U.S. Environmental Protection Agency, Climate Pollution Reduction Grants program",
+  "summary": "The Council leads Clean Air Tampa Bay, the first regional climate action plan for the Tampa-St. Petersburg-Clearwater metro area. The plan measures the region's greenhouse gas emissions, sets reduction targets, and makes local governments eligible for federal implementation funding.",
+  "overview": [
+   "The EPA's Climate Pollution Reduction Grants program gave planning funds to the 67 most populous metro areas in the country. The Council is the lead for the Tampa-St. Petersburg-Clearwater metro area, the eighteenth largest. A climate action plan makes the area's local governments, agencies, and planning organizations eligible to apply for federal implementation grants.",
+   "Working with USF's Patel College of Global Sustainability, ICLEI, and the Sustany Foundation, the Council built a regional greenhouse gas inventory, projected emissions, set reduction targets, and analyzed benefits for low-income and disadvantaged communities. The team met with local governments and agencies and held community engagement meetings in each of the four counties."
+  ],
+  "findings": [
+   "Transportation and energy are where the region can cut the most emissions: renewable energy, energy efficiency, expanded public transit, and electric vehicles.",
+   "Together, those measures could cut regional carbon emissions by more than 60%.",
+   "The Comprehensive Climate Action Plan sets four goals: reduce emissions across key sectors, carry out high-impact projects, maximize benefits for residents, and strengthen regional coordination.",
+   "Local projects carried out since December 2025 are being tracked in the status report, the grant's final requirement."
+  ],
+  "deliverables": [
+   "Priority Climate Action Plan (March 2024), the first regional greenhouse gas assessment for the metro area",
+   "Comprehensive Climate Action Plan (public comment through April 23, 2026)",
+   "Status report on regional progress (in progress)",
+   "Community engagement meetings in Hernando, Hillsborough, Pasco, and Pinellas counties"
+  ],
+  "downloads": [
+   [
+    "Comprehensive Climate Action Plan",
+    "https://tampabayplanning.sharepoint.com/:b:/s/Public/IQBNXxN0j0vGSpUgvstwoNC9AXmiEoC0QFdrt3NTOAlRJ9M?e=7XB1o0",
+    "Plan · PDF · 2026 · [add to the Document Library]"
+   ],
+   [
+    "Priority Climate Action Plan (PCAP)",
+    "https://tbrpc.org/document/clean-air-tampa-bay-priority-climate-action-plan-pcap/",
+    "Plan · PDF · March 2024"
+   ]
+  ],
+  "links": [
+   [
+    "Clean Air Tampa Bay Website",
+    "http://www.cleanairtb.org/"
+   ]
+  ],
+  "contact": [
+   "Savanah Battreall",
+   "Sustainability Planner",
+   "savanah@tbrpc.org",
+   "727-570-5151 ext. [00]"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Resiliency Planning",
+   "Environmental Planning",
+   "In Progress (active-project)",
+   "Hernando",
+   "Hillsborough",
+   "Pasco",
+   "Pinellas"
+  ],
+  "post_id": 48946,
+  "preview_tags": [
+   "active-project",
+   "all-projects",
+   "environmental-planning",
+   "environmental-planning-projects",
+   "hernando",
+   "hillsborough",
+   "pasco",
+   "pinellas",
+   "resiliency-planning",
+   "resiliency-planning-projects"
+  ]
+ },
+ "southwest-florida-resiliency-hub": {
+  "title": "Southwest Florida Resiliency Hub: Resilient Futures and StoryMaps",
+  "url": "/visualizing-resilient-futures-for-southwest-florida/",
+  "image": "https://tbrpc.org/wp-content/uploads/2026/09/resiliency-hub-project-highlight.png",
+  "status": "Completed",
+  "programs": [
+   "Data & Technology"
+  ],
+  "area": "Southwest Florida, outside the Tampa Bay region",
+  "timeline": "[2025] to 2026",
+  "partners": [
+   "Southwest Florida Regional Planning Council"
+  ],
+  "funding": "Florida Department of Environmental Protection, Resilient Florida Program, through the Southwest Florida Regional Planning Council's 2024 Regional Resilience Entity grant",
+  "summary": "The Council built a custom StoryMap and the Resilient Futures web application for the Southwest Florida Regional Planning Council's public Resiliency Hub, which shares that region's resilience data, maps, and tools.",
+  "overview": [
+   "The Southwest Florida Resiliency Hub is a public site for the Southwest Florida region's resilience data, maps, tools, and partnerships. The Council organized the Southwest Florida Regional Planning Council's resilience work into a guided ArcGIS StoryMap for local governments, partners, and residents.",
+   "The Council also designed and built Resilient Futures, a custom web application inside the Hub. It shows what nature-based and green stormwater adaptations could look like at four study sites chosen to represent the region's range of flood risk: Moore Haven, LaBelle, Fort Myers, and Naples.",
+   "The same approach works for any topic a community needs to share, including comprehensive plan updates, redevelopment and CRA projects, capital improvement programs, corridor studies, and public engagement."
+  ],
+  "findings_heading": "What It Does",
+  "findings": [
+   "Each study site page shows the flood risk it faces, a proposed adaptation strategy, and before-and-after sliders between current conditions and an adapted future.",
+   "Clickable markers explain each intervention, from living shorelines to bioswales.",
+   "Every site page cites the local plans its strategies draw from.",
+   "The Risk Assessment page uses interactive maps to show where the region is most vulnerable, and open GIS data puts the underlying layers in the hands of local staff."
+  ],
+  "deliverables": [
+   "Custom ArcGIS StoryMap for the Resiliency Hub",
+   "Resilient Futures web application with four study sites",
+   "Interactive before-and-after sliders and intervention markers"
+  ],
+  "links": [
+   [
+    "View the Resiliency Hub",
+    "https://resiliency-swfrpc.hub.arcgis.com/"
+   ],
+   [
+    "Explore Resilient Futures",
+    "https://resiliency-swfrpc.hub.arcgis.com/pages/resilient-futures"
+   ]
+  ],
+  "contact": [
+   "Sarah Vitale, AICP",
+   "Director of Civic Technology",
+   "sarah@tbrpc.org",
+   "727-570-5151 ext. 27"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Civic Technology Projects (or Data & Technology Projects)",
+   "outside-region"
+  ],
+  "post_id": 51490,
+  "preview_tags": [
+   "all-projects",
+   "civic-technology-projects",
+   "outside-region",
+   "technical-assistance",
+   "technical-assistance-projects"
+  ]
+ },
+ "visualizing-downtown-clearwater": {
+  "title": "Visualizing Downtown Clearwater: 3D Flythrough and Augmented Reality",
+  "url": "/3d-visualization-and-augmented-reality-for-downtown-clearwater/",
+  "image": "https://tbrpc.org/wp-content/uploads/2026/09/Clearwater_hero_2x-scaled.jpg",
+  "status": "Completed",
+  "programs": [
+   "Data & Technology"
+  ],
+  "area": "Downtown Clearwater, Pinellas County",
+  "timeline": "2026",
+  "partners": [
+   [
+    "Clearwater Economic Development",
+    "https://www.myclearwater.com/My-Government/0-City-Departments/Economic-Development"
+   ]
+  ],
+  "summary": "A flythrough video and three augmented reality experiences that let residents, businesses, and visitors see downtown Clearwater's waterfront redevelopment while construction is still underway.",
+  "overview": [
+   "The Council worked with Clearwater Economic Development to show three downtown projects under construction: the Ballad Hotel, 150 S. Osceola Ave., and the Osceola Avenue Parking Garage. Staff placed detailed 3D models of each building into a photorealistic, georeferenced model of the city built in Unreal Engine.",
+   "Every building sits at its true location and scale, so viewers can see how each project fits into the skyline, the street grid, and the redesigned Coachman Park."
+  ],
+  "findings_heading": "See It in Augmented Reality",
+  "findings": [
+   "In Clearwater, scan the QR code on the signage at each construction site to see the building at full scale in its future location.",
+   "Anywhere else, open inCitu or scan a QR code in the images below to place a scaled model on a table or desk. No app download is needed."
+  ],
+  "deliverables": [
+   [
+    "3D flythrough video of downtown Clearwater",
+    "https://www.youtube.com/watch?v=DHM3YMz9Tx8"
+   ],
+   [
+    "Augmented reality experiences for three projects under construction",
+    "https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&lat=27.9645&zoom=16"
+   ],
+   "Georeferenced 3D model of downtown Clearwater built in Unreal Engine"
+  ],
+  "download_button": false,
+  "links": [
+   [
+    "View the Models in Augmented Reality",
+    "https://app.incitu.us/map/org/clrsaqxby000g7kew45ywqp66?lng=-82.8019&lat=27.9645&zoom=16"
+   ]
+  ],
+  "contact": [
+   "Sarah Vitale, AICP",
+   "Director of Civic Technology",
+   "sarah@tbrpc.org",
+   "727-570-5151 ext. 27"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Civic Technology Projects (already on the post; counts as Data & Technology)",
+   "pinellas (add this)",
+   "No status tag, so it shows as Completed"
+  ],
+  "post_id": 51336,
+  "preview_tags": [
+   "all-projects",
+   "civic-technology-projects",
+   "technical-assistance",
+   "technical-assistance-projects",
+   "pinellas"
+  ],
+  "video": "https://www.youtube.com/watch?v=DHM3YMz9Tx8",
+  "gallery": [
+   [
+    "Ballad Hotel",
+    "https://tbrpc.org/wp-content/uploads/2026/09/ballad-hotel.jpg",
+    "Ballad Hotel rendering with a QR code to view the 3D model in augmented reality"
+   ],
+   [
+    "150 S. Osceola Ave.",
+    "https://tbrpc.org/wp-content/uploads/2026/09/150-s-osceola-ave.jpg",
+    "150 S. Osceola Ave. rendering with a QR code to view the 3D model in augmented reality"
+   ],
+   [
+    "Osceola Avenue Parking Garage",
+    "https://tbrpc.org/wp-content/uploads/2026/09/osceola-ave-parking-garage.jpg",
+    "Osceola Avenue Parking Garage rendering with a QR code to view the 3D model in augmented reality"
+   ]
+  ],
+  "type": "3D Visualization and Augmented Reality",
+  "why": "Member governments can use 3D models and augmented reality to show residents what a planned project will look like before it's built. Council staff can scope similar work for your community."
+ },
+ "resilience-roadmap": {
+  "title": "Resilience Roadmap",
+  "url": "/resilience-roadmap/",
+  "image": "https://tbrpc.org/wp-content/uploads/2026/09/Resilient-Roadmap-cover.png",
+  "status": "Ongoing",
+  "programs": [
+   "Resiliency Planning"
+  ],
+  "area": "Tampa Bay Regional Resiliency Coalition: Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties",
+  "timeline": "Launched September 2026",
+  "partners": [
+   "Tampa Bay Regional Resiliency Coalition members"
+  ],
+  "funding": "[Funding source]",
+  "summary": "An online dashboard of resiliency projects across the seven counties of the Tampa Bay Regional Resiliency Coalition, so local governments and partners can see what is planned and underway in the region.",
+  "overview": [
+   "The Resilience Roadmap inventories resiliency-related projects within the Coalition's boundary. Projects cover inland flooding, coastal flooding, extreme heat, clean air, water quality, and economic development.",
+   "The dashboard is open to the public, and projects can be added through it, so the inventory grows as Coalition members report their work."
+  ],
+  "findings_heading": "What It Does",
+  "findings": [
+   "Maps resiliency projects across Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties.",
+   "Groups projects by topic, from flooding and extreme heat to clean air and economic development.",
+   "Lets partners add their own projects through the dashboard."
+  ],
+  "deliverables": [
+   "Resilience Roadmap dashboard",
+   "Project submission through the dashboard"
+  ],
+  "links": [
+   [
+    "Open the Dashboard",
+    "https://experience.arcgis.com/experience/bd1b62f37341453989382516e866dd20"
+   ],
+   [
+    "Roadmap to Adaptation",
+    "/roadmap-to-adaptation/"
+   ]
+  ],
+  "contact": [
+   "[Staff name]",
+   "[Title]",
+   "[email]@tbrpc.org",
+   "727-570-5151 ext. [00]"
+  ],
+  "tags": [
+   "Recent Projects (category)",
+   "Resiliency Planning Projects",
+   "ongoing-project",
+   "region-wide"
+  ],
+  "post_id": 51299,
+  "preview_tags": [
+   "ongoing-project",
+   "region-wide",
+   "resiliency-planning-projects"
+  ]
+ }
 }
