@@ -10,7 +10,7 @@ Staff control it from WordPress alone:
     Without one, the type is read from the title.
   - Program and committee filters: the document tags already in use.
   - Area filter: Regional unless a tag or the title names a county or city. Tag a document
-    "Regional", a county ("Pasco County"), or a city ("Largo", filed under its county) to set it.
+    "Regional" (or "Region-Wide"), a county ("Pasco" or "Pasco County"), or a city ("Largo", filed under its county) to set it.
   - Most Requested: tag a document "Most Requested". Without any, the four listed in FEATURED show.
 """
 import json, pathlib
@@ -32,7 +32,7 @@ CONFIG = {
     # live document tags -> filters
     'programTags': {'Economic Development': 'Economic Development', 'Emergency Preparedness': 'Emergency Management',
                     'Environmental Planning': 'Environmental Planning', 'Resiliency Planning': 'Resiliency Planning',
-                    'Technical Assistance': 'Data & Technology', 'Civic Technology': 'Data & Technology',
+                    'Data & Technology': 'Data & Technology', 'Civic Technology': 'Data & Technology',
                     'Geographic Information Systems': 'Data & Technology', 'GIS': 'Data & Technology', 'Stormwater Funding': 'Environmental Planning',
                     'Clean Air Tampa Bay': 'Environmental Planning'},
     'committeeTags': {'Tampa Bay Regional Planning Council': 'Council', 'Agency on Bay and Coastal Management': 'Agency on Bay and Coastal Management',
@@ -59,8 +59,8 @@ CONFIG = {
     'titleType': [['Governance and Membership', r'Annual Report|Roster|Policies|About the LEPC|Bylaws'],
                   ['Funding and Grants', r'Funding|Funded|NOFO|\bRFP\b|Application'],
                   ['Reports and Studies', r'Analysis|Study|Report|Assessment|Impacts?\b|Profile|White Paper|Debrief|Survey|Projections|Valuation'],
-                  ['Plans and Strategies', r'\bPlan\b|Strategy|\bCEDS\b|Strategic|Guidebook|Ordinance'],
-                  ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$']],
+                  ['Plans and Strategies', r'\bPlan\b|Strateg(y|ies)|\bCEDS\b|Strategic|Guidebook|Ordinance|Conceptual'],
+                  ['Guides and Toolkits', r'Guide|Toolkit|Template|Evacuate or Stay|Materials|Presentation|Resources|Hub$|Flyer|Graphics']],
     'meetingWords': r'Meeting|Agenda|Webinar|Summit|Forum|Session|Committee|Workshop|\bWG\b|Work ?Group|Network',
     # title, one-line description, image from the Media Library, where to anchor the crop, optional zoom (trims white margins)
     # Most Requested card beside the search, one document at a time; False hides it
@@ -424,7 +424,7 @@ function classify(raw,tags,cats){
   const prog=new Set(tn.filter(t=>C.programTags[t]).map(t=>C.programTags[t])); comm.forEach(c=>C.committeeProgram[c]&&prog.add(C.committeeProgram[c]));
   let type=meeting?'Meeting Materials':(cn.map(c=>typeByLabel[c.toLowerCase()]).find(k=>k&&k!=='Meeting Materials')||(C.titleType.find(([,p])=>re(p).test(title))||['Reports and Studies'])[0]);
   const area=new Set();
-  tn.forEach(t=>{ if(/^(regional|regionwide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
+  tn.forEach(t=>{ if(/^(regional|region-?wide)$/i.test(t)) area.add('Regional'); if(C.counties[t]) area.add(t); if(C.counties[t+' County']) area.add(t+' County'); const c=C.cities.find(([n])=>n.toLowerCase()===t.toLowerCase()); if(c) area.add(c[1]); });
   if(!area.size){ Object.entries(C.counties).forEach(([n,p])=>re(p).test(title)&&area.add(n)); C.cities.forEach(([n,co,p])=>{ if(re(p).test(title)) area.add(co); }); }
   if(!area.size) area.add('Regional');
   return {title,date:raw.date.slice(0,10),meet:meeting?md:'',type,programs:[...prog].sort(),committees:comm.sort(),areas:[...area],
