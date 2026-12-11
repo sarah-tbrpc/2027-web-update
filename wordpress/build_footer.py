@@ -54,7 +54,7 @@ def markup(embed):
     <div class="tbf-top">
       <div class="tbf-id">
         <a class="tbf-logo" href="{html.escape(F["home_url"])}"><img src="{logo(embed)}" alt="Tampa Bay Regional Planning Council" width="900" height="157"></a>
-        <p class="tbf-contact"><a href="mailto:{html.escape(F["email"])}">{html.escape(F["email"])}</a><span aria-hidden="true">|</span><a href="tel:+1{re.sub(r"[^0-9]", "", F["phone"])}">{html.escape(F["phone"])}</a></p>
+        <p class="tbf-contact"><a href="mailto:{html.escape(F["email"])}">{html.escape(F["email"])}</a><span class="tbf-bar" aria-hidden="true"></span><a href="tel:+1{re.sub(r"[^0-9]", "", F["phone"])}">{html.escape(F["phone"])}</a></p>
         <p class="tbf-addr"><a href="{html.escape(F["address"][1])}" target="_blank" rel="noopener">{html.escape(F["address"][0])}</a></p>
         <p class="tbf-mission">{about}</p>
         {join}
@@ -93,14 +93,14 @@ CSS = '''#tbx-footer{--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Rob
 #tbx-footer .tbf-logo{display:inline-block;margin:0 0 1.4rem}
 #tbx-footer .tbf-logo img{width:min(360px,100%)}
 #tbx-footer .tbf-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;font-size:.95rem}
-#tbx-footer .tbf-contact span{color:#E59641}
+#tbx-footer .tbf-contact .tbf-bar{display:inline-block;width:2px;height:1.05em;margin:0 .25rem;background:#E59641}
 #tbx-footer .tbf-addr{margin-top:.25rem;font-size:.95rem}
 #tbx-footer .tbf-contact a,#tbx-footer .tbf-addr a{font-weight:500}
 /* Links in a row with dividers between them. A divider that would start a wrapped line falls outside the row and is clipped away. */
 #tbx-footer .tbf-mission{margin:calc(1.35rem - 4px) 0 -4px -4px;padding:4px 0 4px 4px;overflow:hidden}
 #tbx-footer .tbf-row{display:flex;flex-wrap:wrap;margin-left:-1.6rem;row-gap:.45rem}
 #tbx-footer .tbf-row a{position:relative;margin-left:1.6rem;white-space:nowrap}
-#tbx-footer .tbf-row a::before{content:"";position:absolute;left:-.85rem;top:50%;width:1.5px;height:1.05em;margin-top:-.52em;background:#E59641}
+#tbx-footer .tbf-row a::before{content:"";position:absolute;left:-.85rem;top:50%;width:2px;height:1.05em;margin-top:-.52em;background:#E59641}
 #tbx-footer .tbf-join{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;font-weight:800;font-size:1.15rem}
 #tbx-footer .tbf-join:hover{text-decoration:none}
 #tbx-footer .tbf-arrow{width:24px;height:24px;border-radius:50%;background:linear-gradient(100deg,#E59641 0%,#E1B032 100%);color:#fff;display:inline-grid;place-items:center;transition:transform .18s ease}
