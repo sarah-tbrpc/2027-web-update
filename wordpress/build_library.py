@@ -523,7 +523,7 @@ const etoks=t=>{ const w=(t.toLowerCase().replace(/&#8211;|&amp;|&#038;/g,' ').m
 const ampm=s=>{ const [h,m]=s.slice(11,16).split(':').map(Number); return (h%12||12)+(m?':'+String(m).padStart(2,'0'):':00')+(h<12?' a.m.':' p.m.'); };
 const FMT={'online-event':'Online','hybrid-event':'In Person & Online','in-person-event':'In Person'};
 async function evRange(a,b){ const k=a+b; if(EVgot[k]) return EVgot[k];
-  return EVgot[k]=(async()=>{ for(let pg=1;pg<20;pg++){ const r=await fetch(EVAPI+`events?start_date=${a}&end_date=${b} 23:59&per_page=50&page=${pg}`); if(!r.ok) break; const j=await r.json();
+  return EVgot[k]=(async()=>{ for(let pg=1;pg<20;pg++){ const r=await fetch(EVAPI+`events?start_date=${a}&end_date=${b} 23:59&per_page=50&page=${pg}`,{credentials:'omit'}); if(!r.ok) break; const j=await r.json();
       (j.events||[]).forEach(e=>{ const d=e.start_date.slice(0,10); (EVD[d]=EVD[d]||[]).some(x=>x.id===e.id)||EVD[d].push(e); }); if(!j.next_rest_url) break; } })().catch(()=>{}); }
 async function events(list){
   const ms=list.filter(d=>d.type==='Meeting Materials'&&d.meet); if(!ms.length) return;
