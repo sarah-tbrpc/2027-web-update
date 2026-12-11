@@ -157,12 +157,14 @@ function shape(posts,media,ST){
     return {t:t,u:p.link,y:cur?y0+' to Present':String(y0),ys:ys,ex:ex,pr:progs,co:co,cl:cl,img:m||'',st:st,sb:sb};
   });
 }
-function get(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
-function load(){
+/* No cookies: the data is public, and a logged-in cookie makes WP Engine skip its cache. */
+function get(u){ return fetch(u,{credentials:'omit'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
+function load(early){
   var ST={}, tags=get(API+'tags?per_page=30&_fields=id,slug&slug='+C.status.map(function(x){ return x[1]; }).concat(Object.keys(C.county_tags).map(function(k){ return C.county_tags[k]; }),[C.region_tag,C.outside_tag],C.programs.reduce(function(a,g){ return a.concat(g[1].filter(function(x){ return typeof x==='string'; })); },[])).join(',')).then(function(ts){ ts.forEach(function(t){ ST[t.slug]=t.id; }); }).catch(function(){});
   return Promise.all([get(API+'posts?categories='+C.category+'&per_page=100&_fields=id,date,title,link,excerpt,tags,featured_media'),tags]).then(function(r){ var posts=r[0];
     var ids=posts.map(function(p){ return p.featured_media; }).filter(Boolean);
     if(!ids.length) return shape(posts,{},ST);
+    if(early) early(shape(posts,{},ST)); /* show cards now; images fill in when the media list arrives */
     return get(API+'media?per_page=100&include='+ids.join(',')+'&_fields=id,source_url,media_details').then(function(ms){
       var M={}; ms.forEach(function(m){ var s=(m.media_details&&m.media_details.sizes)||{}; M[m.id]=(s.medium_large||s.large||s.full||{}).source_url||m.source_url; });
       return shape(posts,M,ST); });
@@ -210,7 +212,7 @@ function boot(data){
 }
 var cache=null; try{ cache=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
 if(cache&&cache.d) boot(cache.d);
-load().then(function(d){ var changed=!cache||JSON.stringify(d)!==JSON.stringify(cache.d); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d})); }catch(e){} if(changed) boot(d); })
+load(cache?null:function(d){ boot(d); }).then(function(d){ var changed=!cache||JSON.stringify(d)!==JSON.stringify(cache.d); try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d})); }catch(e){} if(changed) boot(d); })
   .catch(function(){ if(!cache){ grid.innerHTML=''; count.textContent=''; var e=$('.pj-empty'); e.hidden=false; e.innerHTML='Projects could not be loaded. <a href="/category/recent-projects/">See recent projects</a>.'; } });
 var tm; q.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(function(){ shown=PAGE; render(); },150); });
 [sp,sc,sy].forEach(function(s){ s.addEventListener('change',function(){ shown=PAGE; render(); }); });

@@ -570,7 +570,7 @@
     if(asked) return; if(!CFG){ if(DBG){ FEED={P:[],E:[]}; draw(); } return; } asked=true;
     /* The last copy is shown at once, so the menu is never empty; a copy older than 10 minutes is then refreshed in the background */
     try{ var c=JSON.parse(localStorage.getItem('tbx-feed-v4')||'null'); if(!DBG&&c&&c.f&&Date.now()-c.at<6048e5){ FEED=c.f; draw(); if(Date.now()-c.at<6e5) return; } }catch(e){}
-    function get(u,name){ return fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'}}).then(function(r){ if(name) STAT[name]='HTTP '+r.status; return r.ok?r.json():null; }).then(function(j){ if(name&&j) STAT[name]+=', '+(Array.isArray(j)?j.length:arr0(j.events).length)+' items'; return j; }).catch(function(e){ if(name) STAT[name]=(STAT[name]||'')+' failed: '+(e.message||e); return null; }); }
+    function get(u,name){ return fetch(u,{credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){ if(name) STAT[name]='HTTP '+r.status; return r.ok?r.json():null; }).then(function(j){ if(name&&j) STAT[name]+=', '+(Array.isArray(j)?j.length:arr0(j.events).length)+' items'; return j; }).catch(function(e){ if(name) STAT[name]=(STAT[name]||'')+' failed: '+(e.message||e); return null; }); }
     function arr0(x){ return Array.isArray(x)?x:[]; }
     function ids(u){ return u?get(u).then(function(a){ return (a||[]).map(function(x){return x.id;}); }):Promise.resolve([]); }
     /* Featured posts older than the newest batch are fetched by their tag or category so they still lead Home */

@@ -445,7 +445,7 @@ function classify(raw,tags,cats){
     url:raw.download_url||raw.link,page:raw.link,newer:C.superseded[title]||'',featured:tn.includes('Most Requested')};
 }
 async function getAll(){
-  const j=async u=>{ const r=await fetch(API+u,{credentials:'same-origin'}); if(!r.ok) throw new Error(r.status); return [await r.json(),r]; };
+  const j=async u=>{ const r=await fetch(API+u,{credentials:'omit'}); if(!r.ok) throw new Error(r.status); return [await r.json(),r]; };
   const [[tg],[ct],[first,res]]=await Promise.all([j('doc_tags?per_page=100&_fields=id,name'),j('doc_categories?per_page=100&_fields=id,name'),
     j('dlp_document?per_page=100&page=1&_fields=id,date,link,title,doc_categories,doc_tags,download_url')]);
   const pages=+res.headers.get('X-WP-TotalPages')||1; let all=first;

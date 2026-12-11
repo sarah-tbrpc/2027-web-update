@@ -136,7 +136,7 @@ JS = r'''(function(){ var R=document.getElementById('tbx-footer'); if(!R) return
   var c=document.body.className, m=c.match(/\bpage-id-(\d+)\b/), kind='pages';
   if(!m){ m=c.match(/\bpostid-(\d+)\b/); kind=/\bsingle-tribe_events\b/.test(c)?'':'posts'; }
   if(!m||!kind) return;
-  fetch('/wp-json/wp/v2/'+kind+'/'+m[1]+'?_fields=modified',{credentials:'same-origin'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.modified) show(j.modified); }).catch(function(){});
+  fetch('/wp-json/wp/v2/'+kind+'/'+m[1]+'?_fields=modified',{credentials:'omit'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.modified) show(j.modified); }).catch(function(){});
 })();'''
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
